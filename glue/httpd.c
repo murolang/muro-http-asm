@@ -17,8 +17,14 @@
    answers 413 and does not read that body. Path and method bytes are the
    slices the book already cut; this file does not scan headers. */
 
-#define N_CONN 4
-#define BUF_N 2048
+/* One connection, 32768 byte buffer. The book calls an unfinished
+   header block longer than 16384 malformed, and it still buffers a
+   body of 16384. A header of 16384 plus that body is 32768 bytes.
+   Four such buffers are 128 KiB. Two are 64 KiB before lwIP and the
+   stack. One buffer stays inside the 48 KiB static target. A second
+   simultaneous connection is refused. */
+#define N_CONN 1
+#define BUF_N 32768
 #define FUSE 24
 
 #define F_PHASE 0
@@ -67,9 +73,11 @@ struct slot {
   const char *resp;
   uint16_t filled;
   uint16_t offered;
+  uint16_t resp_off;
   uint8_t offered_eof;
   uint8_t eof;
   uint8_t used;
+  uint8_t in_pump;
 };
 
 static struct slot slots[N_CONN] __attribute__((aligned(8)));
@@ -102,6 +110,10 @@ static void choose_handler(struct slot *s) {
   uint64_t length;
   int status;
   int bad;
+  /* M1 serves GET only. The status line and the body stay in this file
+     until response bytes can be written into a caller buffer
+     (murolang/muro#399). The book still chooses keep-alive, the 400,
+     and the 501. */
   if (n == 0u || n > s->filled) {
     n = s->filled;
   }
@@ -127,6 +139,7 @@ static void choose_handler(struct slot *s) {
   s->ev[0] = 6u;
   s->ev[6] = bad ? 1u : 0u;
   take_step(s);
+  s->resp_off = 0;
   if (status == 200) {
     s->resp = s->conn[F_KEEP] == 0u ? RESP_200_KEEP : RESP_200_CLOSE;
   } else if (status == 404) {
@@ -178,15 +191,18 @@ static void close_slot(struct slot *s) {
 
 static void pump(struct slot *s) {
   int i;
-  if (!s->used || s->pcb == NULL) {
+  if (!s->used || s->pcb == NULL || s->in_pump) {
     return;
   }
+  s->in_pump = 1;
+  /* A previous tcp_output may have failed after the bytes were queued. */
+  (void)tcp_output(s->pcb);
   for (i = 0; i < FUSE; i++) {
     uint32_t phase = s->conn[F_PHASE];
     uint32_t action = s->conn[F_ACTION];
     if (phase == PH_CLOSED || action == ACT_CLOSE) {
       close_slot(s);
-      return;
+      goto out;
     }
     if (action == ACT_HANDLER) {
       choose_handler(s);
@@ -195,17 +211,47 @@ static void pump(struct slot *s) {
     if (action == ACT_WRITE) {
       err_t err;
       uint16_t len;
+      uint16_t left;
+      uint16_t space;
+      uint16_t chunk;
+      u8_t flags;
       if (s->resp == NULL) {
         s->resp = s->conn[F_ORIGIN] == 2u ? RESP_501 : RESP_400;
+        s->resp_off = 0;
         uart_puts("rsp ");
         uart_puts(s->conn[F_ORIGIN] == 2u ? "501\n" : "400\n");
       }
       len = (uint16_t)strlen(s->resp);
-      err = tcp_write(s->pcb, s->resp, len, TCP_WRITE_FLAG_COPY);
-      if (err != ERR_OK) {
-        return;
+      if (s->resp_off > len) {
+        s->resp_off = 0;
       }
-      tcp_output(s->pcb);
+      left = (uint16_t)(len - s->resp_off);
+      space = tcp_sndbuf(s->pcb);
+      chunk = left < space ? left : space;
+      if (chunk == 0u) {
+        goto out;
+      }
+      flags = TCP_WRITE_FLAG_COPY;
+      if ((uint16_t)(s->resp_off + chunk) < len) {
+        flags = (u8_t)(flags | TCP_WRITE_FLAG_MORE);
+      }
+      err = tcp_write(s->pcb, s->resp + s->resp_off, chunk, flags);
+      if (err == ERR_MEM) {
+        goto out;
+      }
+      if (err != ERR_OK) {
+        close_slot(s);
+        goto out;
+      }
+      s->resp_off = (uint16_t)(s->resp_off + chunk);
+      err = tcp_output(s->pcb);
+      if (err != ERR_OK && err != ERR_MEM) {
+        /* The copy is queued. Poll and tcp_sent call tcp_output again. */
+      }
+      if (s->resp_off < len) {
+        goto out;
+      }
+      s->resp_off = 0;
       ev_zero(s);
       s->ev[0] = 3u;
       take_step(s);
@@ -215,7 +261,7 @@ static void pump(struct slot *s) {
     }
     if ((phase == 0u || phase == 3u) && (s->filled != 0u || s->eof)) {
       if (s->offered == s->filled && s->offered_eof == s->eof) {
-        return;
+        goto out;
       }
       s->offered = s->filled;
       s->offered_eof = s->eof;
@@ -226,9 +272,11 @@ static void pump(struct slot *s) {
       take_step(s);
       continue;
     }
-    return;
+    goto out;
   }
   uart_puts("fuse\n");
+out:
+  s->in_pump = 0;
 }
 
 static err_t recv_cb(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) {
@@ -247,18 +295,36 @@ static err_t recv_cb(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) 
     return ERR_OK;
   }
   n = p->tot_len;
-  if ((uint32_t)s->filled + n > BUF_N) {
+  {
+    uint16_t space = (uint16_t)(BUF_N - s->filled);
+    uint16_t take = n;
+    int dropped = 0;
+    if (s->filled >= BUF_N) {
+      take = 0;
+    } else if (take > space) {
+      take = space;
+    }
+    if (take < n) {
+      dropped = 1;
+    }
+    if (take > 0u) {
+      pbuf_copy_partial(p, s->buf + s->filled, take, 0);
+      s->filled = (uint16_t)(s->filled + take);
+    }
     tcp_recved(pcb, n);
     pbuf_free(p);
-    uart_puts("full\n");
-    close_slot(s);
-    return ERR_OK;
+    pump(s);
+    /* Bytes past the buffer are not stored. conn has no host-buffer
+       event. An unfinished slice longer than 16384 is already the
+       book's malformed 400, and pump ran that before this point.
+       What remains is an unfinished tail the book has not closed:
+       eof is the event that turns status-need-more into that 400. */
+    if (dropped && s->used && s->pcb != NULL) {
+      s->eof = 1;
+      s->offered_eof = 0;
+      pump(s);
+    }
   }
-  pbuf_copy_partial(p, s->buf + s->filled, n, 0);
-  s->filled = (uint16_t)(s->filled + n);
-  tcp_recved(pcb, n);
-  pbuf_free(p);
-  pump(s);
   return ERR_OK;
 }
 
@@ -280,6 +346,15 @@ static err_t poll_cb(void *arg, struct tcp_pcb *pcb) {
   return ERR_OK;
 }
 
+static err_t sent_cb(void *arg, struct tcp_pcb *pcb, u16_t len) {
+  (void)pcb;
+  (void)len;
+  if (arg != NULL) {
+    pump(arg);
+  }
+  return ERR_OK;
+}
+
 static err_t accept_cb(void *arg, struct tcp_pcb *pcb, err_t err) {
   int i;
   (void)arg;
@@ -295,6 +370,7 @@ static err_t accept_cb(void *arg, struct tcp_pcb *pcb, err_t err) {
       begin(slots[i].conn);
       tcp_arg(pcb, &slots[i]);
       tcp_recv(pcb, recv_cb);
+      tcp_sent(pcb, sent_cb);
       tcp_err(pcb, err_cb);
       tcp_poll(pcb, poll_cb, 4);
       tcp_nagle_disable(pcb);
@@ -307,17 +383,26 @@ static err_t accept_cb(void *arg, struct tcp_pcb *pcb, err_t err) {
 
 static int httpd_listen(void) {
   struct tcp_pcb *pcb = tcp_new();
+  struct tcp_pcb *listen;
   if (pcb == NULL) {
     return -1;
   }
   if (tcp_bind(pcb, IP_ADDR_ANY, 80) != ERR_OK) {
+    if (tcp_close(pcb) != ERR_OK) {
+      tcp_abort(pcb);
+    }
     return -1;
   }
-  pcb = tcp_listen(pcb);
-  if (pcb == NULL) {
+  /* tcp_listen frees pcb only on success. On failure the bound PCB
+     is still ours. */
+  listen = tcp_listen(pcb);
+  if (listen == NULL) {
+    if (tcp_close(pcb) != ERR_OK) {
+      tcp_abort(pcb);
+    }
     return -1;
   }
-  tcp_accept(pcb, accept_cb);
+  tcp_accept(listen, accept_cb);
   return 0;
 }
 
