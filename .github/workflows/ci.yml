@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the freestanding toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang binutils-arm-none-eabi qemu-system-arm curl python3
+      - name: Build
+        run: make
+      - name: Boot and check HTTP
+        run: make test
+        env:
+          PORT: "8080"
+
+  # Re-emitting core/*.s needs a Muro that lowers unsigned division and flat
+  # boxed data. Those fixes are not on Hex yet. This job stays skipped until
+  # that release. The image job builds the committed assembly.
+  emit-repro:
+    name: emit reproducibility
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - name: Not run until the Muro release
+        run: echo "skipped until Muro publishes the asm division and flat boxed fixes"

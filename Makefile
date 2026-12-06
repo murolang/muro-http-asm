@@ -1,0 +1,96 @@
+# Cortex-M3 image. The emitted core is Cortex-M0 Thumb and runs on this core.
+# No arm-none-eabi-gcc: clang compiles C, the GNU assembler assembles the
+# books, and arm-none-eabi-ld links.
+
+CLANG_INC := $(shell clang -print-resource-dir)/include
+TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
+FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
+	-isystem $(CLANG_INC) \
+	-Iboard/include -Iboard -Ithird_party -Ithird_party/lwip/src/include
+OPT := -Os -ffunction-sections -fdata-sections
+CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) -Wall -Wextra -Werror
+LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
+	-Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable \
+	-Wno-address -Wno-empty-body
+
+AS := arm-none-eabi-as
+ASFLAGS := -mcpu=cortex-m0 -mthumb
+LD := arm-none-eabi-ld
+LDFLAGS := --gc-sections -T board/link.ld -Map=build/http.map
+
+LWIP_CORE := init def inet_chksum ip mem memp netif pbuf stats sys tcp tcp_in tcp_out timeouts
+LWIP_V4 := etharp icmp ip4 ip4_addr
+
+OBJS := build/board.startup.o build/board.mem.o build/board.uart.o \
+	build/board.systick.o build/board.lan9118.o \
+	build/glue.abi.o build/glue.httpd.o build/core.conn.o \
+	$(foreach n,$(LWIP_CORE),build/lwip.$(n).o) \
+	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
+	build/lwip.ethernet.o
+
+.PHONY: all run test size clean
+
+all: build/http.elf
+
+build:
+	mkdir -p build
+
+build/http.elf: $(OBJS) board/link.ld | build
+	$(LD) $(LDFLAGS) -o $@ $(OBJS)
+
+build/core.conn.s: core/conn.s scripts/split-sections.py | build
+	python3 scripts/split-sections.py core/conn.s $@
+
+build/core.conn.o: build/core.conn.s
+	$(AS) $(ASFLAGS) -o $@ $<
+
+build/board.startup.o: board/startup.s | build
+	$(AS) $(ASFLAGS) -o $@ $<
+
+build/glue.abi.o: glue/abi.s | build
+	$(AS) $(ASFLAGS) -o $@ $<
+
+build/board.mem.o: board/mem.c | build
+	clang $(CFLAGS) -c $< -o $@
+
+build/board.uart.o: board/uart.c | build
+	clang $(CFLAGS) -c $< -o $@
+
+build/board.systick.o: board/systick.c | build
+	clang $(CFLAGS) -c $< -o $@
+
+build/board.lan9118.o: board/lan9118.c | build
+	clang $(CFLAGS) -c $< -o $@
+
+build/glue.httpd.o: glue/httpd.c | build
+	clang $(CFLAGS) -c $< -o $@
+
+build/lwip.%.o: third_party/lwip/src/core/%.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+build/lwip.etharp.o: third_party/lwip/src/core/ipv4/etharp.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+build/lwip.icmp.o: third_party/lwip/src/core/ipv4/icmp.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+build/lwip.ip4.o: third_party/lwip/src/core/ipv4/ip4.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+build/lwip.ip4_addr.o: third_party/lwip/src/core/ipv4/ip4_addr.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+build/lwip.ethernet.o: third_party/lwip/src/netif/ethernet.c | build
+	clang $(LWIP_CFLAGS) -c $< -o $@
+
+run: build/http.elf
+	PORT=$${PORT:-18080} sh scripts/run-qemu.sh
+
+test: build/http.elf
+	sh scripts/test-http.sh
+
+size: build/http.elf
+	sh scripts/size-report.sh
+
+clean:
+	rm -rf build
