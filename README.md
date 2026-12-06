@@ -73,19 +73,19 @@ From the CI image, built with clang-18 on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 98840 | 96.5 | target 96 KiB, hard 128 KiB |
-| RAM | 45060 | 44.0 | target 48 KiB, hard 64 KiB |
+| flash | 96220 | 94.0 | target 96 KiB, hard 128 KiB |
+| RAM | 45600 | 44.5 | target 48 KiB, hard 64 KiB |
 | stack high-water | 6232 | 6.1 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
-| core (`conn.s`) | 61978 | 0 |
-| glue | 2236 | 33052 |
+| core (`conn.s`) | 59324 | 0 |
+| glue | 2242 | 33592 |
 | lwIP | 32999 | 10449 |
 | board | 6883 | 1524 |
 
-The linked connection step is 60.5 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 96.5 KiB, 536 bytes over the 96 KiB target and inside the 128 KiB hard cap. The extra flash is compiled C, mostly lwIP; the assembled core is unchanged. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked connection step is 57.9 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 94.0 KiB, inside the 96 KiB target and the 128 KiB hard cap. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
