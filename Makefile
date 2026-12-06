@@ -89,8 +89,12 @@ build/lwip.ethernet.o: third_party/lwip/src/netif/ethernet.c | build
 run: build/http.elf
 	PORT=$${PORT:-18080} sh scripts/run-qemu.sh
 
-test: build/http.elf
+test: build/http.elf build/test-lan-rx
+	build/test-lan-rx
 	sh scripts/test-http.sh
+
+build/test-lan-rx: scripts/test-lan-rx.c board/lan_frame.h | build
+	clang -Wall -Wextra -Werror -Iboard -o $@ scripts/test-lan-rx.c
 
 size: build/http.elf
 	sh scripts/size-report.sh
