@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# README size tables are taken from this job's toolchain. Pin both the
+# image and the compiler so those numbers stay reproducible.
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the freestanding toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 binutils-arm-none-eabi qemu-system-arm curl python3
+          clang-18 --version
+      - name: Build
+        run: make CLANG=clang-18
+      - name: Boot and check HTTP
+        run: make test CLANG=clang-18
+        env:
+          PORT: "8080"
+      - name: Check README size tables
+        run: sh scripts/size-report.sh --strict --check-readme README.md
+      - name: Record the size report
+        run: |
+          {
+            echo '## Size'
+            echo
+            echo 'Reference toolchain: clang-18 on Ubuntu 24.04.'
+            echo
+            make size CLANG=clang-18
+            echo
+            sh scripts/size-report.sh --markdown
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # TODO: switch to the Hex pin after Muro 0.26.9 is released.
+  # Elixir 1.20.4 / OTP 28.1 is the newer pair in the Muro CI matrix.
+  # mix.exs accepts Elixir ~> 1.15. MIX_ENV=dev matches the committed
+  # assembly. murolang/muro and murolang/muro-http are public.
+  emit-repro:
+    name: emit reproducibility
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.4"
+          otp-version: "28.1"
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro
+          ref: 54429708e8c23dd43d9dadded16f12ba880042da
+          path: muro
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro-http
+          ref: 7fe8f72a6c1f848dff6341109285dbb2f043ee32
+          path: muro-http
+      - name: Compile Muro
+        working-directory: muro
+        env:
+          MIX_ENV: dev
+        run: mix deps.get && mix compile
+      - name: Re-emit and compare core
+        env:
+          MIX_ENV: dev
+          MURO_SRC: ${{ github.workspace }}/muro
+          MURO_HTTP: ${{ github.workspace }}/muro-http
+        run: |
+          sh scripts/emit.sh
+          git diff --exit-code core/

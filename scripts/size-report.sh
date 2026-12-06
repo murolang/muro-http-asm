@@ -1,0 +1,338 @@
+#!/bin/sh
+# Flash, RAM, and per-component sizes from the map. Stack high-water is the
+# largest "stack N" line in the serial log, when that log is present.
+#
+# Hard limits, checked on every run: flash 128 KiB, static RAM 64 KiB,
+# painted stack high-water at or below the 8 KiB reservation, no heap
+# symbols (malloc, free, calloc, realloc, sbrk). The unused reserved
+# stack (reservation minus high-water) is the stated margin. The 4 KiB
+# stack target is not a fail.
+#
+#   scripts/size-report.sh [elf [map [log]]]
+#   scripts/size-report.sh --markdown [elf [map [log]]]
+#   scripts/size-report.sh --check-readme README.md [elf [map [log]]]
+#   scripts/size-report.sh --strict --check-readme README.md [elf [map [log]]]
+#
+# --markdown prints the README tables. Those tables are documentation
+# from the CI reference toolchain (clang-18 on Ubuntu 24.04).
+# --check-readme reports drift as a warning and does not fail.
+# --strict with --check-readme fails on drift; CI uses that on the
+# pinned toolchain. make test never passes --strict.
+
+set -eu
+root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+markdown=0
+strict=0
+readme=""
+elf=""
+map=""
+log=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --markdown)
+      markdown=1
+      shift
+      ;;
+    --strict)
+      strict=1
+      shift
+      ;;
+    --check-readme)
+      if [ $# -lt 2 ]; then
+        echo "size-report: --check-readme needs a path" >&2
+        exit 2
+      fi
+      readme=$2
+      shift 2
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      echo "size-report: unknown option $1" >&2
+      exit 2
+      ;;
+    *)
+      if [ -z "$elf" ]; then
+        elf=$1
+      elif [ -z "$map" ]; then
+        map=$1
+      elif [ -z "$log" ]; then
+        log=$1
+      else
+        echo "size-report: extra argument $1" >&2
+        exit 2
+      fi
+      shift
+      ;;
+  esac
+done
+elf=${elf:-"$root/build/http.elf"}
+map=${map:-"$root/build/http.map"}
+log=${log:-"$root/build/uart.log"}
+python3 - "$elf" "$map" "$log" "$markdown" "$readme" "$strict" << 'PY'
+import re
+import subprocess
+import sys
+
+elf, map_path, log_path, markdown, readme, strict = sys.argv[1:]
+markdown = markdown == "1"
+strict = strict == "1"
+FLASH_HARD = 128 * 1024
+RAM_HARD = 64 * 1024
+STACK_RESERVE = 8 * 1024
+FORBIDDEN = ("malloc", "free", "calloc", "realloc", "sbrk")
+
+def run(cmd):
+    return subprocess.check_output(cmd, text=True, errors="replace")
+
+sections = run(["arm-none-eabi-size", "-A", elf])
+flash = 0
+ram = 0
+# .comment, .ARM.attributes, and .note* (including GNU-stack) are not
+# loaded. Everything else except .bss occupies flash (including the
+# small unwind index and the .data image).
+skip_flash = {".bss", ".comment", ".ARM.attributes"}
+for line in sections.splitlines():
+    parts = line.split()
+    if len(parts) < 2 or not parts[1].isdigit():
+        continue
+    name, size = parts[0], int(parts[1])
+    if not name.startswith("."):
+        continue
+    if name in skip_flash or name.startswith(".note"):
+        pass
+    else:
+        flash += size
+    if name in (".data", ".bss"):
+        ram += size
+
+nm = run(["arm-none-eabi-nm", "-a", elf])
+bad = []
+for line in nm.splitlines():
+    parts = line.split()
+    if not parts:
+        continue
+    name = parts[-1]
+    if name in FORBIDDEN:
+        bad.append(line)
+
+comp = {"core": 0, "glue": 0, "lwip": 0, "board": 0, "other": 0}
+comp_ram = {"core": 0, "glue": 0, "lwip": 0, "board": 0, "other": 0}
+# The map lists discarded input sections first (address 0). Only the linked
+# image, after "Linker script and memory map", is the real size. Long section
+# names wrap, so the size sits on the following line.
+map_lines = open(map_path, encoding="utf-8", errors="replace").read().splitlines()
+start = 0
+for i, line in enumerate(map_lines):
+    if line.startswith("Linker script and memory map"):
+        start = i + 1
+        break
+one = re.compile(
+    r"^ (\.(?:text|rodata|data|bss|isr_vector)\S*)\s+"
+    r"0x[0-9a-fA-F]+\s+0x([0-9a-fA-F]+)\s+(\S+\.o)\s*$"
+)
+name_only = re.compile(r"^ (\.(?:text|rodata|data|bss|isr_vector)\S*)\s*$")
+cont = re.compile(r"^\s+0x[0-9a-fA-F]+\s+0x([0-9a-fA-F]+)\s+(\S+\.o)\s*$")
+pending = None
+
+def bucket_of(path):
+    if "core." in path or "/core" in path:
+        return "core"
+    if "glue." in path or "/glue" in path:
+        return "glue"
+    if "lwip" in path:
+        return "lwip"
+    if "board." in path or "/board" in path:
+        return "board"
+    return "other"
+
+def add(sec, size, path):
+    bucket = bucket_of(path)
+    if sec.startswith(".data") or sec.startswith(".bss"):
+        comp_ram[bucket] += size
+    else:
+        comp[bucket] += size
+
+for line in map_lines[start:]:
+    m = one.match(line)
+    if m:
+        pending = None
+        add(m.group(1), int(m.group(2), 16), m.group(3))
+        continue
+    m = name_only.match(line)
+    if m:
+        pending = m.group(1)
+        continue
+    if pending is not None:
+        m = cont.match(line)
+        if m:
+            add(pending, int(m.group(1), 16), m.group(2))
+        pending = None
+
+stack = None
+try:
+    text = open(log_path, encoding="utf-8", errors="replace").read()
+except FileNotFoundError:
+    text = ""
+for line in text.splitlines():
+    if line.startswith("stack "):
+        try:
+            stack = int(line.split()[1])
+        except (IndexError, ValueError):
+            pass
+
+def kib(n):
+    return "%d (%0.1f KiB)" % (n, n / 1024.0)
+
+def kib_cell(n):
+    return "%0.1f" % (n / 1024.0)
+
+def emit_text():
+    print("flash %s" % kib(flash))
+    print("  core  %s" % kib(comp["core"]))
+    print("  glue  %s" % kib(comp["glue"]))
+    print("  lwip  %s" % kib(comp["lwip"]))
+    print("  board %s" % kib(comp["board"]))
+    if comp["other"]:
+        print("  other %s" % kib(comp["other"]))
+    print("ram   %s" % kib(ram))
+    print("  core  %s" % kib(comp_ram["core"]))
+    print("  glue  %s" % kib(comp_ram["glue"]))
+    print("  lwip  %s" % kib(comp_ram["lwip"]))
+    print("  board %s" % kib(comp_ram["board"]))
+    if comp_ram["other"]:
+        print("  other %s" % kib(comp_ram["other"]))
+    if stack is None:
+        print("stack not measured")
+    else:
+        margin = STACK_RESERVE - stack
+        print("stack %s, %d bytes below the 8 KiB reservation" % (kib(stack), margin))
+
+def emit_markdown():
+    print("| | bytes | KiB | budget |")
+    print("| --- | ---: | ---: | --- |")
+    print("| flash | %d | %s | target 96 KiB, hard 128 KiB |" % (flash, kib_cell(flash)))
+    print("| RAM | %d | %s | target 48 KiB, hard 64 KiB |" % (ram, kib_cell(ram)))
+    if stack is None:
+        print("| stack high-water | | | target 4 KiB, hard 8 KiB |")
+    else:
+        print("| stack high-water | %d | %s | target 4 KiB, hard 8 KiB |" % (stack, kib_cell(stack)))
+    print("| heap | 0 | 0 | hard 0 |")
+    print()
+    print("| component | flash bytes | RAM bytes |")
+    print("| --- | ---: | ---: |")
+    print("| core (`conn.s`) | %d | %d |" % (comp["core"], comp_ram["core"]))
+    print("| glue | %d | %d |" % (comp["glue"], comp_ram["glue"]))
+    print("| lwIP | %d | %d |" % (comp["lwip"], comp_ram["lwip"]))
+    print("| board | %d | %d |" % (comp["board"], comp_ram["board"]))
+    if comp["other"] or comp_ram["other"]:
+        print("| other | %d | %d |" % (comp["other"], comp_ram["other"]))
+
+def row_key(label):
+    key = label.replace("`", "").strip().lower()
+    if key.startswith("core"):
+        return "core"
+    if key.startswith("lwip"):
+        return "lwip"
+    if key.startswith("stack"):
+        return "stack"
+    if key in ("flash", "ram", "heap", "glue", "board"):
+        return key
+    return ""
+
+def check_readme(path):
+    body = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    found = {}
+    for line in body:
+        if not line.startswith("|"):
+            continue
+        parts = [p.strip() for p in line.strip().strip("|").split("|")]
+        if len(parts) < 3 or not parts[1].isdigit():
+            continue
+        key = row_key(parts[0])
+        if not key or key in found:
+            continue
+        found[key] = parts
+    problems = []
+    if comp["other"] or comp_ram["other"]:
+        problems.append("unbucketed bytes core/glue/lwip/board do not cover")
+    summary = {
+        "flash": (str(flash), kib_cell(flash)),
+        "ram": (str(ram), kib_cell(ram)),
+        "heap": ("0", "0"),
+    }
+    if stack is not None:
+        summary["stack"] = (str(stack), kib_cell(stack))
+    for key, (nbytes, nkib) in summary.items():
+        parts = found.get(key)
+        if parts is None:
+            problems.append("README has no %s row" % key)
+            continue
+        same = parts[1] == nbytes and parts[2] == nkib
+        if not same:
+            problems.append(
+                "README %s is %s / %s, image is %s / %s"
+                % (key, parts[1], parts[2], nbytes, nkib)
+            )
+    if stack is None:
+        print("stack not measured, readme stack not checked")
+    comps = {
+        "core": (str(comp["core"]), str(comp_ram["core"])),
+        "glue": (str(comp["glue"]), str(comp_ram["glue"])),
+        "lwip": (str(comp["lwip"]), str(comp_ram["lwip"])),
+        "board": (str(comp["board"]), str(comp_ram["board"])),
+    }
+    for key, (nflash, nram) in comps.items():
+        parts = found.get(key)
+        if parts is None:
+            problems.append("README has no %s component row" % key)
+            continue
+        same = parts[1] == nflash and parts[2] == nram
+        if not same:
+            problems.append(
+                "README %s component is %s / %s, image is %s / %s"
+                % (key, parts[1], parts[2], nflash, nram)
+            )
+    if problems:
+        tag = "FAIL readme " if strict else "WARN readme "
+        for item in problems:
+            print(tag + item)
+        if strict:
+            return False
+        print("readme differ (warning)")
+        return True
+    print("readme ok")
+    return True
+
+if markdown and not readme:
+    emit_markdown()
+else:
+    emit_text()
+    if markdown:
+        print()
+        emit_markdown()
+
+fail = False
+if flash > FLASH_HARD:
+    print("FAIL flash over %d" % FLASH_HARD)
+    fail = True
+if ram > RAM_HARD:
+    print("FAIL ram over %d" % RAM_HARD)
+    fail = True
+if stack is not None and stack > STACK_RESERVE:
+    print("FAIL stack over %d" % STACK_RESERVE)
+    fail = True
+if bad:
+    print("FAIL heap symbols")
+    for line in bad:
+        print(line)
+    fail = True
+if fail:
+    sys.exit(1)
+if readme:
+    if not check_readme(readme):
+        sys.exit(1)
+print("size ok")
+PY
