@@ -7,7 +7,7 @@ TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
 # Headers live in board/include. -nostdinc keeps the build off the
 # compiler resource directory, which is not the same layout on every clang.
 FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
-	-Iboard/include -Iboard -Ithird_party -Ithird_party/lwip/src/include
+	-Iboard/include -Iboard -Icore -Ithird_party -Ithird_party/lwip/src/include
 OPT := -Os -ffunction-sections -fdata-sections -fstack-usage
 CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) -Wall -Wextra -Werror
 LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \

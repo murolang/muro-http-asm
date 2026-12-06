@@ -52,12 +52,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro
-          ref: 54429708e8c23dd43d9dadded16f12ba880042da
+          ref: e2223ffcf06a106841d240d85f9975762b9e5a53
           path: muro
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro-http
-          ref: 7fe8f72a6c1f848dff6341109285dbb2f043ee32
+          ref: d2bb6a59fe3c96bfd78073ba03ea0ff11af9bbbc
           path: muro-http
       - name: Compile Muro
         working-directory: muro

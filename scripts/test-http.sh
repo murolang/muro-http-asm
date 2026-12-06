@@ -129,10 +129,13 @@ fi
 echo "PASS 501"
 
 python3 - "$PORT" << 'PY'
+import re
 import socket
 import sys
 port = int(sys.argv[1])
-req = b"GET / HTTP/1.1\r\nHost: h\r\nContent-Length: 20000\r\n\r\n"
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+body = int(re.search(r"#define MURO_BODY_LIMIT (\d+)", limits).group(1))
+req = ("GET / HTTP/1.1\r\nHost: h\r\nContent-Length: %d\r\n\r\n" % (body + 1)).encode()
 sock = socket.create_connection(("127.0.0.1", port), 5)
 sock.sendall(req)
 sock.settimeout(5)
@@ -349,13 +352,43 @@ print("PASS close")
 PY
 
 python3 - "$PORT" << 'PY'
+import re
 import socket
 import sys
 
 port = int(sys.argv[1])
-# Unfinished header block past 16384. The book classifies that as malformed.
-req = b"GET / " + (b"A" * 16380)
-if len(req) <= 16384:
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+header = int(re.search(r"#define MURO_HEADER_LIMIT (\d+)", limits).group(1))
+# A finished header block of exactly headerLimit bytes is still legal.
+prefix = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: "
+suffix = b"\r\n\r\n"
+pad = header - len(prefix) - len(suffix)
+if pad <= 0:
+    sys.stderr.write("FAIL limit-fit setup %d\n" % pad)
+    raise SystemExit(1)
+req = prefix + (b"a" * pad) + suffix
+if len(req) != header:
+    sys.stderr.write("FAIL limit-fit len %d\n" % len(req))
+    raise SystemExit(1)
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(req)
+sock.settimeout(5)
+data = b""
+while b"hello" not in data and len(data) < 8192:
+    chunk = sock.recv(1024)
+    if not chunk:
+        break
+    data += chunk
+sock.close()
+if not data.startswith(b"HTTP/1.1 200"):
+    sys.stderr.write("FAIL limit-fit got %r\n" % data[:300])
+    raise SystemExit(1)
+print("PASS limit-fit")
+
+# Unfinished header block one byte past headerLimit. The connection
+# step classifies that as malformed (400).
+req = b"GET / " + (b"A" * (header - 5))
+if len(req) != header + 1:
     sys.stderr.write("FAIL oversize setup %d\n" % len(req))
     raise SystemExit(1)
 sock = socket.create_connection(("127.0.0.1", port), 5)
@@ -395,15 +428,20 @@ print("PASS after-oversize")
 PY
 
 python3 - "$PORT" << 'PY'
+import re
 import socket
 import sys
 
 port = int(sys.argv[1])
-# More than the 32768-byte receive buffer. The glue stores the first
-# BUF_N bytes, drops the rest, and feeds the book's end-of-input event
-# so an unfinished request becomes 400 with Connection: close.
-req = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: " + (b"A" * 32768) + b"\r\n\r\n"
-if len(req) <= 32768:
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+header = int(re.search(r"#define MURO_HEADER_LIMIT (\d+)", limits).group(1))
+body = int(re.search(r"#define MURO_BODY_LIMIT (\d+)", limits).group(1))
+buf_n = header + body
+# More than the receive buffer. The glue stores the first BUF_N bytes,
+# drops the rest, and feeds the book's end-of-input event so an
+# unfinished request becomes 400 with Connection: close.
+req = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: " + (b"A" * (buf_n + 1)) + b"\r\n\r\n"
+if len(req) <= buf_n:
     sys.stderr.write("FAIL buffer-full setup %d\n" % len(req))
     raise SystemExit(1)
 sock = socket.create_connection(("127.0.0.1", port), 5)
@@ -468,6 +506,91 @@ if not data.startswith(b"HTTP/1.1 200"):
     sys.stderr.write("FAIL after-buffer-full got %r\n" % data[:200])
     raise SystemExit(1)
 print("PASS after-buffer-full")
+PY
+
+python3 - "$PORT" << 'PY'
+import re
+import socket
+import sys
+
+port = int(sys.argv[1])
+src = open("glue/httpd.c", encoding="utf-8").read()
+n_conn = int(re.search(r"#define N_CONN (\d+)", src).group(1))
+req = b"GET / HTTP/1.1\r\nHost: h\r\n\r\n"
+
+def read_until(sock, needle, limit):
+    data = b""
+    sock.settimeout(5)
+    while needle not in data and len(data) < limit:
+        chunk = sock.recv(1024)
+        if not chunk:
+            break
+        data += chunk
+    return data
+
+socks = []
+try:
+    for i in range(n_conn):
+        sock = socket.create_connection(("127.0.0.1", port), 5)
+        socks.append(sock)
+        sock.sendall(req)
+    bodies = []
+    for sock in socks:
+        bodies.append(read_until(sock, b"hello", 4096))
+    for i, data in enumerate(bodies):
+        if not data.startswith(b"HTTP/1.1 200") or b"hello" not in data:
+            sys.stderr.write("FAIL conn %d got %r\n" % (i, data[:200]))
+            raise SystemExit(1)
+    print("PASS %d keep-alive" % n_conn)
+
+    try:
+        extra = socket.create_connection(("127.0.0.1", port), 5)
+    except (ConnectionRefusedError, ConnectionResetError, OSError):
+        extra = None
+    if extra is not None:
+        try:
+            extra.sendall(req)
+            extra.settimeout(3)
+            data = b""
+            while len(data) < 512:
+                chunk = extra.recv(256)
+                if not chunk:
+                    break
+                data += chunk
+                if b"HTTP/" in data:
+                    break
+            if data.startswith(b"HTTP/"):
+                sys.stderr.write("FAIL extra conn served %r\n" % data[:200])
+                raise SystemExit(1)
+            if data != b"":
+                sys.stderr.write("FAIL extra conn data %r\n" % data[:200])
+                raise SystemExit(1)
+        except socket.timeout:
+            sys.stderr.write("FAIL extra conn hung\n")
+            raise SystemExit(1)
+        except (ConnectionResetError, BrokenPipeError, OSError):
+            pass
+        finally:
+            try:
+                extra.close()
+            except OSError:
+                pass
+    print("PASS %d+1 aborted" % n_conn)
+finally:
+    for sock in socks:
+        try:
+            sock.close()
+        except OSError:
+            pass
+
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(req)
+data = read_until(sock, b"hello", 4096)
+sock.close()
+if not data.startswith(b"HTTP/1.1 200"):
+    sys.stderr.write("FAIL after-full got %r\n" % data[:200])
+    raise SystemExit(1)
+print("PASS after slots free")
 PY
 
 sleep 0.3

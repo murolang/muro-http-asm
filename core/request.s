@@ -171,7 +171,7 @@ u64lt:
 .thumb_func
 gt16384:
   push {r7, lr}
-  movs r2, #64
+  movs r2, #16
   lsls r2, r2, #8
   movs r3, #0
   movs r7, r2
@@ -3885,7 +3885,7 @@ versionOk:
   b .Lp75_e1
   .align 2
 .Lp75_e0:
-  .word .Lp75_0
+  .word muro_b_c7b7e1d08e579f89
 .Lp75_e1:
   movs r3, #8
   bl spanEq
@@ -3897,7 +3897,7 @@ versionOk:
   b .Lp75_e3
   .align 2
 .Lp75_e2:
-  .word .Lp75_1
+  .word muro_b_03191eea4e69115a
 .Lp75_e3:
   movs r3, #8
   bl spanEq
@@ -3958,21 +3958,21 @@ keepDefault:
   b .Lp77_e1
   .align 2
 .Lp77_e0:
-  .word .Lp77_0
+  .word muro_b_03191eea4e69115a
 .Lp77_e1:
   movs r3, #8
   bl spanEq
   cmp r0, #0
   bne .Lp77_M0
-  bl .Lp77_2
+  bl .Lp77_1
 .Lp77_M0:
   movs r0, #0
-  bl .Lp77_1
-.Lp77_2:
+  bl .Lp77_0
+.Lp77_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp77_1
-.Lp77_1:
+  bl .Lp77_0
+.Lp77_0:
   add sp, #4
   pop {pc}
 .size keepDefault, .-keepDefault
@@ -4221,7 +4221,7 @@ whichOf:
   b .Lp80_e1
   .align 2
 .Lp80_e0:
-  .word .Lp80_0
+  .word muro_b_67853e7f375520a3
 .Lp80_e1:
   movs r1, #14
   movs r2, r0
@@ -4231,13 +4231,13 @@ whichOf:
   bl nameEq
   cmp r0, #0
   bne .Lp80_M0
-  bl .Lp80_2
+  bl .Lp80_1
 .Lp80_M0:
   ldr r0, .Lp80_e2
   b .Lp80_e3
   .align 2
 .Lp80_e2:
-  .word .Lp80_3
+  .word muro_b_4740ae6347b0172c
 .Lp80_e3:
   movs r1, #4
   movs r2, r0
@@ -4247,13 +4247,13 @@ whichOf:
   bl nameEq
   cmp r0, #0
   bne .Lp80_M1
-  bl .Lp80_5
+  bl .Lp80_3
 .Lp80_M1:
   ldr r0, .Lp80_e4
   b .Lp80_e5
   .align 2
 .Lp80_e4:
-  .word .Lp80_6
+  .word muro_b_b38d9d168c3aedf1
 .Lp80_e5:
   movs r1, #10
   movs r2, r0
@@ -4263,13 +4263,13 @@ whichOf:
   bl nameEq
   cmp r0, #0
   bne .Lp80_M2
-  bl .Lp80_8
+  bl .Lp80_5
 .Lp80_M2:
   ldr r0, .Lp80_e6
   b .Lp80_e7
   .align 2
 .Lp80_e6:
-  .word .Lp80_9
+  .word muro_b_ed80a026f91c334e
 .Lp80_e7:
   movs r1, #17
   movs r2, r0
@@ -4279,13 +4279,13 @@ whichOf:
   bl nameEq
   cmp r0, #0
   bne .Lp80_M3
-  bl .Lp80_11
+  bl .Lp80_7
 .Lp80_M3:
   ldr r0, .Lp80_e8
   b .Lp80_e9
   .align 2
 .Lp80_e8:
-  .word .Lp80_12
+  .word muro_b_77f2f036726eaa17
 .Lp80_e9:
   movs r1, #6
   movs r2, r0
@@ -4295,50 +4295,50 @@ whichOf:
   bl nameEq
   cmp r0, #0
   bne .Lp80_M4
-  bl .Lp80_14
+  bl .Lp80_9
 .Lp80_M4:
   movs r0, #5
   movs r1, #0
-  bl .Lp80_13
-.Lp80_14:
+  bl .Lp80_8
+.Lp80_9:
   movs r2, #6
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp80_13
-.Lp80_13:
-  bl .Lp80_10
-.Lp80_11:
+  bl .Lp80_8
+.Lp80_8:
+  bl .Lp80_6
+.Lp80_7:
   movs r2, #4
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp80_10
-.Lp80_10:
-  bl .Lp80_7
-.Lp80_8:
-  movs r2, #3
-  movs r3, #0
-  movs r0, r2
-  movs r1, r3
-  bl .Lp80_7
-.Lp80_7:
+  bl .Lp80_6
+.Lp80_6:
   bl .Lp80_4
 .Lp80_5:
-  movs r2, #2
+  movs r2, #3
   movs r3, #0
   movs r0, r2
   movs r1, r3
   bl .Lp80_4
 .Lp80_4:
-  bl .Lp80_1
+  bl .Lp80_2
+.Lp80_3:
+  movs r2, #2
+  movs r3, #0
+  movs r0, r2
+  movs r1, r3
+  bl .Lp80_2
 .Lp80_2:
+  bl .Lp80_0
+.Lp80_1:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp80_1
-.Lp80_1:
+  bl .Lp80_0
+.Lp80_0:
   add sp, #4
   pop {r4, r5, pc}
 .size whichOf, .-whichOf
@@ -4581,13 +4581,13 @@ finishConn:
   b .Lp84_e1
   .align 2
 .Lp84_e0:
-  .word .Lp84_0
+  .word muro_b_310ff200149b44a3
 .Lp84_e1:
   movs r3, #5
   bl hasToken
   cmp r0, #0
   bne .Lp84_M0
-  bl .Lp84_2
+  bl .Lp84_1
 .Lp84_M0:
   movs r0, r4
   movs r1, r5
@@ -4596,18 +4596,18 @@ finishConn:
   b .Lp84_e3
   .align 2
 .Lp84_e2:
-  .word .Lp84_3
+  .word muro_b_ef4f616f9b068e6b
 .Lp84_e3:
   movs r3, #10
   bl hasToken
   cmp r0, #0
   bne .Lp84_M1
-  bl .Lp84_5
+  bl .Lp84_3
 .Lp84_M1:
   movs r0, r6
   mov r1, r8
-  bl .Lp84_4
-.Lp84_5:
+  bl .Lp84_2
+.Lp84_3:
   movs r2, #80
   movs r3, #0
   movs r0, r6
@@ -4626,7 +4626,7 @@ finishConn:
   movs r2, r0
   cmp r2, #0
   bne .Lp84_M2
-  bl .Lp84_7
+  bl .Lp84_5
 .Lp84_M2:
   movs r2, #64
   movs r3, #0
@@ -4644,19 +4644,19 @@ finishConn:
   bl withBit
   movs r2, r0
   movs r3, r1
-  bl .Lp84_6
-.Lp84_7:
+  bl .Lp84_4
+.Lp84_5:
   movs r2, r6
   mov r0, r8
   movs r3, r0
-  bl .Lp84_6
-.Lp84_6:
-  movs r0, r2
-  movs r1, r3
   bl .Lp84_4
 .Lp84_4:
-  bl .Lp84_1
+  movs r0, r2
+  movs r1, r3
+  bl .Lp84_2
 .Lp84_2:
+  bl .Lp84_0
+.Lp84_1:
   movs r2, #64
   movs r3, #0
   movs r0, r6
@@ -4684,8 +4684,8 @@ finishConn:
   movs r3, r1
   movs r0, r2
   movs r1, r3
-  bl .Lp84_1
-.Lp84_1:
+  bl .Lp84_0
+.Lp84_0:
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
@@ -6871,7 +6871,7 @@ teApply:
   b .Lp103_e1
   .align 2
 .Lp103_e0:
-  .word .Lp103_0
+  .word muro_b_03191eea4e69115a
 .Lp103_e1:
   movs r3, #8
   bl spanEq
@@ -6883,7 +6883,7 @@ teApply:
   bl or
   cmp r0, #0
   bne .Lp103_M0
-  bl .Lp103_2
+  bl .Lp103_1
 .Lp103_M0:
   mov r0, r9
   mov r1, r10
@@ -6897,8 +6897,8 @@ teApply:
   movs r2, #4
   movs r3, #0
   bl withBit
-  bl .Lp103_1
-.Lp103_2:
+  bl .Lp103_0
+.Lp103_1:
   movs r2, #4
   movs r3, #0
   movs r0, r6
@@ -6917,8 +6917,8 @@ teApply:
   movs r3, r1
   movs r0, r2
   movs r1, r3
-  bl .Lp103_1
-.Lp103_1:
+  bl .Lp103_0
+.Lp103_0:
   ldr r7, [sp, #4]
   mov r8, r7
   ldr r7, [sp, #8]
@@ -6966,13 +6966,13 @@ expApply:
   b .Lp104_e1
   .align 2
 .Lp104_e0:
-  .word .Lp104_2
+  .word muro_b_a15195c535b9af02
 .Lp104_e1:
   movs r3, #12
   bl nameEq
   cmp r0, #0
   bne .Lp104_M1
-  bl .Lp104_4
+  bl .Lp104_3
 .Lp104_M1:
   movs r0, #4
   lsls r0, r0, #8
@@ -6986,8 +6986,8 @@ expApply:
   lsls r2, r2, #8
   movs r3, #0
   bl withBit
-  bl .Lp104_3
-.Lp104_4:
+  bl .Lp104_2
+.Lp104_3:
   movs r2, #4
   lsls r2, r2, #8
   movs r3, #0
@@ -7009,8 +7009,8 @@ expApply:
   movs r3, r1
   movs r0, r2
   movs r1, r3
-  bl .Lp104_3
-.Lp104_3:
+  bl .Lp104_2
+.Lp104_2:
   bl .Lp104_0
 .Lp104_1:
   movs r2, #16
@@ -10854,7 +10854,7 @@ hostFlagsOf:
   b .Lp136_e1
   .align 2
 .Lp136_e0:
-  .word .Lp136_4
+  .word muro_b_03191eea4e69115a
 .Lp136_e1:
   mov r12, r0
   movs r0, #8
@@ -10878,13 +10878,13 @@ hostFlagsOf:
   movs r2, r0
   cmp r2, #0
   bne .Lp136_M2
-  bl .Lp136_6
+  bl .Lp136_5
 .Lp136_M2:
   movs r2, r6
   mov r0, r8
   movs r3, r0
-  bl .Lp136_5
-.Lp136_6:
+  bl .Lp136_4
+.Lp136_5:
   movs r4, #32
   movs r5, #0
   movs r0, r6
@@ -10896,8 +10896,8 @@ hostFlagsOf:
   movs r5, r1
   movs r2, r4
   movs r3, r5
-  bl .Lp136_5
-.Lp136_5:
+  bl .Lp136_4
+.Lp136_4:
   movs r0, r2
   movs r1, r3
   bl .Lp136_2
@@ -19345,13 +19345,13 @@ hostBadSt:
   b .Lp178_e1
   .align 2
 .Lp178_e0:
-  .word .Lp178_0
+  .word muro_b_03191eea4e69115a
 .Lp178_e1:
   movs r3, #8
   bl spanEq
   cmp r0, #0
   bne .Lp178_M0
-  bl .Lp178_2
+  bl .Lp178_1
 .Lp178_M0:
   ldr r0, [sp, #240]
   ldr r1, [sp, #244]
@@ -19472,8 +19472,8 @@ hostBadSt:
   bl not
   movs r1, r0
   str r1, [sp, #88]
-  bl .Lp178_1
-.Lp178_2:
+  bl .Lp178_0
+.Lp178_1:
   ldr r1, [sp, #240]
   ldr r2, [sp, #244]
   ldr r3, [sp, #248]
@@ -19592,8 +19592,8 @@ hostBadSt:
   bl u64eq
   movs r1, r0
   str r1, [sp, #88]
-  bl .Lp178_1
-.Lp178_1:
+  bl .Lp178_0
+.Lp178_0:
   ldr r0, [sp, #88]
   ldr r7, [sp, #188]
   mov r8, r7
@@ -22315,7 +22315,7 @@ knownMethod:
   b .Lp195_e1
   .align 2
 .Lp195_e0:
-  .word .Lp195_0
+  .word muro_b_14e30cd163c73291
 .Lp195_e1:
   movs r1, #3
   movs r2, r0
@@ -22328,7 +22328,7 @@ knownMethod:
   b .Lp195_e3
   .align 2
 .Lp195_e2:
-  .word .Lp195_1
+  .word muro_b_b5180223165af358
 .Lp195_e3:
   movs r1, #4
   movs r2, r0
@@ -22341,7 +22341,7 @@ knownMethod:
   b .Lp195_e5
   .align 2
 .Lp195_e4:
-  .word .Lp195_2
+  .word muro_b_9aee6b1bcdf617d8
 .Lp195_e5:
   movs r1, #4
   movs r2, r0
@@ -22354,7 +22354,7 @@ knownMethod:
   b .Lp195_e7
   .align 2
 .Lp195_e6:
-  .word .Lp195_3
+  .word muro_b_907bf9a40f9ce996
 .Lp195_e7:
   movs r1, #3
   movs r2, r0
@@ -22367,7 +22367,7 @@ knownMethod:
   b .Lp195_e9
   .align 2
 .Lp195_e8:
-  .word .Lp195_4
+  .word muro_b_65daeb378bdec35d
 .Lp195_e9:
   movs r1, #6
   movs r2, r0
@@ -22380,7 +22380,7 @@ knownMethod:
   b .Lp195_e11
   .align 2
 .Lp195_e10:
-  .word .Lp195_5
+  .word muro_b_d0b1a869600d2107
 .Lp195_e11:
   movs r1, #7
   movs r2, r0
@@ -22393,7 +22393,7 @@ knownMethod:
   b .Lp195_e13
   .align 2
 .Lp195_e12:
-  .word .Lp195_6
+  .word muro_b_8dce33b49f31396a
 .Lp195_e13:
   movs r1, #5
   movs r2, r0
@@ -22458,7 +22458,7 @@ methodCode:
   b .Lp196_e1
   .align 2
 .Lp196_e0:
-  .word .Lp196_2
+  .word muro_b_684888c0ebb17f37
 .Lp196_e1:
   movs r3, #1
   bl spanEq
@@ -22470,7 +22470,7 @@ methodCode:
   b .Lp196_e3
   .align 2
 .Lp196_e2:
-  .word .Lp196_3
+  .word muro_b_d0b1a869600d2107
 .Lp196_e3:
   movs r3, #7
   bl spanEq
@@ -22480,7 +22480,7 @@ methodCode:
   bl and
   cmp r0, #0
   bne .Lp196_M1
-  bl .Lp196_5
+  bl .Lp196_3
 .Lp196_M1:
   movs r0, r4
   movs r1, r5
@@ -22488,26 +22488,26 @@ methodCode:
   bl knownMethod
   cmp r0, #0
   bne .Lp196_M2
-  bl .Lp196_7
+  bl .Lp196_5
 .Lp196_M2:
   movs r0, #1
   movs r1, #0
-  bl .Lp196_6
-.Lp196_7:
-  movs r2, #0
-  movs r3, #0
-  movs r0, r2
-  movs r1, r3
-  bl .Lp196_6
-.Lp196_6:
   bl .Lp196_4
 .Lp196_5:
-  movs r2, #2
+  movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
   bl .Lp196_4
 .Lp196_4:
+  bl .Lp196_2
+.Lp196_3:
+  movs r2, #2
+  movs r3, #0
+  movs r0, r2
+  movs r1, r3
+  bl .Lp196_2
+.Lp196_2:
   bl .Lp196_0
 .Lp196_1:
   movs r2, #2
@@ -32378,7 +32378,7 @@ chunkStatusAt:
   bne .Lp255_M1
   bl .Lp255_3
 .Lp255_M1:
-  movs r0, #64
+  movs r0, #16
   lsls r0, r0, #8
   mov r9, r0
   movs r0, #0
@@ -34634,156 +34634,92 @@ statusOfAt:
   movs r1, r3
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #32
   add r7, sp, r7
-  ldr r2, [r7]
+  ldr r2, [r7, #32]
+  ldr r3, [r7, #36]
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #36
   add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #40]
+  movs r7, r6
   mov r12, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #44
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #44]
+  movs r7, r6
   mov r8, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #48
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #48]
+  movs r7, r6
   mov r9, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #52
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #52]
+  movs r7, r6
   mov r10, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #56
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #56]
+  movs r7, r6
   mov r11, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #60
   add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #80
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #84
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #88
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #80
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #92
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #84
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #96
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #88
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #100
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #92
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #104
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #96
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #108
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #100
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #112
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r5, [r7, #60]
+  ldr r4, [r7, #64]
+  ldr r6, [r7, #68]
+  str r6, [sp, #80]
+  ldr r6, [r7, #72]
+  str r6, [sp, #84]
+  ldr r6, [r7, #76]
+  str r6, [sp, #88]
+  ldr r6, [r7, #80]
+  str r6, [sp, #92]
+  ldr r6, [r7, #84]
+  str r6, [sp, #96]
+  ldr r6, [r7, #88]
+  str r6, [sp, #100]
+  ldr r6, [r7, #92]
+  str r6, [sp, #104]
+  ldr r6, [r7, #96]
+  str r6, [sp, #108]
+  ldr r6, [r7, #100]
+  str r6, [sp, #112]
   str r0, [sp, #640]
   str r1, [sp, #644]
   str r2, [sp, #648]
   str r3, [sp, #652]
-  mov r7, r12
-  str r7, [sp, #656]
-  mov r7, r8
-  str r7, [sp, #660]
-  mov r7, r9
-  str r7, [sp, #664]
-  mov r7, r10
-  str r7, [sp, #668]
-  mov r7, r11
-  str r7, [sp, #672]
+  mov r6, r12
+  str r6, [sp, #656]
+  mov r6, r8
+  str r6, [sp, #660]
+  mov r6, r9
+  str r6, [sp, #664]
+  mov r6, r10
+  str r6, [sp, #668]
+  mov r6, r11
+  str r6, [sp, #672]
   str r5, [sp, #676]
   str r4, [sp, #680]
-  ldr r7, [sp, #80]
-  str r7, [sp, #684]
-  ldr r7, [sp, #84]
-  str r7, [sp, #688]
-  ldr r7, [sp, #88]
-  str r7, [sp, #692]
-  ldr r7, [sp, #92]
-  str r7, [sp, #696]
-  ldr r7, [sp, #96]
-  str r7, [sp, #700]
-  ldr r7, [sp, #100]
-  str r7, [sp, #704]
-  ldr r7, [sp, #104]
-  str r7, [sp, #708]
+  ldr r6, [sp, #80]
+  str r6, [sp, #684]
+  ldr r6, [sp, #84]
+  str r6, [sp, #688]
+  ldr r6, [sp, #88]
+  str r6, [sp, #692]
+  ldr r6, [sp, #92]
+  str r6, [sp, #696]
+  ldr r6, [sp, #96]
+  str r6, [sp, #700]
+  ldr r6, [sp, #100]
+  str r6, [sp, #704]
+  ldr r6, [sp, #104]
+  str r6, [sp, #708]
   ldr r0, [sp, #640]
   ldr r1, [sp, #644]
   ldr r2, [sp, #648]
@@ -34800,50 +34736,50 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #680]
   mov r11, r7
-  ldr r7, [sp, #684]
-  str r7, [sp, #116]
-  ldr r7, [sp, #688]
-  str r7, [sp, #120]
-  ldr r7, [sp, #692]
-  str r7, [sp, #124]
-  ldr r7, [sp, #696]
-  str r7, [sp, #128]
-  ldr r7, [sp, #700]
-  str r7, [sp, #132]
-  ldr r7, [sp, #704]
-  str r7, [sp, #136]
-  ldr r7, [sp, #708]
-  str r7, [sp, #140]
+  ldr r6, [sp, #684]
+  str r6, [sp, #116]
+  ldr r6, [sp, #688]
+  str r6, [sp, #120]
+  ldr r6, [sp, #692]
+  str r6, [sp, #124]
+  ldr r6, [sp, #696]
+  str r6, [sp, #128]
+  ldr r6, [sp, #700]
+  str r6, [sp, #132]
+  ldr r6, [sp, #704]
+  str r6, [sp, #136]
+  ldr r6, [sp, #708]
+  str r6, [sp, #140]
   str r0, [sp, #712]
   str r1, [sp, #716]
   str r2, [sp, #720]
   str r3, [sp, #724]
   str r4, [sp, #728]
   str r5, [sp, #732]
-  mov r7, r12
-  str r7, [sp, #736]
-  mov r7, r8
-  str r7, [sp, #740]
-  mov r7, r9
-  str r7, [sp, #744]
-  mov r7, r10
-  str r7, [sp, #748]
-  mov r7, r11
-  str r7, [sp, #752]
-  ldr r7, [sp, #116]
-  str r7, [sp, #756]
-  ldr r7, [sp, #120]
-  str r7, [sp, #760]
-  ldr r7, [sp, #124]
-  str r7, [sp, #764]
-  ldr r7, [sp, #128]
-  str r7, [sp, #768]
-  ldr r7, [sp, #132]
-  str r7, [sp, #772]
-  ldr r7, [sp, #136]
-  str r7, [sp, #776]
-  ldr r7, [sp, #140]
-  str r7, [sp, #780]
+  mov r6, r12
+  str r6, [sp, #736]
+  mov r6, r8
+  str r6, [sp, #740]
+  mov r6, r9
+  str r6, [sp, #744]
+  mov r6, r10
+  str r6, [sp, #748]
+  mov r6, r11
+  str r6, [sp, #752]
+  ldr r6, [sp, #116]
+  str r6, [sp, #756]
+  ldr r6, [sp, #120]
+  str r6, [sp, #760]
+  ldr r6, [sp, #124]
+  str r6, [sp, #764]
+  ldr r6, [sp, #128]
+  str r6, [sp, #768]
+  ldr r6, [sp, #132]
+  str r6, [sp, #772]
+  ldr r6, [sp, #136]
+  str r6, [sp, #776]
+  ldr r6, [sp, #140]
+  str r6, [sp, #780]
   ldr r0, [sp, #712]
   ldr r1, [sp, #716]
   ldr r2, [sp, #720]
@@ -34860,46 +34796,46 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #752]
   mov r11, r7
-  ldr r7, [sp, #756]
-  str r7, [sp, #144]
-  ldr r7, [sp, #760]
-  str r7, [sp, #148]
-  ldr r7, [sp, #764]
-  str r7, [sp, #152]
-  ldr r7, [sp, #768]
-  str r7, [sp, #156]
-  ldr r7, [sp, #772]
-  str r7, [sp, #160]
-  ldr r7, [sp, #776]
-  str r7, [sp, #164]
-  ldr r7, [sp, #780]
-  str r7, [sp, #168]
+  ldr r6, [sp, #756]
+  str r6, [sp, #144]
+  ldr r6, [sp, #760]
+  str r6, [sp, #148]
+  ldr r6, [sp, #764]
+  str r6, [sp, #152]
+  ldr r6, [sp, #768]
+  str r6, [sp, #156]
+  ldr r6, [sp, #772]
+  str r6, [sp, #160]
+  ldr r6, [sp, #776]
+  str r6, [sp, #164]
+  ldr r6, [sp, #780]
+  str r6, [sp, #168]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #144]
-  str r7, [sp, #28]
-  ldr r7, [sp, #148]
-  str r7, [sp, #32]
-  ldr r7, [sp, #152]
-  str r7, [sp, #36]
-  ldr r7, [sp, #156]
-  str r7, [sp, #40]
-  ldr r7, [sp, #160]
-  str r7, [sp, #44]
-  ldr r7, [sp, #164]
-  str r7, [sp, #48]
-  ldr r7, [sp, #168]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #144]
+  str r6, [sp, #28]
+  ldr r6, [sp, #148]
+  str r6, [sp, #32]
+  ldr r6, [sp, #152]
+  str r6, [sp, #36]
+  ldr r6, [sp, #156]
+  str r6, [sp, #40]
+  ldr r6, [sp, #160]
+  str r6, [sp, #44]
+  ldr r6, [sp, #164]
+  str r6, [sp, #48]
+  ldr r6, [sp, #168]
+  str r6, [sp, #52]
   bl scanFl
   movs r2, #32
   lsls r2, r2, #8
@@ -34918,9 +34854,12 @@ statusOfAt:
   bne .Lp288_M1
   bl .Lp288_3
 .Lp288_M1:
-  ldr r0, [sp, #112]
+  movs r0, #16
+  lsls r0, r0, #8
   movs r1, #0
-  bl gt16384
+  ldr r2, [sp, #112]
+  movs r3, #0
+  bl u64lt
   cmp r0, #0
   bne .Lp288_M2
   bl .Lp288_5
@@ -34936,6 +34875,9 @@ statusOfAt:
   str r1, [sp, #172]
   bl .Lp288_2
 .Lp288_3:
+  movs r4, #16
+  lsls r4, r4, #8
+  movs r5, #0
   ldr r0, [sp, #72]
   ldr r1, [sp, #76]
   ldr r2, [sp, #108]
@@ -34943,9 +34885,11 @@ statusOfAt:
   bl headerEndAt
   movs r2, r1
   movs r1, r0
-  movs r0, r1
-  movs r1, r2
-  bl gt16384
+  movs r0, r4
+  movs r3, r2
+  movs r2, r1
+  movs r1, r5
+  bl u64lt
   movs r1, r0
   cmp r1, #0
   bne .Lp288_M3
@@ -34980,50 +34924,50 @@ statusOfAt:
   mov r11, r7
   ldr r0, [sp, #676]
   ldr r1, [sp, #680]
-  ldr r7, [sp, #684]
-  str r7, [sp, #180]
-  ldr r7, [sp, #688]
-  str r7, [sp, #184]
-  ldr r7, [sp, #692]
-  str r7, [sp, #188]
-  ldr r7, [sp, #696]
-  str r7, [sp, #192]
-  ldr r7, [sp, #700]
-  str r7, [sp, #196]
-  ldr r7, [sp, #704]
-  str r7, [sp, #200]
-  ldr r7, [sp, #708]
-  str r7, [sp, #204]
+  ldr r6, [sp, #684]
+  str r6, [sp, #180]
+  ldr r6, [sp, #688]
+  str r6, [sp, #184]
+  ldr r6, [sp, #692]
+  str r6, [sp, #188]
+  ldr r6, [sp, #696]
+  str r6, [sp, #192]
+  ldr r6, [sp, #700]
+  str r6, [sp, #196]
+  ldr r6, [sp, #704]
+  str r6, [sp, #200]
+  ldr r6, [sp, #708]
+  str r6, [sp, #204]
   str r2, [sp, #784]
   str r3, [sp, #788]
   str r4, [sp, #792]
   str r5, [sp, #796]
-  mov r7, r12
-  str r7, [sp, #800]
-  mov r7, r8
-  str r7, [sp, #804]
-  mov r7, r9
-  str r7, [sp, #808]
-  mov r7, r10
-  str r7, [sp, #812]
-  mov r7, r11
-  str r7, [sp, #816]
+  mov r6, r12
+  str r6, [sp, #800]
+  mov r6, r8
+  str r6, [sp, #804]
+  mov r6, r9
+  str r6, [sp, #808]
+  mov r6, r10
+  str r6, [sp, #812]
+  mov r6, r11
+  str r6, [sp, #816]
   str r0, [sp, #820]
   str r1, [sp, #824]
-  ldr r7, [sp, #180]
-  str r7, [sp, #828]
-  ldr r7, [sp, #184]
-  str r7, [sp, #832]
-  ldr r7, [sp, #188]
-  str r7, [sp, #836]
-  ldr r7, [sp, #192]
-  str r7, [sp, #840]
-  ldr r7, [sp, #196]
-  str r7, [sp, #844]
-  ldr r7, [sp, #200]
-  str r7, [sp, #848]
-  ldr r7, [sp, #204]
-  str r7, [sp, #852]
+  ldr r6, [sp, #180]
+  str r6, [sp, #828]
+  ldr r6, [sp, #184]
+  str r6, [sp, #832]
+  ldr r6, [sp, #188]
+  str r6, [sp, #836]
+  ldr r6, [sp, #192]
+  str r6, [sp, #840]
+  ldr r6, [sp, #196]
+  str r6, [sp, #844]
+  ldr r6, [sp, #200]
+  str r6, [sp, #848]
+  ldr r6, [sp, #204]
+  str r6, [sp, #852]
   ldr r0, [sp, #784]
   ldr r1, [sp, #788]
   ldr r2, [sp, #792]
@@ -35040,46 +34984,46 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #824]
   mov r11, r7
-  ldr r7, [sp, #828]
-  str r7, [sp, #208]
-  ldr r7, [sp, #832]
-  str r7, [sp, #212]
-  ldr r7, [sp, #836]
-  str r7, [sp, #216]
-  ldr r7, [sp, #840]
-  str r7, [sp, #220]
-  ldr r7, [sp, #844]
-  str r7, [sp, #224]
-  ldr r7, [sp, #848]
-  str r7, [sp, #228]
-  ldr r7, [sp, #852]
-  str r7, [sp, #232]
+  ldr r6, [sp, #828]
+  str r6, [sp, #208]
+  ldr r6, [sp, #832]
+  str r6, [sp, #212]
+  ldr r6, [sp, #836]
+  str r6, [sp, #216]
+  ldr r6, [sp, #840]
+  str r6, [sp, #220]
+  ldr r6, [sp, #844]
+  str r6, [sp, #224]
+  ldr r6, [sp, #848]
+  str r6, [sp, #228]
+  ldr r6, [sp, #852]
+  str r6, [sp, #232]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #208]
-  str r7, [sp, #28]
-  ldr r7, [sp, #212]
-  str r7, [sp, #32]
-  ldr r7, [sp, #216]
-  str r7, [sp, #36]
-  ldr r7, [sp, #220]
-  str r7, [sp, #40]
-  ldr r7, [sp, #224]
-  str r7, [sp, #44]
-  ldr r7, [sp, #228]
-  str r7, [sp, #48]
-  ldr r7, [sp, #232]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #208]
+  str r6, [sp, #28]
+  ldr r6, [sp, #212]
+  str r6, [sp, #32]
+  ldr r6, [sp, #216]
+  str r6, [sp, #36]
+  ldr r6, [sp, #220]
+  str r6, [sp, #40]
+  ldr r6, [sp, #224]
+  str r6, [sp, #44]
+  ldr r6, [sp, #228]
+  str r6, [sp, #48]
+  ldr r6, [sp, #232]
+  str r6, [sp, #52]
   bl headersOkSt
   movs r4, r0
   ldr r0, [sp, #108]
@@ -35117,50 +35061,50 @@ statusOfAt:
   mov r11, r7
   ldr r0, [sp, #676]
   ldr r4, [sp, #680]
-  ldr r7, [sp, #684]
-  str r7, [sp, #248]
-  ldr r7, [sp, #688]
-  str r7, [sp, #252]
-  ldr r7, [sp, #692]
-  str r7, [sp, #256]
-  ldr r7, [sp, #696]
-  str r7, [sp, #260]
-  ldr r7, [sp, #700]
-  str r7, [sp, #264]
-  ldr r7, [sp, #704]
-  str r7, [sp, #268]
-  ldr r7, [sp, #708]
-  str r7, [sp, #272]
+  ldr r6, [sp, #684]
+  str r6, [sp, #248]
+  ldr r6, [sp, #688]
+  str r6, [sp, #252]
+  ldr r6, [sp, #692]
+  str r6, [sp, #256]
+  ldr r6, [sp, #696]
+  str r6, [sp, #260]
+  ldr r6, [sp, #700]
+  str r6, [sp, #264]
+  ldr r6, [sp, #704]
+  str r6, [sp, #268]
+  ldr r6, [sp, #708]
+  str r6, [sp, #272]
   str r1, [sp, #856]
   str r2, [sp, #860]
   str r3, [sp, #864]
   str r5, [sp, #868]
-  mov r7, r12
-  str r7, [sp, #872]
-  mov r7, r8
-  str r7, [sp, #876]
-  mov r7, r9
-  str r7, [sp, #880]
-  mov r7, r10
-  str r7, [sp, #884]
-  mov r7, r11
-  str r7, [sp, #888]
+  mov r6, r12
+  str r6, [sp, #872]
+  mov r6, r8
+  str r6, [sp, #876]
+  mov r6, r9
+  str r6, [sp, #880]
+  mov r6, r10
+  str r6, [sp, #884]
+  mov r6, r11
+  str r6, [sp, #888]
   str r0, [sp, #892]
   str r4, [sp, #896]
-  ldr r7, [sp, #248]
-  str r7, [sp, #900]
-  ldr r7, [sp, #252]
-  str r7, [sp, #904]
-  ldr r7, [sp, #256]
-  str r7, [sp, #908]
-  ldr r7, [sp, #260]
-  str r7, [sp, #912]
-  ldr r7, [sp, #264]
-  str r7, [sp, #916]
-  ldr r7, [sp, #268]
-  str r7, [sp, #920]
-  ldr r7, [sp, #272]
-  str r7, [sp, #924]
+  ldr r6, [sp, #248]
+  str r6, [sp, #900]
+  ldr r6, [sp, #252]
+  str r6, [sp, #904]
+  ldr r6, [sp, #256]
+  str r6, [sp, #908]
+  ldr r6, [sp, #260]
+  str r6, [sp, #912]
+  ldr r6, [sp, #264]
+  str r6, [sp, #916]
+  ldr r6, [sp, #268]
+  str r6, [sp, #920]
+  ldr r6, [sp, #272]
+  str r6, [sp, #924]
   ldr r0, [sp, #856]
   ldr r1, [sp, #860]
   ldr r2, [sp, #864]
@@ -35177,46 +35121,46 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #896]
   mov r11, r7
-  ldr r7, [sp, #900]
-  str r7, [sp, #276]
-  ldr r7, [sp, #904]
-  str r7, [sp, #280]
-  ldr r7, [sp, #908]
-  str r7, [sp, #284]
-  ldr r7, [sp, #912]
-  str r7, [sp, #288]
-  ldr r7, [sp, #916]
-  str r7, [sp, #292]
-  ldr r7, [sp, #920]
-  str r7, [sp, #296]
-  ldr r7, [sp, #924]
-  str r7, [sp, #300]
+  ldr r6, [sp, #900]
+  str r6, [sp, #276]
+  ldr r6, [sp, #904]
+  str r6, [sp, #280]
+  ldr r6, [sp, #908]
+  str r6, [sp, #284]
+  ldr r6, [sp, #912]
+  str r6, [sp, #288]
+  ldr r6, [sp, #916]
+  str r6, [sp, #292]
+  ldr r6, [sp, #920]
+  str r6, [sp, #296]
+  ldr r6, [sp, #924]
+  str r6, [sp, #300]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #276]
-  str r7, [sp, #28]
-  ldr r7, [sp, #280]
-  str r7, [sp, #32]
-  ldr r7, [sp, #284]
-  str r7, [sp, #36]
-  ldr r7, [sp, #288]
-  str r7, [sp, #40]
-  ldr r7, [sp, #292]
-  str r7, [sp, #44]
-  ldr r7, [sp, #296]
-  str r7, [sp, #48]
-  ldr r7, [sp, #300]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #276]
+  str r6, [sp, #28]
+  ldr r6, [sp, #280]
+  str r6, [sp, #32]
+  ldr r6, [sp, #284]
+  str r6, [sp, #36]
+  ldr r6, [sp, #288]
+  str r6, [sp, #40]
+  ldr r6, [sp, #292]
+  str r6, [sp, #44]
+  ldr r6, [sp, #296]
+  str r6, [sp, #48]
+  ldr r6, [sp, #300]
+  str r6, [sp, #52]
   bl teBadSt
   str r0, [sp, #244]
   ldr r0, [sp, #640]
@@ -35235,50 +35179,50 @@ statusOfAt:
   ldr r7, [sp, #676]
   mov r11, r7
   ldr r4, [sp, #680]
-  ldr r7, [sp, #684]
-  str r7, [sp, #304]
-  ldr r7, [sp, #688]
-  str r7, [sp, #308]
-  ldr r7, [sp, #692]
-  str r7, [sp, #312]
-  ldr r7, [sp, #696]
-  str r7, [sp, #316]
-  ldr r7, [sp, #700]
-  str r7, [sp, #320]
-  ldr r7, [sp, #704]
-  str r7, [sp, #324]
-  ldr r7, [sp, #708]
-  str r7, [sp, #328]
+  ldr r6, [sp, #684]
+  str r6, [sp, #304]
+  ldr r6, [sp, #688]
+  str r6, [sp, #308]
+  ldr r6, [sp, #692]
+  str r6, [sp, #312]
+  ldr r6, [sp, #696]
+  str r6, [sp, #316]
+  ldr r6, [sp, #700]
+  str r6, [sp, #320]
+  ldr r6, [sp, #704]
+  str r6, [sp, #324]
+  ldr r6, [sp, #708]
+  str r6, [sp, #328]
   str r0, [sp, #928]
   str r1, [sp, #932]
   str r2, [sp, #936]
   str r3, [sp, #940]
   str r5, [sp, #944]
-  mov r7, r12
-  str r7, [sp, #948]
-  mov r7, r8
-  str r7, [sp, #952]
-  mov r7, r9
-  str r7, [sp, #956]
-  mov r7, r10
-  str r7, [sp, #960]
-  mov r7, r11
-  str r7, [sp, #964]
+  mov r6, r12
+  str r6, [sp, #948]
+  mov r6, r8
+  str r6, [sp, #952]
+  mov r6, r9
+  str r6, [sp, #956]
+  mov r6, r10
+  str r6, [sp, #960]
+  mov r6, r11
+  str r6, [sp, #964]
   str r4, [sp, #968]
-  ldr r7, [sp, #304]
-  str r7, [sp, #972]
-  ldr r7, [sp, #308]
-  str r7, [sp, #976]
-  ldr r7, [sp, #312]
-  str r7, [sp, #980]
-  ldr r7, [sp, #316]
-  str r7, [sp, #984]
-  ldr r7, [sp, #320]
-  str r7, [sp, #988]
-  ldr r7, [sp, #324]
-  str r7, [sp, #992]
-  ldr r7, [sp, #328]
-  str r7, [sp, #996]
+  ldr r6, [sp, #304]
+  str r6, [sp, #972]
+  ldr r6, [sp, #308]
+  str r6, [sp, #976]
+  ldr r6, [sp, #312]
+  str r6, [sp, #980]
+  ldr r6, [sp, #316]
+  str r6, [sp, #984]
+  ldr r6, [sp, #320]
+  str r6, [sp, #988]
+  ldr r6, [sp, #324]
+  str r6, [sp, #992]
+  ldr r6, [sp, #328]
+  str r6, [sp, #996]
   ldr r0, [sp, #928]
   ldr r1, [sp, #932]
   ldr r2, [sp, #936]
@@ -35295,50 +35239,50 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #968]
   mov r11, r7
-  ldr r7, [sp, #972]
-  str r7, [sp, #332]
-  ldr r7, [sp, #976]
-  str r7, [sp, #336]
-  ldr r7, [sp, #980]
-  str r7, [sp, #340]
-  ldr r7, [sp, #984]
-  str r7, [sp, #344]
-  ldr r7, [sp, #988]
-  str r7, [sp, #348]
-  ldr r7, [sp, #992]
-  str r7, [sp, #352]
-  ldr r7, [sp, #996]
-  str r7, [sp, #356]
+  ldr r6, [sp, #972]
+  str r6, [sp, #332]
+  ldr r6, [sp, #976]
+  str r6, [sp, #336]
+  ldr r6, [sp, #980]
+  str r6, [sp, #340]
+  ldr r6, [sp, #984]
+  str r6, [sp, #344]
+  ldr r6, [sp, #988]
+  str r6, [sp, #348]
+  ldr r6, [sp, #992]
+  str r6, [sp, #352]
+  ldr r6, [sp, #996]
+  str r6, [sp, #356]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #332]
-  str r7, [sp, #28]
-  ldr r7, [sp, #336]
-  str r7, [sp, #32]
-  ldr r7, [sp, #340]
-  str r7, [sp, #36]
-  ldr r7, [sp, #344]
-  str r7, [sp, #40]
-  ldr r7, [sp, #348]
-  str r7, [sp, #44]
-  ldr r7, [sp, #352]
-  str r7, [sp, #48]
-  ldr r7, [sp, #356]
-  str r7, [sp, #52]
-  ldr r7, [sp, #108]
-  str r7, [sp, #56]
-  ldr r7, [sp, #112]
-  str r7, [sp, #60]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #332]
+  str r6, [sp, #28]
+  ldr r6, [sp, #336]
+  str r6, [sp, #32]
+  ldr r6, [sp, #340]
+  str r6, [sp, #36]
+  ldr r6, [sp, #344]
+  str r6, [sp, #40]
+  ldr r6, [sp, #348]
+  str r6, [sp, #44]
+  ldr r6, [sp, #352]
+  str r6, [sp, #48]
+  ldr r6, [sp, #356]
+  str r6, [sp, #52]
+  ldr r6, [sp, #108]
+  str r6, [sp, #56]
+  ldr r6, [sp, #112]
+  str r6, [sp, #60]
   bl hostBadSt
   movs r1, r0
   ldr r0, [sp, #244]
@@ -35366,233 +35310,118 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #680]
   mov r11, r7
-  ldr r7, [sp, #684]
-  str r7, [sp, #360]
-  ldr r7, [sp, #688]
-  str r7, [sp, #364]
-  ldr r7, [sp, #692]
-  str r7, [sp, #368]
-  ldr r7, [sp, #696]
-  str r7, [sp, #372]
-  ldr r7, [sp, #700]
-  str r7, [sp, #376]
-  ldr r7, [sp, #704]
-  str r7, [sp, #380]
-  ldr r7, [sp, #708]
-  str r7, [sp, #384]
+  ldr r6, [sp, #684]
+  str r6, [sp, #360]
+  ldr r6, [sp, #688]
+  str r6, [sp, #364]
+  ldr r6, [sp, #692]
+  str r6, [sp, #368]
+  ldr r6, [sp, #696]
+  str r6, [sp, #372]
+  ldr r6, [sp, #700]
+  str r6, [sp, #376]
+  ldr r6, [sp, #704]
+  str r6, [sp, #380]
+  ldr r6, [sp, #708]
+  str r6, [sp, #384]
   str r0, [sp, #1000]
   str r1, [sp, #1004]
   str r2, [sp, #1008]
   str r3, [sp, #1012]
   str r4, [sp, #1016]
   str r5, [sp, #1020]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #8
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #12
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #16
-  add r7, sp, r7
-  str r6, [r7]
+  mov r6, r12
+  add r7, sp, #1020
+  str r6, [r7, #4]
+  mov r6, r8
+  str r6, [r7, #8]
+  mov r6, r9
+  str r6, [r7, #12]
+  mov r6, r10
+  str r6, [r7, #16]
+  mov r6, r11
+  str r6, [r7, #20]
   ldr r6, [sp, #360]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #20
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #24]
   ldr r6, [sp, #364]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #24
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #28]
   ldr r6, [sp, #368]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #28
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #32]
   ldr r6, [sp, #372]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #32
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #36]
   ldr r6, [sp, #376]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #36
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #40]
   ldr r6, [sp, #380]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #44]
   ldr r6, [sp, #384]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #48]
   ldr r0, [sp, #1000]
   ldr r1, [sp, #1004]
   ldr r2, [sp, #1008]
   ldr r3, [sp, #1012]
   ldr r4, [sp, #1016]
   ldr r5, [sp, #1020]
-  movs r7, #4
-  lsls r7, r7, #8
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #4]
+  movs r7, r6
   mov r12, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #8]
+  movs r7, r6
   mov r8, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #8
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #12]
+  movs r7, r6
   mov r9, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #12
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #16]
+  movs r7, r6
   mov r10, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #16
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #20]
+  movs r7, r6
   mov r11, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #20
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #132
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #24
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #136
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #28
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #140
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #32
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #144
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #36
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #148
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #152
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #156
-  add r7, sp, r7
-  str r6, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #24]
+  str r6, [sp, #388]
+  ldr r6, [r7, #28]
+  str r6, [sp, #392]
+  ldr r6, [r7, #32]
+  str r6, [sp, #396]
+  ldr r6, [r7, #36]
+  str r6, [sp, #400]
+  ldr r6, [r7, #40]
+  str r6, [sp, #404]
+  ldr r6, [r7, #44]
+  str r6, [sp, #408]
+  ldr r6, [r7, #48]
+  str r6, [sp, #412]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #388]
-  str r7, [sp, #28]
-  ldr r7, [sp, #392]
-  str r7, [sp, #32]
-  ldr r7, [sp, #396]
-  str r7, [sp, #36]
-  ldr r7, [sp, #400]
-  str r7, [sp, #40]
-  ldr r7, [sp, #404]
-  str r7, [sp, #44]
-  ldr r7, [sp, #408]
-  str r7, [sp, #48]
-  ldr r7, [sp, #412]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #388]
+  str r6, [sp, #28]
+  ldr r6, [sp, #392]
+  str r6, [sp, #32]
+  ldr r6, [sp, #396]
+  str r6, [sp, #36]
+  ldr r6, [sp, #400]
+  str r6, [sp, #40]
+  ldr r6, [sp, #404]
+  str r6, [sp, #44]
+  ldr r6, [sp, #408]
+  str r6, [sp, #48]
+  ldr r6, [sp, #412]
+  str r6, [sp, #52]
   bl teUnkSt
   cmp r0, #0
   bne .Lp288_M7
@@ -35614,283 +35443,118 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #680]
   mov r11, r7
-  ldr r7, [sp, #684]
-  str r7, [sp, #416]
-  ldr r7, [sp, #688]
-  str r7, [sp, #420]
-  ldr r7, [sp, #692]
-  str r7, [sp, #424]
-  ldr r7, [sp, #696]
-  str r7, [sp, #428]
-  ldr r7, [sp, #700]
-  str r7, [sp, #432]
-  ldr r7, [sp, #704]
-  str r7, [sp, #436]
-  ldr r7, [sp, #708]
-  str r7, [sp, #440]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  str r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #80
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #84
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #88
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [sp, #684]
+  str r6, [sp, #416]
+  ldr r6, [sp, #688]
+  str r6, [sp, #420]
+  ldr r6, [sp, #692]
+  str r6, [sp, #424]
+  ldr r6, [sp, #696]
+  str r6, [sp, #428]
+  ldr r6, [sp, #700]
+  str r6, [sp, #432]
+  ldr r6, [sp, #704]
+  str r6, [sp, #436]
+  ldr r6, [sp, #708]
+  str r6, [sp, #440]
+  add r7, sp, #1020
+  str r0, [r7, #52]
+  str r1, [r7, #56]
+  str r2, [r7, #60]
+  str r3, [r7, #64]
+  str r4, [r7, #68]
+  str r5, [r7, #72]
+  mov r6, r12
+  str r6, [r7, #76]
+  mov r6, r8
+  str r6, [r7, #80]
+  mov r6, r9
+  str r6, [r7, #84]
+  mov r6, r10
+  str r6, [r7, #88]
+  mov r6, r11
+  str r6, [r7, #92]
   ldr r6, [sp, #416]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #92
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #96]
   ldr r6, [sp, #420]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #96
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #100]
   ldr r6, [sp, #424]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #100
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #104]
   ldr r6, [sp, #428]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #104
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #108]
   ldr r6, [sp, #432]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #108
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #112]
   ldr r6, [sp, #436]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #112
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #116]
   ldr r6, [sp, #440]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #116
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  ldr r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  ldr r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  ldr r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  ldr r7, [r7]
+  str r6, [r7, #120]
+  ldr r0, [r7, #52]
+  ldr r1, [r7, #56]
+  ldr r2, [r7, #60]
+  ldr r3, [r7, #64]
+  ldr r4, [r7, #68]
+  ldr r5, [r7, #72]
+  add r7, sp, #1020
+  ldr r6, [r7, #76]
+  movs r7, r6
   mov r12, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #80]
+  movs r7, r6
   mov r8, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #80
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #84]
+  movs r7, r6
   mov r9, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #84
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #88]
+  movs r7, r6
   mov r10, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #88
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #92]
+  movs r7, r6
   mov r11, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #92
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #188
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #96
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #192
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #100
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #196
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #104
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #200
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #108
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #204
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #112
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #208
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #116
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #212
-  add r7, sp, r7
-  str r6, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #96]
+  str r6, [sp, #444]
+  ldr r6, [r7, #100]
+  str r6, [sp, #448]
+  ldr r6, [r7, #104]
+  str r6, [sp, #452]
+  ldr r6, [r7, #108]
+  str r6, [sp, #456]
+  ldr r6, [r7, #112]
+  str r6, [sp, #460]
+  ldr r6, [r7, #116]
+  str r6, [sp, #464]
+  ldr r6, [r7, #120]
+  str r6, [sp, #468]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #444]
-  str r7, [sp, #28]
-  ldr r7, [sp, #448]
-  str r7, [sp, #32]
-  ldr r7, [sp, #452]
-  str r7, [sp, #36]
-  ldr r7, [sp, #456]
-  str r7, [sp, #40]
-  ldr r7, [sp, #460]
-  str r7, [sp, #44]
-  ldr r7, [sp, #464]
-  str r7, [sp, #48]
-  ldr r7, [sp, #468]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #444]
+  str r6, [sp, #28]
+  ldr r6, [sp, #448]
+  str r6, [sp, #32]
+  ldr r6, [sp, #452]
+  str r6, [sp, #36]
+  ldr r6, [sp, #456]
+  str r6, [sp, #40]
+  ldr r6, [sp, #460]
+  str r6, [sp, #44]
+  ldr r6, [sp, #464]
+  str r6, [sp, #48]
+  ldr r6, [sp, #468]
+  str r6, [sp, #52]
   bl teChunkSt
   cmp r0, #0
   bne .Lp288_M8
@@ -35912,288 +35576,157 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #680]
   mov r11, r7
-  ldr r7, [sp, #684]
-  str r7, [sp, #472]
-  ldr r7, [sp, #688]
-  str r7, [sp, #476]
-  ldr r7, [sp, #692]
-  str r7, [sp, #480]
-  ldr r7, [sp, #696]
-  str r7, [sp, #484]
-  ldr r7, [sp, #700]
-  str r7, [sp, #488]
-  ldr r7, [sp, #704]
-  str r7, [sp, #492]
-  ldr r7, [sp, #708]
-  str r7, [sp, #496]
+  ldr r6, [sp, #684]
+  str r6, [sp, #472]
+  ldr r6, [sp, #688]
+  str r6, [sp, #476]
+  ldr r6, [sp, #692]
+  str r6, [sp, #480]
+  ldr r6, [sp, #696]
+  str r6, [sp, #484]
+  ldr r6, [sp, #700]
+  str r6, [sp, #488]
+  ldr r6, [sp, #704]
+  str r6, [sp, #492]
+  ldr r6, [sp, #708]
+  str r6, [sp, #496]
+  add r7, sp, #1020
+  str r0, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #120
   add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #124
-  add r7, sp, r7
-  str r1, [r7]
+  str r1, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
   adds r7, #128
   add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #132
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #136
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #140
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #144
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #148
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #152
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #156
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #160
-  add r7, sp, r7
-  str r6, [r7]
+  str r2, [r7, #0]
+  str r3, [r7, #4]
+  str r4, [r7, #8]
+  str r5, [r7, #12]
+  mov r6, r12
+  str r6, [r7, #16]
+  mov r6, r8
+  str r6, [r7, #20]
+  mov r6, r9
+  str r6, [r7, #24]
+  mov r6, r10
+  str r6, [r7, #28]
+  mov r6, r11
+  str r6, [r7, #32]
   ldr r6, [sp, #472]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #164
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #36]
   ldr r6, [sp, #476]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #168
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #40]
   ldr r6, [sp, #480]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #172
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #44]
   ldr r6, [sp, #484]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #176
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #48]
   ldr r6, [sp, #488]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #180
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #52]
   ldr r6, [sp, #492]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #184
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #56]
   ldr r6, [sp, #496]
+  str r6, [r7, #60]
+  add r7, sp, #1020
+  ldr r0, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #188
   add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #120
-  add r7, sp, r7
-  ldr r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #124
-  add r7, sp, r7
-  ldr r1, [r7]
+  ldr r1, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
   adds r7, #128
   add r7, sp, r7
-  ldr r2, [r7]
+  ldr r2, [r7, #0]
+  ldr r3, [r7, #4]
+  ldr r4, [r7, #8]
+  ldr r5, [r7, #12]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #132
+  adds r7, #128
   add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #136
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #140
-  add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #144
-  add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #16]
+  movs r7, r6
   mov r12, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #148
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #20]
+  movs r7, r6
   mov r8, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #152
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #24]
+  movs r7, r6
   mov r9, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #156
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #28]
+  movs r7, r6
   mov r10, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #160
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #32]
+  movs r7, r6
   mov r11, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #164
+  adds r7, #128
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #244
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #168
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #248
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #172
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #252
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #176
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #180
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #184
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #8
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #188
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #12
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #36]
+  str r6, [sp, #500]
+  ldr r6, [r7, #40]
+  str r6, [sp, #504]
+  ldr r6, [r7, #44]
+  str r6, [sp, #508]
+  ldr r6, [r7, #48]
+  str r6, [sp, #512]
+  ldr r6, [r7, #52]
+  str r6, [sp, #516]
+  ldr r6, [r7, #56]
+  str r6, [sp, #520]
+  ldr r6, [r7, #60]
+  str r6, [sp, #524]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r4, [sp, #8]
   str r5, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
-  mov r7, r8
-  str r7, [sp, #20]
-  mov r7, r9
-  str r7, [sp, #24]
-  mov r7, r10
-  str r7, [sp, #28]
-  mov r7, r11
-  str r7, [sp, #32]
-  ldr r7, [sp, #500]
-  str r7, [sp, #36]
-  ldr r7, [sp, #504]
-  str r7, [sp, #40]
-  ldr r7, [sp, #508]
-  str r7, [sp, #44]
-  ldr r7, [sp, #512]
-  str r7, [sp, #48]
-  ldr r7, [sp, #516]
-  str r7, [sp, #52]
-  ldr r7, [sp, #520]
-  str r7, [sp, #56]
-  ldr r7, [sp, #524]
-  str r7, [sp, #60]
-  ldr r7, [sp, #108]
-  str r7, [sp, #64]
-  ldr r7, [sp, #112]
-  str r7, [sp, #68]
+  mov r6, r12
+  str r6, [sp, #16]
+  mov r6, r8
+  str r6, [sp, #20]
+  mov r6, r9
+  str r6, [sp, #24]
+  mov r6, r10
+  str r6, [sp, #28]
+  mov r6, r11
+  str r6, [sp, #32]
+  ldr r6, [sp, #500]
+  str r6, [sp, #36]
+  ldr r6, [sp, #504]
+  str r6, [sp, #40]
+  ldr r6, [sp, #508]
+  str r6, [sp, #44]
+  ldr r6, [sp, #512]
+  str r6, [sp, #48]
+  ldr r6, [sp, #516]
+  str r6, [sp, #52]
+  ldr r6, [sp, #520]
+  str r6, [sp, #56]
+  ldr r6, [sp, #524]
+  str r6, [sp, #60]
+  ldr r6, [sp, #108]
+  str r6, [sp, #64]
+  ldr r6, [sp, #112]
+  str r6, [sp, #68]
   movs r2, r0
   ldr r0, [sp, #72]
   movs r3, r1
@@ -36219,287 +35752,155 @@ statusOfAt:
   mov r10, r7
   ldr r7, [sp, #680]
   mov r11, r7
-  ldr r7, [sp, #684]
-  str r7, [sp, #528]
-  ldr r7, [sp, #688]
-  str r7, [sp, #532]
-  ldr r7, [sp, #692]
-  str r7, [sp, #536]
-  ldr r7, [sp, #696]
-  str r7, [sp, #540]
-  ldr r7, [sp, #700]
-  str r7, [sp, #544]
-  ldr r7, [sp, #704]
-  str r7, [sp, #548]
-  ldr r7, [sp, #708]
-  str r7, [sp, #552]
+  ldr r6, [sp, #684]
+  str r6, [sp, #528]
+  ldr r6, [sp, #688]
+  str r6, [sp, #532]
+  ldr r6, [sp, #692]
+  str r6, [sp, #536]
+  ldr r6, [sp, #696]
+  str r6, [sp, #540]
+  ldr r6, [sp, #700]
+  str r6, [sp, #544]
+  ldr r6, [sp, #704]
+  str r6, [sp, #548]
+  ldr r6, [sp, #708]
+  str r6, [sp, #552]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #192
+  adds r7, #128
   add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #196
-  add r7, sp, r7
-  str r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #200
-  add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #204
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #208
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #212
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #216
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #220
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #224
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #228
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #232
-  add r7, sp, r7
-  str r6, [r7]
+  str r0, [r7, #64]
+  str r1, [r7, #68]
+  str r2, [r7, #72]
+  str r3, [r7, #76]
+  str r4, [r7, #80]
+  str r5, [r7, #84]
+  mov r6, r12
+  str r6, [r7, #88]
+  mov r6, r8
+  str r6, [r7, #92]
+  mov r6, r9
+  str r6, [r7, #96]
+  mov r6, r10
+  str r6, [r7, #100]
+  mov r6, r11
+  str r6, [r7, #104]
   ldr r6, [sp, #528]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #236
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #108]
   ldr r6, [sp, #532]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #240
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #112]
   ldr r6, [sp, #536]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #244
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #116]
   ldr r6, [sp, #540]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #248
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #120]
   ldr r6, [sp, #544]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #252
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #124]
   ldr r6, [sp, #548]
   movs r7, #5
   lsls r7, r7, #8
   add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #0]
   ldr r6, [sp, #552]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #4]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #192
+  adds r7, #128
   add r7, sp, r7
-  ldr r0, [r7]
+  ldr r0, [r7, #64]
+  ldr r1, [r7, #68]
+  ldr r2, [r7, #72]
+  ldr r3, [r7, #76]
+  ldr r4, [r7, #80]
+  ldr r5, [r7, #84]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #196
+  adds r7, #128
   add r7, sp, r7
-  ldr r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #200
-  add r7, sp, r7
-  ldr r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #204
-  add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #208
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #212
-  add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #216
-  add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #88]
+  movs r7, r6
   mov r12, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #220
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #92]
+  movs r7, r6
   mov r8, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #224
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #96]
+  movs r7, r6
   mov r9, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #228
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #100]
+  movs r7, r6
   mov r10, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #232
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #104]
+  movs r7, r6
   mov r11, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #236
+  adds r7, #128
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #240
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #244
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #248
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #252
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #108]
+  str r6, [sp, #556]
+  ldr r6, [r7, #112]
+  str r6, [sp, #560]
+  ldr r6, [r7, #116]
+  str r6, [sp, #564]
+  ldr r6, [r7, #120]
+  str r6, [sp, #568]
+  ldr r6, [r7, #124]
+  str r6, [sp, #572]
   movs r7, #5
   lsls r7, r7, #8
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #0]
+  str r6, [sp, #576]
+  ldr r6, [r7, #4]
+  str r6, [sp, #580]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r4, [sp, #8]
   str r5, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
-  mov r7, r8
-  str r7, [sp, #20]
-  mov r7, r9
-  str r7, [sp, #24]
-  mov r7, r10
-  str r7, [sp, #28]
-  mov r7, r11
-  str r7, [sp, #32]
-  ldr r7, [sp, #556]
-  str r7, [sp, #36]
-  ldr r7, [sp, #560]
-  str r7, [sp, #40]
-  ldr r7, [sp, #564]
-  str r7, [sp, #44]
-  ldr r7, [sp, #568]
-  str r7, [sp, #48]
-  ldr r7, [sp, #572]
-  str r7, [sp, #52]
-  ldr r7, [sp, #576]
-  str r7, [sp, #56]
-  ldr r7, [sp, #580]
-  str r7, [sp, #60]
-  ldr r7, [sp, #108]
-  str r7, [sp, #64]
-  ldr r7, [sp, #112]
-  str r7, [sp, #68]
+  mov r6, r12
+  str r6, [sp, #16]
+  mov r6, r8
+  str r6, [sp, #20]
+  mov r6, r9
+  str r6, [sp, #24]
+  mov r6, r10
+  str r6, [sp, #28]
+  mov r6, r11
+  str r6, [sp, #32]
+  ldr r6, [sp, #556]
+  str r6, [sp, #36]
+  ldr r6, [sp, #560]
+  str r6, [sp, #40]
+  ldr r6, [sp, #564]
+  str r6, [sp, #44]
+  ldr r6, [sp, #568]
+  str r6, [sp, #48]
+  ldr r6, [sp, #572]
+  str r6, [sp, #52]
+  ldr r6, [sp, #576]
+  str r6, [sp, #56]
+  ldr r6, [sp, #580]
+  str r6, [sp, #60]
+  ldr r6, [sp, #108]
+  str r6, [sp, #64]
+  ldr r6, [sp, #112]
+  str r6, [sp, #68]
   movs r2, r0
   ldr r0, [sp, #72]
   movs r3, r1
@@ -39063,7 +38464,7 @@ chunkStatus:
   bne .Lp302_M1
   bl .Lp302_3
 .Lp302_M1:
-  movs r6, #64
+  movs r6, #16
   lsls r6, r6, #8
   movs r0, #0
   mov r8, r0
@@ -39126,146 +38527,90 @@ statusOfSt:
   str r7, [sp, #584]
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #16
   add r7, sp, r7
-  ldr r4, [r7]
+  ldr r4, [r7, #16]
+  ldr r5, [r7, #20]
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #20
   add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #24
-  add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #24]
+  movs r7, r6
   mov r12, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #28
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #28]
+  movs r7, r6
   mov r8, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #32
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #32]
+  movs r7, r6
   mov r9, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #36
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #36]
+  movs r7, r6
   mov r10, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #40
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #40]
+  movs r7, r6
   mov r11, r7
   movs r7, #5
   lsls r7, r7, #8
-  adds r7, #44
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #64
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #68
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #72
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #76
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #80
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #84
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #88
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #92
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #5
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #96
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #44]
+  str r6, [sp, #64]
+  ldr r6, [r7, #48]
+  str r6, [sp, #68]
+  ldr r6, [r7, #52]
+  str r6, [sp, #72]
+  ldr r6, [r7, #56]
+  str r6, [sp, #76]
+  ldr r6, [r7, #60]
+  str r6, [sp, #80]
+  ldr r6, [r7, #64]
+  str r6, [sp, #84]
+  ldr r6, [r7, #68]
+  str r6, [sp, #88]
+  ldr r6, [r7, #72]
+  str r6, [sp, #92]
+  ldr r6, [r7, #76]
+  str r6, [sp, #96]
   str r0, [sp, #624]
   str r1, [sp, #628]
   str r2, [sp, #632]
   str r3, [sp, #636]
   str r4, [sp, #640]
   str r5, [sp, #644]
-  mov r7, r12
-  str r7, [sp, #648]
-  mov r7, r8
-  str r7, [sp, #652]
-  mov r7, r9
-  str r7, [sp, #656]
-  mov r7, r10
-  str r7, [sp, #660]
-  mov r7, r11
-  str r7, [sp, #664]
-  ldr r7, [sp, #64]
-  str r7, [sp, #668]
-  ldr r7, [sp, #68]
-  str r7, [sp, #672]
-  ldr r7, [sp, #72]
-  str r7, [sp, #676]
-  ldr r7, [sp, #76]
-  str r7, [sp, #680]
-  ldr r7, [sp, #80]
-  str r7, [sp, #684]
-  ldr r7, [sp, #84]
-  str r7, [sp, #688]
-  ldr r7, [sp, #88]
-  str r7, [sp, #692]
+  mov r6, r12
+  str r6, [sp, #648]
+  mov r6, r8
+  str r6, [sp, #652]
+  mov r6, r9
+  str r6, [sp, #656]
+  mov r6, r10
+  str r6, [sp, #660]
+  mov r6, r11
+  str r6, [sp, #664]
+  ldr r6, [sp, #64]
+  str r6, [sp, #668]
+  ldr r6, [sp, #68]
+  str r6, [sp, #672]
+  ldr r6, [sp, #72]
+  str r6, [sp, #676]
+  ldr r6, [sp, #76]
+  str r6, [sp, #680]
+  ldr r6, [sp, #80]
+  str r6, [sp, #684]
+  ldr r6, [sp, #84]
+  str r6, [sp, #688]
+  ldr r6, [sp, #88]
+  str r6, [sp, #692]
   ldr r0, [sp, #624]
   ldr r1, [sp, #628]
   ldr r2, [sp, #632]
@@ -39282,50 +38627,50 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #664]
   mov r11, r7
-  ldr r7, [sp, #668]
-  str r7, [sp, #100]
-  ldr r7, [sp, #672]
-  str r7, [sp, #104]
-  ldr r7, [sp, #676]
-  str r7, [sp, #108]
-  ldr r7, [sp, #680]
-  str r7, [sp, #112]
-  ldr r7, [sp, #684]
-  str r7, [sp, #116]
-  ldr r7, [sp, #688]
-  str r7, [sp, #120]
-  ldr r7, [sp, #692]
-  str r7, [sp, #124]
+  ldr r6, [sp, #668]
+  str r6, [sp, #100]
+  ldr r6, [sp, #672]
+  str r6, [sp, #104]
+  ldr r6, [sp, #676]
+  str r6, [sp, #108]
+  ldr r6, [sp, #680]
+  str r6, [sp, #112]
+  ldr r6, [sp, #684]
+  str r6, [sp, #116]
+  ldr r6, [sp, #688]
+  str r6, [sp, #120]
+  ldr r6, [sp, #692]
+  str r6, [sp, #124]
   str r0, [sp, #696]
   str r1, [sp, #700]
   str r2, [sp, #704]
   str r3, [sp, #708]
   str r4, [sp, #712]
   str r5, [sp, #716]
-  mov r7, r12
-  str r7, [sp, #720]
-  mov r7, r8
-  str r7, [sp, #724]
-  mov r7, r9
-  str r7, [sp, #728]
-  mov r7, r10
-  str r7, [sp, #732]
-  mov r7, r11
-  str r7, [sp, #736]
-  ldr r7, [sp, #100]
-  str r7, [sp, #740]
-  ldr r7, [sp, #104]
-  str r7, [sp, #744]
-  ldr r7, [sp, #108]
-  str r7, [sp, #748]
-  ldr r7, [sp, #112]
-  str r7, [sp, #752]
-  ldr r7, [sp, #116]
-  str r7, [sp, #756]
-  ldr r7, [sp, #120]
-  str r7, [sp, #760]
-  ldr r7, [sp, #124]
-  str r7, [sp, #764]
+  mov r6, r12
+  str r6, [sp, #720]
+  mov r6, r8
+  str r6, [sp, #724]
+  mov r6, r9
+  str r6, [sp, #728]
+  mov r6, r10
+  str r6, [sp, #732]
+  mov r6, r11
+  str r6, [sp, #736]
+  ldr r6, [sp, #100]
+  str r6, [sp, #740]
+  ldr r6, [sp, #104]
+  str r6, [sp, #744]
+  ldr r6, [sp, #108]
+  str r6, [sp, #748]
+  ldr r6, [sp, #112]
+  str r6, [sp, #752]
+  ldr r6, [sp, #116]
+  str r6, [sp, #756]
+  ldr r6, [sp, #120]
+  str r6, [sp, #760]
+  ldr r6, [sp, #124]
+  str r6, [sp, #764]
   ldr r0, [sp, #696]
   ldr r1, [sp, #700]
   ldr r2, [sp, #704]
@@ -39342,46 +38687,46 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #736]
   mov r11, r7
-  ldr r7, [sp, #740]
-  str r7, [sp, #128]
-  ldr r7, [sp, #744]
-  str r7, [sp, #132]
-  ldr r7, [sp, #748]
-  str r7, [sp, #136]
-  ldr r7, [sp, #752]
-  str r7, [sp, #140]
-  ldr r7, [sp, #756]
-  str r7, [sp, #144]
-  ldr r7, [sp, #760]
-  str r7, [sp, #148]
-  ldr r7, [sp, #764]
-  str r7, [sp, #152]
+  ldr r6, [sp, #740]
+  str r6, [sp, #128]
+  ldr r6, [sp, #744]
+  str r6, [sp, #132]
+  ldr r6, [sp, #748]
+  str r6, [sp, #136]
+  ldr r6, [sp, #752]
+  str r6, [sp, #140]
+  ldr r6, [sp, #756]
+  str r6, [sp, #144]
+  ldr r6, [sp, #760]
+  str r6, [sp, #148]
+  ldr r6, [sp, #764]
+  str r6, [sp, #152]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #128]
-  str r7, [sp, #28]
-  ldr r7, [sp, #132]
-  str r7, [sp, #32]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
-  ldr r7, [sp, #144]
-  str r7, [sp, #44]
-  ldr r7, [sp, #148]
-  str r7, [sp, #48]
-  ldr r7, [sp, #152]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #128]
+  str r6, [sp, #28]
+  ldr r6, [sp, #132]
+  str r6, [sp, #32]
+  ldr r6, [sp, #136]
+  str r6, [sp, #36]
+  ldr r6, [sp, #140]
+  str r6, [sp, #40]
+  ldr r6, [sp, #144]
+  str r6, [sp, #44]
+  ldr r6, [sp, #148]
+  str r6, [sp, #48]
+  ldr r6, [sp, #152]
+  str r6, [sp, #52]
   bl scanFl
   movs r2, #32
   lsls r2, r2, #8
@@ -39398,9 +38743,12 @@ statusOfSt:
   bne .Lp303_M1
   bl .Lp303_3
 .Lp303_M1:
-  ldr r0, [sp, #96]
+  movs r0, #16
+  lsls r0, r0, #8
   movs r1, #0
-  bl gt16384
+  ldr r2, [sp, #96]
+  movs r3, #0
+  bl u64lt
   cmp r0, #0
   bne .Lp303_M2
   bl .Lp303_5
@@ -39416,14 +38764,19 @@ statusOfSt:
   str r1, [sp, #156]
   bl .Lp303_2
 .Lp303_3:
+  movs r4, #16
+  lsls r4, r4, #8
+  movs r5, #0
   ldr r0, [sp, #92]
   ldr r1, [sp, #96]
   bl headerEnd
   movs r2, r1
   movs r1, r0
-  movs r0, r1
-  movs r1, r2
-  bl gt16384
+  movs r0, r4
+  movs r3, r2
+  movs r2, r1
+  movs r1, r5
+  bl u64lt
   movs r1, r0
   cmp r1, #0
   bne .Lp303_M3
@@ -39458,50 +38811,50 @@ statusOfSt:
   mov r11, r7
   ldr r0, [sp, #660]
   ldr r1, [sp, #664]
-  ldr r7, [sp, #668]
-  str r7, [sp, #164]
-  ldr r7, [sp, #672]
-  str r7, [sp, #168]
-  ldr r7, [sp, #676]
-  str r7, [sp, #172]
-  ldr r7, [sp, #680]
-  str r7, [sp, #176]
-  ldr r7, [sp, #684]
-  str r7, [sp, #180]
-  ldr r7, [sp, #688]
-  str r7, [sp, #184]
-  ldr r7, [sp, #692]
-  str r7, [sp, #188]
+  ldr r6, [sp, #668]
+  str r6, [sp, #164]
+  ldr r6, [sp, #672]
+  str r6, [sp, #168]
+  ldr r6, [sp, #676]
+  str r6, [sp, #172]
+  ldr r6, [sp, #680]
+  str r6, [sp, #176]
+  ldr r6, [sp, #684]
+  str r6, [sp, #180]
+  ldr r6, [sp, #688]
+  str r6, [sp, #184]
+  ldr r6, [sp, #692]
+  str r6, [sp, #188]
   str r2, [sp, #768]
   str r3, [sp, #772]
   str r4, [sp, #776]
   str r5, [sp, #780]
-  mov r7, r12
-  str r7, [sp, #784]
-  mov r7, r8
-  str r7, [sp, #788]
-  mov r7, r9
-  str r7, [sp, #792]
-  mov r7, r10
-  str r7, [sp, #796]
-  mov r7, r11
-  str r7, [sp, #800]
+  mov r6, r12
+  str r6, [sp, #784]
+  mov r6, r8
+  str r6, [sp, #788]
+  mov r6, r9
+  str r6, [sp, #792]
+  mov r6, r10
+  str r6, [sp, #796]
+  mov r6, r11
+  str r6, [sp, #800]
   str r0, [sp, #804]
   str r1, [sp, #808]
-  ldr r7, [sp, #164]
-  str r7, [sp, #812]
-  ldr r7, [sp, #168]
-  str r7, [sp, #816]
-  ldr r7, [sp, #172]
-  str r7, [sp, #820]
-  ldr r7, [sp, #176]
-  str r7, [sp, #824]
-  ldr r7, [sp, #180]
-  str r7, [sp, #828]
-  ldr r7, [sp, #184]
-  str r7, [sp, #832]
-  ldr r7, [sp, #188]
-  str r7, [sp, #836]
+  ldr r6, [sp, #164]
+  str r6, [sp, #812]
+  ldr r6, [sp, #168]
+  str r6, [sp, #816]
+  ldr r6, [sp, #172]
+  str r6, [sp, #820]
+  ldr r6, [sp, #176]
+  str r6, [sp, #824]
+  ldr r6, [sp, #180]
+  str r6, [sp, #828]
+  ldr r6, [sp, #184]
+  str r6, [sp, #832]
+  ldr r6, [sp, #188]
+  str r6, [sp, #836]
   ldr r0, [sp, #768]
   ldr r1, [sp, #772]
   ldr r2, [sp, #776]
@@ -39518,46 +38871,46 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #808]
   mov r11, r7
-  ldr r7, [sp, #812]
-  str r7, [sp, #192]
-  ldr r7, [sp, #816]
-  str r7, [sp, #196]
-  ldr r7, [sp, #820]
-  str r7, [sp, #200]
-  ldr r7, [sp, #824]
-  str r7, [sp, #204]
-  ldr r7, [sp, #828]
-  str r7, [sp, #208]
-  ldr r7, [sp, #832]
-  str r7, [sp, #212]
-  ldr r7, [sp, #836]
-  str r7, [sp, #216]
+  ldr r6, [sp, #812]
+  str r6, [sp, #192]
+  ldr r6, [sp, #816]
+  str r6, [sp, #196]
+  ldr r6, [sp, #820]
+  str r6, [sp, #200]
+  ldr r6, [sp, #824]
+  str r6, [sp, #204]
+  ldr r6, [sp, #828]
+  str r6, [sp, #208]
+  ldr r6, [sp, #832]
+  str r6, [sp, #212]
+  ldr r6, [sp, #836]
+  str r6, [sp, #216]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #192]
-  str r7, [sp, #28]
-  ldr r7, [sp, #196]
-  str r7, [sp, #32]
-  ldr r7, [sp, #200]
-  str r7, [sp, #36]
-  ldr r7, [sp, #204]
-  str r7, [sp, #40]
-  ldr r7, [sp, #208]
-  str r7, [sp, #44]
-  ldr r7, [sp, #212]
-  str r7, [sp, #48]
-  ldr r7, [sp, #216]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #192]
+  str r6, [sp, #28]
+  ldr r6, [sp, #196]
+  str r6, [sp, #32]
+  ldr r6, [sp, #200]
+  str r6, [sp, #36]
+  ldr r6, [sp, #204]
+  str r6, [sp, #40]
+  ldr r6, [sp, #208]
+  str r6, [sp, #44]
+  ldr r6, [sp, #212]
+  str r6, [sp, #48]
+  ldr r6, [sp, #216]
+  str r6, [sp, #52]
   bl headersOkSt
   movs r4, r0
   ldr r0, [sp, #92]
@@ -39595,50 +38948,50 @@ statusOfSt:
   mov r11, r7
   ldr r0, [sp, #660]
   ldr r4, [sp, #664]
-  ldr r7, [sp, #668]
-  str r7, [sp, #232]
-  ldr r7, [sp, #672]
-  str r7, [sp, #236]
-  ldr r7, [sp, #676]
-  str r7, [sp, #240]
-  ldr r7, [sp, #680]
-  str r7, [sp, #244]
-  ldr r7, [sp, #684]
-  str r7, [sp, #248]
-  ldr r7, [sp, #688]
-  str r7, [sp, #252]
-  ldr r7, [sp, #692]
-  str r7, [sp, #256]
+  ldr r6, [sp, #668]
+  str r6, [sp, #232]
+  ldr r6, [sp, #672]
+  str r6, [sp, #236]
+  ldr r6, [sp, #676]
+  str r6, [sp, #240]
+  ldr r6, [sp, #680]
+  str r6, [sp, #244]
+  ldr r6, [sp, #684]
+  str r6, [sp, #248]
+  ldr r6, [sp, #688]
+  str r6, [sp, #252]
+  ldr r6, [sp, #692]
+  str r6, [sp, #256]
   str r1, [sp, #840]
   str r2, [sp, #844]
   str r3, [sp, #848]
   str r5, [sp, #852]
-  mov r7, r12
-  str r7, [sp, #856]
-  mov r7, r8
-  str r7, [sp, #860]
-  mov r7, r9
-  str r7, [sp, #864]
-  mov r7, r10
-  str r7, [sp, #868]
-  mov r7, r11
-  str r7, [sp, #872]
+  mov r6, r12
+  str r6, [sp, #856]
+  mov r6, r8
+  str r6, [sp, #860]
+  mov r6, r9
+  str r6, [sp, #864]
+  mov r6, r10
+  str r6, [sp, #868]
+  mov r6, r11
+  str r6, [sp, #872]
   str r0, [sp, #876]
   str r4, [sp, #880]
-  ldr r7, [sp, #232]
-  str r7, [sp, #884]
-  ldr r7, [sp, #236]
-  str r7, [sp, #888]
-  ldr r7, [sp, #240]
-  str r7, [sp, #892]
-  ldr r7, [sp, #244]
-  str r7, [sp, #896]
-  ldr r7, [sp, #248]
-  str r7, [sp, #900]
-  ldr r7, [sp, #252]
-  str r7, [sp, #904]
-  ldr r7, [sp, #256]
-  str r7, [sp, #908]
+  ldr r6, [sp, #232]
+  str r6, [sp, #884]
+  ldr r6, [sp, #236]
+  str r6, [sp, #888]
+  ldr r6, [sp, #240]
+  str r6, [sp, #892]
+  ldr r6, [sp, #244]
+  str r6, [sp, #896]
+  ldr r6, [sp, #248]
+  str r6, [sp, #900]
+  ldr r6, [sp, #252]
+  str r6, [sp, #904]
+  ldr r6, [sp, #256]
+  str r6, [sp, #908]
   ldr r0, [sp, #840]
   ldr r1, [sp, #844]
   ldr r2, [sp, #848]
@@ -39655,46 +39008,46 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #880]
   mov r11, r7
-  ldr r7, [sp, #884]
-  str r7, [sp, #260]
-  ldr r7, [sp, #888]
-  str r7, [sp, #264]
-  ldr r7, [sp, #892]
-  str r7, [sp, #268]
-  ldr r7, [sp, #896]
-  str r7, [sp, #272]
-  ldr r7, [sp, #900]
-  str r7, [sp, #276]
-  ldr r7, [sp, #904]
-  str r7, [sp, #280]
-  ldr r7, [sp, #908]
-  str r7, [sp, #284]
+  ldr r6, [sp, #884]
+  str r6, [sp, #260]
+  ldr r6, [sp, #888]
+  str r6, [sp, #264]
+  ldr r6, [sp, #892]
+  str r6, [sp, #268]
+  ldr r6, [sp, #896]
+  str r6, [sp, #272]
+  ldr r6, [sp, #900]
+  str r6, [sp, #276]
+  ldr r6, [sp, #904]
+  str r6, [sp, #280]
+  ldr r6, [sp, #908]
+  str r6, [sp, #284]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #260]
-  str r7, [sp, #28]
-  ldr r7, [sp, #264]
-  str r7, [sp, #32]
-  ldr r7, [sp, #268]
-  str r7, [sp, #36]
-  ldr r7, [sp, #272]
-  str r7, [sp, #40]
-  ldr r7, [sp, #276]
-  str r7, [sp, #44]
-  ldr r7, [sp, #280]
-  str r7, [sp, #48]
-  ldr r7, [sp, #284]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #260]
+  str r6, [sp, #28]
+  ldr r6, [sp, #264]
+  str r6, [sp, #32]
+  ldr r6, [sp, #268]
+  str r6, [sp, #36]
+  ldr r6, [sp, #272]
+  str r6, [sp, #40]
+  ldr r6, [sp, #276]
+  str r6, [sp, #44]
+  ldr r6, [sp, #280]
+  str r6, [sp, #48]
+  ldr r6, [sp, #284]
+  str r6, [sp, #52]
   bl teBadSt
   str r0, [sp, #228]
   ldr r0, [sp, #624]
@@ -39713,50 +39066,50 @@ statusOfSt:
   ldr r7, [sp, #660]
   mov r11, r7
   ldr r4, [sp, #664]
-  ldr r7, [sp, #668]
-  str r7, [sp, #288]
-  ldr r7, [sp, #672]
-  str r7, [sp, #292]
-  ldr r7, [sp, #676]
-  str r7, [sp, #296]
-  ldr r7, [sp, #680]
-  str r7, [sp, #300]
-  ldr r7, [sp, #684]
-  str r7, [sp, #304]
-  ldr r7, [sp, #688]
-  str r7, [sp, #308]
-  ldr r7, [sp, #692]
-  str r7, [sp, #312]
+  ldr r6, [sp, #668]
+  str r6, [sp, #288]
+  ldr r6, [sp, #672]
+  str r6, [sp, #292]
+  ldr r6, [sp, #676]
+  str r6, [sp, #296]
+  ldr r6, [sp, #680]
+  str r6, [sp, #300]
+  ldr r6, [sp, #684]
+  str r6, [sp, #304]
+  ldr r6, [sp, #688]
+  str r6, [sp, #308]
+  ldr r6, [sp, #692]
+  str r6, [sp, #312]
   str r0, [sp, #912]
   str r1, [sp, #916]
   str r2, [sp, #920]
   str r3, [sp, #924]
   str r5, [sp, #928]
-  mov r7, r12
-  str r7, [sp, #932]
-  mov r7, r8
-  str r7, [sp, #936]
-  mov r7, r9
-  str r7, [sp, #940]
-  mov r7, r10
-  str r7, [sp, #944]
-  mov r7, r11
-  str r7, [sp, #948]
+  mov r6, r12
+  str r6, [sp, #932]
+  mov r6, r8
+  str r6, [sp, #936]
+  mov r6, r9
+  str r6, [sp, #940]
+  mov r6, r10
+  str r6, [sp, #944]
+  mov r6, r11
+  str r6, [sp, #948]
   str r4, [sp, #952]
-  ldr r7, [sp, #288]
-  str r7, [sp, #956]
-  ldr r7, [sp, #292]
-  str r7, [sp, #960]
-  ldr r7, [sp, #296]
-  str r7, [sp, #964]
-  ldr r7, [sp, #300]
-  str r7, [sp, #968]
-  ldr r7, [sp, #304]
-  str r7, [sp, #972]
-  ldr r7, [sp, #308]
-  str r7, [sp, #976]
-  ldr r7, [sp, #312]
-  str r7, [sp, #980]
+  ldr r6, [sp, #288]
+  str r6, [sp, #956]
+  ldr r6, [sp, #292]
+  str r6, [sp, #960]
+  ldr r6, [sp, #296]
+  str r6, [sp, #964]
+  ldr r6, [sp, #300]
+  str r6, [sp, #968]
+  ldr r6, [sp, #304]
+  str r6, [sp, #972]
+  ldr r6, [sp, #308]
+  str r6, [sp, #976]
+  ldr r6, [sp, #312]
+  str r6, [sp, #980]
   ldr r0, [sp, #912]
   ldr r1, [sp, #916]
   ldr r2, [sp, #920]
@@ -39773,50 +39126,50 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #952]
   mov r11, r7
-  ldr r7, [sp, #956]
-  str r7, [sp, #316]
-  ldr r7, [sp, #960]
-  str r7, [sp, #320]
-  ldr r7, [sp, #964]
-  str r7, [sp, #324]
-  ldr r7, [sp, #968]
-  str r7, [sp, #328]
-  ldr r7, [sp, #972]
-  str r7, [sp, #332]
-  ldr r7, [sp, #976]
-  str r7, [sp, #336]
-  ldr r7, [sp, #980]
-  str r7, [sp, #340]
+  ldr r6, [sp, #956]
+  str r6, [sp, #316]
+  ldr r6, [sp, #960]
+  str r6, [sp, #320]
+  ldr r6, [sp, #964]
+  str r6, [sp, #324]
+  ldr r6, [sp, #968]
+  str r6, [sp, #328]
+  ldr r6, [sp, #972]
+  str r6, [sp, #332]
+  ldr r6, [sp, #976]
+  str r6, [sp, #336]
+  ldr r6, [sp, #980]
+  str r6, [sp, #340]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #316]
-  str r7, [sp, #28]
-  ldr r7, [sp, #320]
-  str r7, [sp, #32]
-  ldr r7, [sp, #324]
-  str r7, [sp, #36]
-  ldr r7, [sp, #328]
-  str r7, [sp, #40]
-  ldr r7, [sp, #332]
-  str r7, [sp, #44]
-  ldr r7, [sp, #336]
-  str r7, [sp, #48]
-  ldr r7, [sp, #340]
-  str r7, [sp, #52]
-  ldr r7, [sp, #92]
-  str r7, [sp, #56]
-  ldr r7, [sp, #96]
-  str r7, [sp, #60]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #316]
+  str r6, [sp, #28]
+  ldr r6, [sp, #320]
+  str r6, [sp, #32]
+  ldr r6, [sp, #324]
+  str r6, [sp, #36]
+  ldr r6, [sp, #328]
+  str r6, [sp, #40]
+  ldr r6, [sp, #332]
+  str r6, [sp, #44]
+  ldr r6, [sp, #336]
+  str r6, [sp, #48]
+  ldr r6, [sp, #340]
+  str r6, [sp, #52]
+  ldr r6, [sp, #92]
+  str r6, [sp, #56]
+  ldr r6, [sp, #96]
+  str r6, [sp, #60]
   bl hostBadSt
   movs r1, r0
   ldr r0, [sp, #228]
@@ -39844,82 +39197,51 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #664]
   mov r11, r7
-  ldr r7, [sp, #668]
-  str r7, [sp, #344]
-  ldr r7, [sp, #672]
-  str r7, [sp, #348]
-  ldr r7, [sp, #676]
-  str r7, [sp, #352]
-  ldr r7, [sp, #680]
-  str r7, [sp, #356]
-  ldr r7, [sp, #684]
-  str r7, [sp, #360]
-  ldr r7, [sp, #688]
-  str r7, [sp, #364]
-  ldr r7, [sp, #692]
-  str r7, [sp, #368]
+  ldr r6, [sp, #668]
+  str r6, [sp, #344]
+  ldr r6, [sp, #672]
+  str r6, [sp, #348]
+  ldr r6, [sp, #676]
+  str r6, [sp, #352]
+  ldr r6, [sp, #680]
+  str r6, [sp, #356]
+  ldr r6, [sp, #684]
+  str r6, [sp, #360]
+  ldr r6, [sp, #688]
+  str r6, [sp, #364]
+  ldr r6, [sp, #692]
+  str r6, [sp, #368]
   str r0, [sp, #984]
   str r1, [sp, #988]
   str r2, [sp, #992]
   str r3, [sp, #996]
   str r4, [sp, #1000]
   str r5, [sp, #1004]
-  mov r7, r12
-  str r7, [sp, #1008]
-  mov r7, r8
-  str r7, [sp, #1012]
-  mov r7, r9
-  str r7, [sp, #1016]
-  mov r7, r10
-  str r7, [sp, #1020]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  add r7, sp, r7
-  str r6, [r7]
+  mov r6, r12
+  str r6, [sp, #1008]
+  mov r6, r8
+  str r6, [sp, #1012]
+  mov r6, r9
+  str r6, [sp, #1016]
+  mov r6, r10
+  str r6, [sp, #1020]
+  mov r6, r11
+  add r7, sp, #1020
+  str r6, [r7, #4]
   ldr r6, [sp, #344]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #8]
   ldr r6, [sp, #348]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #8
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #12]
   ldr r6, [sp, #352]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #12
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #16]
   ldr r6, [sp, #356]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #16
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #20]
   ldr r6, [sp, #360]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #20
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #24]
   ldr r6, [sp, #364]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #24
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #28]
   ldr r6, [sp, #368]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #28
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #32]
   ldr r0, [sp, #984]
   ldr r1, [sp, #988]
   ldr r2, [sp, #992]
@@ -39934,107 +39256,51 @@ statusOfSt:
   mov r9, r7
   ldr r7, [sp, #1020]
   mov r10, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #4]
+  movs r7, r6
   mov r11, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #4
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #116
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #8
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #120
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #12
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #124
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #16
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #128
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #20
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #132
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #24
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #136
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #28
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #140
-  add r7, sp, r7
-  str r6, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #8]
+  str r6, [sp, #372]
+  ldr r6, [r7, #12]
+  str r6, [sp, #376]
+  ldr r6, [r7, #16]
+  str r6, [sp, #380]
+  ldr r6, [r7, #20]
+  str r6, [sp, #384]
+  ldr r6, [r7, #24]
+  str r6, [sp, #388]
+  ldr r6, [r7, #28]
+  str r6, [sp, #392]
+  ldr r6, [r7, #32]
+  str r6, [sp, #396]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #372]
-  str r7, [sp, #28]
-  ldr r7, [sp, #376]
-  str r7, [sp, #32]
-  ldr r7, [sp, #380]
-  str r7, [sp, #36]
-  ldr r7, [sp, #384]
-  str r7, [sp, #40]
-  ldr r7, [sp, #388]
-  str r7, [sp, #44]
-  ldr r7, [sp, #392]
-  str r7, [sp, #48]
-  ldr r7, [sp, #396]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #372]
+  str r6, [sp, #28]
+  ldr r6, [sp, #376]
+  str r6, [sp, #32]
+  ldr r6, [sp, #380]
+  str r6, [sp, #36]
+  ldr r6, [sp, #384]
+  str r6, [sp, #40]
+  ldr r6, [sp, #388]
+  str r6, [sp, #44]
+  ldr r6, [sp, #392]
+  str r6, [sp, #48]
+  ldr r6, [sp, #396]
+  str r6, [sp, #52]
   bl teUnkSt
   cmp r0, #0
   bne .Lp303_M7
@@ -40056,283 +39322,118 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #664]
   mov r11, r7
-  ldr r7, [sp, #668]
-  str r7, [sp, #400]
-  ldr r7, [sp, #672]
-  str r7, [sp, #404]
-  ldr r7, [sp, #676]
-  str r7, [sp, #408]
-  ldr r7, [sp, #680]
-  str r7, [sp, #412]
-  ldr r7, [sp, #684]
-  str r7, [sp, #416]
-  ldr r7, [sp, #688]
-  str r7, [sp, #420]
-  ldr r7, [sp, #692]
-  str r7, [sp, #424]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #32
-  add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #36
-  add r7, sp, r7
-  str r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [sp, #668]
+  str r6, [sp, #400]
+  ldr r6, [sp, #672]
+  str r6, [sp, #404]
+  ldr r6, [sp, #676]
+  str r6, [sp, #408]
+  ldr r6, [sp, #680]
+  str r6, [sp, #412]
+  ldr r6, [sp, #684]
+  str r6, [sp, #416]
+  ldr r6, [sp, #688]
+  str r6, [sp, #420]
+  ldr r6, [sp, #692]
+  str r6, [sp, #424]
+  add r7, sp, #1020
+  str r0, [r7, #36]
+  str r1, [r7, #40]
+  str r2, [r7, #44]
+  str r3, [r7, #48]
+  str r4, [r7, #52]
+  str r5, [r7, #56]
+  mov r6, r12
+  str r6, [r7, #60]
+  mov r6, r8
+  str r6, [r7, #64]
+  mov r6, r9
+  str r6, [r7, #68]
+  mov r6, r10
+  str r6, [r7, #72]
+  mov r6, r11
+  str r6, [r7, #76]
   ldr r6, [sp, #400]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #80]
   ldr r6, [sp, #404]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #80
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #84]
   ldr r6, [sp, #408]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #84
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #88]
   ldr r6, [sp, #412]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #88
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #92]
   ldr r6, [sp, #416]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #92
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #96]
   ldr r6, [sp, #420]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #96
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #100]
   ldr r6, [sp, #424]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #100
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #32
-  add r7, sp, r7
-  ldr r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #36
-  add r7, sp, r7
-  ldr r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  ldr r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #56
-  add r7, sp, r7
-  ldr r7, [r7]
+  str r6, [r7, #104]
+  ldr r0, [r7, #36]
+  ldr r1, [r7, #40]
+  ldr r2, [r7, #44]
+  ldr r3, [r7, #48]
+  ldr r4, [r7, #52]
+  ldr r5, [r7, #56]
+  add r7, sp, #1020
+  ldr r6, [r7, #60]
+  movs r7, r6
   mov r12, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #60
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #64]
+  movs r7, r6
   mov r8, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #64
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #68]
+  movs r7, r6
   mov r9, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #68
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #72]
+  movs r7, r6
   mov r10, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #72
-  add r7, sp, r7
-  ldr r7, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #76]
+  movs r7, r6
   mov r11, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #76
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #172
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #80
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #176
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #84
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #180
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #88
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #184
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #92
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #188
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #96
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #192
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #100
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #196
-  add r7, sp, r7
-  str r6, [r7]
+  add r7, sp, #1020
+  ldr r6, [r7, #80]
+  str r6, [sp, #428]
+  ldr r6, [r7, #84]
+  str r6, [sp, #432]
+  ldr r6, [r7, #88]
+  str r6, [sp, #436]
+  ldr r6, [r7, #92]
+  str r6, [sp, #440]
+  ldr r6, [r7, #96]
+  str r6, [sp, #444]
+  ldr r6, [r7, #100]
+  str r6, [sp, #448]
+  ldr r6, [r7, #104]
+  str r6, [sp, #452]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #428]
-  str r7, [sp, #28]
-  ldr r7, [sp, #432]
-  str r7, [sp, #32]
-  ldr r7, [sp, #436]
-  str r7, [sp, #36]
-  ldr r7, [sp, #440]
-  str r7, [sp, #40]
-  ldr r7, [sp, #444]
-  str r7, [sp, #44]
-  ldr r7, [sp, #448]
-  str r7, [sp, #48]
-  ldr r7, [sp, #452]
-  str r7, [sp, #52]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #428]
+  str r6, [sp, #28]
+  ldr r6, [sp, #432]
+  str r6, [sp, #32]
+  ldr r6, [sp, #436]
+  str r6, [sp, #36]
+  ldr r6, [sp, #440]
+  str r6, [sp, #40]
+  ldr r6, [sp, #444]
+  str r6, [sp, #44]
+  ldr r6, [sp, #448]
+  str r6, [sp, #48]
+  ldr r6, [sp, #452]
+  str r6, [sp, #52]
   bl teChunkSt
   cmp r0, #0
   bne .Lp303_M8
@@ -40354,287 +39455,151 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #664]
   mov r11, r7
-  ldr r7, [sp, #668]
-  str r7, [sp, #456]
-  ldr r7, [sp, #672]
-  str r7, [sp, #460]
-  ldr r7, [sp, #676]
-  str r7, [sp, #464]
-  ldr r7, [sp, #680]
-  str r7, [sp, #468]
-  ldr r7, [sp, #684]
-  str r7, [sp, #472]
-  ldr r7, [sp, #688]
-  str r7, [sp, #476]
-  ldr r7, [sp, #692]
-  str r7, [sp, #480]
+  ldr r6, [sp, #668]
+  str r6, [sp, #456]
+  ldr r6, [sp, #672]
+  str r6, [sp, #460]
+  ldr r6, [sp, #676]
+  str r6, [sp, #464]
+  ldr r6, [sp, #680]
+  str r6, [sp, #468]
+  ldr r6, [sp, #684]
+  str r6, [sp, #472]
+  ldr r6, [sp, #688]
+  str r6, [sp, #476]
+  ldr r6, [sp, #692]
+  str r6, [sp, #480]
+  add r7, sp, #1020
+  str r0, [r7, #108]
+  str r1, [r7, #112]
+  str r2, [r7, #116]
+  str r3, [r7, #120]
+  str r4, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #104
   add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #108
-  add r7, sp, r7
-  str r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #112
-  add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #116
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #120
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #124
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
+  str r5, [r7, #124]
+  mov r6, r12
   movs r7, #4
   lsls r7, r7, #8
   adds r7, #128
   add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #132
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #136
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #140
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #144
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #0]
+  mov r6, r8
+  str r6, [r7, #4]
+  mov r6, r9
+  str r6, [r7, #8]
+  mov r6, r10
+  str r6, [r7, #12]
+  mov r6, r11
+  str r6, [r7, #16]
   ldr r6, [sp, #456]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #148
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #20]
   ldr r6, [sp, #460]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #152
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #24]
   ldr r6, [sp, #464]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #156
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #28]
   ldr r6, [sp, #468]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #160
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #32]
   ldr r6, [sp, #472]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #164
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #36]
   ldr r6, [sp, #476]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #168
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #40]
   ldr r6, [sp, #480]
+  str r6, [r7, #44]
+  add r7, sp, #1020
+  ldr r0, [r7, #108]
+  ldr r1, [r7, #112]
+  ldr r2, [r7, #116]
+  ldr r3, [r7, #120]
+  ldr r4, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #172
   add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #104
-  add r7, sp, r7
-  ldr r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #108
-  add r7, sp, r7
-  ldr r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #112
-  add r7, sp, r7
-  ldr r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #116
-  add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #120
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #124
-  add r7, sp, r7
-  ldr r5, [r7]
+  ldr r5, [r7, #124]
   movs r7, #4
   lsls r7, r7, #8
   adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #0]
+  movs r7, r6
   mov r12, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #132
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #4]
+  movs r7, r6
   mov r8, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #136
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #8]
+  movs r7, r6
   mov r9, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #140
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #12]
+  movs r7, r6
   mov r10, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #144
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #16]
+  movs r7, r6
   mov r11, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #148
+  adds r7, #128
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #228
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #152
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #232
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #156
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #236
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #160
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #240
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #164
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #244
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #168
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #248
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #172
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #1
-  lsls r7, r7, #8
-  adds r7, #252
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #20]
+  str r6, [sp, #484]
+  ldr r6, [r7, #24]
+  str r6, [sp, #488]
+  ldr r6, [r7, #28]
+  str r6, [sp, #492]
+  ldr r6, [r7, #32]
+  str r6, [sp, #496]
+  ldr r6, [r7, #36]
+  str r6, [sp, #500]
+  ldr r6, [r7, #40]
+  str r6, [sp, #504]
+  ldr r6, [r7, #44]
+  str r6, [sp, #508]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #484]
-  str r7, [sp, #28]
-  ldr r7, [sp, #488]
-  str r7, [sp, #32]
-  ldr r7, [sp, #492]
-  str r7, [sp, #36]
-  ldr r7, [sp, #496]
-  str r7, [sp, #40]
-  ldr r7, [sp, #500]
-  str r7, [sp, #44]
-  ldr r7, [sp, #504]
-  str r7, [sp, #48]
-  ldr r7, [sp, #508]
-  str r7, [sp, #52]
-  ldr r7, [sp, #92]
-  str r7, [sp, #56]
-  ldr r7, [sp, #96]
-  str r7, [sp, #60]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #484]
+  str r6, [sp, #28]
+  ldr r6, [sp, #488]
+  str r6, [sp, #32]
+  ldr r6, [sp, #492]
+  str r6, [sp, #36]
+  ldr r6, [sp, #496]
+  str r6, [sp, #40]
+  ldr r6, [sp, #500]
+  str r6, [sp, #44]
+  ldr r6, [sp, #504]
+  str r6, [sp, #48]
+  ldr r6, [sp, #508]
+  str r6, [sp, #52]
+  ldr r6, [sp, #92]
+  str r6, [sp, #56]
+  ldr r6, [sp, #96]
+  str r6, [sp, #60]
   bl streamLenSt
   cmp r0, #0
   bne .Lp303_M9
@@ -40656,287 +39621,143 @@ statusOfSt:
   mov r10, r7
   ldr r7, [sp, #664]
   mov r11, r7
-  ldr r7, [sp, #668]
-  str r7, [sp, #512]
-  ldr r7, [sp, #672]
-  str r7, [sp, #516]
-  ldr r7, [sp, #676]
-  str r7, [sp, #520]
-  ldr r7, [sp, #680]
-  str r7, [sp, #524]
-  ldr r7, [sp, #684]
-  str r7, [sp, #528]
-  ldr r7, [sp, #688]
-  str r7, [sp, #532]
-  ldr r7, [sp, #692]
-  str r7, [sp, #536]
+  ldr r6, [sp, #668]
+  str r6, [sp, #512]
+  ldr r6, [sp, #672]
+  str r6, [sp, #516]
+  ldr r6, [sp, #676]
+  str r6, [sp, #520]
+  ldr r6, [sp, #680]
+  str r6, [sp, #524]
+  ldr r6, [sp, #684]
+  str r6, [sp, #528]
+  ldr r6, [sp, #688]
+  str r6, [sp, #532]
+  ldr r6, [sp, #692]
+  str r6, [sp, #536]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #176
+  adds r7, #128
   add r7, sp, r7
-  str r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #180
-  add r7, sp, r7
-  str r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #184
-  add r7, sp, r7
-  str r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #188
-  add r7, sp, r7
-  str r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #192
-  add r7, sp, r7
-  str r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #196
-  add r7, sp, r7
-  str r5, [r7]
-  mov r7, r12
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #200
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r8
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #204
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r9
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #208
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r10
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #212
-  add r7, sp, r7
-  str r6, [r7]
-  mov r7, r11
-  movs r6, r7
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #216
-  add r7, sp, r7
-  str r6, [r7]
+  str r0, [r7, #48]
+  str r1, [r7, #52]
+  str r2, [r7, #56]
+  str r3, [r7, #60]
+  str r4, [r7, #64]
+  str r5, [r7, #68]
+  mov r6, r12
+  str r6, [r7, #72]
+  mov r6, r8
+  str r6, [r7, #76]
+  mov r6, r9
+  str r6, [r7, #80]
+  mov r6, r10
+  str r6, [r7, #84]
+  mov r6, r11
+  str r6, [r7, #88]
   ldr r6, [sp, #512]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #220
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #92]
   ldr r6, [sp, #516]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #224
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #96]
   ldr r6, [sp, #520]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #228
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #100]
   ldr r6, [sp, #524]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #232
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #104]
   ldr r6, [sp, #528]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #236
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #108]
   ldr r6, [sp, #532]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #240
-  add r7, sp, r7
-  str r6, [r7]
+  str r6, [r7, #112]
   ldr r6, [sp, #536]
+  str r6, [r7, #116]
+  ldr r0, [r7, #48]
+  ldr r1, [r7, #52]
+  ldr r2, [r7, #56]
+  ldr r3, [r7, #60]
+  ldr r4, [r7, #64]
+  ldr r5, [r7, #68]
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #244
+  adds r7, #128
   add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #176
-  add r7, sp, r7
-  ldr r0, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #180
-  add r7, sp, r7
-  ldr r1, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #184
-  add r7, sp, r7
-  ldr r2, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #188
-  add r7, sp, r7
-  ldr r3, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #192
-  add r7, sp, r7
-  ldr r4, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #196
-  add r7, sp, r7
-  ldr r5, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #200
-  add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #72]
+  movs r7, r6
   mov r12, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #204
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #76]
+  movs r7, r6
   mov r8, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #208
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #80]
+  movs r7, r6
   mov r9, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #212
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #84]
+  movs r7, r6
   mov r10, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #216
+  adds r7, #128
   add r7, sp, r7
-  ldr r7, [r7]
+  ldr r6, [r7, #88]
+  movs r7, r6
   mov r11, r7
   movs r7, #4
   lsls r7, r7, #8
-  adds r7, #220
+  adds r7, #128
   add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #28
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #224
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #32
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #228
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #36
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #232
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #40
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #236
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #44
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #240
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #48
-  add r7, sp, r7
-  str r6, [r7]
-  movs r7, #4
-  lsls r7, r7, #8
-  adds r7, #244
-  add r7, sp, r7
-  ldr r6, [r7]
-  movs r7, #2
-  lsls r7, r7, #8
-  adds r7, #52
-  add r7, sp, r7
-  str r6, [r7]
+  ldr r6, [r7, #92]
+  str r6, [sp, #540]
+  ldr r6, [r7, #96]
+  str r6, [sp, #544]
+  ldr r6, [r7, #100]
+  str r6, [sp, #548]
+  ldr r6, [r7, #104]
+  str r6, [sp, #552]
+  ldr r6, [r7, #108]
+  str r6, [sp, #556]
+  ldr r6, [r7, #112]
+  str r6, [sp, #560]
+  ldr r6, [r7, #116]
+  str r6, [sp, #564]
   str r4, [sp, #0]
   str r5, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
-  mov r7, r11
-  str r7, [sp, #24]
-  ldr r7, [sp, #540]
-  str r7, [sp, #28]
-  ldr r7, [sp, #544]
-  str r7, [sp, #32]
-  ldr r7, [sp, #548]
-  str r7, [sp, #36]
-  ldr r7, [sp, #552]
-  str r7, [sp, #40]
-  ldr r7, [sp, #556]
-  str r7, [sp, #44]
-  ldr r7, [sp, #560]
-  str r7, [sp, #48]
-  ldr r7, [sp, #564]
-  str r7, [sp, #52]
-  ldr r7, [sp, #92]
-  str r7, [sp, #56]
-  ldr r7, [sp, #96]
-  str r7, [sp, #60]
+  mov r6, r12
+  str r6, [sp, #8]
+  mov r6, r8
+  str r6, [sp, #12]
+  mov r6, r9
+  str r6, [sp, #16]
+  mov r6, r10
+  str r6, [sp, #20]
+  mov r6, r11
+  str r6, [sp, #24]
+  ldr r6, [sp, #540]
+  str r6, [sp, #28]
+  ldr r6, [sp, #544]
+  str r6, [sp, #32]
+  ldr r6, [sp, #548]
+  str r6, [sp, #36]
+  ldr r6, [sp, #552]
+  str r6, [sp, #40]
+  ldr r6, [sp, #556]
+  str r6, [sp, #44]
+  ldr r6, [sp, #560]
+  str r6, [sp, #48]
+  ldr r6, [sp, #564]
+  str r6, [sp, #52]
+  ldr r6, [sp, #92]
+  str r6, [sp, #56]
+  ldr r6, [sp, #96]
+  str r6, [sp, #60]
   bl bodyShortSt
   cmp r0, #0
   bne .Lp303_M10
@@ -42545,7 +41366,7 @@ streamTakeSt:
   bne .Lp309_M2
   bl .Lp309_5
 .Lp309_M2:
-  movs r4, #64
+  movs r4, #16
   lsls r4, r4, #8
   movs r5, #0
   ldr r0, [sp, #88]
@@ -42707,6 +41528,851 @@ streamTake:
 
 .text
 .align 2
+.global statusNeed
+.type statusNeed, %function
+.thumb_func
+statusNeed:
+  push {lr}
+  sub sp, #4
+  cmp r0, #0
+  bne .Lp311_M0
+  bl .Lp311_1
+.Lp311_M0:
+  cmp r0, #1
+  bne .Lp311_M1
+  bl .Lp311_2
+.Lp311_M1:
+  cmp r0, #2
+  bne .Lp311_M2
+  bl .Lp311_3
+.Lp311_M2:
+  movs r0, #1
+  bl .Lp311_0
+.Lp311_1:
+  movs r1, #1
+  movs r0, r1
+  bl .Lp311_0
+.Lp311_2:
+  movs r1, #1
+  movs r0, r1
+  bl .Lp311_0
+.Lp311_3:
+  movs r1, #0
+  movs r0, r1
+  bl .Lp311_0
+.Lp311_0:
+  add sp, #4
+  pop {pc}
+.size statusNeed, .-statusNeed
+
+.text
+.align 2
+.global frameCut
+.type frameCut, %function
+.thumb_func
+frameCut:
+  push {r4, r5, r6, lr}
+  movs r4, r0
+  movs r5, r1
+  movs r6, r3
+  movs r0, r6
+  movs r1, #0
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64lt
+  cmp r0, #0
+  bne .Lp312_M0
+  bl .Lp312_1
+.Lp312_M0:
+  movs r0, r6
+  movs r1, #0
+  bl .Lp312_0
+.Lp312_1:
+  movs r0, r4
+  movs r1, r5
+  bl .Lp312_0
+.Lp312_0:
+  pop {r4, r5, r6, pc}
+.size frameCut, .-frameCut
+
+.text
+.align 2
+.global frameEndSt
+.type frameEndSt, %function
+.thumb_func
+frameEndSt:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #468
+  mov r7, r8
+  str r7, [sp, #192]
+  mov r7, r9
+  str r7, [sp, #196]
+  mov r7, r10
+  str r7, [sp, #200]
+  mov r7, r11
+  str r7, [sp, #204]
+  mov r7, r12
+  str r7, [sp, #208]
+  ldr r4, [sp, #488]
+  ldr r5, [sp, #492]
+  ldr r6, [sp, #496]
+  ldr r7, [sp, #500]
+  mov r12, r7
+  ldr r7, [sp, #504]
+  mov r8, r7
+  ldr r7, [sp, #508]
+  mov r9, r7
+  ldr r7, [sp, #512]
+  mov r10, r7
+  ldr r7, [sp, #516]
+  mov r11, r7
+  ldr r7, [sp, #520]
+  str r7, [sp, #64]
+  ldr r7, [sp, #524]
+  str r7, [sp, #68]
+  ldr r7, [sp, #528]
+  str r7, [sp, #72]
+  ldr r7, [sp, #532]
+  str r7, [sp, #76]
+  ldr r7, [sp, #536]
+  str r7, [sp, #80]
+  ldr r7, [sp, #540]
+  str r7, [sp, #84]
+  ldr r7, [sp, #544]
+  str r7, [sp, #88]
+  ldr r7, [sp, #548]
+  str r7, [sp, #92]
+  str r0, [sp, #248]
+  str r1, [sp, #252]
+  str r2, [sp, #256]
+  str r3, [sp, #260]
+  str r4, [sp, #264]
+  str r5, [sp, #268]
+  str r6, [sp, #272]
+  mov r7, r12
+  str r7, [sp, #276]
+  mov r7, r8
+  str r7, [sp, #280]
+  mov r7, r9
+  str r7, [sp, #284]
+  mov r7, r10
+  str r7, [sp, #288]
+  mov r7, r11
+  str r7, [sp, #292]
+  ldr r7, [sp, #64]
+  str r7, [sp, #296]
+  ldr r7, [sp, #68]
+  str r7, [sp, #300]
+  ldr r7, [sp, #72]
+  str r7, [sp, #304]
+  ldr r7, [sp, #76]
+  str r7, [sp, #308]
+  ldr r7, [sp, #80]
+  str r7, [sp, #312]
+  ldr r7, [sp, #84]
+  str r7, [sp, #316]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
+  ldr r3, [sp, #260]
+  ldr r4, [sp, #264]
+  ldr r5, [sp, #268]
+  ldr r6, [sp, #272]
+  ldr r7, [sp, #276]
+  mov r12, r7
+  ldr r7, [sp, #280]
+  mov r8, r7
+  ldr r7, [sp, #284]
+  mov r9, r7
+  ldr r7, [sp, #288]
+  mov r10, r7
+  ldr r7, [sp, #292]
+  mov r11, r7
+  ldr r7, [sp, #296]
+  str r7, [sp, #96]
+  ldr r7, [sp, #300]
+  str r7, [sp, #100]
+  ldr r7, [sp, #304]
+  str r7, [sp, #104]
+  ldr r7, [sp, #308]
+  str r7, [sp, #108]
+  ldr r7, [sp, #312]
+  str r7, [sp, #112]
+  ldr r7, [sp, #316]
+  str r7, [sp, #116]
+  str r0, [sp, #320]
+  str r1, [sp, #324]
+  str r2, [sp, #328]
+  str r3, [sp, #332]
+  str r4, [sp, #336]
+  str r5, [sp, #340]
+  str r6, [sp, #344]
+  mov r7, r12
+  str r7, [sp, #348]
+  mov r7, r8
+  str r7, [sp, #352]
+  mov r7, r9
+  str r7, [sp, #356]
+  mov r7, r10
+  str r7, [sp, #360]
+  mov r7, r11
+  str r7, [sp, #364]
+  ldr r7, [sp, #96]
+  str r7, [sp, #368]
+  ldr r7, [sp, #100]
+  str r7, [sp, #372]
+  ldr r7, [sp, #104]
+  str r7, [sp, #376]
+  ldr r7, [sp, #108]
+  str r7, [sp, #380]
+  ldr r7, [sp, #112]
+  str r7, [sp, #384]
+  ldr r7, [sp, #116]
+  str r7, [sp, #388]
+  ldr r0, [sp, #320]
+  ldr r1, [sp, #324]
+  ldr r2, [sp, #328]
+  ldr r3, [sp, #332]
+  ldr r4, [sp, #336]
+  ldr r5, [sp, #340]
+  ldr r6, [sp, #344]
+  ldr r7, [sp, #348]
+  mov r12, r7
+  ldr r7, [sp, #352]
+  mov r8, r7
+  ldr r7, [sp, #356]
+  mov r9, r7
+  ldr r7, [sp, #360]
+  mov r10, r7
+  ldr r7, [sp, #364]
+  mov r11, r7
+  ldr r7, [sp, #368]
+  str r7, [sp, #120]
+  ldr r7, [sp, #372]
+  str r7, [sp, #124]
+  ldr r7, [sp, #376]
+  str r7, [sp, #128]
+  ldr r7, [sp, #380]
+  str r7, [sp, #132]
+  ldr r7, [sp, #384]
+  str r7, [sp, #136]
+  ldr r7, [sp, #388]
+  str r7, [sp, #140]
+  str r4, [sp, #0]
+  str r5, [sp, #4]
+  str r6, [sp, #8]
+  mov r7, r12
+  str r7, [sp, #12]
+  mov r7, r8
+  str r7, [sp, #16]
+  mov r7, r9
+  str r7, [sp, #20]
+  mov r7, r10
+  str r7, [sp, #24]
+  mov r7, r11
+  str r7, [sp, #28]
+  ldr r7, [sp, #120]
+  str r7, [sp, #32]
+  ldr r7, [sp, #124]
+  str r7, [sp, #36]
+  ldr r7, [sp, #128]
+  str r7, [sp, #40]
+  ldr r7, [sp, #132]
+  str r7, [sp, #44]
+  ldr r7, [sp, #136]
+  str r7, [sp, #48]
+  ldr r7, [sp, #140]
+  str r7, [sp, #52]
+  ldr r7, [sp, #88]
+  str r7, [sp, #56]
+  ldr r7, [sp, #92]
+  str r7, [sp, #60]
+  bl statusOfSt
+  bl statusNeed
+  cmp r0, #0
+  bne .Lp313_M0
+  bl .Lp313_1
+.Lp313_M0:
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
+  ldr r3, [sp, #260]
+  ldr r4, [sp, #264]
+  ldr r5, [sp, #268]
+  ldr r6, [sp, #272]
+  ldr r7, [sp, #276]
+  mov r12, r7
+  ldr r7, [sp, #280]
+  mov r8, r7
+  ldr r7, [sp, #284]
+  mov r9, r7
+  ldr r7, [sp, #288]
+  mov r10, r7
+  ldr r7, [sp, #292]
+  mov r11, r7
+  ldr r7, [sp, #296]
+  str r7, [sp, #144]
+  ldr r7, [sp, #300]
+  str r7, [sp, #148]
+  ldr r7, [sp, #304]
+  str r7, [sp, #152]
+  ldr r7, [sp, #308]
+  str r7, [sp, #156]
+  ldr r7, [sp, #312]
+  str r7, [sp, #160]
+  ldr r7, [sp, #316]
+  str r7, [sp, #164]
+  str r0, [sp, #392]
+  str r1, [sp, #396]
+  str r2, [sp, #400]
+  str r3, [sp, #404]
+  str r4, [sp, #408]
+  str r5, [sp, #412]
+  str r6, [sp, #416]
+  mov r7, r12
+  str r7, [sp, #420]
+  mov r7, r8
+  str r7, [sp, #424]
+  mov r7, r9
+  str r7, [sp, #428]
+  mov r7, r10
+  str r7, [sp, #432]
+  mov r7, r11
+  str r7, [sp, #436]
+  ldr r7, [sp, #144]
+  str r7, [sp, #440]
+  ldr r7, [sp, #148]
+  str r7, [sp, #444]
+  ldr r7, [sp, #152]
+  str r7, [sp, #448]
+  ldr r7, [sp, #156]
+  str r7, [sp, #452]
+  ldr r7, [sp, #160]
+  str r7, [sp, #456]
+  ldr r7, [sp, #164]
+  str r7, [sp, #460]
+  ldr r0, [sp, #392]
+  ldr r1, [sp, #396]
+  ldr r2, [sp, #400]
+  ldr r3, [sp, #404]
+  ldr r4, [sp, #408]
+  ldr r5, [sp, #412]
+  ldr r6, [sp, #416]
+  ldr r7, [sp, #420]
+  mov r12, r7
+  ldr r7, [sp, #424]
+  mov r8, r7
+  ldr r7, [sp, #428]
+  mov r9, r7
+  ldr r7, [sp, #432]
+  mov r10, r7
+  ldr r7, [sp, #436]
+  mov r11, r7
+  ldr r7, [sp, #440]
+  str r7, [sp, #168]
+  ldr r7, [sp, #444]
+  str r7, [sp, #172]
+  ldr r7, [sp, #448]
+  str r7, [sp, #176]
+  ldr r7, [sp, #452]
+  str r7, [sp, #180]
+  ldr r7, [sp, #456]
+  str r7, [sp, #184]
+  ldr r7, [sp, #460]
+  str r7, [sp, #188]
+  str r4, [sp, #0]
+  str r5, [sp, #4]
+  str r6, [sp, #8]
+  mov r7, r12
+  str r7, [sp, #12]
+  mov r7, r8
+  str r7, [sp, #16]
+  mov r7, r9
+  str r7, [sp, #20]
+  mov r7, r10
+  str r7, [sp, #24]
+  mov r7, r11
+  str r7, [sp, #28]
+  ldr r7, [sp, #168]
+  str r7, [sp, #32]
+  ldr r7, [sp, #172]
+  str r7, [sp, #36]
+  ldr r7, [sp, #176]
+  str r7, [sp, #40]
+  ldr r7, [sp, #180]
+  str r7, [sp, #44]
+  ldr r7, [sp, #184]
+  str r7, [sp, #48]
+  ldr r7, [sp, #188]
+  str r7, [sp, #52]
+  ldr r7, [sp, #88]
+  str r7, [sp, #56]
+  ldr r7, [sp, #92]
+  str r7, [sp, #60]
+  bl framedEndSt
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
+  bl frameCut
+  bl .Lp313_0
+.Lp313_1:
+  ldr r0, [sp, #92]
+  movs r2, r0
+  movs r3, #0
+  movs r0, r2
+  movs r1, r3
+  bl .Lp313_0
+.Lp313_0:
+  ldr r7, [sp, #192]
+  mov r8, r7
+  ldr r7, [sp, #196]
+  mov r9, r7
+  ldr r7, [sp, #200]
+  mov r10, r7
+  ldr r7, [sp, #204]
+  mov r11, r7
+  ldr r7, [sp, #208]
+  mov r12, r7
+  add sp, #468
+  pop {r4, r5, r6, r7, pc}
+.size frameEndSt, .-frameEndSt
+
+.text
+.align 2
+.global frameEnd
+.type frameEnd, %function
+.thumb_func
+frameEnd:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #228
+  mov r7, r8
+  str r7, [sp, #96]
+  mov r7, r9
+  str r7, [sp, #100]
+  mov r7, r10
+  str r7, [sp, #104]
+  mov r7, r11
+  str r7, [sp, #108]
+  mov r7, r12
+  str r7, [sp, #112]
+  movs r4, r0
+  movs r5, r1
+  add r0, sp, #152
+  movs r1, r4
+  movs r2, r5
+  bl scan
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
+  ldr r3, [sp, #164]
+  ldr r6, [sp, #168]
+  ldr r7, [sp, #172]
+  mov r12, r7
+  ldr r7, [sp, #176]
+  mov r8, r7
+  ldr r7, [sp, #180]
+  mov r9, r7
+  ldr r7, [sp, #184]
+  mov r10, r7
+  ldr r7, [sp, #188]
+  mov r11, r7
+  ldr r7, [sp, #192]
+  str r7, [sp, #64]
+  ldr r7, [sp, #196]
+  str r7, [sp, #68]
+  ldr r7, [sp, #200]
+  str r7, [sp, #72]
+  ldr r7, [sp, #204]
+  str r7, [sp, #76]
+  ldr r7, [sp, #208]
+  str r7, [sp, #80]
+  ldr r7, [sp, #212]
+  str r7, [sp, #84]
+  ldr r7, [sp, #216]
+  str r7, [sp, #88]
+  ldr r7, [sp, #220]
+  str r7, [sp, #92]
+  str r6, [sp, #0]
+  mov r7, r12
+  str r7, [sp, #4]
+  mov r7, r8
+  str r7, [sp, #8]
+  mov r7, r9
+  str r7, [sp, #12]
+  mov r7, r10
+  str r7, [sp, #16]
+  mov r7, r11
+  str r7, [sp, #20]
+  ldr r7, [sp, #64]
+  str r7, [sp, #24]
+  ldr r7, [sp, #68]
+  str r7, [sp, #28]
+  ldr r7, [sp, #72]
+  str r7, [sp, #32]
+  ldr r7, [sp, #76]
+  str r7, [sp, #36]
+  ldr r7, [sp, #80]
+  str r7, [sp, #40]
+  ldr r7, [sp, #84]
+  str r7, [sp, #44]
+  ldr r7, [sp, #88]
+  str r7, [sp, #48]
+  ldr r7, [sp, #92]
+  str r7, [sp, #52]
+  str r4, [sp, #56]
+  str r5, [sp, #60]
+  bl frameEndSt
+  ldr r7, [sp, #96]
+  mov r8, r7
+  ldr r7, [sp, #100]
+  mov r9, r7
+  ldr r7, [sp, #104]
+  mov r10, r7
+  ldr r7, [sp, #108]
+  mov r11, r7
+  ldr r7, [sp, #112]
+  mov r12, r7
+  add sp, #228
+  pop {r4, r5, r6, r7, pc}
+.size frameEnd, .-frameEnd
+
+.text
+.align 2
+.global frameStable
+.type frameStable, %function
+.thumb_func
+frameStable:
+  push {r4, lr}
+  movs r4, r1
+  movs r1, r4
+  bl frameEnd
+  movs r2, r4
+  movs r3, #0
+  bl u64lt
+  pop {r4, pc}
+.size frameStable, .-frameStable
+
+.text
+.align 2
+.global readSlice
+.type readSlice, %function
+.thumb_func
+readSlice:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #44
+  mov r7, r8
+  str r7, [sp, #0]
+  movs r4, r0
+  movs r5, r1
+  movs r6, #0
+  movs r0, #0
+  mov r8, r0
+  movs r0, r4
+  movs r1, r5
+  bl frameEnd
+  movs r2, r6
+  mov r3, r8
+  orrs r3, r1
+  cmp r3, #0
+  bne .Lp316_e0
+  cmp r2, r5
+  bhi .Lp316_e0
+  subs r3, r5, r2
+  cmp r0, r3
+  bhi .Lp316_e0
+  adds r3, r4, r2
+  movs r1, r0
+  movs r0, r3
+  b .Lp316_e1
+.Lp316_e0:
+  ldr r0, .Lp316_e2
+  b .Lp316_e3
+  .align 2
+.Lp316_e2:
+  .word muro_empty_bytes
+.Lp316_e3:
+  movs r1, #0
+.Lp316_e1:
+  ldr r7, [sp, #0]
+  mov r8, r7
+  add sp, #44
+  pop {r4, r5, r6, r7, pc}
+.size readSlice, .-readSlice
+
+.text
+.align 2
+.global frameZeros
+.type frameZeros, %function
+.thumb_func
+frameZeros:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #52
+  mov r7, r8
+  str r7, [sp, #0]
+  mov r7, r9
+  str r7, [sp, #4]
+  mov r7, r10
+  str r7, [sp, #8]
+  mov r7, r11
+  str r7, [sp, #12]
+  movs r4, r2
+  movs r5, r3
+  ldr r6, [sp, #72]
+  ldr r7, [sp, #76]
+  mov r8, r7
+  ldr r7, [sp, #80]
+  mov r9, r7
+  ldr r7, [sp, #84]
+  mov r10, r7
+  movs r2, #0
+  movs r3, #0
+  bl u64eq
+  mov r11, r0
+  movs r0, #0
+  movs r1, #0
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64eq
+  movs r4, r0
+  movs r0, #0
+  movs r1, #0
+  movs r2, r0
+  movs r0, r6
+  movs r3, r1
+  mov r1, r8
+  bl u64eq
+  movs r5, r0
+  movs r0, #0
+  movs r1, #0
+  movs r2, r0
+  mov r0, r9
+  movs r3, r1
+  mov r1, r10
+  bl u64eq
+  movs r1, r0
+  movs r0, r5
+  bl and
+  movs r1, r0
+  movs r0, r4
+  bl and
+  movs r1, r0
+  mov r0, r11
+  bl and
+  ldr r7, [sp, #0]
+  mov r8, r7
+  ldr r7, [sp, #4]
+  mov r9, r7
+  ldr r7, [sp, #8]
+  mov r10, r7
+  ldr r7, [sp, #12]
+  mov r11, r7
+  add sp, #52
+  pop {r4, r5, r6, r7, pc}
+.size frameZeros, .-frameZeros
+
+.text
+.align 2
+.global factsMatch
+.type factsMatch, %function
+.thumb_func
+factsMatch:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #100
+  mov r7, r8
+  str r7, [sp, #44]
+  mov r7, r9
+  str r7, [sp, #48]
+  mov r7, r10
+  str r7, [sp, #52]
+  mov r7, r11
+  str r7, [sp, #56]
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  mov r8, r3
+  ldr r7, [sp, #120]
+  mov r9, r7
+  ldr r7, [sp, #124]
+  mov r10, r7
+  ldr r7, [sp, #128]
+  mov r11, r7
+  ldr r7, [sp, #132]
+  str r7, [sp, #24]
+  ldr r7, [sp, #136]
+  str r7, [sp, #28]
+  ldr r7, [sp, #140]
+  str r7, [sp, #32]
+  movs r0, r4
+  movs r1, r5
+  ldr r2, [sp, #28]
+  ldr r3, [sp, #32]
+  bl endKnown
+  str r0, [sp, #36]
+  ldr r0, [sp, #28]
+  ldr r1, [sp, #32]
+  bl headerEnd
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64eq
+  str r0, [sp, #40]
+  mov r7, r9
+  str r7, [sp, #0]
+  mov r7, r10
+  str r7, [sp, #4]
+  mov r7, r11
+  str r7, [sp, #8]
+  ldr r7, [sp, #24]
+  str r7, [sp, #12]
+  ldr r7, [sp, #28]
+  str r7, [sp, #16]
+  ldr r7, [sp, #32]
+  str r7, [sp, #20]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  mov r3, r8
+  bl framedEndAt
+  movs r4, r0
+  movs r5, r1
+  ldr r0, [sp, #28]
+  ldr r1, [sp, #32]
+  bl framedEnd
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64eq
+  movs r1, r0
+  ldr r0, [sp, #40]
+  bl and
+  movs r1, r0
+  ldr r0, [sp, #36]
+  bl and
+  ldr r7, [sp, #44]
+  mov r8, r7
+  ldr r7, [sp, #48]
+  mov r9, r7
+  ldr r7, [sp, #52]
+  mov r10, r7
+  ldr r7, [sp, #56]
+  mov r11, r7
+  add sp, #100
+  pop {r4, r5, r6, r7, pc}
+.size factsMatch, .-factsMatch
+
+.text
+.align 2
+.global frameEndAt
+.type frameEndAt, %function
+.thumb_func
+frameEndAt:
+  push {r4, r5, r6, r7, lr}
+  sub sp, #92
+  mov r7, r8
+  str r7, [sp, #36]
+  mov r7, r9
+  str r7, [sp, #40]
+  mov r7, r10
+  str r7, [sp, #44]
+  mov r7, r11
+  str r7, [sp, #48]
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  mov r8, r3
+  ldr r7, [sp, #112]
+  mov r9, r7
+  ldr r7, [sp, #116]
+  mov r10, r7
+  ldr r7, [sp, #120]
+  mov r11, r7
+  ldr r7, [sp, #124]
+  str r7, [sp, #24]
+  ldr r7, [sp, #128]
+  str r7, [sp, #28]
+  ldr r7, [sp, #132]
+  str r7, [sp, #32]
+  mov r7, r9
+  str r7, [sp, #0]
+  mov r7, r10
+  str r7, [sp, #4]
+  mov r7, r11
+  str r7, [sp, #8]
+  ldr r7, [sp, #24]
+  str r7, [sp, #12]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  mov r3, r8
+  bl frameZeros
+  cmp r0, #0
+  bne .Lp319_M0
+  bl .Lp319_1
+.Lp319_M0:
+  mov r7, r9
+  str r7, [sp, #0]
+  mov r7, r10
+  str r7, [sp, #4]
+  mov r7, r11
+  str r7, [sp, #8]
+  ldr r7, [sp, #24]
+  str r7, [sp, #12]
+  ldr r7, [sp, #28]
+  str r7, [sp, #16]
+  ldr r7, [sp, #32]
+  str r7, [sp, #20]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  mov r3, r8
+  bl factsMatch
+  cmp r0, #0
+  bne .Lp319_M1
+  bl .Lp319_3
+.Lp319_M1:
+  ldr r0, [sp, #32]
+  movs r1, #0
+  bl .Lp319_2
+.Lp319_3:
+  ldr r0, [sp, #28]
+  ldr r1, [sp, #32]
+  bl frameEnd
+  movs r2, r0
+  movs r3, r1
+  movs r0, r2
+  movs r1, r3
+  bl .Lp319_2
+.Lp319_2:
+  bl .Lp319_0
+.Lp319_1:
+  ldr r0, [sp, #28]
+  ldr r1, [sp, #32]
+  bl frameEnd
+  movs r2, r0
+  movs r3, r1
+  movs r0, r2
+  movs r1, r3
+  bl .Lp319_0
+.Lp319_0:
+  ldr r7, [sp, #36]
+  mov r8, r7
+  ldr r7, [sp, #40]
+  mov r9, r7
+  ldr r7, [sp, #44]
+  mov r10, r7
+  ldr r7, [sp, #48]
+  mov r11, r7
+  add sp, #92
+  pop {r4, r5, r6, r7, pc}
+.size frameEndAt, .-frameEndAt
+
+.text
+.align 2
 .global hdBlank
 .type hdBlank, %function
 .thumb_func
@@ -42796,25 +42462,25 @@ trimAt:
   movs r1, r7
   orrs r3, r1
   cmp r3, #0
-  bne .Lp312_e0
+  bne .Lp321_e0
   cmp r2, r5
-  bhi .Lp312_e0
+  bhi .Lp321_e0
   subs r3, r5, r2
   cmp r0, r3
-  bhi .Lp312_e0
+  bhi .Lp321_e0
   adds r3, r4, r2
   movs r1, r0
   movs r0, r3
-  b .Lp312_e1
-.Lp312_e0:
-  ldr r0, .Lp312_e2
-  b .Lp312_e3
+  b .Lp321_e1
+.Lp321_e0:
+  ldr r0, .Lp321_e2
+  b .Lp321_e3
   .align 2
-.Lp312_e2:
+.Lp321_e2:
   .word muro_empty_bytes
-.Lp312_e3:
+.Lp321_e3:
   movs r1, #0
-.Lp312_e1:
+.Lp321_e1:
   ldr r4, [sp, #0]
   ldr r5, [sp, #4]
   bl leadCount
@@ -42886,25 +42552,25 @@ trimN:
   ldr r3, [sp, #8]
   orrs r3, r1
   cmp r3, #0
-  bne .Lp313_e0
+  bne .Lp322_e0
   cmp r2, r5
-  bhi .Lp313_e0
+  bhi .Lp322_e0
   subs r3, r5, r2
   cmp r0, r3
-  bhi .Lp313_e0
+  bhi .Lp322_e0
   adds r3, r4, r2
   movs r1, r0
   movs r0, r3
-  b .Lp313_e1
-.Lp313_e0:
-  ldr r0, .Lp313_e2
-  b .Lp313_e3
+  b .Lp322_e1
+.Lp322_e0:
+  ldr r0, .Lp322_e2
+  b .Lp322_e3
   .align 2
-.Lp313_e2:
+.Lp322_e2:
   .word muro_empty_bytes
-.Lp313_e3:
+.Lp322_e3:
   movs r1, #0
-.Lp313_e1:
+.Lp322_e1:
   bl trailEnd
   ldr r7, [sp, #12]
   mov r8, r7
@@ -42946,9 +42612,9 @@ valLenOf:
   movs r1, r5
   bl u64lt
   cmp r0, #0
-  bne .Lp314_M0
-  bl .Lp314_1
-.Lp314_M0:
+  bne .Lp323_M0
+  bl .Lp323_1
+.Lp323_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
@@ -42963,14 +42629,14 @@ valLenOf:
   movs r1, r5
   subs r0, r0, r2
   sbcs r1, r1, r3
-  bl .Lp314_0
-.Lp314_1:
+  bl .Lp323_0
+.Lp323_1:
   movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp314_0
-.Lp314_0:
+  bl .Lp323_0
+.Lp323_0:
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
@@ -43037,9 +42703,9 @@ takeHdr:
   movs r0, r6
   bl or
   cmp r0, #0
-  bne .Lp315_M0
-  bl .Lp315_1
-.Lp315_M0:
+  bne .Lp324_M0
+  bl .Lp324_1
+.Lp324_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
@@ -43048,9 +42714,9 @@ takeHdr:
   movs r1, r5
   bl u64eq
   cmp r0, #0
-  bne .Lp315_M1
-  bl .Lp315_3
-.Lp315_M1:
+  bne .Lp324_M1
+  bl .Lp324_3
+.Lp324_M1:
   movs r0, #2
   movs r1, #0
   movs r2, r0
@@ -43070,12 +42736,12 @@ takeHdr:
   movs r0, r6
   bl or
   cmp r0, #0
-  bne .Lp315_M2
-  bl .Lp315_5
-.Lp315_M2:
+  bne .Lp324_M2
+  bl .Lp324_5
+.Lp324_M2:
   movs r0, #1
-  bl .Lp315_4
-.Lp315_5:
+  bl .Lp324_4
+.Lp324_5:
   ldr r0, [sp, #16]
   ldr r1, [sp, #20]
   mov r2, r9
@@ -43083,10 +42749,10 @@ takeHdr:
   bl u64eq
   movs r1, r0
   movs r0, r1
-  bl .Lp315_4
-.Lp315_4:
-  bl .Lp315_2
-.Lp315_3:
+  bl .Lp324_4
+.Lp324_4:
+  bl .Lp324_2
+.Lp324_3:
   ldr r0, [sp, #32]
   ldr r1, [sp, #36]
   ldr r2, [sp, #24]
@@ -43095,25 +42761,25 @@ takeHdr:
   ldr r5, [sp, #12]
   orrs r3, r1
   cmp r3, #0
-  bne .Lp315_e0
+  bne .Lp324_e0
   cmp r2, r5
-  bhi .Lp315_e0
+  bhi .Lp324_e0
   subs r3, r5, r2
   cmp r0, r3
-  bhi .Lp315_e0
+  bhi .Lp324_e0
   adds r3, r4, r2
   movs r1, r0
   movs r0, r3
-  b .Lp315_e1
-.Lp315_e0:
-  ldr r0, .Lp315_e2
-  b .Lp315_e3
+  b .Lp324_e1
+.Lp324_e0:
+  ldr r0, .Lp324_e2
+  b .Lp324_e3
   .align 2
-.Lp315_e2:
+.Lp324_e2:
   .word muro_empty_bytes
-.Lp315_e3:
+.Lp324_e3:
   movs r1, #0
-.Lp315_e1:
+.Lp324_e1:
   movs r2, r1
   movs r1, r0
   movs r0, r1
@@ -43123,14 +42789,14 @@ takeHdr:
   bl nameEq
   movs r1, r0
   movs r0, r1
-  bl .Lp315_2
-.Lp315_2:
-  bl .Lp315_0
-.Lp315_1:
+  bl .Lp324_2
+.Lp324_2:
+  bl .Lp324_0
+.Lp324_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp315_0
-.Lp315_0:
+  bl .Lp324_0
+.Lp324_0:
   ldr r7, [sp, #40]
   mov r8, r7
   ldr r7, [sp, #44]
@@ -43162,17 +42828,17 @@ recordAt:
   movs r3, #0
   bl u64eq
   cmp r0, #0
-  bne .Lp316_M0
-  bl .Lp316_1
-.Lp316_M0:
+  bne .Lp325_M0
+  bl .Lp325_1
+.Lp325_M0:
   movs r0, r6
   mov r1, r8
-  bl .Lp316_0
-.Lp316_1:
+  bl .Lp325_0
+.Lp325_1:
   movs r0, r4
   movs r1, r5
-  bl .Lp316_0
-.Lp316_0:
+  bl .Lp325_0
+.Lp325_0:
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
@@ -43198,17 +42864,17 @@ recordN:
   movs r3, #0
   bl u64eq
   cmp r0, #0
-  bne .Lp317_M0
-  bl .Lp317_1
-.Lp317_M0:
+  bne .Lp326_M0
+  bl .Lp326_1
+.Lp326_M0:
   movs r0, r6
   mov r1, r8
-  bl .Lp317_0
-.Lp317_1:
+  bl .Lp326_0
+.Lp326_1:
   movs r0, r4
   movs r1, r5
-  bl .Lp317_0
-.Lp317_0:
+  bl .Lp326_0
+.Lp326_0:
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
@@ -43317,9 +42983,9 @@ applyHdr:
   ldr r1, [sp, #64]
   bl takeHdr
   cmp r0, #0
-  bne .Lp318_M0
-  bl .Lp318_1
-.Lp318_M0:
+  bne .Lp327_M0
+  bl .Lp327_1
+.Lp327_M0:
   movs r0, #1
   movs r1, #0
   str r0, [sp, #160]
@@ -43358,8 +43024,8 @@ applyHdr:
   str r7, [sp, #208]
   mov r7, r9
   str r7, [sp, #212]
-  bl .Lp318_0
-.Lp318_1:
+  bl .Lp327_0
+.Lp327_1:
   movs r0, #1
   movs r1, #0
   str r0, [sp, #160]
@@ -43462,8 +43128,8 @@ applyHdr:
   movs r1, #0
   str r0, [sp, #208]
   str r1, [sp, #212]
-  bl .Lp318_0
-.Lp318_0:
+  bl .Lp327_0
+.Lp327_0:
   ldr r0, [sp, #160]
   ldr r1, [sp, #48]
   str r0, [r1, #0]
@@ -43585,9 +43251,9 @@ onHdrLf:
   movs r3, #0
   bl u64eq
   cmp r0, #0
-  bne .Lp319_M0
-  bl .Lp319_1
-.Lp319_M0:
+  bne .Lp328_M0
+  bl .Lp328_1
+.Lp328_M0:
   ldr r7, [sp, #112]
   str r7, [sp, #0]
   ldr r7, [sp, #116]
@@ -43601,9 +43267,9 @@ onHdrLf:
   ldr r3, [sp, #116]
   bl u64eq
   cmp r0, #0
-  bne .Lp319_M1
-  bl .Lp319_3
-.Lp319_M1:
+  bne .Lp328_M1
+  bl .Lp328_3
+.Lp328_M1:
   movs r0, #0
   movs r1, #0
   movs r2, r0
@@ -43612,9 +43278,9 @@ onHdrLf:
   ldr r1, [sp, #124]
   bl u64eq
   cmp r0, #0
-  bne .Lp319_M2
-  bl .Lp319_5
-.Lp319_M2:
+  bne .Lp328_M2
+  bl .Lp328_5
+.Lp328_M2:
   ldr r7, [sp, #112]
   str r7, [sp, #0]
   ldr r7, [sp, #116]
@@ -43670,8 +43336,8 @@ onHdrLf:
   movs r1, r5
   movs r2, r6
   bl applyHdr
-  bl .Lp319_4
-.Lp319_5:
+  bl .Lp328_4
+.Lp328_5:
   movs r0, #1
   movs r1, #0
   str r0, [sp, #200]
@@ -43706,10 +43372,10 @@ onHdrLf:
   str r7, [sp, #248]
   ldr r7, [sp, #148]
   str r7, [sp, #252]
-  bl .Lp319_4
-.Lp319_4:
-  bl .Lp319_2
-.Lp319_3:
+  bl .Lp328_4
+.Lp328_4:
+  bl .Lp328_2
+.Lp328_3:
   movs r0, #3
   movs r1, #0
   str r0, [sp, #200]
@@ -43738,10 +43404,10 @@ onHdrLf:
   str r7, [sp, #248]
   ldr r7, [sp, #148]
   str r7, [sp, #252]
-  bl .Lp319_2
-.Lp319_2:
-  bl .Lp319_0
-.Lp319_1:
+  bl .Lp328_2
+.Lp328_2:
+  bl .Lp328_0
+.Lp328_1:
   movs r0, #1
   movs r1, #0
   str r0, [sp, #200]
@@ -43776,8 +43442,8 @@ onHdrLf:
   str r7, [sp, #248]
   ldr r7, [sp, #148]
   str r7, [sp, #252]
-  bl .Lp319_0
-.Lp319_0:
+  bl .Lp328_0
+.Lp328_0:
   ldr r0, [sp, #200]
   ldr r1, [sp, #88]
   str r0, [r1, #0]
@@ -43920,17 +43586,17 @@ stepHd:
   movs r3, #0
   bl u64eq
   cmp r0, #0
-  bne .Lp320_M0
-  bl .Lp320_1
-.Lp320_M0:
+  bne .Lp329_M0
+  bl .Lp329_1
+.Lp329_M0:
   movs r0, #10
   movs r1, r0
   ldr r0, [sp, #124]
   bl u8eq
   cmp r0, #0
-  bne .Lp320_M1
-  bl .Lp320_3
-.Lp320_M1:
+  bne .Lp329_M1
+  bl .Lp329_3
+.Lp329_M1:
   ldr r0, [sp, #224]
   ldr r1, [sp, #228]
   movs r2, #1
@@ -43954,9 +43620,9 @@ stepHd:
   movs r0, r4
   bl and
   cmp r0, #0
-  bne .Lp320_M2
-  bl .Lp320_5
-.Lp320_M2:
+  bne .Lp329_M2
+  bl .Lp329_5
+.Lp329_M2:
   ldr r0, [sp, #224]
   ldr r1, [sp, #228]
   ldr r2, [sp, #232]
@@ -43999,8 +43665,8 @@ stepHd:
   str r7, [sp, #328]
   ldr r7, [sp, #148]
   str r7, [sp, #332]
-  bl .Lp320_4
-.Lp320_5:
+  bl .Lp329_4
+.Lp329_5:
   ldr r0, [sp, #224]
   ldr r1, [sp, #228]
   str r0, [sp, #280]
@@ -44029,10 +43695,10 @@ stepHd:
   ldr r1, [sp, #276]
   str r0, [sp, #328]
   str r1, [sp, #332]
-  bl .Lp320_4
-.Lp320_4:
-  bl .Lp320_2
-.Lp320_3:
+  bl .Lp329_4
+.Lp329_4:
+  bl .Lp329_2
+.Lp329_3:
   ldr r0, [sp, #224]
   ldr r1, [sp, #228]
   ldr r2, [sp, #232]
@@ -44097,10 +43763,10 @@ stepHd:
   ldr r1, [sp, #92]
   ldr r2, [sp, #96]
   bl onHdrLf
-  bl .Lp320_2
-.Lp320_2:
-  bl .Lp320_0
-.Lp320_1:
+  bl .Lp329_2
+.Lp329_2:
+  bl .Lp329_0
+.Lp329_1:
   ldr r0, [sp, #224]
   ldr r1, [sp, #228]
   ldr r2, [sp, #232]
@@ -44143,8 +43809,8 @@ stepHd:
   str r7, [sp, #328]
   ldr r7, [sp, #168]
   str r7, [sp, #332]
-  bl .Lp320_0
-.Lp320_0:
+  bl .Lp329_0
+.Lp329_0:
   ldr r0, [sp, #280]
   ldr r1, [sp, #88]
   str r0, [r1, #0]
@@ -44243,12 +43909,12 @@ headerWalk:
   ldr r0, [sp, #104]
   movs r1, r0
   str r1, [sp, #136]
-.Lp321_0:
+.Lp330_0:
   ldr r0, [sp, #136]
   cmp r0, #0
-  bne .Lp321_M0
-  bl .Lp321_1
-.Lp321_M0:
+  bne .Lp330_M0
+  bl .Lp330_1
+.Lp330_M0:
   ldr r0, [sp, #132]
   ldr r1, [sp, #136]
   ldrb r2, [r0]
@@ -44324,8 +43990,8 @@ headerWalk:
   ldr r1, [sp, #100]
   ldr r2, [sp, #104]
   bl step19
-  bl .Lp321_0
-.Lp321_1:
+  bl .Lp330_0
+.Lp330_1:
   ldr r0, [sp, #208]
   ldr r1, [sp, #96]
   str r0, [r1, #0]
@@ -44776,9 +44442,9 @@ spanOrMiss:
   movs r3, #0
   bl u64eq
   cmp r0, #0
-  bne .Lp324_M0
-  bl .Lp324_1
-.Lp324_M0:
+  bne .Lp333_M0
+  bl .Lp333_1
+.Lp333_M0:
   ldr r0, [sp, #4]
   movs r1, #0
   movs r2, #1
@@ -44797,27 +44463,27 @@ spanOrMiss:
   movs r1, r7
   orrs r3, r1
   cmp r3, #0
-  bne .Lp324_e0
+  bne .Lp333_e0
   cmp r2, r5
-  bhi .Lp324_e0
+  bhi .Lp333_e0
   subs r3, r5, r2
   cmp r0, r3
-  bhi .Lp324_e0
+  bhi .Lp333_e0
   adds r3, r4, r2
   movs r1, r0
   movs r0, r3
-  b .Lp324_e1
-.Lp324_e0:
-  ldr r0, .Lp324_e2
-  b .Lp324_e3
+  b .Lp333_e1
+.Lp333_e0:
+  ldr r0, .Lp333_e2
+  b .Lp333_e3
   .align 2
-.Lp324_e2:
+.Lp333_e2:
   .word muro_empty_bytes
-.Lp324_e3:
+.Lp333_e3:
   movs r1, #0
-.Lp324_e1:
-  bl .Lp324_0
-.Lp324_1:
+.Lp333_e1:
+  bl .Lp333_0
+.Lp333_1:
   ldr r2, [sp, #104]
   ldr r3, [sp, #108]
   ldr r4, [sp, #112]
@@ -44828,31 +44494,31 @@ spanOrMiss:
   ldr r5, [sp, #4]
   orrs r3, r1
   cmp r3, #0
-  bne .Lp324_e4
+  bne .Lp333_e4
   cmp r2, r5
-  bhi .Lp324_e4
+  bhi .Lp333_e4
   subs r3, r5, r2
   cmp r0, r3
-  bhi .Lp324_e4
+  bhi .Lp333_e4
   adds r3, r4, r2
   movs r1, r0
   movs r0, r3
-  b .Lp324_e5
-.Lp324_e4:
-  ldr r0, .Lp324_e6
-  b .Lp324_e7
+  b .Lp333_e5
+.Lp333_e4:
+  ldr r0, .Lp333_e6
+  b .Lp333_e7
   .align 2
-.Lp324_e6:
+.Lp333_e6:
   .word muro_empty_bytes
-.Lp324_e7:
+.Lp333_e7:
   movs r1, #0
-.Lp324_e5:
+.Lp333_e5:
   movs r2, r0
   movs r3, r1
   movs r0, r2
   movs r1, r3
-  bl .Lp324_0
-.Lp324_0:
+  bl .Lp333_0
+.Lp333_0:
   ldr r7, [sp, #16]
   mov r8, r7
   ldr r7, [sp, #20]
@@ -44887,12 +44553,12 @@ headerCount:
   str r7, [sp, #64]
   movs r2, #0
   movs r3, #0
-  ldr r4, .Lp325_e0
-  b .Lp325_e1
+  ldr r4, .Lp334_e0
+  b .Lp334_e1
   .align 2
-.Lp325_e0:
+.Lp334_e0:
   .word muro_empty_bytes
-.Lp325_e1:
+.Lp334_e1:
   movs r5, #0
   movs r6, #0
   str r0, [sp, #68]
@@ -44989,12 +44655,12 @@ headerName:
   movs r1, r3
   movs r2, #2
   movs r3, #0
-  ldr r6, .Lp326_e0
-  b .Lp326_e1
+  ldr r6, .Lp335_e0
+  b .Lp335_e1
   .align 2
-.Lp326_e0:
+.Lp335_e0:
   .word muro_empty_bytes
-.Lp326_e1:
+.Lp335_e1:
   str r0, [sp, #84]
   movs r0, #0
   mov r12, r0
@@ -45099,12 +44765,12 @@ headerValue:
   movs r1, r3
   movs r2, #3
   movs r3, #0
-  ldr r6, .Lp327_e0
-  b .Lp327_e1
+  ldr r6, .Lp336_e0
+  b .Lp336_e1
   .align 2
-.Lp327_e0:
+.Lp336_e0:
   .word muro_empty_bytes
-.Lp327_e1:
+.Lp336_e1:
   str r0, [sp, #84]
   movs r0, #0
   mov r12, r0
@@ -45296,12 +44962,12 @@ findHeader:
 .type badNameSp, %function
 .thumb_func
 badNameSp:
-  ldr r0, .Lp329_e0
-  b .Lp329_e1
+  ldr r0, .Lp338_e0
+  b .Lp338_e1
   .align 2
-.Lp329_e0:
-  .word .Lp329_0
-.Lp329_e1:
+.Lp338_e0:
+  .word muro_b_a1b41530d80d3ea1
+.Lp338_e1:
   movs r1, #35
   bx lr
 .size badNameSp, .-badNameSp
@@ -45312,12 +44978,12 @@ badNameSp:
 .type badNameAt, %function
 .thumb_func
 badNameAt:
-  ldr r0, .Lp330_e0
-  b .Lp330_e1
+  ldr r0, .Lp339_e0
+  b .Lp339_e1
   .align 2
-.Lp330_e0:
-  .word .Lp330_0
-.Lp330_e1:
+.Lp339_e0:
+  .word muro_b_2e35f82e42220303
+.Lp339_e1:
   movs r1, #35
   bx lr
 .size badNameAt, .-badNameAt
@@ -45328,12 +44994,12 @@ badNameAt:
 .type badNameEmpty, %function
 .thumb_func
 badNameEmpty:
-  ldr r0, .Lp331_e0
-  b .Lp331_e1
+  ldr r0, .Lp340_e0
+  b .Lp340_e1
   .align 2
-.Lp331_e0:
-  .word .Lp331_0
-.Lp331_e1:
+.Lp340_e0:
+  .word muro_b_07f013c5cddf3a27
+.Lp340_e1:
   movs r1, #32
   bx lr
 .size badNameEmpty, .-badNameEmpty
@@ -45344,12 +45010,12 @@ badNameEmpty:
 .type badNameColon, %function
 .thumb_func
 badNameColon:
-  ldr r0, .Lp332_e0
-  b .Lp332_e1
+  ldr r0, .Lp341_e0
+  b .Lp341_e1
   .align 2
-.Lp332_e0:
-  .word .Lp332_0
-.Lp332_e1:
+.Lp341_e0:
+  .word muro_b_7806d985070bc527
+.Lp341_e1:
   movs r1, #28
   bx lr
 .size badNameColon, .-badNameColon
@@ -45360,12 +45026,12 @@ badNameColon:
 .type badValNul, %function
 .thumb_func
 badValNul:
-  ldr r0, .Lp333_e0
-  b .Lp333_e1
+  ldr r0, .Lp342_e0
+  b .Lp342_e1
   .align 2
-.Lp333_e0:
-  .word .Lp333_0
-.Lp333_e1:
+.Lp342_e0:
+  .word muro_b_7c14379875f96a31
+.Lp342_e1:
   movs r1, #37
   bx lr
 .size badValNul, .-badValNul
@@ -45376,12 +45042,12 @@ badValNul:
 .type badValCtl, %function
 .thumb_func
 badValCtl:
-  ldr r0, .Lp334_e0
-  b .Lp334_e1
+  ldr r0, .Lp343_e0
+  b .Lp343_e1
   .align 2
-.Lp334_e0:
-  .word .Lp334_0
-.Lp334_e1:
+.Lp343_e0:
+  .word muro_b_64b8053d47d6ebd0
+.Lp343_e1:
   movs r1, #37
   bx lr
 .size badValCtl, .-badValCtl
@@ -45392,12 +45058,12 @@ badValCtl:
 .type badValCr, %function
 .thumb_func
 badValCr:
-  ldr r0, .Lp335_e0
-  b .Lp335_e1
+  ldr r0, .Lp344_e0
+  b .Lp344_e1
   .align 2
-.Lp335_e0:
-  .word .Lp335_0
-.Lp335_e1:
+.Lp344_e0:
+  .word muro_b_aa68021f3a021516
+.Lp344_e1:
   movs r1, #37
   bx lr
 .size badValCr, .-badValCr
@@ -45408,12 +45074,12 @@ badValCr:
 .type badTargetNul, %function
 .thumb_func
 badTargetNul:
-  ldr r0, .Lp336_e0
-  b .Lp336_e1
+  ldr r0, .Lp345_e0
+  b .Lp345_e1
   .align 2
-.Lp336_e0:
-  .word .Lp336_0
-.Lp336_e1:
+.Lp345_e0:
+  .word muro_b_1379a2bef2b9c3bb
+.Lp345_e1:
   movs r1, #33
   bx lr
 .size badTargetNul, .-badTargetNul
@@ -45424,12 +45090,12 @@ badTargetNul:
 .type okValTab, %function
 .thumb_func
 okValTab:
-  ldr r0, .Lp337_e0
-  b .Lp337_e1
+  ldr r0, .Lp346_e0
+  b .Lp346_e1
   .align 2
-.Lp337_e0:
-  .word .Lp337_0
-.Lp337_e1:
+.Lp346_e0:
+  .word muro_b_87d05beca8b84ed7
+.Lp346_e1:
   movs r1, #35
   bx lr
 .size okValTab, .-okValTab
@@ -45440,12 +45106,12 @@ okValTab:
 .type okValObs, %function
 .thumb_func
 okValObs:
-  ldr r0, .Lp338_e0
-  b .Lp338_e1
+  ldr r0, .Lp347_e0
+  b .Lp347_e1
   .align 2
-.Lp338_e0:
-  .word .Lp338_0
-.Lp338_e1:
+.Lp347_e0:
+  .word muro_b_3e1cb9d540de5c9f
+.Lp347_e1:
   movs r1, #37
   bx lr
 .size okValObs, .-okValObs
@@ -45456,12 +45122,12 @@ okValObs:
 .type okNameMark, %function
 .thumb_func
 okNameMark:
-  ldr r0, .Lp339_e0
-  b .Lp339_e1
+  ldr r0, .Lp348_e0
+  b .Lp348_e1
   .align 2
-.Lp339_e0:
-  .word .Lp339_0
-.Lp339_e1:
+.Lp348_e0:
+  .word muro_b_e8c26db554daf10f
+.Lp348_e1:
   movs r1, #39
   bx lr
 .size okNameMark, .-okNameMark
@@ -45472,12 +45138,12 @@ okNameMark:
 .type dripPre, %function
 .thumb_func
 dripPre:
-  ldr r0, .Lp340_e0
-  b .Lp340_e1
+  ldr r0, .Lp349_e0
+  b .Lp349_e1
   .align 2
-.Lp340_e0:
-  .word .Lp340_0
-.Lp340_e1:
+.Lp349_e0:
+  .word muro_b_125fda5f6af3a32a
+.Lp349_e1:
   movs r1, #19
   bx lr
 .size dripPre, .-dripPre
@@ -45488,12 +45154,12 @@ dripPre:
 .type dripCr, %function
 .thumb_func
 dripCr:
-  ldr r0, .Lp341_e0
-  b .Lp341_e1
+  ldr r0, .Lp350_e0
+  b .Lp350_e1
   .align 2
-.Lp341_e0:
-  .word .Lp341_0
-.Lp341_e1:
+.Lp350_e0:
+  .word muro_b_a75f43766eb88957
+.Lp350_e1:
   movs r1, #26
   bx lr
 .size dripCr, .-dripCr
@@ -45504,12 +45170,12 @@ dripCr:
 .type dripFull, %function
 .thumb_func
 dripFull:
-  ldr r0, .Lp342_e0
-  b .Lp342_e1
+  ldr r0, .Lp351_e0
+  b .Lp351_e1
   .align 2
-.Lp342_e0:
-  .word .Lp342_0
-.Lp342_e1:
+.Lp351_e0:
+  .word muro_b_1df10e13e48f4afa
+.Lp351_e1:
   movs r1, #27
   bx lr
 .size dripFull, .-dripFull
@@ -45520,12 +45186,12 @@ dripFull:
 .type ckTrNulName, %function
 .thumb_func
 ckTrNulName:
-  ldr r0, .Lp343_e0
-  b .Lp343_e1
+  ldr r0, .Lp352_e0
+  b .Lp352_e1
   .align 2
-.Lp343_e0:
-  .word .Lp343_0
-.Lp343_e1:
+.Lp352_e0:
+  .word muro_b_d5edce43957adcb2
+.Lp352_e1:
   movs r1, #70
   bx lr
 .size ckTrNulName, .-ckTrNulName
@@ -45536,12 +45202,12 @@ ckTrNulName:
 .type ckTrNulVal, %function
 .thumb_func
 ckTrNulVal:
-  ldr r0, .Lp344_e0
-  b .Lp344_e1
+  ldr r0, .Lp353_e0
+  b .Lp353_e1
   .align 2
-.Lp344_e0:
-  .word .Lp344_0
-.Lp344_e1:
+.Lp353_e0:
+  .word muro_b_565519f0bc2bfa41
+.Lp353_e1:
   movs r1, #71
   bx lr
 .size ckTrNulVal, .-ckTrNulVal
@@ -45552,12 +45218,12 @@ ckTrNulVal:
 .type ckTrCtlVal, %function
 .thumb_func
 ckTrCtlVal:
-  ldr r0, .Lp345_e0
-  b .Lp345_e1
+  ldr r0, .Lp354_e0
+  b .Lp354_e1
   .align 2
-.Lp345_e0:
-  .word .Lp345_0
-.Lp345_e1:
+.Lp354_e0:
+  .word muro_b_abb2ea2242d53be8
+.Lp354_e1:
   movs r1, #71
   bx lr
 .size ckTrCtlVal, .-ckTrCtlVal
@@ -45568,12 +45234,12 @@ ckTrCtlVal:
 .type ckTrTabName, %function
 .thumb_func
 ckTrTabName:
-  ldr r0, .Lp346_e0
-  b .Lp346_e1
+  ldr r0, .Lp355_e0
+  b .Lp355_e1
   .align 2
-.Lp346_e0:
-  .word .Lp346_0
-.Lp346_e1:
+.Lp355_e0:
+  .word muro_b_1737b8537cab8a2a
+.Lp355_e1:
   movs r1, #70
   bx lr
 .size ckTrTabName, .-ckTrTabName
@@ -45584,12 +45250,12 @@ ckTrTabName:
 .type ckTrTabVal, %function
 .thumb_func
 ckTrTabVal:
-  ldr r0, .Lp347_e0
-  b .Lp347_e1
+  ldr r0, .Lp356_e0
+  b .Lp356_e1
   .align 2
-.Lp347_e0:
-  .word .Lp347_0
-.Lp347_e1:
+.Lp356_e0:
+  .word muro_b_f7b87dc6a6f4cac4
+.Lp356_e1:
   movs r1, #70
   bx lr
 .size ckTrTabVal, .-ckTrTabVal
@@ -45600,12 +45266,12 @@ ckTrTabVal:
 .type ckTrEmptyName, %function
 .thumb_func
 ckTrEmptyName:
-  ldr r0, .Lp348_e0
-  b .Lp348_e1
+  ldr r0, .Lp357_e0
+  b .Lp357_e1
   .align 2
-.Lp348_e0:
-  .word .Lp348_0
-.Lp348_e1:
+.Lp357_e0:
+  .word muro_b_5a9bcbc2340b3859
+.Lp357_e1:
   movs r1, #67
   bx lr
 .size ckTrEmptyName, .-ckTrEmptyName
@@ -45616,12 +45282,12 @@ ckTrEmptyName:
 .type ckTrEmptyVal, %function
 .thumb_func
 ckTrEmptyVal:
-  ldr r0, .Lp349_e0
-  b .Lp349_e1
+  ldr r0, .Lp358_e0
+  b .Lp358_e1
   .align 2
-.Lp349_e0:
-  .word .Lp349_0
-.Lp349_e1:
+.Lp358_e0:
+  .word muro_b_d07d748bec3c97e5
+.Lp358_e1:
   movs r1, #68
   bx lr
 .size ckTrEmptyVal, .-ckTrEmptyVal
@@ -45632,12 +45298,12 @@ ckTrEmptyVal:
 .type ckTrOk, %function
 .thumb_func
 ckTrOk:
-  ldr r0, .Lp350_e0
-  b .Lp350_e1
+  ldr r0, .Lp359_e0
+  b .Lp359_e1
   .align 2
-.Lp350_e0:
-  .word .Lp350_0
-.Lp350_e1:
+.Lp359_e0:
+  .word muro_b_5cbba773084ae613
+.Lp359_e1:
   movs r1, #70
   bx lr
 .size ckTrOk, .-ckTrOk
@@ -45648,12 +45314,12 @@ ckTrOk:
 .type badTargetUtf, %function
 .thumb_func
 badTargetUtf:
-  ldr r0, .Lp351_e0
-  b .Lp351_e1
+  ldr r0, .Lp360_e0
+  b .Lp360_e1
   .align 2
-.Lp351_e0:
-  .word .Lp351_0
-.Lp351_e1:
+.Lp360_e0:
+  .word muro_b_54ce1fb23d8d09f4
+.Lp360_e1:
   movs r1, #32
   bx lr
 .size badTargetUtf, .-badTargetUtf
@@ -45664,12 +45330,12 @@ badTargetUtf:
 .type badTargetOver, %function
 .thumb_func
 badTargetOver:
-  ldr r0, .Lp352_e0
-  b .Lp352_e1
+  ldr r0, .Lp361_e0
+  b .Lp361_e1
   .align 2
-.Lp352_e0:
-  .word .Lp352_0
-.Lp352_e1:
+.Lp361_e0:
+  .word muro_b_d527d427e373ae72
+.Lp361_e1:
   movs r1, #31
   bx lr
 .size badTargetOver, .-badTargetOver
@@ -45680,12 +45346,12 @@ badTargetOver:
 .type okTargetPct, %function
 .thumb_func
 okTargetPct:
-  ldr r0, .Lp353_e0
-  b .Lp353_e1
+  ldr r0, .Lp362_e0
+  b .Lp362_e1
   .align 2
-.Lp353_e0:
-  .word .Lp353_0
-.Lp353_e1:
+.Lp362_e0:
+  .word muro_b_4ef1d8e679bf69fe
+.Lp362_e1:
   movs r1, #36
   bx lr
 .size okTargetPct, .-okTargetPct
@@ -45696,15 +45362,223 @@ okTargetPct:
 .type okTargetOverPct, %function
 .thumb_func
 okTargetOverPct:
-  ldr r0, .Lp354_e0
-  b .Lp354_e1
+  ldr r0, .Lp363_e0
+  b .Lp363_e1
   .align 2
-.Lp354_e0:
-  .word .Lp354_0
-.Lp354_e1:
+.Lp363_e0:
+  .word muro_b_de8bd8cadeb278e4
+.Lp363_e1:
   movs r1, #41
   bx lr
 .size okTargetOverPct, .-okTargetOverPct
+
+.text
+.align 2
+.global loneGet
+.type loneGet, %function
+.thumb_func
+loneGet:
+  ldr r0, .Lp364_e0
+  b .Lp364_e1
+  .align 2
+.Lp364_e0:
+  .word muro_b_1df10e13e48f4afa
+.Lp364_e1:
+  movs r1, #27
+  bx lr
+.size loneGet, .-loneGet
+
+.text
+.align 2
+.global pipeGet
+.type pipeGet, %function
+.thumb_func
+pipeGet:
+  ldr r0, .Lp365_e0
+  b .Lp365_e1
+  .align 2
+.Lp365_e0:
+  .word muro_b_1757228b44c1e0f6
+.Lp365_e1:
+  movs r1, #76
+  bx lr
+.size pipeGet, .-pipeGet
+
+.text
+.align 2
+.global postLone
+.type postLone, %function
+.thumb_func
+postLone:
+  ldr r0, .Lp366_e0
+  b .Lp366_e1
+  .align 2
+.Lp366_e0:
+  .word muro_b_94a49dbb6766346c
+.Lp366_e1:
+  movs r1, #52
+  bx lr
+.size postLone, .-postLone
+
+.text
+.align 2
+.global postPipe
+.type postPipe, %function
+.thumb_func
+postPipe:
+  ldr r0, .Lp367_e0
+  b .Lp367_e1
+  .align 2
+.Lp367_e0:
+  .word muro_b_3e65174e98c01d9a
+.Lp367_e1:
+  movs r1, #79
+  bx lr
+.size postPipe, .-postPipe
+
+.text
+.align 2
+.global postPart
+.type postPart, %function
+.thumb_func
+postPart:
+  ldr r0, .Lp368_e0
+  b .Lp368_e1
+  .align 2
+.Lp368_e0:
+  .word muro_b_f6279c699a37098e
+.Lp368_e1:
+  movs r1, #50
+  bx lr
+.size postPart, .-postPart
+
+.text
+.align 2
+.global chunkLone
+.type chunkLone, %function
+.thumb_func
+chunkLone:
+  ldr r0, .Lp369_e0
+  b .Lp369_e1
+  .align 2
+.Lp369_e0:
+  .word muro_b_1b41b9105daa4b13
+.Lp369_e1:
+  movs r1, #62
+  bx lr
+.size chunkLone, .-chunkLone
+
+.text
+.align 2
+.global chunkPipeReq
+.type chunkPipeReq, %function
+.thumb_func
+chunkPipeReq:
+  ldr r0, .Lp370_e0
+  b .Lp370_e1
+  .align 2
+.Lp370_e0:
+  .word muro_b_3e512573fe4e1118
+.Lp370_e1:
+  movs r1, #89
+  bx lr
+.size chunkPipeReq, .-chunkPipeReq
+
+.text
+.align 2
+.global chunkOpen
+.type chunkOpen, %function
+.thumb_func
+chunkOpen:
+  ldr r0, .Lp371_e0
+  b .Lp371_e1
+  .align 2
+.Lp371_e0:
+  .word muro_b_96d97fda85bc0132
+.Lp371_e1:
+  movs r1, #62
+  bx lr
+.size chunkOpen, .-chunkOpen
+
+.text
+.align 2
+.global openHead
+.type openHead, %function
+.thumb_func
+openHead:
+  ldr r0, .Lp372_e0
+  b .Lp372_e1
+  .align 2
+.Lp372_e0:
+  .word muro_b_0a8482265527ca20
+.Lp372_e1:
+  movs r1, #25
+  bx lr
+.size openHead, .-openHead
+
+.text
+.align 2
+.global bareLf
+.type bareLf, %function
+.thumb_func
+bareLf:
+  ldr r0, .Lp373_e0
+  b .Lp373_e1
+  .align 2
+.Lp373_e0:
+  .word muro_b_923a3f9e7b3254a9
+.Lp373_e1:
+  movs r1, #24
+  bx lr
+.size bareLf, .-bareLf
+
+.text
+.align 2
+.global bareMore
+.type bareMore, %function
+.thumb_func
+bareMore:
+  ldr r0, .Lp374_e0
+  b .Lp374_e1
+  .align 2
+.Lp374_e0:
+  .word muro_b_508a3ed62dbeefd4
+.Lp374_e1:
+  movs r1, #51
+  bx lr
+.size bareMore, .-bareMore
+
+.text
+.align 2
+.global streamOpen
+.type streamOpen, %function
+.thumb_func
+streamOpen:
+  ldr r0, .Lp375_e0
+  b .Lp375_e1
+  .align 2
+.Lp375_e0:
+  .word muro_b_2cb593f85db6e922
+.Lp375_e1:
+  movs r1, #52
+  bx lr
+.size streamOpen, .-streamOpen
+
+.text
+.align 2
+.global streamByte
+.type streamByte, %function
+.thumb_func
+streamByte:
+  ldr r0, .Lp376_e0
+  b .Lp376_e1
+  .align 2
+.Lp376_e0:
+  .word muro_b_cd51ae5b9a0f9578
+.Lp376_e1:
+  movs r1, #53
+  bx lr
+.size streamByte, .-streamByte
 
 .text
 .align 2
@@ -45715,16 +45589,16 @@ not:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp355_M0
-  bl .Lp355_1
-.Lp355_M0:
+  bne .Lp377_M0
+  bl .Lp377_1
+.Lp377_M0:
   movs r0, #0
-  bl .Lp355_0
-.Lp355_1:
+  bl .Lp377_0
+.Lp377_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp355_0
-.Lp355_0:
+  bl .Lp377_0
+.Lp377_0:
   add sp, #4
   pop {pc}
 .size not, .-not
@@ -45738,15 +45612,15 @@ and:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp356_M0
-  bl .Lp356_1
-.Lp356_M0:
+  bne .Lp378_M0
+  bl .Lp378_1
+.Lp378_M0:
   movs r0, #1
-  bl .Lp356_0
-.Lp356_1:
+  bl .Lp378_0
+.Lp378_1:
   movs r0, r1
-  bl .Lp356_0
-.Lp356_0:
+  bl .Lp378_0
+.Lp378_0:
   add sp, #4
   pop {pc}
 .size and, .-and
@@ -45760,16 +45634,16 @@ or:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp357_M0
-  bl .Lp357_1
-.Lp357_M0:
+  bne .Lp379_M0
+  bl .Lp379_1
+.Lp379_M0:
   movs r0, r1
-  bl .Lp357_0
-.Lp357_1:
+  bl .Lp379_0
+.Lp379_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp357_0
-.Lp357_0:
+  bl .Lp379_0
+.Lp379_0:
   add sp, #4
   pop {pc}
 .size or, .-or
@@ -45953,105 +45827,401 @@ muro_slice_after:
   .ltorg
 .size muro_slice_after, .-muro_slice_after
 
-.section .rodata
+.section .rodata.muro_b_c7b7e1d08e579f89,"aG",%progbits,muro_b_c7b7e1d08e579f89,comdat
+.weak muro_b_c7b7e1d08e579f89
 .align 2
-.Lp75_0:
+muro_b_c7b7e1d08e579f89:
   .byte 72, 84, 84, 80, 47, 49, 46, 49
-.Lp75_1:
+.size muro_b_c7b7e1d08e579f89, 8
+
+.section .rodata.muro_b_03191eea4e69115a,"aG",%progbits,muro_b_03191eea4e69115a,comdat
+.weak muro_b_03191eea4e69115a
+.align 2
+muro_b_03191eea4e69115a:
   .byte 72, 84, 84, 80, 47, 49, 46, 48
-.Lp77_0:
-  .byte 72, 84, 84, 80, 47, 49, 46, 48
-.Lp80_0:
+.size muro_b_03191eea4e69115a, 8
+
+.section .rodata.muro_b_67853e7f375520a3,"aG",%progbits,muro_b_67853e7f375520a3,comdat
+.weak muro_b_67853e7f375520a3
+.align 2
+muro_b_67853e7f375520a3:
   .byte 99, 111, 110, 116, 101, 110, 116, 45, 108, 101, 110, 103, 116, 104
-.Lp80_3:
+.size muro_b_67853e7f375520a3, 14
+
+.section .rodata.muro_b_4740ae6347b0172c,"aG",%progbits,muro_b_4740ae6347b0172c,comdat
+.weak muro_b_4740ae6347b0172c
+.align 2
+muro_b_4740ae6347b0172c:
   .byte 104, 111, 115, 116
-.Lp80_6:
+.size muro_b_4740ae6347b0172c, 4
+
+.section .rodata.muro_b_b38d9d168c3aedf1,"aG",%progbits,muro_b_b38d9d168c3aedf1,comdat
+.weak muro_b_b38d9d168c3aedf1
+.align 2
+muro_b_b38d9d168c3aedf1:
   .byte 99, 111, 110, 110, 101, 99, 116, 105, 111, 110
-.Lp80_9:
+.size muro_b_b38d9d168c3aedf1, 10
+
+.section .rodata.muro_b_ed80a026f91c334e,"aG",%progbits,muro_b_ed80a026f91c334e,comdat
+.weak muro_b_ed80a026f91c334e
+.align 2
+muro_b_ed80a026f91c334e:
   .byte 116, 114, 97, 110, 115, 102, 101, 114, 45, 101, 110, 99, 111, 100, 105, 110, 103
-.Lp80_12:
+.size muro_b_ed80a026f91c334e, 17
+
+.section .rodata.muro_b_77f2f036726eaa17,"aG",%progbits,muro_b_77f2f036726eaa17,comdat
+.weak muro_b_77f2f036726eaa17
+.align 2
+muro_b_77f2f036726eaa17:
   .byte 101, 120, 112, 101, 99, 116
-.Lp84_0:
+.size muro_b_77f2f036726eaa17, 6
+
+.section .rodata.muro_b_310ff200149b44a3,"aG",%progbits,muro_b_310ff200149b44a3,comdat
+.weak muro_b_310ff200149b44a3
+.align 2
+muro_b_310ff200149b44a3:
   .byte 99, 108, 111, 115, 101
-.Lp84_3:
+.size muro_b_310ff200149b44a3, 5
+
+.section .rodata.muro_b_ef4f616f9b068e6b,"aG",%progbits,muro_b_ef4f616f9b068e6b,comdat
+.weak muro_b_ef4f616f9b068e6b
+.align 2
+muro_b_ef4f616f9b068e6b:
   .byte 107, 101, 101, 112, 45, 97, 108, 105, 118, 101
-.Lp103_0:
-  .byte 72, 84, 84, 80, 47, 49, 46, 48
-.Lp104_2:
+.size muro_b_ef4f616f9b068e6b, 10
+
+.section .rodata.muro_b_a15195c535b9af02,"aG",%progbits,muro_b_a15195c535b9af02,comdat
+.weak muro_b_a15195c535b9af02
+.align 2
+muro_b_a15195c535b9af02:
   .byte 49, 48, 48, 45, 99, 111, 110, 116, 105, 110, 117, 101
-.Lp136_4:
-  .byte 72, 84, 84, 80, 47, 49, 46, 48
-.Lp178_0:
-  .byte 72, 84, 84, 80, 47, 49, 46, 48
-.Lp195_0:
+.size muro_b_a15195c535b9af02, 12
+
+.section .rodata.muro_b_14e30cd163c73291,"aG",%progbits,muro_b_14e30cd163c73291,comdat
+.weak muro_b_14e30cd163c73291
+.align 2
+muro_b_14e30cd163c73291:
   .byte 71, 69, 84
-.Lp195_1:
+.size muro_b_14e30cd163c73291, 3
+
+.section .rodata.muro_b_b5180223165af358,"aG",%progbits,muro_b_b5180223165af358,comdat
+.weak muro_b_b5180223165af358
+.align 2
+muro_b_b5180223165af358:
   .byte 72, 69, 65, 68
-.Lp195_2:
+.size muro_b_b5180223165af358, 4
+
+.section .rodata.muro_b_9aee6b1bcdf617d8,"aG",%progbits,muro_b_9aee6b1bcdf617d8,comdat
+.weak muro_b_9aee6b1bcdf617d8
+.align 2
+muro_b_9aee6b1bcdf617d8:
   .byte 80, 79, 83, 84
-.Lp195_3:
+.size muro_b_9aee6b1bcdf617d8, 4
+
+.section .rodata.muro_b_907bf9a40f9ce996,"aG",%progbits,muro_b_907bf9a40f9ce996,comdat
+.weak muro_b_907bf9a40f9ce996
+.align 2
+muro_b_907bf9a40f9ce996:
   .byte 80, 85, 84
-.Lp195_4:
+.size muro_b_907bf9a40f9ce996, 3
+
+.section .rodata.muro_b_65daeb378bdec35d,"aG",%progbits,muro_b_65daeb378bdec35d,comdat
+.weak muro_b_65daeb378bdec35d
+.align 2
+muro_b_65daeb378bdec35d:
   .byte 68, 69, 76, 69, 84, 69
-.Lp195_5:
+.size muro_b_65daeb378bdec35d, 6
+
+.section .rodata.muro_b_d0b1a869600d2107,"aG",%progbits,muro_b_d0b1a869600d2107,comdat
+.weak muro_b_d0b1a869600d2107
+.align 2
+muro_b_d0b1a869600d2107:
   .byte 79, 80, 84, 73, 79, 78, 83
-.Lp195_6:
+.size muro_b_d0b1a869600d2107, 7
+
+.section .rodata.muro_b_8dce33b49f31396a,"aG",%progbits,muro_b_8dce33b49f31396a,comdat
+.weak muro_b_8dce33b49f31396a
+.align 2
+muro_b_8dce33b49f31396a:
   .byte 80, 65, 84, 67, 72
-.Lp196_2:
+.size muro_b_8dce33b49f31396a, 5
+
+.section .rodata.muro_b_684888c0ebb17f37,"aG",%progbits,muro_b_684888c0ebb17f37,comdat
+.weak muro_b_684888c0ebb17f37
+.align 2
+muro_b_684888c0ebb17f37:
   .byte 42
-.Lp196_3:
-  .byte 79, 80, 84, 73, 79, 78, 83
-.Lp329_0:
+.size muro_b_684888c0ebb17f37, 1
+
+.section .rodata.muro_b_a1b41530d80d3ea1,"aG",%progbits,muro_b_a1b41530d80d3ea1,comdat
+.weak muro_b_a1b41530d80d3ea1
+.align 2
+muro_b_a1b41530d80d3ea1:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 32, 65, 58, 32, 98, 13, 10, 13, 10
-.Lp330_0:
+.size muro_b_a1b41530d80d3ea1, 35
+
+.section .rodata.muro_b_2e35f82e42220303,"aG",%progbits,muro_b_2e35f82e42220303,comdat
+.weak muro_b_2e35f82e42220303
+.align 2
+muro_b_2e35f82e42220303:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 64, 65, 58, 32, 98, 13, 10, 13, 10
-.Lp331_0:
+.size muro_b_2e35f82e42220303, 35
+
+.section .rodata.muro_b_07f013c5cddf3a27,"aG",%progbits,muro_b_07f013c5cddf3a27,comdat
+.weak muro_b_07f013c5cddf3a27
+.align 2
+muro_b_07f013c5cddf3a27:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 58, 32, 118, 13, 10, 13, 10
-.Lp332_0:
+.size muro_b_07f013c5cddf3a27, 32
+
+.section .rodata.muro_b_7806d985070bc527,"aG",%progbits,muro_b_7806d985070bc527,comdat
+.weak muro_b_7806d985070bc527
+.align 2
+muro_b_7806d985070bc527:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 32, 58, 32, 116, 13, 10, 13, 10
-.Lp333_0:
+.size muro_b_7806d985070bc527, 28
+
+.section .rodata.muro_b_7c14379875f96a31,"aG",%progbits,muro_b_7c14379875f96a31,comdat
+.weak muro_b_7c14379875f96a31
+.align 2
+muro_b_7c14379875f96a31:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 0, 99, 13, 10, 13, 10
-.Lp334_0:
+.size muro_b_7c14379875f96a31, 37
+
+.section .rodata.muro_b_64b8053d47d6ebd0,"aG",%progbits,muro_b_64b8053d47d6ebd0,comdat
+.weak muro_b_64b8053d47d6ebd0
+.align 2
+muro_b_64b8053d47d6ebd0:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 1, 99, 13, 10, 13, 10
-.Lp335_0:
+.size muro_b_64b8053d47d6ebd0, 37
+
+.section .rodata.muro_b_aa68021f3a021516,"aG",%progbits,muro_b_aa68021f3a021516,comdat
+.weak muro_b_aa68021f3a021516
+.align 2
+muro_b_aa68021f3a021516:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 13, 99, 13, 10, 13, 10
-.Lp336_0:
+.size muro_b_aa68021f3a021516, 37
+
+.section .rodata.muro_b_1379a2bef2b9c3bb,"aG",%progbits,muro_b_1379a2bef2b9c3bb,comdat
+.weak muro_b_1379a2bef2b9c3bb
+.align 2
+muro_b_1379a2bef2b9c3bb:
   .byte 71, 69, 84, 32, 47, 104, 101, 108, 0, 108, 111, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.Lp337_0:
+.size muro_b_1379a2bef2b9c3bb, 33
+
+.section .rodata.muro_b_87d05beca8b84ed7,"aG",%progbits,muro_b_87d05beca8b84ed7,comdat
+.weak muro_b_87d05beca8b84ed7
+.align 2
+muro_b_87d05beca8b84ed7:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 9, 98, 13, 10, 13, 10
-.Lp338_0:
+.size muro_b_87d05beca8b84ed7, 35
+
+.section .rodata.muro_b_3e1cb9d540de5c9f,"aG",%progbits,muro_b_3e1cb9d540de5c9f,comdat
+.weak muro_b_3e1cb9d540de5c9f
+.align 2
+muro_b_3e1cb9d540de5c9f:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 128, 99, 13, 10, 13, 10
-.Lp339_0:
+.size muro_b_3e1cb9d540de5c9f, 37
+
+.section .rodata.muro_b_e8c26db554daf10f,"aG",%progbits,muro_b_e8c26db554daf10f,comdat
+.weak muro_b_e8c26db554daf10f
+.align 2
+muro_b_e8c26db554daf10f:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 95, 98, 46, 121, 58, 32, 122, 13, 10, 13, 10
-.Lp340_0:
+.size muro_b_e8c26db554daf10f, 39
+
+.section .rodata.muro_b_125fda5f6af3a32a,"aG",%progbits,muro_b_125fda5f6af3a32a,comdat
+.weak muro_b_125fda5f6af3a32a
+.align 2
+muro_b_125fda5f6af3a32a:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115
-.Lp341_0:
+.size muro_b_125fda5f6af3a32a, 19
+
+.section .rodata.muro_b_a75f43766eb88957,"aG",%progbits,muro_b_a75f43766eb88957,comdat
+.weak muro_b_a75f43766eb88957
+.align 2
+muro_b_a75f43766eb88957:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13
-.Lp342_0:
+.size muro_b_a75f43766eb88957, 26
+
+.section .rodata.muro_b_1df10e13e48f4afa,"aG",%progbits,muro_b_1df10e13e48f4afa,comdat
+.weak muro_b_1df10e13e48f4afa
+.align 2
+muro_b_1df10e13e48f4afa:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
-.Lp343_0:
+.size muro_b_1df10e13e48f4afa, 27
+
+.section .rodata.muro_b_d5edce43957adcb2,"aG",%progbits,muro_b_d5edce43957adcb2,comdat
+.weak muro_b_d5edce43957adcb2
+.align 2
+muro_b_d5edce43957adcb2:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 0, 65, 58, 32, 98, 13, 10, 13, 10
-.Lp344_0:
+.size muro_b_d5edce43957adcb2, 70
+
+.section .rodata.muro_b_565519f0bc2bfa41,"aG",%progbits,muro_b_565519f0bc2bfa41,comdat
+.weak muro_b_565519f0bc2bfa41
+.align 2
+muro_b_565519f0bc2bfa41:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 0, 13, 10, 13, 10
-.Lp345_0:
+.size muro_b_565519f0bc2bfa41, 71
+
+.section .rodata.muro_b_abb2ea2242d53be8,"aG",%progbits,muro_b_abb2ea2242d53be8,comdat
+.weak muro_b_abb2ea2242d53be8
+.align 2
+muro_b_abb2ea2242d53be8:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 1, 13, 10, 13, 10
-.Lp346_0:
+.size muro_b_abb2ea2242d53be8, 71
+
+.section .rodata.muro_b_1737b8537cab8a2a,"aG",%progbits,muro_b_1737b8537cab8a2a,comdat
+.weak muro_b_1737b8537cab8a2a
+.align 2
+muro_b_1737b8537cab8a2a:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 9, 65, 58, 32, 98, 13, 10, 13, 10
-.Lp347_0:
+.size muro_b_1737b8537cab8a2a, 70
+
+.section .rodata.muro_b_f7b87dc6a6f4cac4,"aG",%progbits,muro_b_f7b87dc6a6f4cac4,comdat
+.weak muro_b_f7b87dc6a6f4cac4
+.align 2
+muro_b_f7b87dc6a6f4cac4:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 9, 98, 13, 10, 13, 10
-.Lp348_0:
+.size muro_b_f7b87dc6a6f4cac4, 70
+
+.section .rodata.muro_b_5a9bcbc2340b3859,"aG",%progbits,muro_b_5a9bcbc2340b3859,comdat
+.weak muro_b_5a9bcbc2340b3859
+.align 2
+muro_b_5a9bcbc2340b3859:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 58, 32, 118, 13, 10, 13, 10
-.Lp349_0:
+.size muro_b_5a9bcbc2340b3859, 67
+
+.section .rodata.muro_b_d07d748bec3c97e5,"aG",%progbits,muro_b_d07d748bec3c97e5,comdat
+.weak muro_b_d07d748bec3c97e5
+.align 2
+muro_b_d07d748bec3c97e5:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 13, 10, 13, 10
-.Lp350_0:
+.size muro_b_d07d748bec3c97e5, 68
+
+.section .rodata.muro_b_5cbba773084ae613,"aG",%progbits,muro_b_5cbba773084ae613,comdat
+.weak muro_b_5cbba773084ae613
+.align 2
+muro_b_5cbba773084ae613:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 13, 10, 13, 10
-.Lp351_0:
+.size muro_b_5cbba773084ae613, 70
+
+.section .rodata.muro_b_54ce1fb23d8d09f4,"aG",%progbits,muro_b_54ce1fb23d8d09f4,comdat
+.weak muro_b_54ce1fb23d8d09f4
+.align 2
+muro_b_54ce1fb23d8d09f4:
   .byte 71, 69, 84, 32, 47, 99, 97, 102, 195, 169, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.Lp352_0:
+.size muro_b_54ce1fb23d8d09f4, 32
+
+.section .rodata.muro_b_d527d427e373ae72,"aG",%progbits,muro_b_d527d427e373ae72,comdat
+.weak muro_b_d527d427e373ae72
+.align 2
+muro_b_d527d427e373ae72:
   .byte 71, 69, 84, 32, 47, 120, 47, 192, 175, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.Lp353_0:
+.size muro_b_d527d427e373ae72, 31
+
+.section .rodata.muro_b_4ef1d8e679bf69fe,"aG",%progbits,muro_b_4ef1d8e679bf69fe,comdat
+.weak muro_b_4ef1d8e679bf69fe
+.align 2
+muro_b_4ef1d8e679bf69fe:
   .byte 71, 69, 84, 32, 47, 99, 97, 102, 37, 67, 51, 37, 65, 57, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.Lp354_0:
+.size muro_b_4ef1d8e679bf69fe, 36
+
+.section .rodata.muro_b_de8bd8cadeb278e4,"aG",%progbits,muro_b_de8bd8cadeb278e4,comdat
+.weak muro_b_de8bd8cadeb278e4
+.align 2
+muro_b_de8bd8cadeb278e4:
   .byte 71, 69, 84, 32, 47, 120, 47, 46, 46, 37, 67, 48, 37, 65, 70, 101, 99, 104, 111, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
+.size muro_b_de8bd8cadeb278e4, 41
+
+.section .rodata.muro_b_1757228b44c1e0f6,"aG",%progbits,muro_b_1757228b44c1e0f6,comdat
+.weak muro_b_1757228b44c1e0f6
+.align 2
+muro_b_1757228b44c1e0f6:
+  .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10, 80, 79, 83, 84, 32, 47, 122, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 13, 10, 13, 10, 90
+.size muro_b_1757228b44c1e0f6, 76
+
+.section .rodata.muro_b_94a49dbb6766346c,"aG",%progbits,muro_b_94a49dbb6766346c,comdat
+.weak muro_b_94a49dbb6766346c
+.align 2
+muro_b_94a49dbb6766346c:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98, 99, 100
+.size muro_b_94a49dbb6766346c, 52
+
+.section .rodata.muro_b_3e65174e98c01d9a,"aG",%progbits,muro_b_3e65174e98c01d9a,comdat
+.weak muro_b_3e65174e98c01d9a
+.align 2
+muro_b_3e65174e98c01d9a:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98, 99, 100, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
+.size muro_b_3e65174e98c01d9a, 79
+
+.section .rodata.muro_b_f6279c699a37098e,"aG",%progbits,muro_b_f6279c699a37098e,comdat
+.weak muro_b_f6279c699a37098e
+.align 2
+muro_b_f6279c699a37098e:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98
+.size muro_b_f6279c699a37098e, 50
+
+.section .rodata.muro_b_1b41b9105daa4b13,"aG",%progbits,muro_b_1b41b9105daa4b13,comdat
+.weak muro_b_1b41b9105daa4b13
+.align 2
+muro_b_1b41b9105daa4b13:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 13, 10
+.size muro_b_1b41b9105daa4b13, 62
+
+.section .rodata.muro_b_3e512573fe4e1118,"aG",%progbits,muro_b_3e512573fe4e1118,comdat
+.weak muro_b_3e512573fe4e1118
+.align 2
+muro_b_3e512573fe4e1118:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 13, 10, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
+.size muro_b_3e512573fe4e1118, 89
+
+.section .rodata.muro_b_96d97fda85bc0132,"aG",%progbits,muro_b_96d97fda85bc0132,comdat
+.weak muro_b_96d97fda85bc0132
+.align 2
+muro_b_96d97fda85bc0132:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 53, 13, 10, 104, 105
+.size muro_b_96d97fda85bc0132, 62
+
+.section .rodata.muro_b_0a8482265527ca20,"aG",%progbits,muro_b_0a8482265527ca20,comdat
+.weak muro_b_0a8482265527ca20
+.align 2
+muro_b_0a8482265527ca20:
+  .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10
+.size muro_b_0a8482265527ca20, 25
+
+.section .rodata.muro_b_923a3f9e7b3254a9,"aG",%progbits,muro_b_923a3f9e7b3254a9,comdat
+.weak muro_b_923a3f9e7b3254a9
+.align 2
+muro_b_923a3f9e7b3254a9:
+  .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 10, 72, 111, 115, 116, 58, 32, 104, 10, 10
+.size muro_b_923a3f9e7b3254a9, 24
+
+.section .rodata.muro_b_508a3ed62dbeefd4,"aG",%progbits,muro_b_508a3ed62dbeefd4,comdat
+.weak muro_b_508a3ed62dbeefd4
+.align 2
+muro_b_508a3ed62dbeefd4:
+  .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 10, 72, 111, 115, 116, 58, 32, 104, 10, 10, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
+.size muro_b_508a3ed62dbeefd4, 51
+
+.section .rodata.muro_b_2cb593f85db6e922,"aG",%progbits,muro_b_2cb593f85db6e922,comdat
+.weak muro_b_2cb593f85db6e922
+.align 2
+muro_b_2cb593f85db6e922:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 54, 51, 56, 53, 13, 10, 13, 10
+.size muro_b_2cb593f85db6e922, 52
+
+.section .rodata.muro_b_cd51ae5b9a0f9578,"aG",%progbits,muro_b_cd51ae5b9a0f9578,comdat
+.weak muro_b_cd51ae5b9a0f9578
+.align 2
+muro_b_cd51ae5b9a0f9578:
+  .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 54, 51, 56, 53, 13, 10, 13, 10, 120
+.size muro_b_cd51ae5b9a0f9578, 53
+
+.section .rodata.muro_empty_bytes,"aG",%progbits,muro_empty_bytes,comdat
+.weak muro_empty_bytes
+.align 2
 muro_empty_bytes:
   .byte 0
+.size muro_empty_bytes, 1

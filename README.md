@@ -14,20 +14,22 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 - an unknown path returns 404
 - a malformed request returns 400
 - `POST /` returns 501
-- `Content-Length` above 16384 returns 413, and the body is not read
+- `Content-Length` above the buffered body limit returns 413, and the body is not read
 - three `GET /` responses share one TCP connection
 - one `GET /` sent a byte at a time returns a single 200
 - three pipelined `GET /` requests return three 200 responses, in order
 - a pipelined 404 between two `GET /` requests returns 200, then 404, then the connection closes
-- a header block longer than 16384 returns 400 with `Connection: close`, and the next `GET /` returns 200
-- more than 32768 bytes on one connection returns 400 with `Connection: close`, and the next `GET /` returns 200
+- a finished header block of exactly the header limit returns 200
+- an unfinished header block one byte past the header limit returns 400 with `Connection: close`, and the next `GET /` returns 200
+- more bytes than the receive buffer on one connection returns 400 with `Connection: close`, and the next `GET /` returns 200
+- four simultaneous keep-alive connections are all served, and a fifth is aborted
 - the LAN9118 receive plan drops a short, failed, or oversized frame and still counts every FIFO word
 
-`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the link: the reachable text of `stepFact` is 157459 bytes, already past the 128 KiB flash hard limit before lwIP. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
+`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the link. A garbage-collected `stepFact` image is 94065 bytes (93912 of text and 153 of rodata). The bytes that are not already in the connection image are 33820 of step-only text plus 17820 of connection functions that only `stepFact` reaches. Added to the connection image that is 51648 bytes, and the 128 KiB flash region overflows by 13936. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
 
 The glue sends no idle ticks. A tick in the read or idle phase shuts the connection, so this image leaves that event unused.
 
-One connection, one 32768 byte receive buffer. The book calls an unfinished header longer than 16384 malformed, and a request it still buffers is a header block of at most 16384 plus a body of at most 16384. Four buffers of 32768 bytes are 128 KiB. Two are 64 KiB before lwIP and the stack. One buffer keeps static RAM at 44.0 KiB, inside the 48 KiB target. A second simultaneous connection is aborted. Bytes that do not fit are dropped, and the book's end-of-input event closes an unfinished request that was not already a 400.
+Four connections, each with an 8192 byte receive buffer (`core/muro_limits.h`). The emitted books use a header block limit of 4096 and a buffered body limit of 4096, and the buffer is the sum of those two. A finished header of 4096 bytes is still legal. One byte past that is malformed. A declared body of 4096 stays buffered, and one byte past it is 413. Four buffers are 32768 bytes, the same receive storage as the earlier single buffer. A fifth simultaneous connection is aborted. Bytes that do not fit are dropped, and the book's end-of-input event closes an unfinished request that was not already a 400.
 
 GET is the method this image serves. The status line stays in the glue until response bytes can be written into a caller buffer (murolang/muro#399). The book still chooses keep-alive, the 400, and the 501.
 
@@ -61,7 +63,7 @@ MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev sh scripts/emit.sh
 
 ## What is verified, and what is trusted
 
-`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, an oversized header, a request that fills the 32768 byte buffer, keep-alive, the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
+`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, an oversized header, a request that fills the receive buffer, keep-alive, four simultaneous connections and a refused fifth, the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
 
 Trusted on this image: the Muro asm emitter, lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
 
@@ -113,7 +115,7 @@ A 4 KiB reservation would overlap this chain. Moving the 152 byte copy in `muro_
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), checks that the README size tables match that image, and writes `make size` plus the markdown tables to the job summary. A second job checks out Muro `54429708e8c23dd43d9dadded16f12ba880042da` and muro-http `7fe8f72a6c1f848dff6341109285dbb2f043ee32`, re-emits `core/*.s`, and requires an empty diff. That Muro commit is not a Hex release yet.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), checks that the README size tables match that image, and writes `make size` plus the markdown tables to the job summary. A second job checks out Muro `e2223ffcf06a106841d240d85f9975762b9e5a53` and muro-http `d2bb6a59fe3c96bfd78073ba03ea0ff11af9bbbc`, re-emits `core/*.s`, and requires an empty diff. That Muro commit is not a Hex release yet.
 
 ## License
 
