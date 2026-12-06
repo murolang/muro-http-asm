@@ -1,7 +1,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-void *memcpy(void *dst, const void *src, size_t n) {
+/* optnone keeps clang from turning these loops into memcpy, memset, or
+   memmove calls. Those names are defined here. */
+
+__attribute__((optnone, noinline)) void *memcpy(void *dst, const void *src, size_t n) {
   uint8_t *d = dst;
   const uint8_t *s = src;
   size_t i;
@@ -11,7 +14,7 @@ void *memcpy(void *dst, const void *src, size_t n) {
   return dst;
 }
 
-void *memset(void *dst, int c, size_t n) {
+__attribute__((optnone, noinline)) void *memset(void *dst, int c, size_t n) {
   uint8_t *d = dst;
   size_t i;
   for (i = 0; i < n; i++) {
@@ -20,7 +23,7 @@ void *memset(void *dst, int c, size_t n) {
   return dst;
 }
 
-void *memmove(void *dst, const void *src, size_t n) {
+__attribute__((optnone, noinline)) void *memmove(void *dst, const void *src, size_t n) {
   uint8_t *d = dst;
   const uint8_t *s = src;
   size_t i;

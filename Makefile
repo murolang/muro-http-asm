@@ -2,12 +2,12 @@
 # No arm-none-eabi-gcc: clang compiles C, the GNU assembler assembles the
 # books, and arm-none-eabi-ld links.
 
-CLANG_INC := $(shell clang -print-resource-dir)/include
 TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
+# Headers live in board/include. -nostdinc keeps the build off the
+# compiler resource directory, which is not the same layout on every clang.
 FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
-	-isystem $(CLANG_INC) \
 	-Iboard/include -Iboard -Ithird_party -Ithird_party/lwip/src/include
-OPT := -Os -ffunction-sections -fdata-sections
+OPT := -Os -ffunction-sections -fdata-sections -fstack-usage
 CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) -Wall -Wextra -Werror
 LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
 	-Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable \
@@ -21,8 +21,8 @@ LDFLAGS := --gc-sections -T board/link.ld -Map=build/http.map
 LWIP_CORE := init def inet_chksum ip mem memp netif pbuf stats sys tcp tcp_in tcp_out timeouts
 LWIP_V4 := etharp icmp ip4 ip4_addr
 
-OBJS := build/board.startup.o build/board.mem.o build/board.uart.o \
-	build/board.systick.o build/board.lan9118.o \
+OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
+	build/board.uart.o build/board.systick.o build/board.lan9118.o \
 	build/glue.abi.o build/glue.httpd.o build/core.conn.o \
 	$(foreach n,$(LWIP_CORE),build/lwip.$(n).o) \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
@@ -45,6 +45,9 @@ build/core.conn.o: build/core.conn.s
 	$(AS) $(ASFLAGS) -o $@ $<
 
 build/board.startup.o: board/startup.s | build
+	$(AS) $(ASFLAGS) -o $@ $<
+
+build/board.aeabi.o: board/aeabi.s | build
 	$(AS) $(ASFLAGS) -o $@ $<
 
 build/glue.abi.o: glue/abi.s | build
