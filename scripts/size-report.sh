@@ -223,6 +223,18 @@ def row_key(label):
         return key
     return ""
 
+# Flash bytes of compiled C (and so the flash total) depend on the clang
+# version, so the README is checked within this relative tolerance. The
+# assembled core, RAM, stack, and heap are exact.
+FLASH_TOL = 0.03
+
+def near(readme_value, image_value):
+    try:
+        want = int(readme_value)
+    except ValueError:
+        return False
+    return abs(want - image_value) <= FLASH_TOL * image_value
+
 def check_readme(path):
     body = open(path, encoding="utf-8", errors="replace").read().splitlines()
     found = {}
@@ -251,7 +263,11 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s row" % key)
             continue
-        if parts[1] != nbytes or parts[2] != nkib:
+        if key == "flash":
+            same = near(parts[1], flash)
+        else:
+            same = parts[1] == nbytes and parts[2] == nkib
+        if not same:
             problems.append(
                 "README %s is %s / %s, image is %s / %s"
                 % (key, parts[1], parts[2], nbytes, nkib)
@@ -269,7 +285,11 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s component row" % key)
             continue
-        if parts[1] != nflash or parts[2] != nram:
+        if key == "core":
+            same = parts[1] == nflash
+        else:
+            same = near(parts[1], int(nflash))
+        if not same or parts[2] != nram:
             problems.append(
                 "README %s component is %s / %s, image is %s / %s"
                 % (key, parts[1], parts[2], nflash, nram)

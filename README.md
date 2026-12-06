@@ -82,7 +82,7 @@ From `build/http.elf` after `make test`. Totals come from `arm-none-eabi-size`. 
 | lwIP | 25056 | 10449 |
 | board | 6715 | 1524 |
 
-The linked connection step is 60.5 KiB. The aim for the emitted core was under 32 KiB. Flash still fits the 96 KiB target. `scripts/size-report.sh --markdown` prints these tables. `scripts/size-report.sh --check-readme README.md` fails when they drift.
+The linked connection step is 60.5 KiB. The aim for the emitted core was under 32 KiB. Flash still fits the 96 KiB target. `scripts/size-report.sh --markdown` prints these tables. `scripts/size-report.sh --check-readme README.md` fails when they drift. RAM, stack, heap, and the assembled core must match exactly. Flash of compiled C varies with the clang version, so those rows are checked within 3%. The CI job summary has the exact numbers for its toolchain.
 
 ## Stack
 
