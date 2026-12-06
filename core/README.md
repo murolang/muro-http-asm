@@ -8,7 +8,7 @@ These files are produced by `scripts/emit.sh`. Do not edit them by hand.
 | `conn.s` | `priv/muro/http/conn.muro` (imports the request book) |
 | `step.s` | `priv/muro/http/step.muro` (imports the request book) |
 
-Muro: 0.26.9, commit `45a31c88e579469ade26495f0eaa4869bb374fa3`, branch `asm-div-boxed`. That branch is not a release. It is the compiler that lowers `divi` / `remi` and flat single-constructor boxed data. A released Muro does not emit these books yet.
+Muro: 0.26.9, commit `54429708e8c23dd43d9dadded16f12ba880042da`, branch `asm-div-boxed`. That branch is not a release. It is the compiler that lowers `divi` / `remi` and flat single-constructor boxed data. A released Muro does not emit these books yet.
 
 muro-http: commit `7fe8f72a6c1f848dff6341109285dbb2f043ee32`.
 

@@ -19,14 +19,49 @@ jobs:
         run: make test
         env:
           PORT: "8080"
+      - name: Record the size report
+        run: |
+          {
+            echo '## Size'
+            echo
+            make size
+            echo
+            sh scripts/size-report.sh --markdown
+          } >> "$GITHUB_STEP_SUMMARY"
 
-  # Re-emitting core/*.s needs a Muro that lowers unsigned division and flat
-  # boxed data. Those fixes are not on Hex yet. This job stays skipped until
-  # that release. The image job builds the committed assembly.
+  # TODO: switch to the Hex pin after Muro 0.26.9 is released.
+  # Elixir 1.20.4 / OTP 28.1 is the newer pair in the Muro CI matrix.
+  # mix.exs accepts Elixir ~> 1.15. MIX_ENV=dev matches the committed
+  # assembly. murolang/muro and murolang/muro-http are public.
   emit-repro:
     name: emit reproducibility
     runs-on: ubuntu-latest
-    if: false
     steps:
-      - name: Not run until the Muro release
-        run: echo "skipped until Muro publishes the asm division and flat boxed fixes"
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.4"
+          otp-version: "28.1"
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro
+          ref: 54429708e8c23dd43d9dadded16f12ba880042da
+          path: muro
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro-http
+          ref: 7fe8f72a6c1f848dff6341109285dbb2f043ee32
+          path: muro-http
+      - name: Compile Muro
+        working-directory: muro
+        env:
+          MIX_ENV: dev
+        run: mix deps.get && mix compile
+      - name: Re-emit and compare core
+        env:
+          MIX_ENV: dev
+          MURO_SRC: ${{ github.workspace }}/muro
+          MURO_HTTP: ${{ github.workspace }}/muro-http
+        run: |
+          sh scripts/emit.sh
+          git diff --exit-code core/
