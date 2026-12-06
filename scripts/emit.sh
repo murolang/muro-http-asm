@@ -40,13 +40,44 @@ EOF
 # The committed books prove the default 16384 limits, including
 # stream-take-edge. Those facts are false at the limits above.
 # Evidence is not emitted. The runs are still checked.
+# A top-level declaration is a line at column 0 plus the indented or
+# blank lines after it. An evidence declaration is dropped whole, even
+# when its statement or proof spans several lines. The script stops if
+# the word evidence is still in any code (not comment) line after that.
 python3 - "$work" << 'PY'
-import pathlib, sys
+import pathlib, re, sys
+
 work = pathlib.Path(sys.argv[1])
+head = re.compile(r"^def\s+\S+\s*:\s*evidence\b")
+word = re.compile(r"\bevidence\b")
+
+
+def blocks(lines):
+    block = []
+    for ln in lines:
+        if ln and not ln[0].isspace() and block:
+            yield block
+            block = []
+        block.append(ln)
+    if block:
+        yield block
+
+
+def code(ln):
+    return ln.split("--", 1)[0]
+
+
 for name in ("request.muro", "conn.muro", "step.muro"):
     path = work / name
-    lines = path.read_text(encoding="utf-8").split("\n")
-    path.write_text("\n".join(ln for ln in lines if ": evidence" not in ln), encoding="utf-8")
+    kept = []
+    for block in blocks(path.read_text(encoding="utf-8").split("\n")):
+        flat = " ".join(code(ln).strip() for ln in block)
+        if not head.match(flat):
+            kept.extend(block)
+    left = [i + 1 for i, ln in enumerate(kept) if word.search(code(ln))]
+    if left:
+        sys.exit(f"emit.sh: evidence survives in {name} at stripped lines {left[:5]}")
+    path.write_text("\n".join(kept), encoding="utf-8")
 PY
 
 (
