@@ -2,18 +2,68 @@
 # Flash, RAM, and per-component sizes from the map. Stack high-water is the
 # largest "stack N" line in the serial log, when that log is present.
 # Hard limits: flash 128 KiB, static RAM 64 KiB, stack 8 KiB, no heap symbols.
+#
+#   scripts/size-report.sh [elf [map [log]]]
+#   scripts/size-report.sh --markdown [elf [map [log]]]
+#   scripts/size-report.sh --check-readme README.md [elf [map [log]]]
+#
+# --markdown prints the README tables. --check-readme fails when those
+# tables disagree with this image.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-elf=${1:-"$root/build/http.elf"}
-map=${2:-"$root/build/http.map"}
-log=${3:-"$root/build/uart.log"}
-python3 - "$elf" "$map" "$log" << 'PY'
+markdown=0
+readme=""
+elf=""
+map=""
+log=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --markdown)
+      markdown=1
+      shift
+      ;;
+    --check-readme)
+      if [ $# -lt 2 ]; then
+        echo "size-report: --check-readme needs a path" >&2
+        exit 2
+      fi
+      readme=$2
+      shift 2
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      echo "size-report: unknown option $1" >&2
+      exit 2
+      ;;
+    *)
+      if [ -z "$elf" ]; then
+        elf=$1
+      elif [ -z "$map" ]; then
+        map=$1
+      elif [ -z "$log" ]; then
+        log=$1
+      else
+        echo "size-report: extra argument $1" >&2
+        exit 2
+      fi
+      shift
+      ;;
+  esac
+done
+elf=${elf:-"$root/build/http.elf"}
+map=${map:-"$root/build/http.map"}
+log=${log:-"$root/build/uart.log"}
+python3 - "$elf" "$map" "$log" "$markdown" "$readme" << 'PY'
 import re
 import subprocess
 import sys
 
-elf, map_path, log_path = sys.argv[1:]
+elf, map_path, log_path, markdown, readme = sys.argv[1:]
+markdown = markdown == "1"
 FLASH_HARD = 128 * 1024
 RAM_HARD = 64 * 1024
 STACK_HARD = 8 * 1024
@@ -118,24 +168,126 @@ for line in text.splitlines():
 def kib(n):
     return "%d (%0.1f KiB)" % (n, n / 1024.0)
 
-print("flash %s" % kib(flash))
-print("  core  %s" % kib(comp["core"]))
-print("  glue  %s" % kib(comp["glue"]))
-print("  lwip  %s" % kib(comp["lwip"]))
-print("  board %s" % kib(comp["board"]))
-if comp["other"]:
-    print("  other %s" % kib(comp["other"]))
-print("ram   %s" % kib(ram))
-print("  core  %s" % kib(comp_ram["core"]))
-print("  glue  %s" % kib(comp_ram["glue"]))
-print("  lwip  %s" % kib(comp_ram["lwip"]))
-print("  board %s" % kib(comp_ram["board"]))
-if comp_ram["other"]:
-    print("  other %s" % kib(comp_ram["other"]))
-if stack is None:
-    print("stack not measured")
+def kib_cell(n):
+    return "%0.1f" % (n / 1024.0)
+
+def emit_text():
+    print("flash %s" % kib(flash))
+    print("  core  %s" % kib(comp["core"]))
+    print("  glue  %s" % kib(comp["glue"]))
+    print("  lwip  %s" % kib(comp["lwip"]))
+    print("  board %s" % kib(comp["board"]))
+    if comp["other"]:
+        print("  other %s" % kib(comp["other"]))
+    print("ram   %s" % kib(ram))
+    print("  core  %s" % kib(comp_ram["core"]))
+    print("  glue  %s" % kib(comp_ram["glue"]))
+    print("  lwip  %s" % kib(comp_ram["lwip"]))
+    print("  board %s" % kib(comp_ram["board"]))
+    if comp_ram["other"]:
+        print("  other %s" % kib(comp_ram["other"]))
+    if stack is None:
+        print("stack not measured")
+    else:
+        print("stack %s" % kib(stack))
+
+def emit_markdown():
+    print("| | bytes | KiB | budget |")
+    print("| --- | ---: | ---: | --- |")
+    print("| flash | %d | %s | target 96 KiB, hard 128 KiB |" % (flash, kib_cell(flash)))
+    print("| RAM | %d | %s | target 48 KiB, hard 64 KiB |" % (ram, kib_cell(ram)))
+    if stack is None:
+        print("| stack high-water | | | target 4 KiB, hard 8 KiB |")
+    else:
+        print("| stack high-water | %d | %s | target 4 KiB, hard 8 KiB |" % (stack, kib_cell(stack)))
+    print("| heap | 0 | 0 | hard 0 |")
+    print()
+    print("| component | flash bytes | RAM bytes |")
+    print("| --- | ---: | ---: |")
+    print("| core (`conn.s`) | %d | %d |" % (comp["core"], comp_ram["core"]))
+    print("| glue | %d | %d |" % (comp["glue"], comp_ram["glue"]))
+    print("| lwIP | %d | %d |" % (comp["lwip"], comp_ram["lwip"]))
+    print("| board | %d | %d |" % (comp["board"], comp_ram["board"]))
+    if comp["other"] or comp_ram["other"]:
+        print("| other | %d | %d |" % (comp["other"], comp_ram["other"]))
+
+def row_key(label):
+    key = label.replace("`", "").strip().lower()
+    if key.startswith("core"):
+        return "core"
+    if key.startswith("lwip"):
+        return "lwip"
+    if key.startswith("stack"):
+        return "stack"
+    if key in ("flash", "ram", "heap", "glue", "board"):
+        return key
+    return ""
+
+def check_readme(path):
+    body = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    found = {}
+    for line in body:
+        if not line.startswith("|"):
+            continue
+        parts = [p.strip() for p in line.strip().strip("|").split("|")]
+        if len(parts) < 3 or not parts[1].isdigit():
+            continue
+        key = row_key(parts[0])
+        if not key or key in found:
+            continue
+        found[key] = parts
+    problems = []
+    if comp["other"] or comp_ram["other"]:
+        problems.append("unbucketed bytes core/glue/lwip/board do not cover")
+    summary = {
+        "flash": (str(flash), kib_cell(flash)),
+        "ram": (str(ram), kib_cell(ram)),
+        "heap": ("0", "0"),
+    }
+    if stack is not None:
+        summary["stack"] = (str(stack), kib_cell(stack))
+    for key, (nbytes, nkib) in summary.items():
+        parts = found.get(key)
+        if parts is None:
+            problems.append("README has no %s row" % key)
+            continue
+        if parts[1] != nbytes or parts[2] != nkib:
+            problems.append(
+                "README %s is %s / %s, image is %s / %s"
+                % (key, parts[1], parts[2], nbytes, nkib)
+            )
+    if stack is None:
+        print("stack not measured, readme stack not checked")
+    comps = {
+        "core": (str(comp["core"]), str(comp_ram["core"])),
+        "glue": (str(comp["glue"]), str(comp_ram["glue"])),
+        "lwip": (str(comp["lwip"]), str(comp_ram["lwip"])),
+        "board": (str(comp["board"]), str(comp_ram["board"])),
+    }
+    for key, (nflash, nram) in comps.items():
+        parts = found.get(key)
+        if parts is None:
+            problems.append("README has no %s component row" % key)
+            continue
+        if parts[1] != nflash or parts[2] != nram:
+            problems.append(
+                "README %s component is %s / %s, image is %s / %s"
+                % (key, parts[1], parts[2], nflash, nram)
+            )
+    if problems:
+        for item in problems:
+            print("FAIL readme " + item)
+        return False
+    print("readme ok")
+    return True
+
+if markdown and not readme:
+    emit_markdown()
 else:
-    print("stack %s" % kib(stack))
+    emit_text()
+    if markdown:
+        print()
+        emit_markdown()
 
 fail = False
 if flash > FLASH_HARD:
@@ -154,5 +306,8 @@ if bad:
     fail = True
 if fail:
     sys.exit(1)
+if readme:
+    if not check_readme(readme):
+        sys.exit(1)
 print("size ok")
 PY
