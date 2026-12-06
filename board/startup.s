@@ -75,3 +75,5 @@ Reset_Handler:
   b 7b
   .ltorg
 .size Reset_Handler, .-Reset_Handler
+
+.section .note.GNU-stack, "", %progbits

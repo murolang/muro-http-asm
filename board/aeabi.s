@@ -104,3 +104,5 @@ __aeabi_memclr8:
   movs r2, #0
   b __aeabi_memset
 .size __aeabi_memclr, .-__aeabi_memclr
+
+.section .note.GNU-stack, "", %progbits

@@ -394,6 +394,82 @@ if not data.startswith(b"HTTP/1.1 200"):
 print("PASS after-oversize")
 PY
 
+python3 - "$PORT" << 'PY'
+import socket
+import sys
+
+port = int(sys.argv[1])
+# More than the 32768-byte receive buffer. The glue stores the first
+# BUF_N bytes, drops the rest, and feeds the book's end-of-input event
+# so an unfinished request becomes 400 with Connection: close.
+req = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: " + (b"A" * 32768) + b"\r\n\r\n"
+if len(req) <= 32768:
+    sys.stderr.write("FAIL buffer-full setup %d\n" % len(req))
+    raise SystemExit(1)
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.settimeout(20)
+try:
+    sock.sendall(req)
+except (BrokenPipeError, ConnectionResetError, OSError):
+    pass
+data = b""
+try:
+    while b"\r\n\r\n" not in data and len(data) < 4096:
+        chunk = sock.recv(1024)
+        if not chunk:
+            break
+        data += chunk
+except (ConnectionResetError, socket.timeout, OSError):
+    pass
+closed = False
+try:
+    sock.settimeout(2)
+    extra = sock.recv(1024)
+    if extra == b"":
+        closed = True
+    else:
+        data += extra
+        try:
+            more = sock.recv(1024)
+        except (socket.timeout, ConnectionResetError, OSError):
+            more = b""
+        if more == b"":
+            closed = True
+        else:
+            data += more
+except (socket.timeout, ConnectionResetError, OSError):
+    closed = True
+try:
+    sock.close()
+except OSError:
+    pass
+if not data.startswith(b"HTTP/1.1 400"):
+    sys.stderr.write("FAIL buffer-full got %r\n" % data[:300])
+    raise SystemExit(1)
+if b"connection: close" not in data.lower():
+    sys.stderr.write("FAIL buffer-full missing Connection: close\n")
+    raise SystemExit(1)
+if not closed:
+    sys.stderr.write("FAIL buffer-full socket stayed open\n")
+    raise SystemExit(1)
+print("PASS buffer-full")
+
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+sock.settimeout(5)
+data = b""
+while b"hello" not in data and len(data) < 4096:
+    chunk = sock.recv(1024)
+    if not chunk:
+        break
+    data += chunk
+sock.close()
+if not data.startswith(b"HTTP/1.1 200"):
+    sys.stderr.write("FAIL after-buffer-full got %r\n" % data[:200])
+    raise SystemExit(1)
+print("PASS after-buffer-full")
+PY
+
 sleep 0.3
 sh scripts/size-report.sh --check-readme "$root/README.md" build/http.elf build/http.map build/uart.log
 echo "PASS http"

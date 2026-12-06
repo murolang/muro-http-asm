@@ -1,18 +1,28 @@
 #!/bin/sh
 # Flash, RAM, and per-component sizes from the map. Stack high-water is the
 # largest "stack N" line in the serial log, when that log is present.
-# Hard limits: flash 128 KiB, static RAM 64 KiB, stack 8 KiB, no heap symbols.
+#
+# Hard limits, checked on every run: flash 128 KiB, static RAM 64 KiB,
+# painted stack high-water at or below the 8 KiB reservation, no heap
+# symbols (malloc, free, calloc, realloc, sbrk). The unused reserved
+# stack (reservation minus high-water) is the stated margin. The 4 KiB
+# stack target is not a fail.
 #
 #   scripts/size-report.sh [elf [map [log]]]
 #   scripts/size-report.sh --markdown [elf [map [log]]]
 #   scripts/size-report.sh --check-readme README.md [elf [map [log]]]
+#   scripts/size-report.sh --strict --check-readme README.md [elf [map [log]]]
 #
-# --markdown prints the README tables. --check-readme fails when those
-# tables disagree with this image.
+# --markdown prints the README tables. Those tables are documentation
+# from the CI reference toolchain (clang-18 on Ubuntu 24.04).
+# --check-readme reports drift as a warning and does not fail.
+# --strict with --check-readme fails on drift; CI uses that on the
+# pinned toolchain. make test never passes --strict.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 markdown=0
+strict=0
 readme=""
 elf=""
 map=""
@@ -21,6 +31,10 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --markdown)
       markdown=1
+      shift
+      ;;
+    --strict)
+      strict=1
       shift
       ;;
     --check-readme)
@@ -57,16 +71,17 @@ done
 elf=${elf:-"$root/build/http.elf"}
 map=${map:-"$root/build/http.map"}
 log=${log:-"$root/build/uart.log"}
-python3 - "$elf" "$map" "$log" "$markdown" "$readme" << 'PY'
+python3 - "$elf" "$map" "$log" "$markdown" "$readme" "$strict" << 'PY'
 import re
 import subprocess
 import sys
 
-elf, map_path, log_path, markdown, readme = sys.argv[1:]
+elf, map_path, log_path, markdown, readme, strict = sys.argv[1:]
 markdown = markdown == "1"
+strict = strict == "1"
 FLASH_HARD = 128 * 1024
 RAM_HARD = 64 * 1024
-STACK_HARD = 8 * 1024
+STACK_RESERVE = 8 * 1024
 FORBIDDEN = ("malloc", "free", "calloc", "realloc", "sbrk")
 
 def run(cmd):
@@ -75,8 +90,9 @@ def run(cmd):
 sections = run(["arm-none-eabi-size", "-A", elf])
 flash = 0
 ram = 0
-# .comment and .ARM.attributes are not loaded. Everything else except .bss
-# occupies flash (including the small unwind index and the .data image).
+# .comment, .ARM.attributes, and .note* (including GNU-stack) are not
+# loaded. Everything else except .bss occupies flash (including the
+# small unwind index and the .data image).
 skip_flash = {".bss", ".comment", ".ARM.attributes"}
 for line in sections.splitlines():
     parts = line.split()
@@ -85,7 +101,9 @@ for line in sections.splitlines():
     name, size = parts[0], int(parts[1])
     if not name.startswith("."):
         continue
-    if name not in skip_flash:
+    if name in skip_flash or name.startswith(".note"):
+        pass
+    else:
         flash += size
     if name in (".data", ".bss"):
         ram += size
@@ -189,7 +207,8 @@ def emit_text():
     if stack is None:
         print("stack not measured")
     else:
-        print("stack %s" % kib(stack))
+        margin = STACK_RESERVE - stack
+        print("stack %s, %d bytes below the 8 KiB reservation" % (kib(stack), margin))
 
 def emit_markdown():
     print("| | bytes | KiB | budget |")
@@ -223,18 +242,6 @@ def row_key(label):
         return key
     return ""
 
-# Flash bytes of compiled C (and so the flash total) depend on the clang
-# version, so the README is checked within this relative tolerance. The
-# assembled core, RAM, stack, and heap are exact.
-FLASH_TOL = 0.03
-
-def near(readme_value, image_value):
-    try:
-        want = int(readme_value)
-    except ValueError:
-        return False
-    return abs(want - image_value) <= FLASH_TOL * image_value
-
 def check_readme(path):
     body = open(path, encoding="utf-8", errors="replace").read().splitlines()
     found = {}
@@ -263,10 +270,7 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s row" % key)
             continue
-        if key == "flash":
-            same = near(parts[1], flash)
-        else:
-            same = parts[1] == nbytes and parts[2] == nkib
+        same = parts[1] == nbytes and parts[2] == nkib
         if not same:
             problems.append(
                 "README %s is %s / %s, image is %s / %s"
@@ -285,19 +289,20 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s component row" % key)
             continue
-        if key == "core":
-            same = parts[1] == nflash
-        else:
-            same = near(parts[1], int(nflash))
-        if not same or parts[2] != nram:
+        same = parts[1] == nflash and parts[2] == nram
+        if not same:
             problems.append(
                 "README %s component is %s / %s, image is %s / %s"
                 % (key, parts[1], parts[2], nflash, nram)
             )
     if problems:
+        tag = "FAIL readme " if strict else "WARN readme "
         for item in problems:
-            print("FAIL readme " + item)
-        return False
+            print(tag + item)
+        if strict:
+            return False
+        print("readme differ (warning)")
+        return True
     print("readme ok")
     return True
 
@@ -316,8 +321,8 @@ if flash > FLASH_HARD:
 if ram > RAM_HARD:
     print("FAIL ram over %d" % RAM_HARD)
     fail = True
-if stack is not None and stack > STACK_HARD:
-    print("FAIL stack over %d" % STACK_HARD)
+if stack is not None and stack > STACK_RESERVE:
+    print("FAIL stack over %d" % STACK_RESERVE)
     fail = True
 if bad:
     print("FAIL heap symbols")

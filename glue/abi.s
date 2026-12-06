@@ -62,3 +62,5 @@ muro_method_view:
   str r1, [r4, #4]
   pop {r4, pc}
 .size muro_method_view, .-muro_method_view
+
+.section .note.GNU-stack, "", %progbits

@@ -2,6 +2,7 @@
 # No arm-none-eabi-gcc: clang compiles C, the GNU assembler assembles the
 # books, and arm-none-eabi-ld links.
 
+CLANG ?= clang
 TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
 # Headers live in board/include. -nostdinc keeps the build off the
 # compiler resource directory, which is not the same layout on every clang.
@@ -16,7 +17,7 @@ LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
 AS := arm-none-eabi-as
 ASFLAGS := -mcpu=cortex-m0 -mthumb
 LD := arm-none-eabi-ld
-LDFLAGS := --gc-sections -T board/link.ld -Map=build/http.map
+LDFLAGS := --gc-sections -z noexecstack -T board/link.ld -Map=build/http.map
 
 LWIP_CORE := init def inet_chksum ip mem memp netif pbuf stats sys tcp tcp_in tcp_out timeouts
 LWIP_V4 := etharp icmp ip4 ip4_addr
@@ -54,37 +55,37 @@ build/glue.abi.o: glue/abi.s | build
 	$(AS) $(ASFLAGS) -o $@ $<
 
 build/board.mem.o: board/mem.c | build
-	clang $(CFLAGS) -c $< -o $@
+	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/board.uart.o: board/uart.c | build
-	clang $(CFLAGS) -c $< -o $@
+	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/board.systick.o: board/systick.c | build
-	clang $(CFLAGS) -c $< -o $@
+	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/board.lan9118.o: board/lan9118.c | build
-	clang $(CFLAGS) -c $< -o $@
+	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/glue.httpd.o: glue/httpd.c | build
-	clang $(CFLAGS) -c $< -o $@
+	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/lwip.%.o: third_party/lwip/src/core/%.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 build/lwip.etharp.o: third_party/lwip/src/core/ipv4/etharp.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 build/lwip.icmp.o: third_party/lwip/src/core/ipv4/icmp.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 build/lwip.ip4.o: third_party/lwip/src/core/ipv4/ip4.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 build/lwip.ip4_addr.o: third_party/lwip/src/core/ipv4/ip4_addr.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 build/lwip.ethernet.o: third_party/lwip/src/netif/ethernet.c | build
-	clang $(LWIP_CFLAGS) -c $< -o $@
+	$(CLANG) $(LWIP_CFLAGS) -c $< -o $@
 
 run: build/http.elf
 	PORT=$${PORT:-18080} sh scripts/run-qemu.sh
@@ -94,7 +95,7 @@ test: build/http.elf build/test-lan-rx
 	sh scripts/test-http.sh
 
 build/test-lan-rx: scripts/test-lan-rx.c board/lan_frame.h | build
-	clang -Wall -Wextra -Werror -Iboard -o $@ scripts/test-lan-rx.c
+	$(CLANG) -Wall -Wextra -Werror -Iboard -o $@ scripts/test-lan-rx.c
 
 size: build/http.elf
 	sh scripts/size-report.sh

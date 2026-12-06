@@ -40,6 +40,10 @@ def main():
             continue
         out.append(lines[i])
         i += 1
+    # The committed emit does not include a GNU-stack note. Add one to
+    # the split object so the link does not treat it as requesting an
+    # executable stack. Do not edit core/*.s.
+    out.append('.section .note.GNU-stack, "", %progbits\n')
     with open(dst, "w", encoding="utf-8") as fh:
         fh.writelines(out)
 

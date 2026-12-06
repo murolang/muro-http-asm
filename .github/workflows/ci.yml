@@ -4,27 +4,34 @@ on:
   push:
   pull_request:
 
+# README size tables are taken from this job's toolchain. Pin both the
+# image and the compiler so those numbers stay reproducible.
 jobs:
   image:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install the freestanding toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang binutils-arm-none-eabi qemu-system-arm curl python3
+          sudo apt-get install -y clang-18 binutils-arm-none-eabi qemu-system-arm curl python3
+          clang-18 --version
       - name: Build
-        run: make
+        run: make CLANG=clang-18
       - name: Boot and check HTTP
-        run: make test
+        run: make test CLANG=clang-18
         env:
           PORT: "8080"
+      - name: Check README size tables
+        run: sh scripts/size-report.sh --strict --check-readme README.md
       - name: Record the size report
         run: |
           {
             echo '## Size'
             echo
-            make size
+            echo 'Reference toolchain: clang-18 on Ubuntu 24.04.'
+            echo
+            make size CLANG=clang-18
             echo
             sh scripts/size-report.sh --markdown
           } >> "$GITHUB_STEP_SUMMARY"
@@ -35,7 +42,7 @@ jobs:
   # assembly. murolang/muro and murolang/muro-http are public.
   emit-repro:
     name: emit reproducibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: erlef/setup-beam@v1
