@@ -97,7 +97,7 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 121172 | 118.3 | target 96 KiB, hard 128 KiB |
+| flash | 121212 | 118.4 | target 96 KiB, hard 128 KiB |
 | RAM | 54584 | 53.3 | target 48 KiB, hard 64 KiB |
 | stack high-water | 4180 | 4.1 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
@@ -105,11 +105,11 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
 | core (`step.s`, WebSocket books) | 77070 | 0 |
-| glue | 9435 | 42576 |
+| glue | 9475 | 42576 |
 | lwIP | 32999 | 10449 |
 | board | 7112 | 1524 |
 
-The linked core is 77070 bytes (75.3 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 118.3 KiB, 22868 bytes over the 96 KiB aim and 9900 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 77070 bytes (75.3 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 118.4 KiB, 22908 bytes over the 96 KiB aim and 9860 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
