@@ -15,7 +15,7 @@
    returned through a hidden pointer. kind 0 is ok, 1 is need more,
    2 is fail, and a failure zeros len and hlen. The wire length used
    to discard a rejected payload is read here, because the book does
-   not return it. op in the Head is the 4-bit opcode. opOf maps it to
+   not return it. op in the Head is the 4-bit opcode. ws_frame_opOf maps it to
    the Op tag the other frame runs take.
 
    Slice results come back in r0/r1, so versionView, headerName, and
@@ -54,12 +54,12 @@
 
 /* 1001 has no book source: frame.muro names 1000, 1002, 1007, and 1009
    only. The idle Close is a glue decision with this one literal. The
-   other codes come from the book (codeProtocol, codeInvalid,
-   codeTooBig) or from the Head and closeReply the book returned. */
+   other codes come from the book (ws_frame_codeProtocol, ws_frame_codeInvalid,
+   ws_frame_codeTooBig) or from the Head and ws_frame_closeReply the book returned. */
 #define CLOSE_GOING_AWAY 1001u
-#define CLOSE_PROTOCOL ((unsigned)codeProtocol())
-#define CLOSE_INVALID ((unsigned)codeInvalid())
-#define CLOSE_TOO_BIG ((unsigned)codeTooBig())
+#define CLOSE_PROTOCOL ((unsigned)ws_frame_codeProtocol())
+#define CLOSE_INVALID ((unsigned)ws_frame_codeInvalid())
+#define CLOSE_TOO_BIG ((unsigned)ws_frame_codeTooBig())
 
 extern void muro_method_view(const uint8_t *p, uint32_t n, uint32_t *out);
 extern void muro_version_view(const uint8_t *p, uint32_t n, uint32_t *out);
@@ -69,29 +69,29 @@ extern uint64_t headerCount(const uint8_t *p, uint32_t n);
 /* 0 is the request book's true. */
 extern uint32_t nameEq(const uint8_t *a, uint32_t an, const uint8_t *b, uint32_t bn);
 
-extern uint32_t isUpgrade(const uint8_t *p, uint32_t n);
-extern uint32_t upgradeCheck(const uint8_t *method, uint32_t method_n,
+extern uint32_t ws_upgrade_isUpgrade(const uint8_t *p, uint32_t n);
+extern uint32_t ws_upgrade_upgradeCheck(const uint8_t *method, uint32_t method_n,
                              const uint8_t *version, uint32_t version_n,
                              const uint8_t *upgrade, uint32_t upgrade_n,
                              const uint8_t *connection, uint32_t connection_n,
                              const uint8_t *host, uint32_t host_n,
                              const uint8_t *wsver, uint32_t wsver_n, uint64_t nver,
                              const uint8_t *key, uint32_t key_n, uint64_t nkey);
-extern uint64_t upgradeStatus(uint32_t tag);
+extern uint64_t ws_upgrade_upgradeStatus(uint32_t tag);
 
-extern void parseHead(uint32_t *out, const uint8_t *p, uint32_t n, uint32_t role,
+extern void ws_frame_parseHead(uint32_t *out, const uint8_t *p, uint32_t n, uint32_t role,
                       uint64_t max_len);
-extern uint32_t opOf(uint64_t wire);
-extern uint32_t isControl(uint32_t op);
-extern uint32_t fragFault(uint32_t frag, uint32_t op, uint32_t fin);
-extern uint32_t fragNext(uint32_t frag, uint32_t op, uint32_t fin);
-extern uint32_t fragTextual(uint32_t frag, uint32_t op);
-extern uint32_t closeKind(uint64_t len, uint64_t code, uint32_t reason_ok);
-extern uint64_t closeReply(uint32_t kind, uint64_t code);
-extern uint32_t utf8Step(uint32_t state, uint32_t byte);
-extern uint64_t codeProtocol(void);
-extern uint64_t codeInvalid(void);
-extern uint64_t codeTooBig(void);
+extern uint32_t ws_frame_opOf(uint64_t wire);
+extern uint32_t ws_frame_isControl(uint32_t op);
+extern uint32_t ws_frame_fragFault(uint32_t frag, uint32_t op, uint32_t fin);
+extern uint32_t ws_frame_fragNext(uint32_t frag, uint32_t op, uint32_t fin);
+extern uint32_t ws_frame_fragTextual(uint32_t frag, uint32_t op);
+extern uint32_t ws_frame_closeKind(uint64_t len, uint64_t code, uint32_t reason_ok);
+extern uint64_t ws_frame_closeReply(uint32_t kind, uint64_t code);
+extern uint32_t ws_utf8_utf8Step(uint32_t state, uint32_t byte);
+extern uint64_t ws_frame_codeProtocol(void);
+extern uint64_t ws_frame_codeInvalid(void);
+extern uint64_t ws_frame_codeTooBig(void);
 
 struct view {
   const uint8_t *p;
@@ -369,7 +369,7 @@ int ws_consider(const uint8_t *req, uint32_t req_n, uint8_t *scratch, uint32_t s
   if (collect(req, req_n, "upgrade", &up, scratch, &used, scratch_cap) != 0) {
     return 2;
   }
-  if (up.lines == 0u || isUpgrade(up.p, up.n) == 0u) {
+  if (up.lines == 0u || ws_upgrade_isUpgrade(up.p, up.n) == 0u) {
     return 0;
   }
   if (collect(req, req_n, "connection", &conn, scratch, &used, scratch_cap) != 0 ||
@@ -380,10 +380,10 @@ int ws_consider(const uint8_t *req, uint32_t req_n, uint8_t *scratch, uint32_t s
   }
   muro_method_view(req, req_n, method);
   muro_version_view(req, req_n, version);
-  tag = upgradeCheck((const uint8_t *)(uintptr_t)method[0], method[1],
+  tag = ws_upgrade_upgradeCheck((const uint8_t *)(uintptr_t)method[0], method[1],
                      (const uint8_t *)(uintptr_t)version[0], version[1], up.p, up.n, conn.p,
                      conn.n, host.p, host.n, ver.p, ver.n, ver.lines, key.p, key.n, key.lines);
-  st = upgradeStatus(tag);
+  st = ws_upgrade_upgradeStatus(tag);
   *status = (uint32_t)st;
   if (st > 0xffffffffu) {
     *status = 400u;
@@ -604,7 +604,7 @@ static uint32_t utf8_feed(uint32_t st, const uint8_t *p, uint32_t n) {
         break;
       }
     }
-    st = utf8Step(st, p[i]);
+    st = ws_utf8_utf8Step(st, p[i]);
     if (st == U_REJECT) {
       break;
     }
@@ -625,7 +625,7 @@ static int load_head(const uint8_t *p, uint32_t n, struct parsed *h) {
   uint32_t take = n < 14u ? n : 14u;
   unsigned i;
   memset(raw, 0, sizeof raw);
-  parseHead(raw, p, take, 0u, (uint64_t)MURO_WS_MAX_MESSAGE);
+  ws_frame_parseHead(raw, p, take, 0u, (uint64_t)MURO_WS_MAX_MESSAGE);
   for (i = 1; i < 14u; i += 2u) {
     if (raw[i] != 0u && i != 9u) {
       /* A high half other than the payload length is not a header
@@ -800,23 +800,23 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     fail_open(w, h.len > MURO_WS_MAX_MESSAGE ? CLOSE_TOO_BIG : CLOSE_PROTOCOL);
     return 1;
   }
-  op = opOf(h.opwire);
-  if (w->state == WS_ST_OPEN && isControl(op) == 0u &&
+  op = ws_frame_opOf(h.opwire);
+  if (w->state == WS_ST_OPEN && ws_frame_isControl(op) == 0u &&
       too_big(op == OP_CONT ? w->mlen : 0u, h.len)) {
     remember_skip(w, buf, filled, h.hlen, h.len);
     queue_close(w, CLOSE_TOO_BIG, 0);
     return 1;
   }
-  if (w->state == WS_ST_OPEN && isControl(op) == 0u &&
-      fragFault(w->frag, op, h.fin ? 1u : 0u) != FF_NONE) {
+  if (w->state == WS_ST_OPEN && ws_frame_isControl(op) == 0u &&
+      ws_frame_fragFault(w->frag, op, h.fin ? 1u : 0u) != FF_NONE) {
     remember_skip(w, buf, filled, h.hlen, h.len);
     queue_close(w, CLOSE_PROTOCOL, 0);
     return 1;
   }
   if (have < h.hlen + h.len) {
     uint32_t got = have - h.hlen;
-    if (w->state == WS_ST_OPEN && isControl(op) == 0u && h.masked &&
-        fragTextual(w->frag, op) != 0u) {
+    if (w->state == WS_ST_OPEN && ws_frame_isControl(op) == 0u && h.masked &&
+        ws_frame_fragTextual(w->frag, op) != 0u) {
       pay = buf + w->rpos + h.hlen;
       key = buf + w->rpos + h.hlen - 4u;
       if (w->done == 0u && op == OP_TEXT) {
@@ -858,7 +858,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     }
     w->done = 0;
     w->want = 14;
-    if (w->state != WS_ST_WAIT && isControl(op) == 0u && fragTextual(w->frag, op) != 0u) {
+    if (w->state != WS_ST_WAIT && ws_frame_isControl(op) == 0u && ws_frame_fragTextual(w->frag, op) != 0u) {
       if (op == OP_TEXT && already == 0u) {
         w->utf8 = U_ACCEPT;
       }
@@ -885,7 +885,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     return 1;
   }
 
-  if (isControl(op) != 0u) {
+  if (ws_frame_isControl(op) != 0u) {
     if (op == OP_PING) {
       begin_send(w, WIRE_PONG, pay, (uint16_t)h.len);
       w->pay_in_buf = 1;
@@ -909,8 +909,8 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
           reason_ok = utf8_feed(U_ACCEPT, pay + 2, h.len - 2u) == U_ACCEPT ? 1u : 0u;
         }
       }
-      kind = closeKind(h.len, code, reason_ok);
-      reply = closeReply(kind, code);
+      kind = ws_frame_closeKind(h.len, code, reason_ok);
+      reply = ws_frame_closeReply(kind, code);
       drop_front(w, buf, filled, h.hlen + h.len);
       if (kind == CL_EMPTY) {
         queue_close(w, 0u, 1);
@@ -928,7 +928,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     return 1;
   }
 
-  w->frag = (uint8_t)fragNext(w->frag, op, h.fin ? 1u : 0u);
+  w->frag = (uint8_t)ws_frame_fragNext(w->frag, op, h.fin ? 1u : 0u);
   if (op != OP_CONT) {
     w->mop = (uint8_t)h.opwire;
     w->mlen = 0;

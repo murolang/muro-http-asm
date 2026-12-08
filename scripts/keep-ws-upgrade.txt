@@ -1,3 +1,0 @@
-upgradeCheck
-upgradeStatus
-isUpgrade

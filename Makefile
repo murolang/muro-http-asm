@@ -1,10 +1,9 @@
 # Cortex-M3 image. The emitted core is Cortex-M0 Thumb and runs on this core.
 # The image links step.s and the three WebSocket books. request.s is emitted
-# and not linked. After each WebSocket object is assembled,
-# scripts/localize-ws.py hides every text symbol except the glue entry
-# points (objcopy -L). has, hasToken, and lower are also defined in step.s
-# with different types, so those copies stay local. Literal pools stay
-# weak COMDAT and merge. No -z muldefs, and the emitted .s is not edited.
+# and not linked. Each WebSocket book is emitted with its own symbol
+# prefix (ws_utf8_, ws_frame_, ws_upgrade_), so has, hasToken, and lower
+# do not collide with step.s. Literal pools stay weak COMDAT and merge.
+# No -z muldefs, and the emitted .s is not edited.
 # No arm-none-eabi-gcc: clang compiles C, the GNU assembler assembles the
 # books, and arm-none-eabi-ld links.
 
@@ -52,8 +51,8 @@ build/core.step.s: core/step.s scripts/split-sections.py | build
 build/core.step.o: build/core.step.s
 	$(AS) $(ASFLAGS) -o $@ $<
 
-# Localize text symbols the glue does not call. A failed objcopy does not
-# replace the previous object: the recipe writes $@.uns and then the result.
+# Each WebSocket book is emitted with its own symbol prefix, so its objects
+# link next to step.o as they are.
 
 build/core.ws_utf8.s: core/ws_utf8.s scripts/split-sections.py | build
 	python3 scripts/split-sections.py core/ws_utf8.s $@
@@ -64,20 +63,14 @@ build/core.ws_frame.s: core/ws_frame.s scripts/split-sections.py | build
 build/core.ws_upgrade.s: core/ws_upgrade.s scripts/split-sections.py | build
 	python3 scripts/split-sections.py core/ws_upgrade.s $@
 
-build/core.ws_utf8.o: build/core.ws_utf8.s scripts/keep-ws-utf8.txt scripts/localize-ws.py
-	$(AS) $(ASFLAGS) -o $@.uns $<
-	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-utf8.txt
-	rm -f $@.uns
+build/core.ws_utf8.o: build/core.ws_utf8.s
+	$(AS) $(ASFLAGS) -o $@ $<
 
-build/core.ws_frame.o: build/core.ws_frame.s scripts/keep-ws-frame.txt scripts/localize-ws.py
-	$(AS) $(ASFLAGS) -o $@.uns $<
-	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-frame.txt
-	rm -f $@.uns
+build/core.ws_frame.o: build/core.ws_frame.s
+	$(AS) $(ASFLAGS) -o $@ $<
 
-build/core.ws_upgrade.o: build/core.ws_upgrade.s scripts/keep-ws-upgrade.txt scripts/localize-ws.py
-	$(AS) $(ASFLAGS) -o $@.uns $<
-	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-upgrade.txt
-	rm -f $@.uns
+build/core.ws_upgrade.o: build/core.ws_upgrade.s
+	$(AS) $(ASFLAGS) -o $@ $<
 
 build/board.startup.o: board/startup.s | build
 	$(AS) $(ASFLAGS) -o $@ $<
