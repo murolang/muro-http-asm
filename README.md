@@ -8,7 +8,7 @@ WebSocket comes later. This milestone serves HTTP/1.1 on QEMU.
 
 ## Status
 
-M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image and checks:
+The image runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image and checks:
 
 - `GET /` returns 200, body `hello`, `Content-Length: 5`, `Connection: keep-alive`
 - an unknown path returns 404
@@ -29,7 +29,7 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 
 `make` links `step.s`. That book is the one-step for an HTTP/1.1 connection: classify, keep-alive, a pipelined tail, 400, 413, 414, 417, 431, and 501, plus the idle deadline. The glue drives `stepFact` and reports the handler result through `hand`. `request.s` is emitted and left unlinked. It is the request book on its own, and linking it beside `step.s` would define those symbols twice. `conn.s` is not emitted. It imports the same request book, and seven names mean different things there (`moreAt`, `pipeTail`, `replyKeep`, `sawBad`, `sawClose`, `sawHttp10`, `sawPipe`).
 
-The glue sends fact `now` when the wake stored by the book is due. The idle budget is 30000 ms. The clock is the systick millisecond counter, sampled from the TCP poll.
+The glue sends fact `now` when the wake stored by the book is due. The idle budget is 30000 ms. The clock is the systick millisecond counter, sampled from the TCP poll. The glue extends that 32-bit counter to 64 bits, so the U64 deadline the book returns stays correct across the 49.7-day wrap.
 
 Four connections, each with an 8192 byte receive buffer (`core/muro_limits.h`). The emitted books use a header block limit of 4096 and a buffered body limit of 4096, and the buffer is the sum of those two. A finished header of 4096 bytes is still legal. A request line with no line feed in the first 4096 bytes, when that window contains a space, is 414. A request line that fits, with a header block past 4096 and no blank line, is 431. A declared body of 4096 stays buffered, and one byte past it is 413, decided by the book (`max` is the body limit). Four buffers are 32768 bytes, the same receive storage as the earlier single buffer. A fifth simultaneous connection is aborted. Bytes that do not fit are dropped, and the book's peer-closed fact closes an unfinished request that was not already a status.
 
@@ -75,23 +75,23 @@ From the local image that produced this table. Totals come from `arm-none-eabi-s
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 98636 | 96.3 | target 96 KiB, hard 128 KiB |
-| RAM | 45440 | 44.4 | target 48 KiB, hard 64 KiB |
-| stack high-water | 4140 | 4.0 | target 4 KiB, hard 8 KiB |
+| flash | 101588 | 99.2 | target 96 KiB, hard 128 KiB |
+| RAM | 45448 | 44.4 | target 48 KiB, hard 64 KiB |
+| stack high-water | 4180 | 4.1 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
 | core (`step.s`) | 63492 | 0 |
-| glue | 3215 | 33432 |
-| lwIP | 25056 | 10449 |
-| board | 6705 | 1524 |
+| glue | 3440 | 33440 |
+| lwIP | 32999 | 10449 |
+| board | 6873 | 1524 |
 
-The linked core is 63492 bytes (62.0 KiB). The aim for the emitted core was under 32 KiB. Flash is 96.3 KiB, 364 bytes over the 96 KiB aim and 32436 bytes under the 128 KiB hard cap. RAM is inside the 48 KiB aim. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 63492 bytes (62.0 KiB). The aim for the emitted core was under 32 KiB. On clang-18, flash is 99.2 KiB, 3284 bytes over the 96 KiB aim and 29484 bytes under the 128 KiB hard cap. RAM is inside the 48 KiB aim. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
-The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on this image is 4140 bytes, which is 44 bytes past that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
+The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on this image (clang-18) is 4180 bytes, which is 84 bytes past that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
 
 `clang -fstack-usage` on the C files tops out at 96 bytes (`tcp_write`). `pump` in the glue is 64. The read path reaches these book frames. The size is the pushed registers plus every prologue `sub sp`:
 
