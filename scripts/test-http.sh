@@ -1236,38 +1236,84 @@ except OSError:
 # runs out, then closes TCP after the 2 s peer-close wait if the client
 # does not answer. The glue samples the clock from the 2 s TCP poll, so
 # each deadline can fire up to one poll late, and the guest clock can
-# lag wall-clock time, so the read waits up to 90 s and only a lower
-# bound is checked: the connection must not end before the 30 s budget. The test sends nothing on the connection until it has the
-# Close. The second case sends a text frame 20 s in, which restarts the
-# budget, so the connection must last at least 50 s from the upgrade.
-def idle_read(sock, pending, timeout):
-    """Return (reason, data). reason is eof, reset, or timeout."""
-    sock.settimeout(timeout)
-    data = pending
-    try:
-        while True:
-            chunk = sock.recv(256)
+# lag wall-clock time, so the reads wait up to 90 s and only lower
+# bounds are checked. Bounds apply to the arrival of the Close frame on
+# the wire, not to the later TCP EOF. The first case sends nothing. The
+# second case sends a text frame 10 s in, which restarts the budget when
+# the server receives it. Its echo reaches the client no earlier than
+# that restart, so the Close must arrive at least 30 s after the echo,
+# and no Close may arrive before the echo. As a stronger check against
+# guest clock lag, the second case also compares with the first: with
+# the restart, the Close follows the echo by about as long as the idle
+# Close of the first case follows its upgrade. Without the restart, it
+# follows the echo about 10 s sooner. The Close must follow the echo by
+# at least the first case's delay minus 5 s.
+IDLE_CLOSE = b"\x88\x02\x03\xe9"
+
+
+class WireLog:
+    """Collect server bytes with the arrival time of each chunk."""
+
+    def __init__(self, sock, pending):
+        self.sock = sock
+        self.data = pending
+        now = time.monotonic()
+        self.chunks = [(now, pending)] if pending else []
+        self.end = None
+        self.reason = None
+
+    def pump(self, until):
+        """Read until the TCP end or the monotonic time `until`."""
+        while self.reason is None:
+            left = until - time.monotonic()
+            if left <= 0:
+                return
+            self.sock.settimeout(left)
+            try:
+                chunk = self.sock.recv(256)
+            except socket.timeout:
+                return
+            except ConnectionResetError:
+                self.reason = "reset"
+                self.end = time.monotonic()
+                return
             if not chunk:
-                return "eof", data
-            data += chunk
-    except socket.timeout:
-        return "timeout", data
-    except ConnectionResetError:
-        return "reset", data
+                self.reason = "eof"
+                self.end = time.monotonic()
+                return
+            self.chunks.append((time.monotonic(), chunk))
+            self.data += chunk
+
+    def arrival(self, offset):
+        """Arrival time of the byte at `offset`, or None if not received."""
+        pos = 0
+        for at, chunk in self.chunks:
+            pos += len(chunk)
+            if offset < pos:
+                return at
+        return None
+
+
+def check_idle_tail(log, offset, label):
+    """The bytes from `offset` are one Close 1001, then a clean TCP EOF."""
+    if log.reason != "eof":
+        fail("%s tcp end is %s, got %r" % (label, log.reason or "timeout", log.data[:64]))
+    if log.data[offset:] != IDLE_CLOSE:
+        fail("%s want one unmasked Close 1001 frame, got %r" % (label, log.data[offset:][:64]))
+    if log.end < log.arrival(offset):
+        fail("%s tcp eof before the Close frame" % label)
 
 
 sock, status, hs, rest = open_ws()
 if status != b"HTTP/1.1 101 Switching Protocols":
     fail("ws idle 1001 upgrade got %r" % status)
-started = time.monotonic()
-reason, data = idle_read(sock, rest, 90)
-elapsed = time.monotonic() - started
-if reason != "eof":
-    fail("ws idle 1001 %s after %.1f s, got %r" % (reason, elapsed, data[:64]))
-if len(data) != 4 or data[:2] != b"\x88\x02" or data[2:] != b"\x03\xe9":
-    fail("ws idle 1001 want one unmasked Close 1001 frame, got %r" % data[:64])
-if elapsed < 30:
-    fail("ws idle 1001 closed after %.1f s, before the 30 s idle budget" % elapsed)
+upgraded = time.monotonic()
+idle = WireLog(sock, rest)
+idle.pump(upgraded + 90)
+check_idle_tail(idle, 0, "ws idle 1001")
+idle_delay = idle.arrival(0) - upgraded
+if idle_delay < 30:
+    fail("ws idle 1001 Close frame arrived after %.1f s, before the 30 s idle budget" % idle_delay)
 print("PASS ws idle 1001")
 try:
     sock.close()
@@ -1277,21 +1323,30 @@ except OSError:
 sock, status, hs, rest = open_ws()
 if status != b"HTTP/1.1 101 Switching Protocols":
     fail("ws idle restart upgrade got %r" % status)
-started = time.monotonic()
-time.sleep(20)
+log = WireLog(sock, rest)
+log.pump(time.monotonic() + 10)
+if log.data or log.reason is not None:
+    fail("ws idle restart server sent %r (%s) before the text frame" % (log.data[:64], log.reason))
 sock.sendall(frame(0x1, b"alive"))
-rd = Reader(sock, rest)
-fin, op, masked, payload = rd.frame(timeout=5)
-if masked or fin != 1 or op != 0x1 or payload != b"alive":
-    fail("ws idle restart echo fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
-reason, data = idle_read(sock, rd.buf, 90)
-elapsed = time.monotonic() - started
-if reason != "eof":
-    fail("ws idle restart %s after %.1f s, got %r" % (reason, elapsed, data[:64]))
-if len(data) != 4 or data[:2] != b"\x88\x02" or data[2:] != b"\x03\xe9":
-    fail("ws idle restart want one unmasked Close 1001 frame, got %r" % data[:64])
-if elapsed < 50:
-    fail("ws idle restart closed after %.1f s, the text frame did not restart the idle budget" % elapsed)
+echo = frame(0x1, b"alive", mask=False)
+deadline = time.monotonic() + 10
+while len(log.data) < len(echo) and log.reason is None and time.monotonic() < deadline:
+    log.pump(deadline)
+if not log.data.startswith(echo):
+    fail("ws idle restart echo got %r" % log.data[:64])
+echoed = log.arrival(len(echo) - 1)
+if log.data != echo or log.reason is not None:
+    fail("ws idle restart got %r (%s) with the echo, before the idle budget" % (log.data[:64], log.reason))
+log.pump(echoed + 90)
+check_idle_tail(log, len(echo), "ws idle restart")
+after_echo = log.arrival(len(echo)) - echoed
+if after_echo < 30:
+    fail("ws idle restart Close frame arrived %.1f s after the echo, before the 30 s idle budget" % after_echo)
+if after_echo < idle_delay - 5:
+    fail(
+        "ws idle restart Close frame arrived %.1f s after the echo, the idle Close came %.1f s after its upgrade, the text frame did not restart the idle budget"
+        % (after_echo, idle_delay)
+    )
 print("PASS ws idle restart 1001")
 try:
     sock.close()
