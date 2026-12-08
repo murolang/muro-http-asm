@@ -1067,7 +1067,7 @@ ws_upgrade_isUpgrade:
   b .Lws_upgrade_p20_e1
   .align 2
 .Lws_upgrade_p20_e0:
-  .word muro_b_7ce54cbababdd648
+  .word muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da
 .Lws_upgrade_p20_e1:
   movs r3, #9
   bl ws_upgrade_hasToken
@@ -1568,7 +1568,7 @@ ws_upgrade_versionRule:
   b .Lws_upgrade_p29_e1
   .align 2
 .Lws_upgrade_p29_e0:
-  .word muro_b_3fdba35f04dc8c46
+  .word muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
 .Lws_upgrade_p29_e1:
   movs r1, #2
   movs r2, r0
@@ -1656,7 +1656,7 @@ ws_upgrade_fieldRules:
   b .Lws_upgrade_p30_e1
   .align 2
 .Lws_upgrade_p30_e0:
-  .word muro_b_7fef9479c8bc5a3c
+  .word muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5
 .Lws_upgrade_p30_e1:
   movs r2, #7
   movs r0, r4
@@ -1767,7 +1767,7 @@ ws_upgrade_upgradeCheck:
   b .Lws_upgrade_p31_e1
   .align 2
 .Lws_upgrade_p31_e0:
-  .word muro_b_14e30cd163c73291
+  .word muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8
 .Lws_upgrade_p31_e1:
   movs r3, #3
   bl ws_upgrade_muro_slice_eq
@@ -1782,7 +1782,7 @@ ws_upgrade_upgradeCheck:
   b .Lws_upgrade_p31_e3
   .align 2
 .Lws_upgrade_p31_e2:
-  .word muro_b_c7b7e1d08e579f89
+  .word muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9
 .Lws_upgrade_p31_e3:
   movs r2, #8
   movs r0, r4
@@ -2055,37 +2055,37 @@ ws_upgrade_muro_slice_eq:
   bx lr
 .size ws_upgrade_muro_slice_eq, .-ws_upgrade_muro_slice_eq
 
-.section .rodata.muro_b_7ce54cbababdd648,"aG",%progbits,muro_b_7ce54cbababdd648,comdat
-.weak muro_b_7ce54cbababdd648
+.section .rodata.muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da,"aG",%progbits,muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da,comdat
+.weak muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da
 .align 2
-muro_b_7ce54cbababdd648:
+muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da:
   .byte 119, 101, 98, 115, 111, 99, 107, 101, 116
-.size muro_b_7ce54cbababdd648, 9
+.size muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da, 9
 
-.section .rodata.muro_b_3fdba35f04dc8c46,"aG",%progbits,muro_b_3fdba35f04dc8c46,comdat
-.weak muro_b_3fdba35f04dc8c46
+.section .rodata.muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278,"aG",%progbits,muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278,comdat
+.weak muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
 .align 2
-muro_b_3fdba35f04dc8c46:
+muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278:
   .byte 49, 51
-.size muro_b_3fdba35f04dc8c46, 2
+.size muro_b_3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278, 2
 
-.section .rodata.muro_b_7fef9479c8bc5a3c,"aG",%progbits,muro_b_7fef9479c8bc5a3c,comdat
-.weak muro_b_7fef9479c8bc5a3c
+.section .rodata.muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5,"aG",%progbits,muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5,comdat
+.weak muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5
 .align 2
-muro_b_7fef9479c8bc5a3c:
+muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5:
   .byte 117, 112, 103, 114, 97, 100, 101
-.size muro_b_7fef9479c8bc5a3c, 7
+.size muro_b_7fef9479c8bc5a3c86891cb82969cbf2ffc73c7350366c82286345d8292eebf5, 7
 
-.section .rodata.muro_b_14e30cd163c73291,"aG",%progbits,muro_b_14e30cd163c73291,comdat
-.weak muro_b_14e30cd163c73291
+.section .rodata.muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8,"aG",%progbits,muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8,comdat
+.weak muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8
 .align 2
-muro_b_14e30cd163c73291:
+muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8:
   .byte 71, 69, 84
-.size muro_b_14e30cd163c73291, 3
+.size muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8, 3
 
-.section .rodata.muro_b_c7b7e1d08e579f89,"aG",%progbits,muro_b_c7b7e1d08e579f89,comdat
-.weak muro_b_c7b7e1d08e579f89
+.section .rodata.muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9,"aG",%progbits,muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9,comdat
+.weak muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9
 .align 2
-muro_b_c7b7e1d08e579f89:
+muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9:
   .byte 72, 84, 84, 80, 47, 49, 46, 49
-.size muro_b_c7b7e1d08e579f89, 8
+.size muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9, 8
