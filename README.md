@@ -97,9 +97,9 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 121212 | 118.4 | target 96 KiB, hard 128 KiB |
+| flash | 115868 | 113.2 | target 96 KiB, hard 128 KiB |
 | RAM | 54584 | 53.3 | target 48 KiB, hard 64 KiB |
-| stack high-water | 4180 | 4.1 | target 4 KiB, hard 8 KiB |
+| stack high-water | 4176 | 4.1 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
@@ -109,11 +109,11 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 | lwIP | 32999 | 10449 |
 | board | 7112 | 1524 |
 
-The linked core is 71698 bytes (70.0 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 118.4 KiB, 22908 bytes over the 96 KiB aim and 9860 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 71698 bytes (70.0 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 113.2 KiB, 17564 bytes over the 96 KiB aim and 15204 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
-The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on the clang-18 image is 4180 bytes, which is 84 bytes past that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
+The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on the clang-18 image is 4176 bytes, which is 80 bytes past that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
 
 `clang -fstack-usage` on the C files tops out at 96 bytes (`tcp_write`). `pump` in the glue is 64. The read path reaches these book frames. The size is the pushed registers plus every prologue `sub sp`:
 
