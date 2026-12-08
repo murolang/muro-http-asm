@@ -7,8 +7,12 @@
 #            next to this repo. Use the Muro commit named in core/README.md.
 # MURO_HTTP  muro-http checkout. Default: ../muro-http next to this repo.
 #            Books are read from priv/muro/http/.
-# MIX_ENV, MIX_BUILD_PATH, and MIX_DEPS_PATH are passed through. A prod build
-# outside the Muro tree is the expected setup.
+# MIX_ENV, MIX_BUILD_PATH, and MIX_DEPS_PATH are passed through.
+# CI emits with MIX_ENV=dev, and that is how the committed assembly was produced.
+# The image links step.s. request.s is emitted and left unlinked: it is the
+# request book on its own, and linking it next to step.s would define those
+# symbols twice. conn.s is not emitted. It imports the same request book, and
+# seven of its names mean something else in the step book.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -24,7 +28,7 @@ trap 'rm -rf "$work"' EXIT
 HEADER_LIMIT=4096
 BODY_LIMIT=4096
 
-for book in limits request conn step; do
+for book in limits request step; do
   cp "$MURO_HTTP/priv/muro/http/$book.muro" "$work/$book.muro"
 done
 
@@ -66,7 +70,7 @@ def code(ln):
     return ln.split("--", 1)[0]
 
 
-for name in ("request.muro", "conn.muro", "step.muro"):
+for name in ("request.muro", "step.muro"):
     path = work / name
     kept = []
     for block in blocks(path.read_text(encoding="utf-8").split("\n")):
@@ -81,7 +85,7 @@ PY
 
 (
   cd "$MURO_SRC"
-  for book in request conn step; do
+  for book in request step; do
     mix muro.emit "$work/$book.muro" --backend asm --fuel 5000000
   done
 )
@@ -101,7 +105,7 @@ import sys
 work = pathlib.Path(sys.argv[1])
 core = pathlib.Path(sys.argv[2])
 needle = str(work)
-for name in ("request.s", "conn.s", "step.s"):
+for name in ("request.s", "step.s"):
     text = (work / name).read_text(encoding="utf-8")
     text = text.replace(needle + "/", "http/")
     text = text.replace(needle, "http")

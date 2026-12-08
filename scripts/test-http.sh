@@ -1,5 +1,5 @@
 #!/bin/sh
-# Boot QEMU, check 200 / 404 / 400 / keep-alive, then stop that QEMU.
+# Boot QEMU, check 200 / 404 / 400 / 413 / 414 / 417 / 431 / 501 / 100 Continue / keep-alive, then stop that QEMU.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -50,7 +50,7 @@ ready=0
 i=0
 while [ "$i" -lt 75 ]; do
   # uart_puts writes CR before LF, so the line is "ready\r".
-  if tr -d '\r' < build/uart.log | grep -q '^ready$'; then
+  if [ -f build/uart.log ] && tr -d '\r' < build/uart.log | grep -q '^ready$'; then
     ready=1
     break
   fi
@@ -362,10 +362,10 @@ while time.time() < end:
     if b"404" in data:
         # Drain the close.
         try:
-            sock.settimeout(0.5)
+            sock.settimeout(5)
             extra = sock.recv(2048)
         except socket.timeout:
-            extra = b""
+            extra = b"timeout"
         if extra == b"":
             closed = True
         else:
@@ -396,19 +396,22 @@ while b"hello" not in data and len(data) < 4096:
     if not chunk:
         break
     data += chunk
-# The book forces close when the request asks for it.
+# The book forces close when the request asks for it. Only an empty
+# read (EOF) or a reset counts as the peer closing.
 tail = b""
-sock.settimeout(1)
+sock.settimeout(5)
 try:
     tail = sock.recv(1024)
 except socket.timeout:
     tail = b"timeout"
+except ConnectionResetError:
+    tail = b""
 sock.close()
 if not data.startswith(b"HTTP/1.1 200") or b"Connection: close" not in data:
     sys.stderr.write("FAIL close got %r\n" % data[:300])
     raise SystemExit(1)
-if tail not in (b"", b"timeout"):
-    sys.stderr.write("FAIL close extra %r\n" % tail[:200])
+if tail != b"":
+    sys.stderr.write("FAIL close socket stayed open, extra %r\n" % tail[:200])
     raise SystemExit(1)
 print("PASS close")
 PY
@@ -447,28 +450,69 @@ if not data.startswith(b"HTTP/1.1 200"):
     raise SystemExit(1)
 print("PASS limit-fit")
 
-# Unfinished header block one byte past headerLimit. The connection
-# step classifies that as malformed (400).
+def read_closed(sock):
+    # closed is true only when the peer closed: an empty read (EOF) or a
+    # reset. A timeout means the socket stayed open.
+    data = b""
+    closed = False
+    sock.settimeout(20)
+    try:
+        while len(data) < 4096:
+            chunk = sock.recv(1024)
+            if not chunk:
+                closed = True
+                break
+            data += chunk
+    except socket.timeout:
+        pass
+    except ConnectionResetError:
+        closed = True
+    try:
+        sock.close()
+    except OSError:
+        pass
+    return data, closed
+
+def keep_alive(label):
+    req = b"GET / HTTP/1.1\r\nHost: h\r\n\r\n"
+    sock = socket.create_connection(("127.0.0.1", port), 5)
+    sock.sendall(req + req)
+    sock.settimeout(5)
+    data = b""
+    while data.count(b"hello") < 2 and len(data) < 4096:
+        chunk = sock.recv(1024)
+        if not chunk:
+            break
+        data += chunk
+    sock.close()
+    if data.count(b"HTTP/1.1 200") < 2 or data.count(b"hello") < 2:
+        sys.stderr.write("FAIL %s keep-alive got %r\n" % (label, data[:400]))
+        raise SystemExit(1)
+    if b"connection: keep-alive" not in data.lower():
+        sys.stderr.write("FAIL %s keep-alive missing keep-alive\n" % label)
+        raise SystemExit(1)
+    print("PASS %s keep-alive" % label)
+
+# Request line longer than headerLimit: no LF in the window, and a SP,
+# so the step answers 414 and closes. The whole send stays under BUF_N.
 req = b"GET / " + (b"A" * (header - 5))
 if len(req) != header + 1:
     sys.stderr.write("FAIL oversize setup %d\n" % len(req))
     raise SystemExit(1)
+if b"\n" in req or b" " not in req:
+    sys.stderr.write("FAIL oversize shape\n")
+    raise SystemExit(1)
 sock = socket.create_connection(("127.0.0.1", port), 5)
 sock.sendall(req)
-sock.settimeout(20)
-data = b""
-while b"\r\n\r\n" not in data and len(data) < 4096:
-    chunk = sock.recv(1024)
-    if not chunk:
-        break
-    data += chunk
-sock.close()
-if not data.startswith(b"HTTP/1.1 400"):
+data, closed = read_closed(sock)
+if not data.startswith(b"HTTP/1.1 414"):
     sys.stderr.write("FAIL oversize got %r\n" % data[:300])
     raise SystemExit(1)
-low = data.lower()
-if b"connection: close" not in low:
+if b"connection: close" not in data.lower():
     sys.stderr.write("FAIL oversize missing Connection: close\n")
+    raise SystemExit(1)
+if not closed:
+    sys.stderr.write("FAIL oversize socket stayed open\n")
     raise SystemExit(1)
 print("PASS oversize")
 
@@ -487,6 +531,48 @@ if not data.startswith(b"HTTP/1.1 200"):
     sys.stderr.write("FAIL after-oversize got %r\n" % data[:200])
     raise SystemExit(1)
 print("PASS after-oversize")
+keep_alive("after-414")
+
+# Request line fits. The header block is one byte past headerLimit and
+# has no blank line, so the step answers 431 and closes.
+prefix = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: "
+pad = header + 1 - len(prefix)
+if pad <= 0:
+    sys.stderr.write("FAIL 431 setup %d\n" % pad)
+    raise SystemExit(1)
+req = prefix + (b"B" * pad)
+if len(req) != header + 1 or b"\n" not in req or b"\r\n\r\n" in req:
+    sys.stderr.write("FAIL 431 shape %d\n" % len(req))
+    raise SystemExit(1)
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(req)
+data, closed = read_closed(sock)
+if not data.startswith(b"HTTP/1.1 431"):
+    sys.stderr.write("FAIL 431 got %r\n" % data[:300])
+    raise SystemExit(1)
+if b"connection: close" not in data.lower():
+    sys.stderr.write("FAIL 431 missing Connection: close\n")
+    raise SystemExit(1)
+if not closed:
+    sys.stderr.write("FAIL 431 socket stayed open\n")
+    raise SystemExit(1)
+print("PASS 431")
+
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+sock.settimeout(5)
+data = b""
+while b"hello" not in data and len(data) < 4096:
+    chunk = sock.recv(1024)
+    if not chunk:
+        break
+    data += chunk
+sock.close()
+if not data.startswith(b"HTTP/1.1 200"):
+    sys.stderr.write("FAIL after-431 got %r\n" % data[:200])
+    raise SystemExit(1)
+print("PASS after-431")
+keep_alive("after-431")
 PY
 
 python3 - "$PORT" << 'PY'
@@ -499,9 +585,10 @@ limits = open("core/muro_limits.h", encoding="utf-8").read()
 header = int(re.search(r"#define MURO_HEADER_LIMIT (\d+)", limits).group(1))
 body = int(re.search(r"#define MURO_BODY_LIMIT (\d+)", limits).group(1))
 buf_n = header + body
-# More than the receive buffer. The glue stores the first BUF_N bytes,
-# drops the rest, and feeds the book's end-of-input event so an
-# unfinished request becomes 400 with Connection: close.
+# More than the receive buffer. The glue stores the first BUF_N bytes
+# and drops the rest. The stored window has a request line and no
+# blank line, and it is longer than the header limit, so the step
+# answers 431 with Connection: close.
 req = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: " + (b"A" * (buf_n + 1)) + b"\r\n\r\n"
 if len(req) <= buf_n:
     sys.stderr.write("FAIL buffer-full setup %d\n" % len(req))
@@ -521,29 +608,26 @@ try:
         data += chunk
 except (ConnectionResetError, socket.timeout, OSError):
     pass
+# closed is true only when the peer closed: an empty read (EOF) or a
+# reset. A timeout means the socket stayed open.
 closed = False
 try:
-    sock.settimeout(2)
-    extra = sock.recv(1024)
-    if extra == b"":
-        closed = True
-    else:
-        data += extra
-        try:
-            more = sock.recv(1024)
-        except (socket.timeout, ConnectionResetError, OSError):
-            more = b""
-        if more == b"":
+    sock.settimeout(5)
+    while len(data) < 8192:
+        extra = sock.recv(1024)
+        if extra == b"":
             closed = True
-        else:
-            data += more
-except (socket.timeout, ConnectionResetError, OSError):
+            break
+        data += extra
+except socket.timeout:
+    pass
+except ConnectionResetError:
     closed = True
 try:
     sock.close()
 except OSError:
     pass
-if not data.startswith(b"HTTP/1.1 400"):
+if not data.startswith(b"HTTP/1.1 431"):
     sys.stderr.write("FAIL buffer-full got %r\n" % data[:300])
     raise SystemExit(1)
 if b"connection: close" not in data.lower():
@@ -653,6 +737,150 @@ if not data.startswith(b"HTTP/1.1 200"):
     sys.stderr.write("FAIL after-full got %r\n" % data[:200])
     raise SystemExit(1)
 print("PASS after slots free")
+PY
+
+python3 - "$PORT" << 'PY'
+import socket
+import sys
+
+port = int(sys.argv[1])
+GET = b"GET / HTTP/1.1\r\nHost: h\r\n\r\n"
+
+
+def fail(msg):
+    sys.stderr.write("FAIL " + msg + "\n")
+    raise SystemExit(1)
+
+
+def conn():
+    sock = socket.create_connection(("127.0.0.1", port), 5)
+    sock.settimeout(5)
+    return sock
+
+
+def read_quiet(sock, want, label):
+    """Read until the response count reaches want, or the peer is quiet."""
+    data = b""
+    closed = False
+    while data.count(b"HTTP/1.1 ") < want and len(data) < 8192:
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            break
+        if not chunk:
+            closed = True
+            break
+        data += chunk
+    return data, closed
+
+
+def read_to_close(sock):
+    """Read until the peer closes. closed is true only for an empty read
+    (EOF) or a reset; a timeout means the socket stayed open."""
+    data = b""
+    closed = False
+    while len(data) < 8192:
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            break
+        except ConnectionResetError:
+            closed = True
+            break
+        if not chunk:
+            closed = True
+            break
+        data += chunk
+    return data, closed
+
+
+def statuses(data):
+    return [int(part[:3]) for part in data.split(b"HTTP/1.1 ")[1:]]
+
+
+def expect_req(method, cl, expect):
+    return (
+        b"%s / HTTP/1.1\r\nHost: h\r\nContent-Length: %d\r\nExpect: %s\r\n\r\n"
+        % (method, cl, expect)
+    )
+
+
+def fresh_200(label):
+    sock = conn()
+    sock.sendall(GET)
+    data, _ = read_quiet(sock, 1, label)
+    sock.close()
+    if statuses(data) != [200]:
+        fail("%s fresh connection got %r" % (label, data[:200]))
+
+
+# (a) POST, Expect: 100-continue, body sent after the interim.
+# POST is 501 in this image, and a 5xx closes, so the connection
+# does not stay open. The server must still accept a new one.
+sock = conn()
+sock.sendall(expect_req(b"POST", 5, b"100-continue"))
+data, closed = read_quiet(sock, 2, "expect-split")
+if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+    fail("expect-split interim got %r" % data[:300])
+print("PASS expect-split 100")
+sock.sendall(b"hello")
+data, closed = read_to_close(sock)
+sock.close()
+if statuses(data) != [501] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-split final got %r closed=%r" % (data[:300], closed))
+print("PASS expect-split 501 close")
+fresh_200("after-expect-split")
+
+# Same split flow on a method this image serves, so the final
+# response keeps the connection and a later request on it works.
+sock = conn()
+sock.sendall(expect_req(b"GET", 3, b"100-continue"))
+data, _ = read_quiet(sock, 2, "expect-split-get")
+if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+    fail("expect-split-get interim got %r" % data[:300])
+sock.sendall(b"abc" + GET)
+data, closed = read_quiet(sock, 2, "expect-split-get")
+if statuses(data) != [200, 200] or closed:
+    fail("expect-split-get final got %r closed=%r" % (data[:400], closed))
+print("PASS expect-split-get 100 then 200 and pipelined 200")
+
+# (b) GET, Expect: 100-continue, body and a pipelined GET already
+# sent with the headers. No interim is owed. The wrote of the first
+# response must not hide the buffered tail.
+sock.sendall(expect_req(b"GET", 3, b"100-continue") + b"abc" + GET)
+data, closed = read_quiet(sock, 2, "expect-together")
+sock.close()
+if statuses(data) != [200, 200] or closed:
+    fail("expect-together got %r closed=%r" % (data[:400], closed))
+print("PASS expect-together 200 and pipelined 200")
+
+# (b) POST variant: the body is with the headers. 501 closes.
+sock = conn()
+sock.sendall(expect_req(b"POST", 5, b"100-continue") + b"hello")
+data, closed = read_to_close(sock)
+sock.close()
+if statuses(data) != [501] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-together-post got %r closed=%r" % (data[:300], closed))
+print("PASS expect-together-post 501 close")
+
+# (c) An unsupported Expect value is 417 and closes. The pipelined
+# GET after it is not answered.
+sock = conn()
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\nExpect: foo\r\n\r\n" + GET)
+data, closed = read_to_close(sock)
+sock.close()
+if statuses(data) != [417] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-417 got %r closed=%r" % (data[:300], closed))
+print("PASS expect 417 close")
+
+# (d) Keep-alive recovery on a new connection.
+sock = conn()
+sock.sendall(GET + GET)
+data, closed = read_quiet(sock, 2, "after-expect")
+sock.close()
+if statuses(data) != [200, 200] or b"connection: keep-alive" not in data.lower():
+    fail("after-expect keep-alive got %r" % data[:400])
+print("PASS after-expect keep-alive")
 PY
 
 sleep 0.3
