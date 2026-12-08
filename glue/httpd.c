@@ -1,4 +1,5 @@
 #include "board.h"
+#include "muro_limits.h"
 
 #include "lwip/init.h"
 #include "lwip/tcp.h"
@@ -17,14 +18,11 @@
    answers 413 and does not read that body. Path and method bytes are the
    slices the book already cut; this file does not scan headers. */
 
-/* One connection, 32768 byte buffer. The book calls an unfinished
-   header block longer than 16384 malformed, and it still buffers a
-   body of 16384. A header of 16384 plus that body is 32768 bytes.
-   Four such buffers are 128 KiB. Two are 64 KiB before lwIP and the
-   stack. One buffer stays inside the 48 KiB static target. A second
-   simultaneous connection is refused. */
-#define N_CONN 1
-#define BUF_N 32768
+/* BUF_N is MURO_HEADER_LIMIT + MURO_BODY_LIMIT from core/muro_limits.h,
+   the same pair scripts/emit.sh writes into the books. Four
+   connections keep the old 32768 bytes of receive buffers. A fifth
+   is aborted in accept_cb. */
+#define N_CONN 4
 #define FUSE 24
 
 #define F_PHASE 0
@@ -315,10 +313,10 @@ static err_t recv_cb(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) 
     pbuf_free(p);
     pump(s);
     /* Bytes past the buffer are not stored. conn has no host-buffer
-       event. An unfinished slice longer than 16384 is already the
-       book's malformed 400, and pump ran that before this point.
-       What remains is an unfinished tail the book has not closed:
-       eof is the event that turns status-need-more into that 400. */
+       event. An unfinished slice longer than MURO_HEADER_LIMIT is
+       already the book's malformed 400, and pump ran that before this
+       point. What remains is an unfinished tail the book has not
+       closed: eof is the event that turns status-need-more into 400. */
     if (dropped && s->used && s->pcb != NULL) {
       s->eof = 1;
       s->offered_eof = 0;

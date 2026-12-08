@@ -22,8 +22,8 @@ jobs:
         run: make test CLANG=clang-18
         env:
           PORT: "8080"
-      - name: Check README size tables
-        run: sh scripts/size-report.sh --strict --check-readme README.md
+      - name: Check that step.s fits in flash
+        run: make size-step CLANG=clang-18
       - name: Record the size report
         run: |
           {
@@ -34,9 +34,15 @@ jobs:
             make size CLANG=clang-18
             echo
             sh scripts/size-report.sh --markdown
+            echo
+            echo '## Size with step.s linked'
+            echo
+            make size-step CLANG=clang-18
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check README size tables
+        run: sh scripts/size-report.sh --strict --check-readme README.md
 
-  # TODO: switch to the Hex pin after Muro 0.26.9 is released.
+  # Muro is pinned to the v0.27.4 commit, the Hex release.
   # Elixir 1.20.4 / OTP 28.1 is the newer pair in the Muro CI matrix.
   # mix.exs accepts Elixir ~> 1.15. MIX_ENV=dev matches the committed
   # assembly. murolang/muro and murolang/muro-http are public.
@@ -52,12 +58,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro
-          ref: 54429708e8c23dd43d9dadded16f12ba880042da
+          ref: c09c240b41448289c21655e1573032f584310357
           path: muro
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro-http
-          ref: 7fe8f72a6c1f848dff6341109285dbb2f043ee32
+          ref: 6727eec85056d1860becc31d29cd798ec0a04797
           path: muro-http
       - name: Compile Muro
         working-directory: muro

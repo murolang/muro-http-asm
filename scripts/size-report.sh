@@ -15,7 +15,12 @@
 #
 # --markdown prints the README tables. Those tables are documentation
 # from the CI reference toolchain (clang-18 on Ubuntu 24.04).
-# --check-readme reports drift as a warning and does not fail.
+# --check-readme reports drift as a warning and does not fail. The stack
+# row may differ from the image by up to 64 bytes, in the bytes column and
+# in the KiB column (see check_readme). With --check-readme, the step flash
+# figure in README.md and core/README.md (the prose that names make
+# size-step) is compared with the image from make size-step,
+# build/http-step.elf, when that image is built.
 # --strict with --check-readme fails on drift; CI uses that on the
 # pinned toolchain. make test never passes --strict.
 
@@ -71,17 +76,22 @@ done
 elf=${elf:-"$root/build/http.elf"}
 map=${map:-"$root/build/http.map"}
 log=${log:-"$root/build/uart.log"}
-python3 - "$elf" "$map" "$log" "$markdown" "$readme" "$strict" << 'PY'
+python3 - "$elf" "$map" "$log" "$markdown" "$readme" "$strict" "$root" << 'PY'
+import os
 import re
 import subprocess
 import sys
 
-elf, map_path, log_path, markdown, readme, strict = sys.argv[1:]
+elf, map_path, log_path, markdown, readme, strict, root = sys.argv[1:]
 markdown = markdown == "1"
 strict = strict == "1"
 FLASH_HARD = 128 * 1024
 RAM_HARD = 64 * 1024
 STACK_RESERVE = 8 * 1024
+STACK_JITTER = 64
+# KiB cells have one decimal, so a correctly rounded cell is within 0.05 KiB
+# of the exact value. Allow that rounding on top of the byte tolerance.
+KIB_ROUNDING = 0.05
 FORBIDDEN = ("malloc", "free", "calloc", "realloc", "sbrk")
 
 def run(cmd):
@@ -270,7 +280,20 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s row" % key)
             continue
-        same = parts[1] == nbytes and parts[2] == nkib
+        if key == "stack":
+            # The painted mark includes a SysTick exception frame that lands
+            # at whatever depth the main loop has when the tick fires, so it
+            # moves by a few words between runs of the same image.
+            try:
+                kib_delta = abs(float(parts[2]) - int(nbytes) / 1024.0)
+            except ValueError:
+                kib_delta = None
+            same = abs(int(parts[1]) - int(nbytes)) <= STACK_JITTER and (
+                kib_delta is not None
+                and kib_delta <= STACK_JITTER / 1024.0 + KIB_ROUNDING
+            )
+        else:
+            same = parts[1] == nbytes and parts[2] == nkib
         if not same:
             problems.append(
                 "README %s is %s / %s, image is %s / %s"
@@ -295,6 +318,7 @@ def check_readme(path):
                 "README %s component is %s / %s, image is %s / %s"
                 % (key, parts[1], parts[2], nflash, nram)
             )
+    check_step_flash(path, problems)
     if problems:
         tag = "FAIL readme " if strict else "WARN readme "
         for item in problems:
@@ -305,6 +329,75 @@ def check_readme(path):
         return True
     print("readme ok")
     return True
+
+def flash_of(path):
+    total = 0
+    for line in run(["arm-none-eabi-size", "-A", path]).splitlines():
+        parts = line.split()
+        if len(parts) < 2 or not parts[1].isdigit():
+            continue
+        name, size = parts[0], int(parts[1])
+        if not name.startswith("."):
+            continue
+        if name in skip_flash or name.startswith(".note"):
+            continue
+        total += size
+    return total
+
+# Prose figures for the make size-step image. Each pattern captures the
+# flash bytes, and optionally the margin under the 128 KiB region or the
+# KiB cell.
+STEP_FLASH_PATTERNS = (
+    re.compile(r"flash on clang-18 is (\d+) bytes, (\d+) under the 128 KiB region"),
+    re.compile(
+        r"flash on the reference toolchain \(clang-18\) is (\d+) bytes,"
+        r" (\d+) under the 128 KiB region"
+    ),
+    re.compile(
+        r"`make size-step`\), flash is (\d+) bytes \((\d+\.\d+) KiB\)"
+    ),
+)
+
+def check_step_flash(path, problems):
+    step_elf = os.path.join(os.path.dirname(os.path.abspath(elf)), "http-step.elf")
+    docs = [path]
+    core_readme = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
+    if os.path.exists(core_readme) and os.path.abspath(core_readme) != os.path.abspath(path):
+        docs.append(core_readme)
+    if not os.path.exists(step_elf):
+        print("step image not built (make size-step), step flash figure not checked")
+        return
+    step_flash = flash_of(step_elf)
+    for doc in docs:
+        text = open(doc, encoding="utf-8", errors="replace").read()
+        label = os.path.relpath(doc, root)
+        hits = 0
+        for pattern in STEP_FLASH_PATTERNS:
+            for m in pattern.finditer(text):
+                hits += 1
+                stated = int(m.group(1))
+                if stated != step_flash:
+                    problems.append(
+                        "%s step flash is %d, size-step image is %d"
+                        % (label, stated, step_flash)
+                    )
+                extra = m.group(2)
+                if "." in extra:
+                    want = kib_cell(step_flash)
+                    if extra != want:
+                        problems.append(
+                            "%s step flash KiB is %s, size-step image is %s"
+                            % (label, extra, want)
+                        )
+                else:
+                    want = FLASH_HARD - step_flash
+                    if int(extra) != want:
+                        problems.append(
+                            "%s step flash margin is %s, size-step image is %d under 128 KiB"
+                            % (label, extra, want)
+                        )
+        if hits == 0:
+            problems.append("%s has no step flash figure" % label)
 
 if markdown and not readme:
     emit_markdown()
