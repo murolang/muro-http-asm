@@ -1317,6 +1317,60 @@ try:
 except OSError:
     pass
 
+# UTF-8 across fragments. U+00E9 is C3 A9.
+split_text = frame(0x1, b"\xc3", fin=0) + frame(0x0, b"\xa9")
+echo_check(split_text, 0x1, b"\xc3\xa9", "ws utf-8 split across fragments")
+expect_protocol_close(
+    lambda: frame(0x1, b"\xc3", fin=0) + frame(0x0, b"A"),
+    1007,
+    "ws utf-8 bad continuation across fragments 1007",
+)
+
+sock, status, hs, rest = open_ws()
+for i, byte in enumerate(split_text):
+    sock.sendall(bytes([byte]))
+    time.sleep(0.02)
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame(timeout=5)
+if masked or fin != 1 or op != 0x1 or payload != b"\xc3\xa9":
+    fail("ws utf-8 byte-wise fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws utf-8 split across fragments and TCP writes")
+try:
+    sock.close()
+except OSError:
+    pass
+
+
+def raw_head(op, form, n, fin=1):
+    # A masked frame header with a chosen length form, whatever n is.
+    out = bytearray([((fin & 1) << 7) | (op & 0x0F)])
+    if form == 7:
+        out.append(0x80 | n)
+    elif form == 16:
+        out += bytes([0x80 | 126, (n >> 8) & 0xFF, n & 0xFF])
+    else:
+        out.append(0x80 | 127)
+        out += n.to_bytes(8, "big")
+    return bytes(out) + b"\x11\x22\x33\x44"
+
+
+# Length forms. A 64-bit length is minimal only from 65536, which is
+# over the cap here, so it is refused with 1009 from the header.
+expect_protocol_close(
+    lambda: raw_head(0x2, 64, 65536),
+    1009,
+    "ws 64-bit length 1009",
+    answer=False,
+    timeout=8,
+)
+expect_protocol_close(lambda: raw_head(0x2, 16, 10) + b"x" * 10, 1002, "ws non-minimal 16-bit length 1002")
+expect_protocol_close(lambda: raw_head(0x2, 64, 300) + b"x" * 300, 1002, "ws non-minimal 64-bit length 1002")
+expect_protocol_close(lambda: raw_head(0x2, 64, 1 << 63), 1002, "ws 64-bit length with the top bit 1002")
+for reserved in (0xB, 0xC, 0xD, 0xE, 0xF):
+    expect_protocol_close(lambda reserved=reserved: frame(reserved, b""), 1002, "ws reserved control opcode %X 1002" % reserved)
+for reserved in (0x4, 0x5, 0x6, 0x7):
+    expect_protocol_close(lambda reserved=reserved: frame(reserved, b"hi"), 1002, "ws reserved data opcode %X 1002" % reserved)
+
 
 sock = connect()
 sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")

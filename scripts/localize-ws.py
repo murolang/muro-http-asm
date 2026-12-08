@@ -25,13 +25,19 @@ def main():
             keep.add(name)
     listed = subprocess.check_output(["arm-none-eabi-nm", "-g", src], text=True)
     hide = []
+    defined = set()
     for line in listed.splitlines():
         parts = line.split()
         if len(parts) < 3:
             continue
         kind, name = parts[-2], parts[-1]
-        if kind == "T" and name not in keep:
-            hide.append(name)
+        if kind == "T":
+            defined.add(name)
+            if name not in keep:
+                hide.append(name)
+    missing = sorted(keep - defined)
+    if missing:
+        sys.exit("localize-ws: %s does not define %s" % (src, ", ".join(missing)))
     cmd = ["arm-none-eabi-objcopy"]
     for name in hide:
         cmd.extend(["-L", name])

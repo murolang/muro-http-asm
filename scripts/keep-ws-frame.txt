@@ -6,3 +6,6 @@ fragNext
 fragTextual
 closeKind
 closeReply
+codeProtocol
+codeInvalid
+codeTooBig

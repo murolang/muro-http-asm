@@ -52,10 +52,14 @@
 #define WIRE_PING 9u
 #define WIRE_PONG 10u
 
-#define CLOSE_PROTOCOL 1002u
-#define CLOSE_INVALID 1007u
-#define CLOSE_TOO_BIG 1009u
+/* 1001 has no book source: frame.muro names 1000, 1002, 1007, and 1009
+   only. The idle Close is a glue decision with this one literal. The
+   other codes come from the book (codeProtocol, codeInvalid,
+   codeTooBig) or from the Head and closeReply the book returned. */
 #define CLOSE_GOING_AWAY 1001u
+#define CLOSE_PROTOCOL ((unsigned)codeProtocol())
+#define CLOSE_INVALID ((unsigned)codeInvalid())
+#define CLOSE_TOO_BIG ((unsigned)codeTooBig())
 
 extern void muro_method_view(const uint8_t *p, uint32_t n, uint32_t *out);
 extern void muro_version_view(const uint8_t *p, uint32_t n, uint32_t *out);
@@ -85,6 +89,9 @@ extern uint32_t fragTextual(uint32_t frag, uint32_t op);
 extern uint32_t closeKind(uint64_t len, uint64_t code, uint32_t reason_ok);
 extern uint64_t closeReply(uint32_t kind, uint64_t code);
 extern uint32_t utf8Step(uint32_t state, uint32_t byte);
+extern uint64_t codeProtocol(void);
+extern uint64_t codeInvalid(void);
+extern uint64_t codeTooBig(void);
 
 struct view {
   const uint8_t *p;
@@ -451,22 +458,20 @@ static void compact(struct ws_eng *w, uint8_t *buf, uint16_t *filled) {
   w->rpos = 0;
 }
 
+_Static_assert(MURO_WS_MAX_MESSAGE <= 0xffff, "server frames use at most the 16-bit length form");
+
 static void begin_send(struct ws_eng *w, unsigned op, const uint8_t *p, uint16_t n) {
   uint8_t *h = w->hdr;
   uint8_t i = 0;
   h[i++] = (uint8_t)(0x80u | (op & 0x0fu));
   if (n < 126u) {
     h[i++] = (uint8_t)n;
-  } else if (n <= 0xffffu) {
+  } else {
+    /* Every payload this image sends is at most MURO_WS_MAX_MESSAGE, so
+       the 16-bit form is the longest one. The 64-bit form is not needed. */
     h[i++] = 126;
     h[i++] = (uint8_t)(n >> 8);
     h[i++] = (uint8_t)n;
-  } else {
-    int k;
-    h[i++] = 127;
-    for (k = 7; k >= 0; k--) {
-      h[i++] = (uint8_t)((uint32_t)n >> (8 * k));
-    }
   }
   w->hdr_len = i;
   w->hdr_off = 0;
@@ -764,7 +769,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     uint32_t wh = 0;
     uint32_t wp = 0;
     int wr = wire_header(base, have, &wh, &wp);
-    unsigned code = h.code == CLOSE_TOO_BIG ? CLOSE_TOO_BIG : CLOSE_PROTOCOL;
+    unsigned code = h.code ? h.code : CLOSE_PROTOCOL;
     if (wr == 0 && have < 14u) {
       w->want = (uint16_t)(14u - have);
       if (eof) {
