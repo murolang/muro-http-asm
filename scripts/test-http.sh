@@ -1365,7 +1365,15 @@ expect_protocol_close(
 )
 expect_protocol_close(lambda: raw_head(0x2, 16, 10) + b"x" * 10, 1002, "ws non-minimal 16-bit length 1002")
 expect_protocol_close(lambda: raw_head(0x2, 64, 300) + b"x" * 300, 1002, "ws non-minimal 64-bit length 1002")
-expect_protocol_close(lambda: raw_head(0x2, 64, 1 << 63), 1002, "ws 64-bit length with the top bit 1002")
+# The length is not a count the image can skip, so it cannot find the
+# peer Close and closes TCP after the 2 s wait, which a poll can delay.
+expect_protocol_close(
+    lambda: raw_head(0x2, 64, 1 << 63),
+    1002,
+    "ws 64-bit length with the top bit 1002",
+    answer=False,
+    timeout=8,
+)
 for reserved in (0xB, 0xC, 0xD, 0xE, 0xF):
     expect_protocol_close(lambda reserved=reserved: frame(reserved, b""), 1002, "ws reserved control opcode %X 1002" % reserved)
 for reserved in (0x4, 0x5, 0x6, 0x7):
