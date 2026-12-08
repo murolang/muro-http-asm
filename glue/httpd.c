@@ -154,13 +154,33 @@ static void remember(struct slot *s) {
   s->wake_hi = step_out[O_WAKE + 1];
 }
 
+/* sys_now is a 32-bit millisecond counter that wraps after about 49.7
+   days. The book takes now and returns wake as U64, so this extends the
+   counter to 64 bits. The main loop and every step call it far more often
+   than once per wrap, so a smaller reading always means one wrap. */
+static uint32_t clock_lo;
+static uint32_t clock_hi;
+
+static uint64_t now_ms(void) {
+  uint32_t lo = sys_now();
+  if (lo < clock_lo) {
+    clock_hi++;
+  }
+  clock_lo = lo;
+  return ((uint64_t)clock_hi << 32) | lo;
+}
+
 static void call_fact(struct slot *s, uint32_t fact, uint32_t n, uint32_t owed) {
   memset(nums, 0, sizeof nums);
   nums[0] = fact;
   nums[2] = MURO_BODY_LIMIT;
   nums[4] = n;
   nums[6] = owed;
-  nums[8] = sys_now();
+  {
+    uint64_t now = now_ms();
+    nums[8] = (uint32_t)now;
+    nums[9] = (uint32_t)(now >> 32);
+  }
   nums[12] = IDLE_MS;
   muro_call_step_fact(s->st, nums, s->buf, s->filled, step_out);
 }
@@ -356,11 +376,7 @@ static int wake_due(const struct slot *s) {
   if (s->wake_lo == 0u && s->wake_hi == 0u) {
     return 0;
   }
-  /* now is passed with a zero high word. A wake above 2^32 stays armed. */
-  if (s->wake_hi != 0u) {
-    return 0;
-  }
-  return sys_now() >= s->wake_lo;
+  return now_ms() >= (((uint64_t)s->wake_hi << 32) | s->wake_lo);
 }
 
 /* 1 when the span is fully queued, 0 when the send buffer is full,
@@ -627,6 +643,7 @@ int main(void) {
     uint32_t used;
     lan9118_poll(&netif);
     sys_check_timeouts();
+    (void)now_ms();
     used = stack_used();
     if (used != last) {
       uart_puts("stack ");
