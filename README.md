@@ -26,7 +26,7 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 - four simultaneous keep-alive connections are all served, and a fifth is aborted
 - the LAN9118 receive plan drops a short, failed, or oversized frame and still counts every FIFO word
 
-`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the runnable image, and `make size-step` shows that it fits. That target links `step.s` before `conn.s` with `stepFact` kept live. Both books define the request book's functions, and the first definition wins, so `step.s` comes first and its copies of the shared names win, while `begin` and `step` are defined only in `conn.s`. This is a hybrid size check, not a bound on a wired image. In that link the core is 71304 bytes against 43096 for the connection image, and flash on clang-18 is 108204 bytes, 22868 under the 128 KiB region. CI runs that check. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
+`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the runnable image, and `make size-step` shows that it fits. That target links `step.s` before `conn.s` with `stepFact` kept live. Both books define the request book's functions, and the first definition wins, so `step.s` comes first and its copies of the shared names win, while `begin` and `step` are defined only in `conn.s`. This is a hybrid size check, not a bound on a wired image. In that link the core is 71304 bytes against 43096 for the connection image, and flash on clang-18 is 108200 bytes, 22872 under the 128 KiB region. CI runs that check. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
 
 The glue sends no idle ticks. A tick in the read or idle phase shuts the connection, so this image leaves that event unused.
 
@@ -87,7 +87,7 @@ From the CI image, built with clang-18 on Ubuntu 24.04. Totals come from `arm-no
 | lwIP | 32999 | 10449 |
 | board | 6883 | 1524 |
 
-The linked connection step is 42.1 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 78.1 KiB, inside the 96 KiB target and the 128 KiB hard cap. With `step.s` linked as well (`make size-step`), flash is 108204 bytes (105.7 KiB), inside the hard cap and over the target. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked connection step is 42.1 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 78.1 KiB, inside the 96 KiB target and the 128 KiB hard cap. With `step.s` linked as well (`make size-step`), flash is 108200 bytes (105.7 KiB), inside the hard cap and over the target. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
