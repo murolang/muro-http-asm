@@ -1,5 +1,6 @@
 #include "board.h"
 #include "muro_limits.h"
+#include "ws.h"
 
 #include "lwip/init.h"
 #include "lwip/sys.h"
@@ -100,6 +101,8 @@ static const char RESP_500[] =
 static const char RESP_501[] =
     "HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
 static const char RESP_100[] = "HTTP/1.1 100 Continue\r\n\r\n";
+static const char RESP_426[] =
+    "HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
 
 struct slot {
   uint32_t st[16];
@@ -117,6 +120,14 @@ struct slot {
   uint8_t used;
   uint8_t in_pump;
   uint8_t close_after;
+  /* ws_arm: the 101 is still draining. ws_mode: the step book is done. */
+  uint8_t ws_arm;
+  uint8_t ws_mode;
+  struct pbuf *held;
+  uint16_t held_off;
+  char dyn[160];
+  struct ws_eng ws;
+  uint8_t msg[MURO_WS_MAX_MESSAGE];
 };
 
 static struct slot slots[N_CONN] __attribute__((aligned(8)));
@@ -232,10 +243,16 @@ static void start_resp(struct slot *s, const char *resp, int close_after, uint32
 
 static void close_slot(struct slot *s) {
   struct tcp_pcb *pcb = s->pcb;
+  if (s->held != NULL) {
+    pbuf_free(s->held);
+    s->held = NULL;
+  }
   s->pcb = NULL;
   s->used = 0;
   s->resp = NULL;
   s->close_after = 0;
+  s->ws_arm = 0;
+  s->ws_mode = 0;
   if (pcb == NULL) {
     return;
   }
@@ -266,6 +283,38 @@ static void compact(struct slot *s, uint64_t end) {
   s->offered_eof = 0;
 }
 
+/* 1 when this request is a WebSocket upgrade attempt. 101 is queued
+   and the step book is left behind once that response has drained.
+   400 and 426 use the ordinary close-after path. Anything else,
+   including GET /ws with no Upgrade, falls through to hand. */
+static int try_upgrade(struct slot *s, uint32_t n) {
+  uint32_t span[2];
+  uint32_t status = 0;
+  uint16_t dyn_len = 0;
+  int kind;
+  muro_path_view(s->buf, n, span);
+  if (!slice_is(span, "/ws")) {
+    return 0;
+  }
+  kind = ws_consider(s->buf, n, s->msg, MURO_WS_MAX_MESSAGE, s->dyn, (uint32_t)sizeof s->dyn,
+                     &dyn_len, &status);
+  if (kind == 0) {
+    return 0;
+  }
+  if (kind == 1) {
+    start_resp(s, s->dyn, 0, 101);
+    s->resp_len = dyn_len;
+    s->ws_arm = 1;
+    return 1;
+  }
+  if (status == 426u) {
+    start_resp(s, RESP_426, 1, 426);
+  } else {
+    start_resp(s, RESP_400, 1, 400);
+  }
+  return 1;
+}
+
 static void choose_and_hand(struct slot *s) {
   uint32_t span[2];
   uint32_t n = s->st[S_HEND];
@@ -273,6 +322,9 @@ static void choose_and_hand(struct slot *s) {
   int bad;
   if (s->st[S_HEND + 1] != 0u || n == 0u || n > s->filled) {
     n = s->filled;
+  }
+  if (try_upgrade(s, n)) {
+    return;
   }
   muro_method_view(s->buf, n, span);
   if (!slice_is(span, "GET")) {
@@ -436,6 +488,176 @@ static void report_wrote(struct slot *s) {
   apply_fresh(s, finishing, prev_keep, fin_end, 1);
 }
 
+static void enter_ws(struct slot *s) {
+  uint64_t end = framedEndAt(st_u64(s, S_HEND), st_u64(s, S_TE), st_u64(s, S_SAW), st_u64(s, S_CL),
+                            s->buf, s->filled);
+  uint64_t now;
+  if (end == 0u || end > s->filled) {
+    end = s->st[S_HEND];
+    if (s->st[S_HEND + 1] != 0u || end > s->filled) {
+      end = s->filled;
+    }
+  }
+  compact(s, end);
+  now = now_ms();
+  ws_open(&s->ws, (uint32_t)now, (uint32_t)(now >> 32));
+  s->ws_mode = 1;
+}
+
+/* Copy only what the engine still wants. A rejected payload is
+   acknowledged and not stored. A pbuf that does not fit stays held. */
+static void absorb_ws(struct slot *s) {
+  int copied = 0;
+  while (s->held != NULL && s->held_off < s->held->tot_len) {
+    uint16_t left = (uint16_t)(s->held->tot_len - s->held_off);
+    uint16_t take;
+    if (s->ws.skip_all) {
+      take = left;
+    } else if (s->ws.skip > 0u) {
+      take = left;
+      if ((uint32_t)take > s->ws.skip) {
+        take = (uint16_t)s->ws.skip;
+      }
+      s->ws.skip -= take;
+    } else {
+      uint16_t space = (uint16_t)(BUF_N - s->filled);
+      uint16_t want = s->ws.want;
+      if (want == 0u || space == 0u) {
+        break;
+      }
+      take = left;
+      if (take > space) {
+        take = space;
+      }
+      if (take > want) {
+        take = want;
+      }
+      pbuf_copy_partial(s->held, s->buf + s->filled, take, s->held_off);
+      s->filled = (uint16_t)(s->filled + take);
+      s->ws.want = (uint16_t)(s->ws.want - take);
+      copied = 1;
+    }
+    s->held_off = (uint16_t)(s->held_off + take);
+    tcp_recved(s->pcb, take);
+    if (s->held_off >= s->held->tot_len) {
+      pbuf_free(s->held);
+      s->held = NULL;
+      s->held_off = 0;
+    }
+  }
+  if (copied) {
+    uint64_t now = now_ms();
+    ws_touch(&s->ws, (uint32_t)now, (uint32_t)(now >> 32));
+  }
+}
+
+/* 1 when the current frame is fully queued, 0 on backpressure, -1
+   on a hard error. Bytes stay in order. A short write resumes from
+   hdr_off or pay_off on the next tcp_sent.
+
+   tcp_write copies into a PBUF_RAM from the 512-byte mem pool. The
+   pbuf and the transport header take about 72 bytes, so one copy
+   stays at or below 400. TCP_WRITE_FLAG_MORE makes lwIP reserve a
+   full MSS as well, and that does not fit the pool. Nagle is off, so
+   the short copies still leave promptly. */
+#define WS_WRITE_CHUNK 400u
+static int drain_ws(struct slot *s) {
+  struct ws_eng *w = &s->ws;
+  while (w->hdr_off < w->hdr_len || w->pay_off < w->pay_len) {
+    const uint8_t *p;
+    uint16_t left;
+    uint16_t space = tcp_sndbuf(s->pcb);
+    uint16_t chunk;
+    err_t err;
+    int from_hdr;
+    if (space == 0u) {
+      return 0;
+    }
+    if (w->hdr_off < w->hdr_len) {
+      from_hdr = 1;
+      p = w->hdr + w->hdr_off;
+      left = (uint16_t)(w->hdr_len - w->hdr_off);
+    } else {
+      from_hdr = 0;
+      p = w->pay + w->pay_off;
+      left = (uint16_t)(w->pay_len - w->pay_off);
+    }
+    chunk = left < space ? left : space;
+    if (chunk > WS_WRITE_CHUNK) {
+      chunk = WS_WRITE_CHUNK;
+    }
+    err = tcp_write(s->pcb, p, chunk, TCP_WRITE_FLAG_COPY);
+    if (err == ERR_MEM) {
+      return 0;
+    }
+    if (err != ERR_OK) {
+      return -1;
+    }
+    if (from_hdr) {
+      w->hdr_off = (uint8_t)(w->hdr_off + chunk);
+    } else {
+      w->pay_off = (uint16_t)(w->pay_off + chunk);
+    }
+  }
+  {
+    err_t out_err = tcp_output(s->pcb);
+    if (out_err != ERR_OK && out_err != ERR_MEM) {
+      return -1;
+    }
+  }
+  return 1;
+}
+
+static void ws_service(struct slot *s) {
+  int i;
+  for (i = 0; i < FUSE; i++) {
+    uint64_t now;
+    int rc;
+    if (!s->used || s->pcb == NULL) {
+      return;
+    }
+    absorb_ws(s);
+    if (s->ws.sending) {
+      int d = drain_ws(s);
+      if (d == 0) {
+        return;
+      }
+      if (d < 0) {
+        close_slot(s);
+        return;
+      }
+      now = now_ms();
+      ws_queued(&s->ws, s->buf, &s->filled, (uint32_t)now, (uint32_t)(now >> 32));
+      if (!s->used || s->pcb == NULL) {
+        return;
+      }
+      if (s->ws.state == WS_ST_DEAD) {
+        (void)tcp_output(s->pcb);
+        close_slot(s);
+        return;
+      }
+      continue;
+    }
+    now = now_ms();
+    rc = ws_step(&s->ws, s->buf, &s->filled, s->msg, (uint32_t)now, (uint32_t)(now >> 32),
+                 s->eof);
+    if (rc < 0 || s->ws.state == WS_ST_DEAD) {
+      if (s->pcb != NULL) {
+        (void)tcp_output(s->pcb);
+      }
+      close_slot(s);
+      return;
+    }
+    if (s->ws.sending) {
+      continue;
+    }
+    if (rc == 0) {
+      return;
+    }
+  }
+  uart_puts("fuse\n");
+}
+
 static void pump(struct slot *s) {
   int i;
   if (!s->used || s->pcb == NULL || s->in_pump) {
@@ -455,8 +677,21 @@ static void pump(struct slot *s) {
         goto out;
       }
       if (drained < 0) {
+        if (s->ws_arm) {
+          close_slot(s);
+          goto out;
+        }
         call_fact(s, FACT_FAIL, 0, 0);
         close_slot(s);
+        goto out;
+      }
+      if (s->ws_arm) {
+        s->resp = NULL;
+        s->resp_off = 0;
+        s->resp_len = 0;
+        s->ws_arm = 0;
+        enter_ws(s);
+        ws_service(s);
         goto out;
       }
       if (s->close_after) {
@@ -466,6 +701,10 @@ static void pump(struct slot *s) {
       }
       report_wrote(s);
       continue;
+    }
+    if (s->ws_mode) {
+      ws_service(s);
+      goto out;
     }
     phase = s->st[S_PHASE];
     if ((phase == 2u || phase == 5u) && s->st[S_PHASE + 1] == 0u) {
@@ -509,6 +748,16 @@ static err_t recv_cb(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) 
     pump(s);
     return ERR_OK;
   }
+  if (s->ws_mode || s->ws_arm) {
+    if (s->held != NULL) {
+      pbuf_cat(s->held, p);
+    } else {
+      s->held = p;
+      s->held_off = 0;
+    }
+    pump(s);
+    return ERR_OK;
+  }
   n = p->tot_len;
   {
     uint16_t space = (uint16_t)(BUF_N - s->filled);
@@ -548,8 +797,14 @@ static void err_cb(void *arg, err_t err) {
   if (s == NULL) {
     return;
   }
+  if (s->held != NULL) {
+    pbuf_free(s->held);
+    s->held = NULL;
+  }
   s->pcb = NULL;
   s->used = 0;
+  s->ws_mode = 0;
+  s->ws_arm = 0;
 }
 
 static err_t poll_cb(void *arg, struct tcp_pcb *pcb) {

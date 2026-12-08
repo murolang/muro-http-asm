@@ -240,7 +240,7 @@ def emit_markdown():
     print()
     print("| component | flash bytes | RAM bytes |")
     print("| --- | ---: | ---: |")
-    print("| core (`step.s`) | %d | %d |" % (comp["core"], comp_ram["core"]))
+    print("| core (`step.s`, WebSocket books) | %d | %d |" % (comp["core"], comp_ram["core"]))
     print("| glue | %d | %d |" % (comp["glue"], comp_ram["glue"]))
     print("| lwIP | %d | %d |" % (comp["lwip"], comp_ram["lwip"]))
     print("| board | %d | %d |" % (comp["board"], comp_ram["board"]))

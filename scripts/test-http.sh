@@ -1,5 +1,5 @@
 #!/bin/sh
-# Boot QEMU, check 200 / 404 / 400 / 413 / 414 / 417 / 431 / 501 / 100 Continue / keep-alive, then stop that QEMU.
+# Boot QEMU, check the HTTP behavior and the /ws WebSocket upgrade, then stop that QEMU.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -881,6 +881,419 @@ sock.close()
 if statuses(data) != [200, 200] or b"connection: keep-alive" not in data.lower():
     fail("after-expect keep-alive got %r" % data[:400])
 print("PASS after-expect keep-alive")
+PY
+
+# RFC 6455 on /ws. The client is raw sockets. MURO_WS_MAX_MESSAGE is
+# read from the header the image was built with.
+python3 - "$PORT" << 'PY'
+import re
+import socket
+import sys
+import time
+
+port = int(sys.argv[1])
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+cap = int(re.search(r"#define MURO_WS_MAX_MESSAGE (\d+)", limits).group(1))
+ACCEPT = b"s3pPLMBiTxaQ9kYGzzhZRbK+xOo="
+KEY = b"dGhlIHNhbXBsZSBub25jZQ=="
+
+
+def fail(msg):
+    sys.stderr.write("FAIL " + msg + "\n")
+    raise SystemExit(1)
+
+
+def frame(op, payload, fin=1, mask=True, rsv=0):
+    payload = bytes(payload)
+    n = len(payload)
+    head = bytearray()
+    head.append(((fin & 1) << 7) | ((rsv & 7) << 4) | (op & 0x0F))
+    maskbit = 0x80 if mask else 0
+    if n < 126:
+        head.append(maskbit | n)
+    elif n < 65536:
+        head.append(maskbit | 126)
+        head.append((n >> 8) & 0xFF)
+        head.append(n & 0xFF)
+    else:
+        head.append(maskbit | 127)
+        for shift in (56, 48, 40, 32, 24, 16, 8, 0):
+            head.append((n >> shift) & 0xFF)
+    if mask:
+        key = b"\x11\x22\x33\x44"
+        head += key
+        payload = bytes(b ^ key[i & 3] for i, b in enumerate(payload))
+    return bytes(head) + payload
+
+
+def connect():
+    return socket.create_connection(("127.0.0.1", port), 5)
+
+
+def http_exchange(raw, wait_close):
+    sock = connect()
+    sock.sendall(raw)
+    sock.settimeout(3 if wait_close else 5)
+    data = b""
+    closed = False
+    try:
+        while True:
+            chunk = sock.recv(1024)
+            if not chunk:
+                closed = True
+                break
+            data += chunk
+            if not wait_close and b"\r\n\r\n" in data:
+                head, rest = data.split(b"\r\n\r\n", 1)
+                cl = 0
+                for line in head.split(b"\r\n")[1:]:
+                    if line.lower().startswith(b"content-length:"):
+                        cl = int(line.split(b":", 1)[1].strip())
+                while len(rest) < cl:
+                    more = sock.recv(1024)
+                    if not more:
+                        closed = True
+                        break
+                    rest += more
+                data = head + b"\r\n\r\n" + rest
+                break
+    except socket.timeout:
+        pass
+    except ConnectionResetError:
+        closed = True
+    try:
+        sock.close()
+    except OSError:
+        pass
+    return data, closed
+
+
+def headers(data):
+    head = data.split(b"\r\n\r\n", 1)[0]
+    lines = head.split(b"\r\n")
+    found = {}
+    for line in lines[1:]:
+        if b":" not in line:
+            continue
+        name, value = line.split(b":", 1)
+        found[name.lower()] = value.strip()
+    return lines[0], found
+
+
+def upgrade_request(key=KEY, version=b"13"):
+    lines = [
+        b"GET /ws HTTP/1.1",
+        b"Host: h",
+        b"Upgrade: websocket",
+        b"Connection: Upgrade",
+    ]
+    if key is not None:
+        lines.append(b"Sec-WebSocket-Key: " + key)
+    if version is not None:
+        lines.append(b"Sec-WebSocket-Version: " + version)
+    return b"\r\n".join(lines) + b"\r\n\r\n"
+
+
+class Reader:
+    def __init__(self, sock, pre=b""):
+        self.sock = sock
+        self.buf = pre
+
+    def take(self, n, timeout):
+        self.sock.settimeout(timeout)
+        while len(self.buf) < n:
+            chunk = self.sock.recv(n - len(self.buf) if n > len(self.buf) else 1)
+            if not chunk:
+                raise EOFError("eof before a whole frame")
+            self.buf += chunk
+        out = self.buf[:n]
+        self.buf = self.buf[n:]
+        return out
+
+    def frame(self, timeout=5):
+        b0, b1 = self.take(2, timeout)
+        fin = b0 >> 7
+        op = b0 & 0x0F
+        masked = (b1 & 0x80) != 0
+        ln = b1 & 0x7F
+        if ln == 126:
+            ln = int.from_bytes(self.take(2, timeout), "big")
+        elif ln == 127:
+            ln = int.from_bytes(self.take(8, timeout), "big")
+        key = self.take(4, timeout) if masked else b""
+        payload = self.take(ln, timeout) if ln else b""
+        if masked:
+            payload = bytes(b ^ key[i & 3] for i, b in enumerate(payload))
+        return fin, op, masked, payload
+
+
+def open_ws():
+    sock = connect()
+    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    sock.sendall(upgrade_request())
+    sock.settimeout(5)
+    data = b""
+    while b"\r\n\r\n" not in data:
+        chunk = sock.recv(1024)
+        if not chunk:
+            fail("upgrade closed early, got %r" % data[:300])
+        data += chunk
+        if len(data) > 4096:
+            fail("upgrade response too long %r" % data[:300])
+    head, rest = data.split(b"\r\n\r\n", 1)
+    status, hs = headers(head + b"\r\n\r\n")
+    return sock, status, hs, rest
+
+
+def expect_status(raw, code, label, extra=None, wait_close=True):
+    data, closed = http_exchange(raw, wait_close)
+    status, hs = headers(data)
+    if not status.startswith(b"HTTP/1.1 " + str(code).encode()):
+        fail("%s got %r" % (label, data[:300]))
+    if extra is not None and not extra(hs, data, closed):
+        fail("%s headers %r closed=%s" % (label, data[:300], closed))
+    print("PASS " + label)
+    return data
+
+
+def tcp_closed(sock, timeout):
+    sock.settimeout(timeout)
+    try:
+        while True:
+            chunk = sock.recv(256)
+            if not chunk:
+                return True
+    except socket.timeout:
+        return False
+    except (ConnectionResetError, OSError):
+        return True
+
+
+def finish_close(sock, label, timeout):
+    try:
+        sock.sendall(frame(0x8, b"\x03\xe8"))
+    except OSError:
+        pass
+    if not tcp_closed(sock, timeout):
+        fail(label + " tcp stayed open")
+    try:
+        sock.close()
+    except OSError:
+        pass
+
+
+def expect_protocol_close(builder, code, label, answer=True, timeout=5):
+    sock, status, hs, rest = open_ws()
+    try:
+        if status != b"HTTP/1.1 101 Switching Protocols":
+            fail(label + " upgrade got %r" % status)
+        sock.sendall(builder())
+        rd = Reader(sock, rest)
+        fin, op, masked, payload = rd.frame(timeout=timeout)
+        if masked or fin != 1 or op != 0x8 or len(payload) < 2:
+            fail("%s close frame fin=%s op=%s masked=%s payload=%r" % (label, fin, op, masked, payload))
+        got = (payload[0] << 8) | payload[1]
+        if got != code:
+            fail("%s close code %d want %d" % (label, got, code))
+        if answer:
+            finish_close(sock, label, 4)
+        else:
+            if not tcp_closed(sock, timeout):
+                fail(label + " tcp stayed open")
+            try:
+                sock.close()
+            except OSError:
+                pass
+    except EOFError as exc:
+        fail("%s %s" % (label, exc))
+    print("PASS " + label)
+
+
+# /ws with no Upgrade header stays ordinary HTTP.
+expect_status(
+    b"GET /ws HTTP/1.1\r\nHost: h\r\n\r\n",
+    404,
+    "ws plain http",
+    extra=lambda hs, data, closed: b"content-length" in hs and not data.startswith(b"HTTP/1.1 101"),
+    wait_close=False,
+)
+
+
+expect_status(
+    upgrade_request(key=None),
+    400,
+    "ws missing key 400",
+    extra=lambda hs, data, closed: hs.get(b"connection", b"").lower() == b"close" and closed,
+)
+expect_status(
+    upgrade_request(version=b"8"),
+    426,
+    "ws version 426",
+    extra=lambda hs, data, closed: hs.get(b"sec-websocket-version") == b"13"
+    and hs.get(b"connection", b"").lower() == b"close"
+    and closed,
+)
+
+sock, status, hs, rest = open_ws()
+if status != b"HTTP/1.1 101 Switching Protocols":
+    fail("ws handshake got %r" % status)
+if hs.get(b"upgrade") != b"websocket" or hs.get(b"connection") != b"Upgrade":
+    fail("ws handshake headers %r" % hs)
+if hs.get(b"sec-websocket-accept") != ACCEPT:
+    fail("ws accept %r" % hs.get(b"sec-websocket-accept"))
+print("PASS ws handshake accept")
+sock.sendall(frame(0x1, b"hello"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x1 or payload != b"hello":
+    fail("ws text echo fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws text echo")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0x2, b"\x00\x01\xff"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x2 or payload != b"\x00\x01\xff":
+    fail("ws binary echo fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws binary echo")
+try:
+    sock.close()
+except OSError:
+    pass
+
+body = bytes(i % 256 for i in range(300))
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0x2, body))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x2 or payload != body:
+    fail("ws 126-form echo fin=%s op=%s masked=%s len=%d" % (fin, op, masked, len(payload)))
+print("PASS ws 126-form echo")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0x1, b"one", fin=0) + frame(0x9, b"Z") + frame(0x0, b"two", fin=0) + frame(0x0, b"three"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0xA or payload != b"Z":
+    fail("ws frag pong fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x1 or payload != b"onetwothree":
+    fail("ws frag text fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws fragmented text with ping")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0x9, b"ping"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0xA or payload != b"ping":
+    fail("ws ping fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws ping pong")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0xA, b"nope") + frame(0x1, b"hi"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x1 or payload != b"hi":
+    fail("ws unsolicited pong fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws unsolicited pong")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+sock.sendall(frame(0x8, b"\x03\xe8"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x8 or payload != b"\x03\xe8":
+    fail("ws close echo fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+if not tcp_closed(sock, 4):
+    fail("ws close 1000 tcp stayed open")
+print("PASS ws close 1000")
+try:
+    sock.close()
+except OSError:
+    pass
+
+expect_protocol_close(lambda: frame(0x1, b"hi", mask=False), 1002, "ws unmasked 1002")
+expect_protocol_close(lambda: frame(0x1, b"hi", rsv=1), 1002, "ws rsv 1002")
+expect_protocol_close(lambda: frame(0x3, b"hi"), 1002, "ws reserved opcode 1002")
+expect_protocol_close(lambda: frame(0x9, b"Z", fin=0), 1002, "ws fragmented ping 1002")
+expect_protocol_close(lambda: frame(0x9, b"x" * 126), 1002, "ws control 126 1002")
+
+
+def oversize_header():
+    # 126-form, masked, length cap+1. Header only: the payload is not
+    # buffered, and a following Close would be counted as that payload.
+    n = cap + 1
+    return bytes([0x81, 0xFE, (n >> 8) & 0xFF, n & 0xFF, 0x11, 0x22, 0x33, 0x44])
+
+
+expect_protocol_close(oversize_header, 1009, "ws oversize 1009", answer=False, timeout=8)
+expect_protocol_close(lambda: frame(0x0, b"x"), 1002, "ws continuation 1002")
+expect_protocol_close(lambda: frame(0x1, b"\xff"), 1007, "ws bad utf-8 1007")
+expect_protocol_close(lambda: frame(0x8, b"\x03\xed"), 1002, "ws bad close code 1002")
+expect_protocol_close(lambda: frame(0x8, b"\x00"), 1002, "ws one-byte close 1002")
+
+sock = connect()
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+sock.settimeout(5)
+data = b""
+while b"hello" not in data:
+    chunk = sock.recv(1024)
+    if not chunk:
+        break
+    data += chunk
+sock.close()
+if not data.startswith(b"HTTP/1.1 200") or b"hello" not in data:
+    fail("ws recovery 200 got %r" % data[:200])
+print("PASS ws recovery 200")
+
+sock, status, hs, rest = open_ws()
+if hs.get(b"sec-websocket-accept") != ACCEPT:
+    fail("ws recovery upgrade accept %r" % hs.get(b"sec-websocket-accept"))
+sock.sendall(frame(0x1, b"ok"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or op != 0x1 or payload != b"ok":
+    fail("ws recovery echo %r" % payload)
+print("PASS ws recovery upgrade")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+raw = frame(0x1, b"hi")
+for i, byte in enumerate(raw):
+    sock.sendall(bytes([byte]))
+    if i + 1 != len(raw):
+        time.sleep(0.02)
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame(timeout=5)
+if masked or fin != 1 or op != 0x1 or payload != b"hi":
+    fail("ws split frame fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws split frame")
+try:
+    sock.close()
+except OSError:
+    pass
 PY
 
 sleep 0.3

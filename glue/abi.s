@@ -115,4 +115,55 @@ muro_method_view:
   pop {r4, pc}
 .size muro_method_view, .-muro_method_view
 
+@ versionView returns a slice in r0/r1. Same marshalling as pathView.
+
+.section .text.muro_version_view, "ax", %progbits
+.align 2
+.global muro_version_view
+.type muro_version_view, %function
+.thumb_func
+muro_version_view:
+  push {r4, lr}
+  mov r4, r2
+  bl versionView
+  str r0, [r4, #0]
+  str r1, [r4, #4]
+  pop {r4, pc}
+.size muro_version_view, .-muro_version_view
+
+@ headerName(slice, index) -> slice in r0/r1.
+@ index is a U64, so it travels in r2/r3. The out pointer is the
+@ fifth C argument, at caller stack offset 0, which is sp+8 after
+@ the push.
+
+.section .text.muro_header_name, "ax", %progbits
+.align 2
+.global muro_header_name
+.type muro_header_name, %function
+.thumb_func
+muro_header_name:
+  push {r4, lr}
+  ldr r4, [sp, #8]
+  bl headerName
+  str r0, [r4, #0]
+  str r1, [r4, #4]
+  pop {r4, pc}
+.size muro_header_name, .-muro_header_name
+
+@ headerValue has the same shape as headerName.
+
+.section .text.muro_header_value, "ax", %progbits
+.align 2
+.global muro_header_value
+.type muro_header_value, %function
+.thumb_func
+muro_header_value:
+  push {r4, lr}
+  ldr r4, [sp, #8]
+  bl headerValue
+  str r0, [r4, #0]
+  str r1, [r4, #4]
+  pop {r4, pc}
+.size muro_header_value, .-muro_header_value
+
 .section .note.GNU-stack, "", %progbits

@@ -1,5 +1,10 @@
 # Cortex-M3 image. The emitted core is Cortex-M0 Thumb and runs on this core.
-# The image links step.s. request.s is emitted and not linked.
+# The image links step.s and the three WebSocket books. request.s is emitted
+# and not linked. After each WebSocket object is assembled,
+# scripts/localize-ws.py hides every text symbol except the glue entry
+# points (objcopy -L). has, hasToken, and lower are also defined in step.s
+# with different types, so those copies stay local. Literal pools stay
+# weak COMDAT and merge. No -z muldefs, and the emitted .s is not edited.
 # No arm-none-eabi-gcc: clang compiles C, the GNU assembler assembles the
 # books, and arm-none-eabi-ld links.
 
@@ -25,7 +30,8 @@ LWIP_V4 := etharp icmp ip4 ip4_addr
 
 OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 	build/board.uart.o build/board.systick.o build/board.lan9118.o \
-	build/glue.abi.o build/glue.httpd.o build/core.step.o \
+	build/glue.abi.o build/glue.httpd.o build/glue.ws.o build/core.step.o \
+	build/core.ws_utf8.o build/core.ws_frame.o build/core.ws_upgrade.o \
 	$(foreach n,$(LWIP_CORE),build/lwip.$(n).o) \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
 	build/lwip.ethernet.o
@@ -45,6 +51,33 @@ build/core.step.s: core/step.s scripts/split-sections.py | build
 
 build/core.step.o: build/core.step.s
 	$(AS) $(ASFLAGS) -o $@ $<
+
+# Localize text symbols the glue does not call. A failed objcopy does not
+# replace the previous object: the recipe writes $@.uns and then the result.
+
+build/core.ws_utf8.s: core/ws_utf8.s scripts/split-sections.py | build
+	python3 scripts/split-sections.py core/ws_utf8.s $@
+
+build/core.ws_frame.s: core/ws_frame.s scripts/split-sections.py | build
+	python3 scripts/split-sections.py core/ws_frame.s $@
+
+build/core.ws_upgrade.s: core/ws_upgrade.s scripts/split-sections.py | build
+	python3 scripts/split-sections.py core/ws_upgrade.s $@
+
+build/core.ws_utf8.o: build/core.ws_utf8.s scripts/keep-ws-utf8.txt scripts/localize-ws.py
+	$(AS) $(ASFLAGS) -o $@.uns $<
+	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-utf8.txt
+	rm -f $@.uns
+
+build/core.ws_frame.o: build/core.ws_frame.s scripts/keep-ws-frame.txt scripts/localize-ws.py
+	$(AS) $(ASFLAGS) -o $@.uns $<
+	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-frame.txt
+	rm -f $@.uns
+
+build/core.ws_upgrade.o: build/core.ws_upgrade.s scripts/keep-ws-upgrade.txt scripts/localize-ws.py
+	$(AS) $(ASFLAGS) -o $@.uns $<
+	python3 scripts/localize-ws.py $@.uns $@ scripts/keep-ws-upgrade.txt
+	rm -f $@.uns
 
 build/board.startup.o: board/startup.s | build
 	$(AS) $(ASFLAGS) -o $@ $<
@@ -67,7 +100,10 @@ build/board.systick.o: board/systick.c | build
 build/board.lan9118.o: board/lan9118.c | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
-build/glue.httpd.o: glue/httpd.c | build
+build/glue.httpd.o: glue/httpd.c glue/ws.h core/muro_limits.h | build
+	$(CLANG) $(CFLAGS) -c $< -o $@
+
+build/glue.ws.o: glue/ws.c glue/ws.h core/muro_limits.h | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/lwip.%.o: third_party/lwip/src/core/%.c | build
