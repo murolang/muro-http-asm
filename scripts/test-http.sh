@@ -362,10 +362,10 @@ while time.time() < end:
     if b"404" in data:
         # Drain the close.
         try:
-            sock.settimeout(0.5)
+            sock.settimeout(5)
             extra = sock.recv(2048)
         except socket.timeout:
-            extra = b""
+            extra = b"timeout"
         if extra == b"":
             closed = True
         else:
@@ -396,19 +396,22 @@ while b"hello" not in data and len(data) < 4096:
     if not chunk:
         break
     data += chunk
-# The book forces close when the request asks for it.
+# The book forces close when the request asks for it. Only an empty
+# read (EOF) or a reset counts as the peer closing.
 tail = b""
-sock.settimeout(1)
+sock.settimeout(5)
 try:
     tail = sock.recv(1024)
 except socket.timeout:
     tail = b"timeout"
+except ConnectionResetError:
+    tail = b""
 sock.close()
 if not data.startswith(b"HTTP/1.1 200") or b"Connection: close" not in data:
     sys.stderr.write("FAIL close got %r\n" % data[:300])
     raise SystemExit(1)
-if tail not in (b"", b"timeout"):
-    sys.stderr.write("FAIL close extra %r\n" % tail[:200])
+if tail != b"":
+    sys.stderr.write("FAIL close socket stayed open, extra %r\n" % tail[:200])
     raise SystemExit(1)
 print("PASS close")
 PY
@@ -448,28 +451,22 @@ if not data.startswith(b"HTTP/1.1 200"):
 print("PASS limit-fit")
 
 def read_closed(sock):
-    sock.settimeout(20)
+    # closed is true only when the peer closed: an empty read (EOF) or a
+    # reset. A timeout means the socket stayed open.
     data = b""
     closed = False
-    while b"\r\n\r\n" not in data and len(data) < 4096:
-        try:
+    sock.settimeout(20)
+    try:
+        while len(data) < 4096:
             chunk = sock.recv(1024)
-        except socket.timeout:
-            break
-        if not chunk:
-            closed = True
-            break
-        data += chunk
-    if not closed:
-        try:
-            sock.settimeout(2)
-            extra = sock.recv(1024)
-            if extra == b"":
+            if not chunk:
                 closed = True
-            else:
-                data += extra
-        except (socket.timeout, ConnectionResetError, OSError):
-            closed = True
+                break
+            data += chunk
+    except socket.timeout:
+        pass
+    except ConnectionResetError:
+        closed = True
     try:
         sock.close()
     except OSError:
@@ -611,23 +608,20 @@ try:
         data += chunk
 except (ConnectionResetError, socket.timeout, OSError):
     pass
+# closed is true only when the peer closed: an empty read (EOF) or a
+# reset. A timeout means the socket stayed open.
 closed = False
 try:
-    sock.settimeout(2)
-    extra = sock.recv(1024)
-    if extra == b"":
-        closed = True
-    else:
-        data += extra
-        try:
-            more = sock.recv(1024)
-        except (socket.timeout, ConnectionResetError, OSError):
-            more = b""
-        if more == b"":
+    sock.settimeout(5)
+    while len(data) < 8192:
+        extra = sock.recv(1024)
+        if extra == b"":
             closed = True
-        else:
-            data += more
-except (socket.timeout, ConnectionResetError, OSError):
+            break
+        data += extra
+except socket.timeout:
+    pass
+except ConnectionResetError:
     closed = True
 try:
     sock.close()
@@ -781,16 +775,23 @@ def read_quiet(sock, want, label):
 
 
 def read_to_close(sock):
+    """Read until the peer closes. closed is true only for an empty read
+    (EOF) or a reset; a timeout means the socket stayed open."""
     data = b""
+    closed = False
     while len(data) < 8192:
         try:
             chunk = sock.recv(4096)
         except socket.timeout:
             break
+        except ConnectionResetError:
+            closed = True
+            break
         if not chunk:
+            closed = True
             break
         data += chunk
-    return data
+    return data, closed
 
 
 def statuses(data):
@@ -823,10 +824,10 @@ if data != b"HTTP/1.1 100 Continue\r\n\r\n":
     fail("expect-split interim got %r" % data[:300])
 print("PASS expect-split 100")
 sock.sendall(b"hello")
-data = read_to_close(sock)
+data, closed = read_to_close(sock)
 sock.close()
-if statuses(data) != [501] or b"connection: close" not in data.lower():
-    fail("expect-split final got %r" % data[:300])
+if statuses(data) != [501] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-split final got %r closed=%r" % (data[:300], closed))
 print("PASS expect-split 501 close")
 fresh_200("after-expect-split")
 
@@ -856,20 +857,20 @@ print("PASS expect-together 200 and pipelined 200")
 # (b) POST variant: the body is with the headers. 501 closes.
 sock = conn()
 sock.sendall(expect_req(b"POST", 5, b"100-continue") + b"hello")
-data = read_to_close(sock)
+data, closed = read_to_close(sock)
 sock.close()
-if statuses(data) != [501] or b"connection: close" not in data.lower():
-    fail("expect-together-post got %r" % data[:300])
+if statuses(data) != [501] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-together-post got %r closed=%r" % (data[:300], closed))
 print("PASS expect-together-post 501 close")
 
 # (c) An unsupported Expect value is 417 and closes. The pipelined
 # GET after it is not answered.
 sock = conn()
 sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\nExpect: foo\r\n\r\n" + GET)
-data = read_to_close(sock)
+data, closed = read_to_close(sock)
 sock.close()
-if statuses(data) != [417] or b"connection: close" not in data.lower():
-    fail("expect-417 got %r" % data[:300])
+if statuses(data) != [417] or b"connection: close" not in data.lower() or not closed:
+    fail("expect-417 got %r closed=%r" % (data[:300], closed))
 print("PASS expect 417 close")
 
 # (d) Keep-alive recovery on a new connection.
