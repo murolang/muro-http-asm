@@ -2,6 +2,7 @@
 #include "muro_limits.h"
 
 #include "lwip/init.h"
+#include "lwip/sys.h"
 #include "lwip/tcp.h"
 #include "lwip/timeouts.h"
 
@@ -9,46 +10,74 @@
 #include <stdint.h>
 #include <string.h>
 
-/* Glue for the emitted connection step (conn.step).
-   The book chooses the phase, the action, keep-alive, and the origin:
-   0 handler, 1 malformed (400), 2 unimplemented transfer coding (501).
-   A reply with n1 set is a 4xx or 5xx, and the book then forces close.
-   methodCode 1 is the book's well-formed unimplemented method (501).
-   gt16384 of Content-Length is the request book's signal that the host
-   answers 413 and does not read that body. Path and method bytes are the
-   slices the book already cut; this file does not scan headers. */
+/* Glue for the emitted HTTP/1.1 step (step.stepFact).
+   One fact is one call. The book chooses 400, 413, 414, 417, 431,
+   and 501 for a method or transfer coding it does not implement,
+   plus keep-alive and any pipelined tail.
+   This file still chooses the bytes of a book-accepted request:
+   200 for GET /, 404 for any other GET, 501 for a known method
+   other than GET. It reports that choice through hand.
+   Span 1 (statusNow) is a protocol status written here, then the
+   connection closes with no wrote fact: the book is already phase 2.
+   Span 2 is the handler write or an owed protocol status (phase 1).
+   Span 6 is the 100 Continue interim.
+   A wrote fact is reported once, when tcp_write has accepted every
+   byte of the span. St.left is still 0 and n equals the owed length,
+   so the book finishes that span in the same call and classifies the
+   tail from the buffer argument. Waiting for the peer to ack would
+   stall a pipelined tail that is already in the buffer.
+   The book arms wake as now + IDLE_MS when dl is 0. This file sends
+   fact now only when that wake is due and no span is outstanding.
+   max is MURO_BODY_LIMIT, so 413 is the book's decision. */
 
 /* BUF_N is MURO_HEADER_LIMIT + MURO_BODY_LIMIT from core/muro_limits.h,
    the same pair scripts/emit.sh writes into the books. Four
-   connections keep the old 32768 bytes of receive buffers. A fifth
-   is aborted in accept_cb. */
+   connections keep 32768 bytes of receive buffers. A fifth is
+   aborted in accept_cb. */
 #define N_CONN 4
 #define FUSE 24
+/* Sliding idle budget. The split-request test is well under this. */
+#define IDLE_MS 30000u
 
-#define F_PHASE 0
-#define F_KEEP 4
-#define F_ACTION 8
-#define F_ORIGIN 12
-#define F_ENDOFF 22
-#define F_MORE 24
+#define FACT_ACCEPTED 1u
+#define FACT_BYTES 2u
+#define FACT_PEER 3u
+#define FACT_WROTE 4u
+#define FACT_FAIL 5u
+#define FACT_NOW 6u
 
-enum {
-  ACT_NONE = 0,
-  ACT_READ = 1,
-  ACT_WRITE = 2,
-  ACT_CLOSE = 3,
-  ACT_HANDLER = 4,
-  PH_CLOSED = 4
-};
+/* Out is 15 U64 words. Field i is words 2i (lo) and 2i+1 (hi). */
+#define O_PHASE 0
+#define O_CODE 2
+#define O_CLOSE 4
+#define O_STATUS 6
+#define O_SPAN 12
+#define O_COVER 14
+#define O_LEFT 16
+#define O_WAKE 18
+#define O_KEEP 20
+#define O_HEND 22
+#define O_TE 24
+#define O_SAW 26
+#define O_CL 28
 
-extern void begin(uint32_t *out);
-extern void muro_call_step(const uint32_t *st, const uint32_t *ev, uint32_t *out);
+/* St is 8 U64 words, same lo/hi layout, in slot.st. */
+#define S_PHASE 0
+#define S_CODE 2
+#define S_LEFT 4
+#define S_KEEP 6
+#define S_HEND 8
+#define S_TE 10
+#define S_SAW 12
+#define S_CL 14
+
+extern void muro_call_step_fact(const uint32_t *st, const uint32_t *nums,
+                                const uint8_t *buf, uint32_t n, uint32_t *out);
+extern void muro_call_hand(const uint32_t *in, uint32_t *out);
 extern void muro_path_view(const uint8_t *p, uint32_t n, uint32_t *out);
 extern void muro_method_view(const uint8_t *p, uint32_t n, uint32_t *out);
-extern uint64_t methodCode(const uint8_t *p, uint32_t n);
-extern uint64_t contentLength(const uint8_t *p, uint32_t n);
-/* Bool from the book: constructor true is tag 0, false is tag 1. */
-extern uint32_t gt16384(uint64_t n);
+extern uint64_t framedEndAt(uint64_t hend, uint64_t te, uint64_t sawCL, uint64_t cl,
+                            const uint8_t *p, uint32_t n);
 
 static const char RESP_200_KEEP[] =
     "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: keep-alive\r\n\r\nhello";
@@ -60,32 +89,80 @@ static const char RESP_400[] =
     "HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
 static const char RESP_413[] =
     "HTTP/1.1 413 Payload Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+static const char RESP_414[] =
+    "HTTP/1.1 414 URI Too Long\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+static const char RESP_417[] =
+    "HTTP/1.1 417 Expectation Failed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+static const char RESP_431[] =
+    "HTTP/1.1 431 Request Header Fields Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+static const char RESP_500[] =
+    "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
 static const char RESP_501[] =
     "HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+static const char RESP_100[] = "HTTP/1.1 100 Continue\r\n\r\n";
 
 struct slot {
-  uint32_t conn[26];
-  uint32_t ev[14];
+  uint32_t st[16];
   uint8_t buf[BUF_N];
   struct tcp_pcb *pcb;
   const char *resp;
+  uint32_t wake_lo;
+  uint32_t wake_hi;
   uint16_t filled;
   uint16_t offered;
   uint16_t resp_off;
+  uint16_t resp_len;
   uint8_t offered_eof;
   uint8_t eof;
   uint8_t used;
   uint8_t in_pump;
+  uint8_t close_after;
 };
 
 static struct slot slots[N_CONN] __attribute__((aligned(8)));
-static uint32_t step_out[26];
+/* Shared with the trampoline. The book does not call back into lwIP,
+   and in_pump keeps pump from re-entering, so one buffer is enough. */
+static uint32_t step_out[30] __attribute__((aligned(8)));
+static uint32_t nums[14] __attribute__((aligned(8)));
+static uint32_t hand_in[26] __attribute__((aligned(8)));
 
-static void ev_zero(struct slot *s) { memset(s->ev, 0, sizeof s->ev); }
+static uint32_t u_lo(uint32_t idx) { return step_out[idx]; }
 
-static void take_step(struct slot *s) {
-  muro_call_step(s->conn, s->ev, step_out);
-  memcpy(s->conn, step_out, sizeof step_out);
+static int u_is(uint32_t idx, uint32_t v) {
+  return step_out[idx] == v && step_out[idx + 1] == 0u;
+}
+
+static void copy_u64(uint32_t *dst, uint32_t src) {
+  dst[0] = step_out[src];
+  dst[1] = step_out[src + 1];
+}
+
+static uint64_t st_u64(const struct slot *s, uint32_t idx) {
+  return (uint64_t)s->st[idx] | ((uint64_t)s->st[idx + 1] << 32);
+}
+
+static void remember(struct slot *s) {
+  copy_u64(&s->st[S_PHASE], O_PHASE);
+  copy_u64(&s->st[S_CODE], O_CODE);
+  copy_u64(&s->st[S_LEFT], O_LEFT);
+  copy_u64(&s->st[S_KEEP], O_KEEP);
+  copy_u64(&s->st[S_HEND], O_HEND);
+  copy_u64(&s->st[S_TE], O_TE);
+  copy_u64(&s->st[S_SAW], O_SAW);
+  copy_u64(&s->st[S_CL], O_CL);
+  s->wake_lo = step_out[O_WAKE];
+  s->wake_hi = step_out[O_WAKE + 1];
+}
+
+static void call_fact(struct slot *s, uint32_t fact, uint32_t n, uint32_t owed) {
+  memset(nums, 0, sizeof nums);
+  nums[0] = fact;
+  nums[2] = MURO_BODY_LIMIT;
+  nums[4] = n;
+  nums[6] = owed;
+  nums[8] = sys_now();
+  nums[12] = IDLE_MS;
+  muro_call_step_fact(s->st, nums, s->buf, s->filled, step_out);
 }
 
 static int slice_is(const uint32_t *span, const char *lit) {
@@ -101,72 +178,36 @@ static int slice_is(const uint32_t *span, const char *lit) {
   return i == n;
 }
 
-static void choose_handler(struct slot *s) {
-  uint32_t n = s->conn[F_ENDOFF];
-  uint32_t span[2];
-  uint64_t code;
-  uint64_t length;
-  int status;
-  int bad;
-  /* M1 serves GET only. The status line and the body stay in this file
-     until response bytes can be written into a caller buffer
-     (murolang/muro#399). The book still chooses keep-alive, the 400,
-     and the 501. */
-  if (n == 0u || n > s->filled) {
-    n = s->filled;
+static const char *literal_for(uint32_t code) {
+  if (code == 413u) {
+    return RESP_413;
   }
-  length = contentLength(s->buf, n);
-  code = methodCode(s->buf, n);
-  if (gt16384(length) == 0u) {
-    status = 413;
-  } else if (code == 1u) {
-    status = 501;
-  } else if (code != 0u) {
-    status = 400;
-  } else {
-    muro_method_view(s->buf, n, span);
-    if (!slice_is(span, "GET")) {
-      status = 501;
-    } else {
-      muro_path_view(s->buf, n, span);
-      status = slice_is(span, "/") ? 200 : 404;
-    }
+  if (code == 414u) {
+    return RESP_414;
   }
-  bad = status >= 400;
-  ev_zero(s);
-  s->ev[0] = 6u;
-  s->ev[6] = bad ? 1u : 0u;
-  take_step(s);
-  s->resp_off = 0;
-  if (status == 200) {
-    s->resp = s->conn[F_KEEP] == 0u ? RESP_200_KEEP : RESP_200_CLOSE;
-  } else if (status == 404) {
-    s->resp = RESP_404;
-  } else if (status == 413) {
-    s->resp = RESP_413;
-  } else if (status == 501) {
-    s->resp = RESP_501;
-  } else {
-    s->resp = RESP_400;
+  if (code == 417u) {
+    return RESP_417;
   }
-  uart_puts("rsp ");
-  uart_u32((uint32_t)status);
-  uart_puts("\n");
+  if (code == 431u) {
+    return RESP_431;
+  }
+  if (code == 500u) {
+    return RESP_500;
+  }
+  if (code == 501u) {
+    return RESP_501;
+  }
+  return RESP_400;
 }
 
-static void compact(struct slot *s) {
-  uint32_t end = s->conn[F_ENDOFF];
-  uint32_t more = s->conn[F_MORE];
-  if (more != 0u && end <= s->filled) {
-    if (end > 0u && end < s->filled) {
-      memmove(s->buf, s->buf + end, s->filled - end);
-    }
-    s->filled = (uint16_t)(s->filled - end);
-  } else {
-    s->filled = 0;
-  }
-  s->offered = 0xffffu;
-  s->offered_eof = 0;
+static void start_resp(struct slot *s, const char *resp, int close_after, uint32_t status) {
+  s->resp = resp;
+  s->resp_len = (uint16_t)strlen(resp);
+  s->resp_off = 0;
+  s->close_after = close_after ? 1u : 0u;
+  uart_puts("rsp ");
+  uart_u32(status);
+  uart_puts("\n");
 }
 
 static void close_slot(struct slot *s) {
@@ -174,6 +215,7 @@ static void close_slot(struct slot *s) {
   s->pcb = NULL;
   s->used = 0;
   s->resp = NULL;
+  s->close_after = 0;
   if (pcb == NULL) {
     return;
   }
@@ -187,87 +229,246 @@ static void close_slot(struct slot *s) {
   }
 }
 
+/* Drop the request the book just finished. end is framedEndAt of the
+   pre-call framing facts. The book's own finishWrite sliced that same
+   prefix, so the new hend is relative to the tail. */
+static void compact(struct slot *s, uint64_t end) {
+  uint32_t n;
+  if (end == 0u || end > s->filled) {
+    return;
+  }
+  n = (uint32_t)end;
+  if (n < s->filled) {
+    memmove(s->buf, s->buf + n, (size_t)(s->filled - n));
+  }
+  s->filled = (uint16_t)(s->filled - n);
+  s->offered = 0xffffu;
+  s->offered_eof = 0;
+}
+
+static void choose_and_hand(struct slot *s) {
+  uint32_t span[2];
+  uint32_t n = s->st[S_HEND];
+  int status;
+  int bad;
+  if (s->st[S_HEND + 1] != 0u || n == 0u || n > s->filled) {
+    n = s->filled;
+  }
+  muro_method_view(s->buf, n, span);
+  if (!slice_is(span, "GET")) {
+    status = 501;
+  } else {
+    muro_path_view(s->buf, n, span);
+    status = slice_is(span, "/") ? 200 : 404;
+  }
+  bad = status >= 400;
+  memset(hand_in, 0, sizeof hand_in);
+  hand_in[0] = s->st[S_KEEP];
+  hand_in[1] = s->st[S_KEEP + 1];
+  hand_in[4] = bad ? 1u : 0u;
+  hand_in[16] = 1u;
+  hand_in[18] = s->st[S_HEND];
+  hand_in[19] = s->st[S_HEND + 1];
+  hand_in[20] = s->st[S_TE];
+  hand_in[21] = s->st[S_TE + 1];
+  hand_in[22] = s->st[S_SAW];
+  hand_in[23] = s->st[S_SAW + 1];
+  hand_in[24] = s->st[S_CL];
+  hand_in[25] = s->st[S_CL + 1];
+  muro_call_hand(hand_in, step_out);
+  remember(s);
+  if (status == 200) {
+    start_resp(s, s->st[S_KEEP] == 0u ? RESP_200_KEEP : RESP_200_CLOSE, 0, 200);
+  } else if (status == 404) {
+    start_resp(s, RESP_404, 0, 404);
+  } else {
+    start_resp(s, RESP_501, 0, 501);
+  }
+}
+
+static void apply_fresh(struct slot *s, int finishing, uint32_t prev_keep, uint64_t fin_end,
+                        int from_wrote) {
+  uint32_t phase;
+  uint32_t code;
+  uint32_t span;
+  int status_now;
+  int cover;
+  if (!s->used) {
+    return;
+  }
+  if (finishing && prev_keep == 0u) {
+    compact(s, fin_end);
+  }
+  phase = u_lo(O_PHASE);
+  code = u_lo(O_CODE);
+  span = u_lo(O_SPAN);
+  status_now = u_is(O_STATUS, 1u);
+  cover = u_is(O_COVER, 1u);
+  remember(s);
+  if (cover) {
+    close_slot(s);
+    return;
+  }
+  if (u_is(O_SPAN, 6u)) {
+    start_resp(s, RESP_100, 0, 100);
+    return;
+  }
+  if (status_now) {
+    start_resp(s, literal_for(code), 1, code);
+    return;
+  }
+  if (phase == 0u || phase == 4u || phase == 7u) {
+    s->resp = NULL;
+    s->close_after = 0;
+  } else if (phase == 2u) {
+    close_slot(s);
+    return;
+  } else if (phase == 5u) {
+    if (code == 500u) {
+      start_resp(s, RESP_500, 1, 500);
+    } else {
+      close_slot(s);
+    }
+    return;
+  } else if (span == 2u && phase == 3u && code == 0u) {
+    choose_and_hand(s);
+  } else if (span == 2u && phase == 1u) {
+    start_resp(s, literal_for(code), 0, code);
+  } else if (span == 2u && phase == 3u && code == 500u) {
+    start_resp(s, RESP_500, 0, 500);
+  } else if (u_is(O_CLOSE, 1u)) {
+    close_slot(s);
+    return;
+  }
+  /* A wrote already classified buf[0, filled). Do not feed those
+     bytes again. eof is a separate fact, so leave it untold. */
+  if (from_wrote && s->used && s->resp == NULL) {
+    s->offered = s->filled;
+    s->offered_eof = 0;
+  }
+}
+
+static int reading_phase(uint32_t phase) {
+  return phase == 0u || phase == 4u || phase == 7u;
+}
+
+static int wake_due(const struct slot *s) {
+  if (s->wake_lo == 0u && s->wake_hi == 0u) {
+    return 0;
+  }
+  /* now is passed with a zero high word. A wake above 2^32 stays armed. */
+  if (s->wake_hi != 0u) {
+    return 0;
+  }
+  return sys_now() >= s->wake_lo;
+}
+
+/* 1 when the span is fully queued, 0 when the send buffer is full,
+   -1 on a hard error. */
+static int drain(struct slot *s) {
+  while (s->resp_off < s->resp_len) {
+    uint16_t left = (uint16_t)(s->resp_len - s->resp_off);
+    uint16_t space = tcp_sndbuf(s->pcb);
+    uint16_t chunk = left < space ? left : space;
+    u8_t flags;
+    err_t err;
+    if (chunk == 0u) {
+      return 0;
+    }
+    flags = TCP_WRITE_FLAG_COPY;
+    if ((uint16_t)(s->resp_off + chunk) < s->resp_len) {
+      flags = (u8_t)(flags | TCP_WRITE_FLAG_MORE);
+    }
+    err = tcp_write(s->pcb, s->resp + s->resp_off, chunk, flags);
+    if (err == ERR_MEM) {
+      return 0;
+    }
+    if (err != ERR_OK) {
+      return -1;
+    }
+    s->resp_off = (uint16_t)(s->resp_off + chunk);
+    err = tcp_output(s->pcb);
+    if (err != ERR_OK && err != ERR_MEM) {
+      /* The copy is queued. Poll and tcp_sent call tcp_output again. */
+    }
+  }
+  return 1;
+}
+
+static void report_wrote(struct slot *s) {
+  uint32_t prev_phase = s->st[S_PHASE];
+  uint32_t prev_keep = s->st[S_KEEP];
+  uint32_t n = s->resp_len;
+  uint32_t owed = s->resp_len;
+  uint32_t left = s->st[S_LEFT];
+  uint32_t base = left == 0u ? owed : left;
+  int finishing = 0;
+  uint64_t fin_end = 0;
+  if ((prev_phase == 1u || prev_phase == 3u) && s->st[S_PHASE + 1] == 0u &&
+      s->st[S_LEFT + 1] == 0u && n >= base) {
+    finishing = 1;
+    if (prev_keep == 0u && s->st[S_KEEP + 1] == 0u) {
+      fin_end = framedEndAt(st_u64(s, S_HEND), st_u64(s, S_TE), st_u64(s, S_SAW),
+                            st_u64(s, S_CL), s->buf, s->filled);
+    }
+  }
+  s->resp = NULL;
+  s->resp_off = 0;
+  s->resp_len = 0;
+  s->close_after = 0;
+  call_fact(s, FACT_WROTE, n, owed);
+  apply_fresh(s, finishing, prev_keep, fin_end, 1);
+}
+
 static void pump(struct slot *s) {
   int i;
   if (!s->used || s->pcb == NULL || s->in_pump) {
     return;
   }
   s->in_pump = 1;
-  /* A previous tcp_output may have failed after the bytes were queued. */
   (void)tcp_output(s->pcb);
   for (i = 0; i < FUSE; i++) {
-    uint32_t phase = s->conn[F_PHASE];
-    uint32_t action = s->conn[F_ACTION];
-    if (phase == PH_CLOSED || action == ACT_CLOSE) {
-      close_slot(s);
+    uint32_t phase;
+    int drained;
+    if (!s->used || s->pcb == NULL) {
       goto out;
     }
-    if (action == ACT_HANDLER) {
-      choose_handler(s);
-      continue;
-    }
-    if (action == ACT_WRITE) {
-      err_t err;
-      uint16_t len;
-      uint16_t left;
-      uint16_t space;
-      uint16_t chunk;
-      u8_t flags;
-      if (s->resp == NULL) {
-        s->resp = s->conn[F_ORIGIN] == 2u ? RESP_501 : RESP_400;
-        s->resp_off = 0;
-        uart_puts("rsp ");
-        uart_puts(s->conn[F_ORIGIN] == 2u ? "501\n" : "400\n");
-      }
-      len = (uint16_t)strlen(s->resp);
-      if (s->resp_off > len) {
-        s->resp_off = 0;
-      }
-      left = (uint16_t)(len - s->resp_off);
-      space = tcp_sndbuf(s->pcb);
-      chunk = left < space ? left : space;
-      if (chunk == 0u) {
+    if (s->resp != NULL) {
+      drained = drain(s);
+      if (drained == 0) {
         goto out;
       }
-      flags = TCP_WRITE_FLAG_COPY;
-      if ((uint16_t)(s->resp_off + chunk) < len) {
-        flags = (u8_t)(flags | TCP_WRITE_FLAG_MORE);
-      }
-      err = tcp_write(s->pcb, s->resp + s->resp_off, chunk, flags);
-      if (err == ERR_MEM) {
-        goto out;
-      }
-      if (err != ERR_OK) {
+      if (drained < 0) {
+        call_fact(s, FACT_FAIL, 0, 0);
         close_slot(s);
         goto out;
       }
-      s->resp_off = (uint16_t)(s->resp_off + chunk);
-      err = tcp_output(s->pcb);
-      if (err != ERR_OK && err != ERR_MEM) {
-        /* The copy is queued. Poll and tcp_sent call tcp_output again. */
-      }
-      if (s->resp_off < len) {
+      if (s->close_after) {
+        (void)tcp_output(s->pcb);
+        close_slot(s);
         goto out;
       }
-      s->resp_off = 0;
-      ev_zero(s);
-      s->ev[0] = 3u;
-      take_step(s);
-      s->resp = NULL;
-      compact(s);
+      report_wrote(s);
       continue;
     }
-    if ((phase == 0u || phase == 3u) && (s->filled != 0u || s->eof)) {
-      if (s->offered == s->filled && s->offered_eof == s->eof) {
-        goto out;
-      }
+    phase = s->st[S_PHASE];
+    if ((phase == 2u || phase == 5u) && s->st[S_PHASE + 1] == 0u) {
+      close_slot(s);
+      goto out;
+    }
+    if (reading_phase(phase) && (s->filled != 0u || s->eof) &&
+        (s->offered != s->filled || s->offered_eof != s->eof)) {
+      uint32_t fact = s->eof ? FACT_PEER : FACT_BYTES;
       s->offered = s->filled;
       s->offered_eof = s->eof;
-      ev_zero(s);
-      s->ev[2] = (uint32_t)(uintptr_t)s->buf;
-      s->ev[3] = s->filled;
-      s->ev[0] = s->eof ? 1u : 0u;
-      take_step(s);
+      call_fact(s, fact, 0, 0);
+      apply_fresh(s, 0, 0, 0, 0);
+      continue;
+    }
+    if (wake_due(s) &&
+        (phase == 0u || phase == 4u || phase == 6u || phase == 7u || phase == 8u)) {
+      call_fact(s, FACT_NOW, 0, 0);
+      apply_fresh(s, 0, 0, 0, 0);
       continue;
     }
     goto out;
@@ -312,11 +513,10 @@ static err_t recv_cb(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) 
     tcp_recved(pcb, n);
     pbuf_free(p);
     pump(s);
-    /* Bytes past the buffer are not stored. conn has no host-buffer
-       event. An unfinished slice longer than MURO_HEADER_LIMIT is
-       already the book's malformed 400, and pump ran that before this
-       point. What remains is an unfinished tail the book has not
-       closed: eof is the event that turns status-need-more into 400. */
+    /* Bytes past the buffer are not stored. The step has no separate
+       host-buffer event. What remains is an unfinished tail: eof is
+       the fact that turns status-need-more into 400. A header block
+       already past the header limit was classified on the bytes fact. */
     if (dropped && s->used && s->pcb != NULL) {
       s->eof = 1;
       s->offered_eof = 0;
@@ -365,13 +565,14 @@ static err_t accept_cb(void *arg, struct tcp_pcb *pcb, err_t err) {
       slots[i].used = 1;
       slots[i].pcb = pcb;
       slots[i].offered = 0xffffu;
-      begin(slots[i].conn);
       tcp_arg(pcb, &slots[i]);
       tcp_recv(pcb, recv_cb);
       tcp_sent(pcb, sent_cb);
       tcp_err(pcb, err_cb);
       tcp_poll(pcb, poll_cb, 4);
       tcp_nagle_disable(pcb);
+      call_fact(&slots[i], FACT_ACCEPTED, 0, 0);
+      apply_fresh(&slots[i], 0, 0, 0, 0);
       return ERR_OK;
     }
   }

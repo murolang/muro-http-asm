@@ -2,38 +2,90 @@
 .cpu cortex-m0
 .thumb
 
-@ step(Conn, Ev) -> Conn. Hidden result pointer in r0. Conn is 26 words,
-@ align 8, so after the hidden pointer the first two words travel in r2/r3
-@ and the other 24 words plus the 14 Ev words travel on the stack.
+@ stepFact(St, fact, buf, max, n, owed, now, dl, idle) -> Out.
+@ Out is 15 U64 words, so the hidden result pointer is r0.
+@ St is 8 U64 words, align 8. After r0 the next free register is r1,
+@ which is skipped so the first U64 starts on an even register:
+@ phase travels in r2/r3 and the other 7 U64 words travel at
+@ stack offsets 0..55. Then fact at 56, the slice (ptr, len) at 64,
+@ and max, n, owed, now, dl, idle at 72, 80, 88, 96, 104, 112.
+@ That is the prologue of stepFact: r0, r2, and r3 are saved, and
+@ the first stack word it reloads sits at caller offset 56.
+@
+@ muro_call_step_fact(st, nums, buf, n, out)
+@ st is 16 words. nums is fact, max, n, owed, now, dl, idle,
+@ each a lo/hi pair (14 words). out receives the 30 words.
 
-.section .text.muro_call_step, "ax", %progbits
+.section .text.muro_call_step_fact, "ax", %progbits
 .align 2
-.global muro_call_step
-.type muro_call_step, %function
+.global muro_call_step_fact
+.type muro_call_step_fact, %function
 .thumb_func
-muro_call_step:
+muro_call_step_fact:
   push {r4, r5, r6, lr}
-  sub sp, #152
   mov r4, r0
   mov r5, r1
   mov r6, r2
+  ldr r0, [sp, #16]
+  sub sp, #128
+  str r0, [sp, #120]
+  str r3, [sp, #68]
+  mov r0, sp
+  mov r1, r4
+  adds r1, r1, #8
+  movs r2, #56
+  bl memcpy
+  mov r0, sp
+  adds r0, r0, #56
+  mov r1, r5
+  movs r2, #8
+  bl memcpy
+  str r6, [sp, #64]
+  mov r0, sp
+  adds r0, r0, #72
+  mov r1, r5
+  adds r1, r1, #8
+  movs r2, #48
+  bl memcpy
+  ldr r0, [sp, #120]
+  ldr r2, [r4, #0]
+  ldr r3, [r4, #4]
+  bl stepFact
+  add sp, #128
+  pop {r4, r5, r6, pc}
+.size muro_call_step_fact, .-muro_call_step_fact
+
+@ hand(reqKeep, hclose, hbad, howe, href, hpull, hver, hhead, hfit,
+@      hend, te, sawCL, cl) -> Out.
+@ Hidden result pointer in r0. reqKeep is align 8, so it travels in
+@ r2/r3. The other 12 U64 words travel at stack offsets 0..95.
+@ The prologue of hand saves r2/r3 and reloads the first stack word
+@ from caller offset 0.
+@
+@ muro_call_hand(in, out). in is those 13 U64 words, lo then hi.
+
+.section .text.muro_call_hand, "ax", %progbits
+.align 2
+.global muro_call_hand
+.type muro_call_hand, %function
+.thumb_func
+muro_call_hand:
+  push {r4, r5, r6, lr}
+  sub sp, #96
+  mov r4, r0
+  mov r5, r1
   mov r0, sp
   mov r1, r4
   adds r1, r1, #8
   movs r2, #96
   bl memcpy
-  mov r0, sp
-  adds r0, r0, #96
-  mov r1, r5
-  movs r2, #56
-  bl memcpy
-  mov r0, r6
+  mov r0, r5
   ldr r2, [r4, #0]
   ldr r3, [r4, #4]
-  bl step
-  add sp, #152
+  bl hand
+  add sp, #96
   pop {r4, r5, r6, pc}
-.size muro_call_step, .-muro_call_step
+.size muro_call_hand, .-muro_call_hand
 
 .section .text.muro_path_view, "ax", %progbits
 .align 2
