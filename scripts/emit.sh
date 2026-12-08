@@ -4,8 +4,7 @@
 # book-relative path so the files do not depend on the machine.
 #
 # MURO_SRC   Muro checkout used as the Mix project. Default: ../muro
-#            next to this repo. Until this emitter is in a release, point
-#            this at the asm-step-size commit named in core/README.md.
+#            next to this repo. Use the Muro commit named in core/README.md.
 # MURO_HTTP  muro-http checkout. Default: ../muro-http next to this repo.
 #            Books are read from priv/muro/http/.
 # MIX_ENV, MIX_BUILD_PATH, and MIX_DEPS_PATH are passed through. A prod build
