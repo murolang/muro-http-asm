@@ -7,75 +7,63 @@
 @ skipped: upgradeOf: asm:scope
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upNot
 .type ws_upgrade_upNot, %function
 .thumb_func
 ws_upgrade_upNot:
-  push {lr}
-  sub sp, #4
   cmp r0, #1
   bne .Lws_upgrade_p0_M0
-  bl .Lws_upgrade_p0_1
+  b .Lws_upgrade_p0_1
 .Lws_upgrade_p0_M0:
   movs r0, #1
-  bl .Lws_upgrade_p0_0
+  b .Lws_upgrade_p0_0
 .Lws_upgrade_p0_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_upgrade_p0_0
 .Lws_upgrade_p0_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_upgrade_upNot, .-ws_upgrade_upNot
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upOr
 .type ws_upgrade_upOr, %function
 .thumb_func
 ws_upgrade_upOr:
-  push {lr}
-  sub sp, #4
   cmp r0, #1
   bne .Lws_upgrade_p1_M0
-  bl .Lws_upgrade_p1_1
+  b .Lws_upgrade_p1_1
 .Lws_upgrade_p1_M0:
   movs r0, r1
-  bl .Lws_upgrade_p1_0
+  b .Lws_upgrade_p1_0
 .Lws_upgrade_p1_1:
   movs r1, #1
   movs r0, r1
-  bl .Lws_upgrade_p1_0
 .Lws_upgrade_p1_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_upgrade_upOr, .-ws_upgrade_upOr
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upAnd
 .type ws_upgrade_upAnd, %function
 .thumb_func
 ws_upgrade_upAnd:
-  push {lr}
-  sub sp, #4
   cmp r0, #1
   bne .Lws_upgrade_p2_M0
-  bl .Lws_upgrade_p2_1
+  b .Lws_upgrade_p2_1
 .Lws_upgrade_p2_M0:
   movs r0, #0
-  bl .Lws_upgrade_p2_0
+  b .Lws_upgrade_p2_0
 .Lws_upgrade_p2_1:
   movs r0, r1
-  bl .Lws_upgrade_p2_0
 .Lws_upgrade_p2_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_upgrade_upAnd, .-ws_upgrade_upAnd
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upSame
 .type ws_upgrade_upSame, %function
 .thumb_func
@@ -92,7 +80,7 @@ ws_upgrade_upSame:
 .size ws_upgrade_upSame, .-ws_upgrade_upSame
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upIn
 .type ws_upgrade_upIn, %function
 .thumb_func
@@ -123,13 +111,13 @@ ws_upgrade_upIn:
 .size ws_upgrade_upIn, .-ws_upgrade_upIn
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upAt
 .type ws_upgrade_upAt, %function
 .thumb_func
 ws_upgrade_upAt:
-  push {r7, lr}
-  sub sp, #32
+  push {r7}
+  sub sp, #36
   movs r7, r2
   movs r2, r0
   movs r0, r7
@@ -149,20 +137,20 @@ ws_upgrade_upAt:
 .Lws_upgrade_p5_e1:
   cmp r0, #1
   bne .Lws_upgrade_p5_M0
-  bl .Lws_upgrade_p5_1
+  b .Lws_upgrade_p5_1
 .Lws_upgrade_p5_M0:
   movs r0, #0
-  bl .Lws_upgrade_p5_0
+  b .Lws_upgrade_p5_0
 .Lws_upgrade_p5_1:
   movs r0, r1
-  bl .Lws_upgrade_p5_0
 .Lws_upgrade_p5_0:
-  add sp, #32
-  pop {r7, pc}
+  add sp, #36
+  pop {r7}
+  bx lr
 .size ws_upgrade_upAt, .-ws_upgrade_upAt
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_isOws
 .type ws_upgrade_isOws, %function
 .thumb_func
@@ -194,7 +182,7 @@ ws_upgrade_isOws:
 .size ws_upgrade_isOws, .-ws_upgrade_isOws
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_lower
 .type ws_upgrade_lower, %function
 .thumb_func
@@ -210,10 +198,10 @@ ws_upgrade_lower:
   bl ws_upgrade_upIn
   cmp r0, #1
   bne .Lws_upgrade_p7_M0
-  bl .Lws_upgrade_p7_1
+  b .Lws_upgrade_p7_1
 .Lws_upgrade_p7_M0:
   movs r0, r4
-  bl .Lws_upgrade_p7_0
+  b .Lws_upgrade_p7_0
 .Lws_upgrade_p7_1:
   movs r1, #32
   movs r0, r4
@@ -222,14 +210,13 @@ ws_upgrade_lower:
   uxtb r0, r0
   movs r1, r0
   movs r0, r1
-  bl .Lws_upgrade_p7_0
 .Lws_upgrade_p7_0:
   add sp, #32
   pop {r4, pc}
 .size ws_upgrade_lower, .-ws_upgrade_lower
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_isB64
 .type ws_upgrade_isB64, %function
 .thumb_func
@@ -294,7 +281,7 @@ ws_upgrade_isB64:
 .size ws_upgrade_isB64, .-ws_upgrade_isB64
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_isB64Last
 .type ws_upgrade_isB64Last, %function
 .thumb_func
@@ -350,7 +337,7 @@ ws_upgrade_isB64Last:
 .size ws_upgrade_isB64Last, .-ws_upgrade_isB64Last
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkDone
 .type ws_upgrade_tkDone, %function
 .thumb_func
@@ -409,7 +396,7 @@ ws_upgrade_tkDone:
 .size ws_upgrade_tkDone, .-ws_upgrade_tkDone
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkFound
 .type ws_upgrade_tkFound, %function
 .thumb_func
@@ -433,17 +420,16 @@ ws_upgrade_tkFound:
   bl ws_upgrade_tkDone
   cmp r0, #1
   bne .Lws_upgrade_p11_M0
-  bl .Lws_upgrade_p11_1
+  b .Lws_upgrade_p11_1
 .Lws_upgrade_p11_M0:
   movs r0, r4
   movs r1, r5
-  bl .Lws_upgrade_p11_0
+  b .Lws_upgrade_p11_0
 .Lws_upgrade_p11_1:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p11_0
 .Lws_upgrade_p11_0:
   ldr r7, [sp, #8]
   mov r12, r7
@@ -452,7 +438,7 @@ ws_upgrade_tkFound:
 .size ws_upgrade_tkFound, .-ws_upgrade_tkFound
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkSpace
 .type ws_upgrade_tkSpace, %function
 .thumb_func
@@ -488,7 +474,7 @@ ws_upgrade_tkSpace:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p12_M0
-  bl .Lws_upgrade_p12_1
+  b .Lws_upgrade_p12_1
 .Lws_upgrade_p12_M0:
   ldr r0, [sp, #0]
   str r5, [r0, #0]
@@ -506,7 +492,7 @@ ws_upgrade_tkSpace:
   mov r0, r11
   ldr r1, [sp, #0]
   str r0, [r1, #20]
-  bl .Lws_upgrade_p12_0
+  b .Lws_upgrade_p12_0
 .Lws_upgrade_p12_1:
   movs r0, r4
   movs r1, #0
@@ -517,7 +503,7 @@ ws_upgrade_tkSpace:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p12_M1
-  bl .Lws_upgrade_p12_3
+  b .Lws_upgrade_p12_3
 .Lws_upgrade_p12_M1:
   ldr r0, [sp, #0]
   str r5, [r0, #0]
@@ -535,7 +521,7 @@ ws_upgrade_tkSpace:
   mov r0, r11
   ldr r1, [sp, #0]
   str r0, [r1, #20]
-  bl .Lws_upgrade_p12_2
+  b .Lws_upgrade_p12_0
 .Lws_upgrade_p12_3:
   ldr r0, [sp, #0]
   str r5, [r0, #0]
@@ -553,9 +539,6 @@ ws_upgrade_tkSpace:
   mov r0, r11
   ldr r1, [sp, #0]
   str r0, [r1, #20]
-  bl .Lws_upgrade_p12_2
-.Lws_upgrade_p12_2:
-  bl .Lws_upgrade_p12_0
 .Lws_upgrade_p12_0:
   ldr r0, [sp, #0]
   ldr r7, [sp, #4]
@@ -571,7 +554,7 @@ ws_upgrade_tkSpace:
 .size ws_upgrade_tkSpace, .-ws_upgrade_tkSpace
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkChar
 .type ws_upgrade_tkChar, %function
 .thumb_func
@@ -654,7 +637,7 @@ ws_upgrade_tkChar:
   bl ws_upgrade_upAnd
   cmp r0, #1
   bne .Lws_upgrade_p13_M0
-  bl .Lws_upgrade_p13_1
+  b .Lws_upgrade_p13_1
 .Lws_upgrade_p13_M0:
   ldr r0, [sp, #0]
   str r5, [r0, #0]
@@ -672,7 +655,7 @@ ws_upgrade_tkChar:
   ldr r0, [sp, #8]
   ldr r1, [sp, #0]
   str r0, [r1, #20]
-  bl .Lws_upgrade_p13_0
+  b .Lws_upgrade_p13_0
 .Lws_upgrade_p13_1:
   ldr r0, [sp, #0]
   str r5, [r0, #0]
@@ -696,7 +679,6 @@ ws_upgrade_tkChar:
   str r0, [r2, #16]
   ldr r0, [sp, #0]
   str r1, [r0, #20]
-  bl .Lws_upgrade_p13_0
 .Lws_upgrade_p13_0:
   ldr r0, [sp, #0]
   ldr r7, [sp, #12]
@@ -714,7 +696,7 @@ ws_upgrade_tkChar:
 .size ws_upgrade_tkChar, .-ws_upgrade_tkChar
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkStep
 .type ws_upgrade_tkStep, %function
 .thumb_func
@@ -747,14 +729,14 @@ ws_upgrade_tkStep:
   ldr r0, [sp, #48]
   cmp r1, #1
   bne .Lws_upgrade_p14_M0
-  bl .Lws_upgrade_p14_1
+  b .Lws_upgrade_p14_1
 .Lws_upgrade_p14_M0:
   mov r0, r8
   bl ws_upgrade_isOws
   movs r1, r0
   cmp r1, #1
   bne .Lws_upgrade_p14_M1
-  bl .Lws_upgrade_p14_3
+  b .Lws_upgrade_p14_3
 .Lws_upgrade_p14_M1:
   ldr r1, [sp, #104]
   ldr r2, [sp, #108]
@@ -780,7 +762,7 @@ ws_upgrade_tkStep:
   movs r3, r2
   movs r2, r1
   bl ws_upgrade_tkChar
-  bl .Lws_upgrade_p14_2
+  b .Lws_upgrade_p14_0
 .Lws_upgrade_p14_3:
   ldr r1, [sp, #104]
   ldr r2, [sp, #108]
@@ -804,13 +786,11 @@ ws_upgrade_tkStep:
   movs r3, r2
   movs r2, r1
   bl ws_upgrade_tkSpace
-  bl .Lws_upgrade_p14_2
-.Lws_upgrade_p14_2:
-  bl .Lws_upgrade_p14_0
+  b .Lws_upgrade_p14_0
 .Lws_upgrade_p14_1:
   cmp r0, #1
   bne .Lws_upgrade_p14_M2
-  bl .Lws_upgrade_p14_5
+  b .Lws_upgrade_p14_5
 .Lws_upgrade_p14_M2:
   ldr r0, [sp, #104]
   ldr r1, [sp, #108]
@@ -824,7 +804,7 @@ ws_upgrade_tkStep:
   ldr r1, [sp, #124]
   str r0, [r4, #16]
   str r1, [r4, #20]
-  bl .Lws_upgrade_p14_4
+  b .Lws_upgrade_p14_0
 .Lws_upgrade_p14_5:
   ldr r0, [sp, #104]
   ldr r1, [sp, #108]
@@ -851,9 +831,6 @@ ws_upgrade_tkStep:
   movs r1, #0
   str r0, [r4, #16]
   str r1, [r4, #20]
-  bl .Lws_upgrade_p14_4
-.Lws_upgrade_p14_4:
-  bl .Lws_upgrade_p14_0
 .Lws_upgrade_p14_0:
   movs r0, r4
   ldr r7, [sp, #32]
@@ -869,7 +846,7 @@ ws_upgrade_tkStep:
 .size ws_upgrade_tkStep, .-ws_upgrade_tkStep
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkEnd
 .type ws_upgrade_tkEnd, %function
 .thumb_func
@@ -899,7 +876,7 @@ ws_upgrade_tkEnd:
 .size ws_upgrade_tkEnd, .-ws_upgrade_tkEnd
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_tkScan
 .type ws_upgrade_tkScan, %function
 .thumb_func
@@ -933,7 +910,7 @@ ws_upgrade_tkScan:
   mov r0, r9
   cmp r0, #0
   bne .Lws_upgrade_p16_M0
-  bl .Lws_upgrade_p16_1
+  b .Lws_upgrade_p16_1
 .Lws_upgrade_p16_M0:
   mov r0, r8
   mov r1, r9
@@ -965,7 +942,7 @@ ws_upgrade_tkScan:
   movs r2, r5
   movs r3, r6
   bl ws_upgrade_step0
-  bl .Lws_upgrade_p16_0
+  b .Lws_upgrade_p16_0
 .Lws_upgrade_p16_1:
   ldr r0, [sp, #80]
   ldr r1, [sp, #84]
@@ -991,7 +968,7 @@ ws_upgrade_tkScan:
 .size ws_upgrade_tkScan, .-ws_upgrade_tkScan
 
 .text
-.align 2
+.align 1
 .type ws_upgrade_step0, %function
 .thumb_func
 ws_upgrade_step0:
@@ -1026,7 +1003,7 @@ ws_upgrade_step0:
 .size ws_upgrade_step0, .-ws_upgrade_step0
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_hasToken
 .type ws_upgrade_hasToken, %function
 .thumb_func
@@ -1041,7 +1018,7 @@ ws_upgrade_hasToken:
 .size ws_upgrade_hasToken, .-ws_upgrade_hasToken
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_valueIs
 .type ws_upgrade_valueIs, %function
 .thumb_func
@@ -1056,7 +1033,7 @@ ws_upgrade_valueIs:
 .size ws_upgrade_valueIs, .-ws_upgrade_valueIs
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_isUpgrade
 .type ws_upgrade_isUpgrade, %function
 .thumb_func
@@ -1076,7 +1053,7 @@ ws_upgrade_isUpgrade:
 .size ws_upgrade_isUpgrade, .-ws_upgrade_isUpgrade
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_hostOk
 .type ws_upgrade_hostOk, %function
 .thumb_func
@@ -1090,7 +1067,7 @@ ws_upgrade_hostOk:
 .Lws_upgrade_p21_0:
   cmp r6, #0
   bne .Lws_upgrade_p21_M0
-  bl .Lws_upgrade_p21_1
+  b .Lws_upgrade_p21_1
 .Lws_upgrade_p21_M0:
   movs r0, r5
   movs r1, r6
@@ -1105,7 +1082,7 @@ ws_upgrade_hostOk:
   movs r3, r4
   bl ws_upgrade_step1
   movs r4, r0
-  bl .Lws_upgrade_p21_0
+  b .Lws_upgrade_p21_0
 .Lws_upgrade_p21_1:
   movs r0, r4
   add sp, #32
@@ -1113,7 +1090,7 @@ ws_upgrade_hostOk:
 .size ws_upgrade_hostOk, .-ws_upgrade_hostOk
 
 .text
-.align 2
+.align 1
 .type ws_upgrade_step1, %function
 .thumb_func
 ws_upgrade_step1:
@@ -1128,7 +1105,7 @@ ws_upgrade_step1:
 .size ws_upgrade_step1, .-ws_upgrade_step1
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_keyCharOk
 .type ws_upgrade_keyCharOk, %function
 .thumb_func
@@ -1152,7 +1129,7 @@ ws_upgrade_keyCharOk:
   eors r0, r1
   cmp r0, #1
   bne .Lws_upgrade_p23_M0
-  bl .Lws_upgrade_p23_1
+  b .Lws_upgrade_p23_1
 .Lws_upgrade_p23_M0:
   movs r0, #21
   movs r1, #0
@@ -1163,7 +1140,7 @@ ws_upgrade_keyCharOk:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p23_M1
-  bl .Lws_upgrade_p23_3
+  b .Lws_upgrade_p23_3
 .Lws_upgrade_p23_M1:
   movs r0, #24
   movs r1, #0
@@ -1188,28 +1165,26 @@ ws_upgrade_keyCharOk:
   movs r1, r0
   ldr r0, [sp, #0]
   bl ws_upgrade_upAnd
-  bl .Lws_upgrade_p23_2
+  b .Lws_upgrade_p23_2
 .Lws_upgrade_p23_3:
   movs r0, r6
   bl ws_upgrade_isB64Last
   movs r1, r0
   movs r0, r1
-  bl .Lws_upgrade_p23_2
 .Lws_upgrade_p23_2:
-  bl .Lws_upgrade_p23_0
+  b .Lws_upgrade_p23_0
 .Lws_upgrade_p23_1:
   movs r0, r6
   bl ws_upgrade_isB64
   movs r1, r0
   movs r0, r1
-  bl .Lws_upgrade_p23_0
 .Lws_upgrade_p23_0:
   add sp, #32
   pop {r4, r5, r6, pc}
 .size ws_upgrade_keyCharOk, .-ws_upgrade_keyCharOk
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_ksStep
 .type ws_upgrade_ksStep, %function
 .thumb_func
@@ -1234,13 +1209,13 @@ ws_upgrade_ksStep:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p24_M0
-  bl .Lws_upgrade_p24_1
+  b .Lws_upgrade_p24_1
 .Lws_upgrade_p24_M0:
   mov r0, r8
   bl ws_upgrade_isOws
   cmp r0, #1
   bne .Lws_upgrade_p24_M1
-  bl .Lws_upgrade_p24_3
+  b .Lws_upgrade_p24_3
 .Lws_upgrade_p24_M1:
   movs r0, #2
   movs r1, #0
@@ -1264,7 +1239,7 @@ ws_upgrade_ksStep:
   bl ws_upgrade_upAnd
   cmp r0, #1
   bne .Lws_upgrade_p24_M2
-  bl .Lws_upgrade_p24_5
+  b .Lws_upgrade_p24_5
 .Lws_upgrade_p24_M2:
   movs r0, #3
   movs r1, #0
@@ -1274,7 +1249,7 @@ ws_upgrade_ksStep:
   ldr r1, [sp, #68]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_4
+  b .Lws_upgrade_p24_0
 .Lws_upgrade_p24_5:
   movs r0, #1
   movs r1, #0
@@ -1288,9 +1263,7 @@ ws_upgrade_ksStep:
   adcs r1, r1, r3
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_4
-.Lws_upgrade_p24_4:
-  bl .Lws_upgrade_p24_2
+  b .Lws_upgrade_p24_0
 .Lws_upgrade_p24_3:
   movs r0, #1
   movs r1, #0
@@ -1301,7 +1274,7 @@ ws_upgrade_ksStep:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p24_M3
-  bl .Lws_upgrade_p24_7
+  b .Lws_upgrade_p24_7
 .Lws_upgrade_p24_M3:
   str r5, [r4, #0]
   str r6, [r4, #4]
@@ -1309,7 +1282,7 @@ ws_upgrade_ksStep:
   ldr r1, [sp, #68]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_6
+  b .Lws_upgrade_p24_0
 .Lws_upgrade_p24_7:
   ldr r0, [sp, #64]
   ldr r1, [sp, #68]
@@ -1318,7 +1291,7 @@ ws_upgrade_ksStep:
   bl ws_upgrade_upSame
   cmp r0, #1
   bne .Lws_upgrade_p24_M4
-  bl .Lws_upgrade_p24_9
+  b .Lws_upgrade_p24_9
 .Lws_upgrade_p24_M4:
   movs r0, #3
   movs r1, #0
@@ -1328,7 +1301,7 @@ ws_upgrade_ksStep:
   ldr r1, [sp, #68]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_8
+  b .Lws_upgrade_p24_0
 .Lws_upgrade_p24_9:
   movs r0, #2
   movs r1, #0
@@ -1338,13 +1311,7 @@ ws_upgrade_ksStep:
   ldr r1, [sp, #68]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_8
-.Lws_upgrade_p24_8:
-  bl .Lws_upgrade_p24_6
-.Lws_upgrade_p24_6:
-  bl .Lws_upgrade_p24_2
-.Lws_upgrade_p24_2:
-  bl .Lws_upgrade_p24_0
+  b .Lws_upgrade_p24_0
 .Lws_upgrade_p24_1:
   str r5, [r4, #0]
   str r6, [r4, #4]
@@ -1352,7 +1319,6 @@ ws_upgrade_ksStep:
   ldr r1, [sp, #68]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  bl .Lws_upgrade_p24_0
 .Lws_upgrade_p24_0:
   movs r0, r4
   ldr r7, [sp, #0]
@@ -1364,7 +1330,7 @@ ws_upgrade_ksStep:
 .size ws_upgrade_ksStep, .-ws_upgrade_ksStep
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_ksEnd
 .type ws_upgrade_ksEnd, %function
 .thumb_func
@@ -1417,7 +1383,7 @@ ws_upgrade_ksEnd:
 .size ws_upgrade_ksEnd, .-ws_upgrade_ksEnd
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_keyOk
 .type ws_upgrade_keyOk, %function
 .thumb_func
@@ -1437,7 +1403,7 @@ ws_upgrade_keyOk:
 .Lws_upgrade_p26_0:
   cmp r5, #0
   bne .Lws_upgrade_p26_M0
-  bl .Lws_upgrade_p26_1
+  b .Lws_upgrade_p26_1
 .Lws_upgrade_p26_M0:
   movs r0, r4
   movs r1, r5
@@ -1462,7 +1428,7 @@ ws_upgrade_keyOk:
   movs r1, r0
   movs r0, r7
   bl ws_upgrade_step2
-  bl .Lws_upgrade_p26_0
+  b .Lws_upgrade_p26_0
 .Lws_upgrade_p26_1:
   ldr r0, [sp, #48]
   ldr r1, [sp, #52]
@@ -1474,7 +1440,7 @@ ws_upgrade_keyOk:
 .size ws_upgrade_keyOk, .-ws_upgrade_keyOk
 
 .text
-.align 2
+.align 1
 .type ws_upgrade_step2, %function
 .thumb_func
 ws_upgrade_step2:
@@ -1499,7 +1465,7 @@ ws_upgrade_step2:
 .size ws_upgrade_step2, .-ws_upgrade_step2
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_keyRule
 .type ws_upgrade_keyRule, %function
 .thumb_func
@@ -1521,20 +1487,19 @@ ws_upgrade_keyRule:
   bl ws_upgrade_upAnd
   cmp r0, #1
   bne .Lws_upgrade_p28_M0
-  bl .Lws_upgrade_p28_1
+  b .Lws_upgrade_p28_1
 .Lws_upgrade_p28_M0:
   movs r0, #7
-  bl .Lws_upgrade_p28_0
+  b .Lws_upgrade_p28_0
 .Lws_upgrade_p28_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_upgrade_p28_0
 .Lws_upgrade_p28_0:
   pop {r4, r5, r6, pc}
 .size ws_upgrade_keyRule, .-ws_upgrade_keyRule
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_versionRule
 .type ws_upgrade_versionRule, %function
 .thumb_func
@@ -1581,10 +1546,10 @@ ws_upgrade_versionRule:
   bl ws_upgrade_upAnd
   cmp r0, #1
   bne .Lws_upgrade_p29_M0
-  bl .Lws_upgrade_p29_1
+  b .Lws_upgrade_p29_1
 .Lws_upgrade_p29_M0:
   movs r0, #6
-  bl .Lws_upgrade_p29_0
+  b .Lws_upgrade_p29_0
 .Lws_upgrade_p29_1:
   movs r0, r6
   mov r1, r8
@@ -1593,7 +1558,6 @@ ws_upgrade_versionRule:
   bl ws_upgrade_keyRule
   movs r1, r0
   movs r0, r1
-  bl .Lws_upgrade_p29_0
 .Lws_upgrade_p29_0:
   ldr r7, [sp, #0]
   mov r8, r7
@@ -1608,7 +1572,7 @@ ws_upgrade_versionRule:
 .size ws_upgrade_versionRule, .-ws_upgrade_versionRule
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_fieldRules
 .type ws_upgrade_fieldRules, %function
 .thumb_func
@@ -1647,10 +1611,10 @@ ws_upgrade_fieldRules:
   bl ws_upgrade_isUpgrade
   cmp r0, #1
   bne .Lws_upgrade_p30_M0
-  bl .Lws_upgrade_p30_1
+  b .Lws_upgrade_p30_1
 .Lws_upgrade_p30_M0:
   movs r0, #3
-  bl .Lws_upgrade_p30_0
+  b .Lws_upgrade_p30_0
 .Lws_upgrade_p30_1:
   ldr r1, .Lws_upgrade_p30_e0
   b .Lws_upgrade_p30_e1
@@ -1667,10 +1631,10 @@ ws_upgrade_fieldRules:
   movs r1, r0
   cmp r1, #1
   bne .Lws_upgrade_p30_M1
-  bl .Lws_upgrade_p30_3
+  b .Lws_upgrade_p30_3
 .Lws_upgrade_p30_M1:
   movs r1, #4
-  bl .Lws_upgrade_p30_2
+  b .Lws_upgrade_p30_2
 .Lws_upgrade_p30_3:
   movs r0, r6
   mov r1, r8
@@ -1678,10 +1642,10 @@ ws_upgrade_fieldRules:
   movs r2, r0
   cmp r2, #1
   bne .Lws_upgrade_p30_M2
-  bl .Lws_upgrade_p30_5
+  b .Lws_upgrade_p30_5
 .Lws_upgrade_p30_M2:
   movs r2, #5
-  bl .Lws_upgrade_p30_4
+  b .Lws_upgrade_p30_4
 .Lws_upgrade_p30_5:
   mov r7, r11
   str r7, [sp, #0]
@@ -1698,13 +1662,10 @@ ws_upgrade_fieldRules:
   bl ws_upgrade_versionRule
   movs r3, r0
   movs r2, r3
-  bl .Lws_upgrade_p30_4
 .Lws_upgrade_p30_4:
   movs r1, r2
-  bl .Lws_upgrade_p30_2
 .Lws_upgrade_p30_2:
   movs r0, r1
-  bl .Lws_upgrade_p30_0
 .Lws_upgrade_p30_0:
   ldr r7, [sp, #36]
   mov r8, r7
@@ -1719,7 +1680,7 @@ ws_upgrade_fieldRules:
 .size ws_upgrade_fieldRules, .-ws_upgrade_fieldRules
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upgradeCheck
 .type ws_upgrade_upgradeCheck, %function
 .thumb_func
@@ -1773,10 +1734,10 @@ ws_upgrade_upgradeCheck:
   bl ws_upgrade_muro_slice_eq
   cmp r0, #1
   bne .Lws_upgrade_p31_M0
-  bl .Lws_upgrade_p31_1
+  b .Lws_upgrade_p31_1
 .Lws_upgrade_p31_M0:
   movs r0, #1
-  bl .Lws_upgrade_p31_0
+  b .Lws_upgrade_p31_0
 .Lws_upgrade_p31_1:
   ldr r1, .Lws_upgrade_p31_e2
   b .Lws_upgrade_p31_e3
@@ -1793,10 +1754,10 @@ ws_upgrade_upgradeCheck:
   movs r1, r0
   cmp r1, #1
   bne .Lws_upgrade_p31_M1
-  bl .Lws_upgrade_p31_3
+  b .Lws_upgrade_p31_3
 .Lws_upgrade_p31_M1:
   movs r1, #2
-  bl .Lws_upgrade_p31_2
+  b .Lws_upgrade_p31_2
 .Lws_upgrade_p31_3:
   mov r7, r11
   str r7, [sp, #0]
@@ -1824,10 +1785,8 @@ ws_upgrade_upgradeCheck:
   bl ws_upgrade_fieldRules
   movs r2, r0
   movs r1, r2
-  bl .Lws_upgrade_p31_2
 .Lws_upgrade_p31_2:
   movs r0, r1
-  bl .Lws_upgrade_p31_0
 .Lws_upgrade_p31_0:
   ldr r7, [sp, #76]
   mov r8, r7
@@ -1842,52 +1801,50 @@ ws_upgrade_upgradeCheck:
 .size ws_upgrade_upgradeCheck, .-ws_upgrade_upgradeCheck
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upgradeStatus
 .type ws_upgrade_upgradeStatus, %function
 .thumb_func
 ws_upgrade_upgradeStatus:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_upgrade_p32_M0
-  bl .Lws_upgrade_p32_1
+  b .Lws_upgrade_p32_1
 .Lws_upgrade_p32_M0:
   cmp r0, #1
   bne .Lws_upgrade_p32_M1
-  bl .Lws_upgrade_p32_2
+  b .Lws_upgrade_p32_2
 .Lws_upgrade_p32_M1:
   cmp r0, #2
   bne .Lws_upgrade_p32_M2
-  bl .Lws_upgrade_p32_3
+  b .Lws_upgrade_p32_3
 .Lws_upgrade_p32_M2:
   cmp r0, #3
   bne .Lws_upgrade_p32_M3
-  bl .Lws_upgrade_p32_4
+  b .Lws_upgrade_p32_4
 .Lws_upgrade_p32_M3:
   cmp r0, #4
   bne .Lws_upgrade_p32_M4
-  bl .Lws_upgrade_p32_5
+  b .Lws_upgrade_p32_5
 .Lws_upgrade_p32_M4:
   cmp r0, #5
   bne .Lws_upgrade_p32_M5
-  bl .Lws_upgrade_p32_6
+  b .Lws_upgrade_p32_6
 .Lws_upgrade_p32_M5:
   cmp r0, #6
   bne .Lws_upgrade_p32_M6
-  bl .Lws_upgrade_p32_7
+  b .Lws_upgrade_p32_7
 .Lws_upgrade_p32_M6:
   movs r0, #1
   lsls r0, r0, #8
   adds r0, #144
   movs r1, #0
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_1:
   movs r2, #101
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_2:
   movs r2, #1
   lsls r2, r2, #8
@@ -1895,7 +1852,7 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_3:
   movs r2, #1
   lsls r2, r2, #8
@@ -1903,7 +1860,7 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_4:
   movs r2, #1
   lsls r2, r2, #8
@@ -1911,7 +1868,7 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_5:
   movs r2, #1
   lsls r2, r2, #8
@@ -1919,7 +1876,7 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_6:
   movs r2, #1
   lsls r2, r2, #8
@@ -1927,7 +1884,7 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
+  b .Lws_upgrade_p32_0
 .Lws_upgrade_p32_7:
   movs r2, #1
   lsls r2, r2, #8
@@ -1935,14 +1892,12 @@ ws_upgrade_upgradeStatus:
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_upgrade_p32_0
 .Lws_upgrade_p32_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_upgrade_upgradeStatus, .-ws_upgrade_upgradeStatus
 
 .text
-.align 2
+.align 1
 .global ws_upgrade_upgradeOne
 .type ws_upgrade_upgradeOne, %function
 .thumb_func
@@ -2029,30 +1984,55 @@ ws_upgrade_upgradeOne:
 .size ws_upgrade_upgradeOne, .-ws_upgrade_upgradeOne
 
 .text
-.align 2
+
+.align 1
+
 .type ws_upgrade_muro_slice_eq, %function
+
 .thumb_func
+
 ws_upgrade_muro_slice_eq:
+
   cmp r1, r3
+
   bne .Lws_upgrade_seq_no
+
   push {r4, r5}
+
   movs r3, #0
+
 .Lws_upgrade_seq_loop:
+
   cmp r3, r1
+
   bhs .Lws_upgrade_seq_yes
+
   ldrb r4, [r0, r3]
+
   ldrb r5, [r2, r3]
+
   adds r3, #1
+
   cmp r4, r5
+
   beq .Lws_upgrade_seq_loop
+
   pop {r4, r5}
+
 .Lws_upgrade_seq_no:
+
   movs r0, #0
+
   bx lr
+
 .Lws_upgrade_seq_yes:
+
   pop {r4, r5}
+
   movs r0, #1
+
   bx lr
+
 .size ws_upgrade_muro_slice_eq, .-ws_upgrade_muro_slice_eq
 
 .section .rodata.muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da,"aG",%progbits,muro_b_7ce54cbababdd64826b853179905315617306f430e5154177ddbed04c282b7da,comdat

@@ -10,7 +10,7 @@ These files are produced by `scripts/emit.sh`. Do not edit them by hand.
 | `ws_frame.s` | `priv/muro/ws/frame.muro` (linked) |
 | `ws_upgrade.s` | `priv/muro/ws/upgrade.muro` (linked) |
 
-Muro: 0.27.5 (the Hex release), commit `17b04bd6f1ebbe77ff5c3ce27509178c632257d9`, tag `v0.27.5`.
+Muro: 0.27.6, commit `8d4a8771d7f7575fc04f4292549d5beee9180d51` (the merge of murolang/muro#431).
 
 muro-http: commit `6727eec85056d1860becc31d29cd798ec0a04797` (main after murolang/muro-http#87). The asm image replaces `limits.muro` so the header block limit and the buffered body limit are both 4096. `core/muro_limits.h` is that same pair, plus `MURO_WS_MAX_MESSAGE` (2048). `BUF_N` is the sum of the two HTTP limits. 2048 is the glue cap for one WebSocket frame and one reassembled message. It is not a book constant. The books receive it as `parseHead`'s `maxLen`. Four 4096-byte message buffers would overlap the 8 KiB stack reservation, so the cap is 2048.
 
@@ -22,6 +22,6 @@ muro-http: commit `6727eec85056d1860becc31d29cd798ec0a04797` (main after murolan
 
 Slice results come back in r0/r1, which is not the AAPCS hidden-pointer return. `versionView`, `headerName`, and `headerValue` therefore go through trampolines in `glue/abi.s`. The WebSocket entry points the glue calls match AAPCS from C: a composite such as `Head` uses the hidden result pointer, and a U64 uses an even register pair.
 
-The linked core is 77070 bytes. Header oversize is the book's split: 431 when the request line fits and the header block runs past the header limit, 414 when the first 4096 bytes contain a space and no line feed. The glue renders those statuses. It does not reimplement the scan.
+The linked core is 71698 bytes. Header oversize is the book's split: 431 when the request line fits and the header block runs past the header limit, 414 when the first 4096 bytes contain a space and no line feed. The glue renders those statuses. It does not reimplement the scan.
 
 The `gt16384` function in the emitted core keeps its old name, but it is not the 413 limit. It is `u64lt bodyLimit n` from the request book, and the step calls it from `streamed` and `streamedHs` to decide whether a declared body is one the host streams rather than buffers. The 413 decision is the step book's own policy (`policyHs`), which compares Content-Length with the `max` argument that the glue passes (`MURO_BODY_LIMIT`). This glue does not call `gt16384`.

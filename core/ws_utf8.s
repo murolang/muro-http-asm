@@ -6,53 +6,45 @@
 .thumb
 
 .text
-.align 2
+.align 1
 .global ws_utf8_u8not
 .type ws_utf8_u8not, %function
 .thumb_func
 ws_utf8_u8not:
-  push {lr}
-  sub sp, #4
   cmp r0, #1
   bne .Lws_utf8_p0_M0
-  bl .Lws_utf8_p0_1
+  b .Lws_utf8_p0_1
 .Lws_utf8_p0_M0:
   movs r0, #1
-  bl .Lws_utf8_p0_0
+  b .Lws_utf8_p0_0
 .Lws_utf8_p0_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p0_0
 .Lws_utf8_p0_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_u8not, .-ws_utf8_u8not
 
 .text
-.align 2
+.align 1
 .global ws_utf8_u8or
 .type ws_utf8_u8or, %function
 .thumb_func
 ws_utf8_u8or:
-  push {lr}
-  sub sp, #4
   cmp r0, #1
   bne .Lws_utf8_p1_M0
-  bl .Lws_utf8_p1_1
+  b .Lws_utf8_p1_1
 .Lws_utf8_p1_M0:
   movs r0, r1
-  bl .Lws_utf8_p1_0
+  b .Lws_utf8_p1_0
 .Lws_utf8_p1_1:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p1_0
 .Lws_utf8_p1_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_u8or, .-ws_utf8_u8or
 
 .text
-.align 2
+.align 1
 .global ws_utf8_u8same
 .type ws_utf8_u8same, %function
 .thumb_func
@@ -69,13 +61,12 @@ ws_utf8_u8same:
 .size ws_utf8_u8same, .-ws_utf8_u8same
 
 .text
-.align 2
+.align 1
 .global ws_utf8_byteClass
 .type ws_utf8_byteClass, %function
 .thumb_func
 ws_utf8_byteClass:
-  push {lr}
-  sub sp, #36
+  sub sp, #32
   movs r1, #128
   str r0, [sp, #0]
   movs r2, r1
@@ -88,7 +79,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M0
-  bl .Lws_utf8_p3_1
+  b .Lws_utf8_p3_1
 .Lws_utf8_p3_M0:
   movs r1, #144
   str r0, [sp, #0]
@@ -102,7 +93,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M1
-  bl .Lws_utf8_p3_3
+  b .Lws_utf8_p3_3
 .Lws_utf8_p3_M1:
   movs r1, #160
   str r0, [sp, #0]
@@ -116,7 +107,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M2
-  bl .Lws_utf8_p3_5
+  b .Lws_utf8_p3_5
 .Lws_utf8_p3_M2:
   movs r1, #192
   str r0, [sp, #0]
@@ -130,7 +121,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M3
-  bl .Lws_utf8_p3_7
+  b .Lws_utf8_p3_7
 .Lws_utf8_p3_M3:
   movs r1, #194
   str r0, [sp, #0]
@@ -144,7 +135,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M4
-  bl .Lws_utf8_p3_9
+  b .Lws_utf8_p3_9
 .Lws_utf8_p3_M4:
   movs r1, #224
   str r0, [sp, #0]
@@ -158,7 +149,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M5
-  bl .Lws_utf8_p3_11
+  b .Lws_utf8_p3_11
 .Lws_utf8_p3_M5:
   movs r1, #224
   str r0, [sp, #0]
@@ -171,7 +162,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M6
-  bl .Lws_utf8_p3_13
+  b .Lws_utf8_p3_13
 .Lws_utf8_p3_M6:
   movs r1, #237
   str r0, [sp, #0]
@@ -184,7 +175,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M7
-  bl .Lws_utf8_p3_15
+  b .Lws_utf8_p3_15
 .Lws_utf8_p3_M7:
   movs r1, #240
   str r0, [sp, #0]
@@ -198,7 +189,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M8
-  bl .Lws_utf8_p3_17
+  b .Lws_utf8_p3_17
 .Lws_utf8_p3_M8:
   movs r1, #240
   str r0, [sp, #0]
@@ -211,7 +202,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M9
-  bl .Lws_utf8_p3_19
+  b .Lws_utf8_p3_19
 .Lws_utf8_p3_M9:
   movs r1, #244
   str r0, [sp, #0]
@@ -225,7 +216,7 @@ ws_utf8_byteClass:
   ldr r0, [sp, #0]
   cmp r1, #1
   bne .Lws_utf8_p3_M10
-  bl .Lws_utf8_p3_21
+  b .Lws_utf8_p3_21
 .Lws_utf8_p3_M10:
   movs r1, #244
   movs r2, r1
@@ -235,563 +226,531 @@ ws_utf8_byteClass:
   adcs r0, r0
   cmp r0, #1
   bne .Lws_utf8_p3_M11
-  bl .Lws_utf8_p3_23
+  b .Lws_utf8_p3_23
 .Lws_utf8_p3_M11:
   movs r0, #12
-  bl .Lws_utf8_p3_22
+  b .Lws_utf8_p3_22
 .Lws_utf8_p3_23:
   movs r1, #11
   movs r0, r1
-  bl .Lws_utf8_p3_22
 .Lws_utf8_p3_22:
-  bl .Lws_utf8_p3_20
+  b .Lws_utf8_p3_20
 .Lws_utf8_p3_21:
   movs r1, #10
   movs r0, r1
-  bl .Lws_utf8_p3_20
 .Lws_utf8_p3_20:
-  bl .Lws_utf8_p3_18
+  b .Lws_utf8_p3_18
 .Lws_utf8_p3_19:
   movs r1, #9
   movs r0, r1
-  bl .Lws_utf8_p3_18
 .Lws_utf8_p3_18:
-  bl .Lws_utf8_p3_16
+  b .Lws_utf8_p3_16
 .Lws_utf8_p3_17:
   movs r1, #7
   movs r0, r1
-  bl .Lws_utf8_p3_16
 .Lws_utf8_p3_16:
-  bl .Lws_utf8_p3_14
+  b .Lws_utf8_p3_14
 .Lws_utf8_p3_15:
   movs r1, #8
   movs r0, r1
-  bl .Lws_utf8_p3_14
 .Lws_utf8_p3_14:
-  bl .Lws_utf8_p3_12
+  b .Lws_utf8_p3_12
 .Lws_utf8_p3_13:
   movs r1, #6
   movs r0, r1
-  bl .Lws_utf8_p3_12
 .Lws_utf8_p3_12:
-  bl .Lws_utf8_p3_10
+  b .Lws_utf8_p3_10
 .Lws_utf8_p3_11:
   movs r1, #5
   movs r0, r1
-  bl .Lws_utf8_p3_10
 .Lws_utf8_p3_10:
-  bl .Lws_utf8_p3_8
+  b .Lws_utf8_p3_8
 .Lws_utf8_p3_9:
   movs r1, #4
   movs r0, r1
-  bl .Lws_utf8_p3_8
 .Lws_utf8_p3_8:
-  bl .Lws_utf8_p3_6
+  b .Lws_utf8_p3_6
 .Lws_utf8_p3_7:
   movs r1, #3
   movs r0, r1
-  bl .Lws_utf8_p3_6
 .Lws_utf8_p3_6:
-  bl .Lws_utf8_p3_4
+  b .Lws_utf8_p3_4
 .Lws_utf8_p3_5:
   movs r1, #2
   movs r0, r1
-  bl .Lws_utf8_p3_4
 .Lws_utf8_p3_4:
-  bl .Lws_utf8_p3_2
+  b .Lws_utf8_p3_2
 .Lws_utf8_p3_3:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p3_2
 .Lws_utf8_p3_2:
-  bl .Lws_utf8_p3_0
+  b .Lws_utf8_p3_0
 .Lws_utf8_p3_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p3_0
 .Lws_utf8_p3_0:
-  add sp, #36
-  pop {pc}
+  add sp, #32
+  bx lr
 .size ws_utf8_byteClass, .-ws_utf8_byteClass
 
 .text
-.align 2
+.align 1
 .global ws_utf8_isCont
 .type ws_utf8_isCont, %function
 .thumb_func
 ws_utf8_isCont:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p4_M0
-  bl .Lws_utf8_p4_1
+  b .Lws_utf8_p4_1
 .Lws_utf8_p4_M0:
   cmp r0, #1
   bne .Lws_utf8_p4_M1
-  bl .Lws_utf8_p4_2
+  b .Lws_utf8_p4_2
 .Lws_utf8_p4_M1:
   cmp r0, #2
   bne .Lws_utf8_p4_M2
-  bl .Lws_utf8_p4_3
+  b .Lws_utf8_p4_3
 .Lws_utf8_p4_M2:
   cmp r0, #3
   bne .Lws_utf8_p4_M3
-  bl .Lws_utf8_p4_4
+  b .Lws_utf8_p4_4
 .Lws_utf8_p4_M3:
   cmp r0, #4
   bne .Lws_utf8_p4_M4
-  bl .Lws_utf8_p4_5
+  b .Lws_utf8_p4_5
 .Lws_utf8_p4_M4:
   cmp r0, #5
   bne .Lws_utf8_p4_M5
-  bl .Lws_utf8_p4_6
+  b .Lws_utf8_p4_6
 .Lws_utf8_p4_M5:
   cmp r0, #6
   bne .Lws_utf8_p4_M6
-  bl .Lws_utf8_p4_7
+  b .Lws_utf8_p4_7
 .Lws_utf8_p4_M6:
   cmp r0, #7
   bne .Lws_utf8_p4_M7
-  bl .Lws_utf8_p4_8
+  b .Lws_utf8_p4_8
 .Lws_utf8_p4_M7:
   cmp r0, #8
   bne .Lws_utf8_p4_M8
-  bl .Lws_utf8_p4_9
+  b .Lws_utf8_p4_9
 .Lws_utf8_p4_M8:
   cmp r0, #9
   bne .Lws_utf8_p4_M9
-  bl .Lws_utf8_p4_10
+  b .Lws_utf8_p4_10
 .Lws_utf8_p4_M9:
   cmp r0, #10
   bne .Lws_utf8_p4_M10
-  bl .Lws_utf8_p4_11
+  b .Lws_utf8_p4_11
 .Lws_utf8_p4_M10:
   cmp r0, #11
   bne .Lws_utf8_p4_M11
-  bl .Lws_utf8_p4_12
+  b .Lws_utf8_p4_12
 .Lws_utf8_p4_M11:
   movs r0, #0
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_2:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_3:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_4:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_5:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_6:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_7:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_8:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_9:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_10:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_11:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
+  b .Lws_utf8_p4_0
 .Lws_utf8_p4_12:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p4_0
 .Lws_utf8_p4_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_isCont, .-ws_utf8_isCont
 
 .text
-.align 2
+.align 1
 .global ws_utf8_isAccept
 .type ws_utf8_isAccept, %function
 .thumb_func
 ws_utf8_isAccept:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p5_M0
-  bl .Lws_utf8_p5_1
+  b .Lws_utf8_p5_1
 .Lws_utf8_p5_M0:
   cmp r0, #1
   bne .Lws_utf8_p5_M1
-  bl .Lws_utf8_p5_2
+  b .Lws_utf8_p5_2
 .Lws_utf8_p5_M1:
   cmp r0, #2
   bne .Lws_utf8_p5_M2
-  bl .Lws_utf8_p5_3
+  b .Lws_utf8_p5_3
 .Lws_utf8_p5_M2:
   cmp r0, #3
   bne .Lws_utf8_p5_M3
-  bl .Lws_utf8_p5_4
+  b .Lws_utf8_p5_4
 .Lws_utf8_p5_M3:
   cmp r0, #4
   bne .Lws_utf8_p5_M4
-  bl .Lws_utf8_p5_5
+  b .Lws_utf8_p5_5
 .Lws_utf8_p5_M4:
   cmp r0, #5
   bne .Lws_utf8_p5_M5
-  bl .Lws_utf8_p5_6
+  b .Lws_utf8_p5_6
 .Lws_utf8_p5_M5:
   cmp r0, #6
   bne .Lws_utf8_p5_M6
-  bl .Lws_utf8_p5_7
+  b .Lws_utf8_p5_7
 .Lws_utf8_p5_M6:
   cmp r0, #7
   bne .Lws_utf8_p5_M7
-  bl .Lws_utf8_p5_8
+  b .Lws_utf8_p5_8
 .Lws_utf8_p5_M7:
   movs r0, #0
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_1:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_2:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_3:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_4:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_5:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_6:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_7:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
+  b .Lws_utf8_p5_0
 .Lws_utf8_p5_8:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p5_0
 .Lws_utf8_p5_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_isAccept, .-ws_utf8_isAccept
 
 .text
-.align 2
+.align 1
 .global ws_utf8_isReject
 .type ws_utf8_isReject, %function
 .thumb_func
 ws_utf8_isReject:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p6_M0
-  bl .Lws_utf8_p6_1
+  b .Lws_utf8_p6_1
 .Lws_utf8_p6_M0:
   cmp r0, #1
   bne .Lws_utf8_p6_M1
-  bl .Lws_utf8_p6_2
+  b .Lws_utf8_p6_2
 .Lws_utf8_p6_M1:
   cmp r0, #2
   bne .Lws_utf8_p6_M2
-  bl .Lws_utf8_p6_3
+  b .Lws_utf8_p6_3
 .Lws_utf8_p6_M2:
   cmp r0, #3
   bne .Lws_utf8_p6_M3
-  bl .Lws_utf8_p6_4
+  b .Lws_utf8_p6_4
 .Lws_utf8_p6_M3:
   cmp r0, #4
   bne .Lws_utf8_p6_M4
-  bl .Lws_utf8_p6_5
+  b .Lws_utf8_p6_5
 .Lws_utf8_p6_M4:
   cmp r0, #5
   bne .Lws_utf8_p6_M5
-  bl .Lws_utf8_p6_6
+  b .Lws_utf8_p6_6
 .Lws_utf8_p6_M5:
   cmp r0, #6
   bne .Lws_utf8_p6_M6
-  bl .Lws_utf8_p6_7
+  b .Lws_utf8_p6_7
 .Lws_utf8_p6_M6:
   cmp r0, #7
   bne .Lws_utf8_p6_M7
-  bl .Lws_utf8_p6_8
+  b .Lws_utf8_p6_8
 .Lws_utf8_p6_M7:
   movs r0, #1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_2:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_3:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_4:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_5:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_6:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_7:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
+  b .Lws_utf8_p6_0
 .Lws_utf8_p6_8:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p6_0
 .Lws_utf8_p6_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_isReject, .-ws_utf8_isReject
 
 .text
-.align 2
+.align 1
 .global ws_utf8_owed
 .type ws_utf8_owed, %function
 .thumb_func
 ws_utf8_owed:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p7_M0
-  bl .Lws_utf8_p7_1
+  b .Lws_utf8_p7_1
 .Lws_utf8_p7_M0:
   cmp r0, #1
   bne .Lws_utf8_p7_M1
-  bl .Lws_utf8_p7_2
+  b .Lws_utf8_p7_2
 .Lws_utf8_p7_M1:
   cmp r0, #2
   bne .Lws_utf8_p7_M2
-  bl .Lws_utf8_p7_3
+  b .Lws_utf8_p7_3
 .Lws_utf8_p7_M2:
   cmp r0, #3
   bne .Lws_utf8_p7_M3
-  bl .Lws_utf8_p7_4
+  b .Lws_utf8_p7_4
 .Lws_utf8_p7_M3:
   cmp r0, #4
   bne .Lws_utf8_p7_M4
-  bl .Lws_utf8_p7_5
+  b .Lws_utf8_p7_5
 .Lws_utf8_p7_M4:
   cmp r0, #5
   bne .Lws_utf8_p7_M5
-  bl .Lws_utf8_p7_6
+  b .Lws_utf8_p7_6
 .Lws_utf8_p7_M5:
   cmp r0, #6
   bne .Lws_utf8_p7_M6
-  bl .Lws_utf8_p7_7
+  b .Lws_utf8_p7_7
 .Lws_utf8_p7_M6:
   cmp r0, #7
   bne .Lws_utf8_p7_M7
-  bl .Lws_utf8_p7_8
+  b .Lws_utf8_p7_8
 .Lws_utf8_p7_M7:
   movs r0, #0
   movs r1, #0
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_1:
   movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_2:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_3:
   movs r2, #2
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_4:
   movs r2, #3
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_5:
   movs r2, #2
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_6:
   movs r2, #2
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_7:
   movs r2, #3
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
+  b .Lws_utf8_p7_0
 .Lws_utf8_p7_8:
   movs r2, #3
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lws_utf8_p7_0
 .Lws_utf8_p7_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_owed, .-ws_utf8_owed
 
 .text
-.align 2
+.align 1
 .global ws_utf8_fromAccept
 .type ws_utf8_fromAccept, %function
 .thumb_func
 ws_utf8_fromAccept:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p8_M0
-  bl .Lws_utf8_p8_1
+  b .Lws_utf8_p8_1
 .Lws_utf8_p8_M0:
   cmp r0, #1
   bne .Lws_utf8_p8_M1
-  bl .Lws_utf8_p8_2
+  b .Lws_utf8_p8_2
 .Lws_utf8_p8_M1:
   cmp r0, #2
   bne .Lws_utf8_p8_M2
-  bl .Lws_utf8_p8_3
+  b .Lws_utf8_p8_3
 .Lws_utf8_p8_M2:
   cmp r0, #3
   bne .Lws_utf8_p8_M3
-  bl .Lws_utf8_p8_4
+  b .Lws_utf8_p8_4
 .Lws_utf8_p8_M3:
   cmp r0, #4
   bne .Lws_utf8_p8_M4
-  bl .Lws_utf8_p8_5
+  b .Lws_utf8_p8_5
 .Lws_utf8_p8_M4:
   cmp r0, #5
   bne .Lws_utf8_p8_M5
-  bl .Lws_utf8_p8_6
+  b .Lws_utf8_p8_6
 .Lws_utf8_p8_M5:
   cmp r0, #6
   bne .Lws_utf8_p8_M6
-  bl .Lws_utf8_p8_7
+  b .Lws_utf8_p8_7
 .Lws_utf8_p8_M6:
   cmp r0, #7
   bne .Lws_utf8_p8_M7
-  bl .Lws_utf8_p8_8
+  b .Lws_utf8_p8_8
 .Lws_utf8_p8_M7:
   cmp r0, #8
   bne .Lws_utf8_p8_M8
-  bl .Lws_utf8_p8_9
+  b .Lws_utf8_p8_9
 .Lws_utf8_p8_M8:
   cmp r0, #9
   bne .Lws_utf8_p8_M9
-  bl .Lws_utf8_p8_10
+  b .Lws_utf8_p8_10
 .Lws_utf8_p8_M9:
   cmp r0, #10
   bne .Lws_utf8_p8_M10
-  bl .Lws_utf8_p8_11
+  b .Lws_utf8_p8_11
 .Lws_utf8_p8_M10:
   cmp r0, #11
   bne .Lws_utf8_p8_M11
-  bl .Lws_utf8_p8_12
+  b .Lws_utf8_p8_12
 .Lws_utf8_p8_M11:
   movs r0, #8
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_2:
   movs r1, #8
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_3:
   movs r1, #8
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_4:
   movs r1, #8
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_5:
   movs r1, #8
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_6:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_7:
   movs r1, #4
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_8:
   movs r1, #2
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_9:
   movs r1, #5
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_10:
   movs r1, #6
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_11:
   movs r1, #3
   movs r0, r1
-  bl .Lws_utf8_p8_0
+  b .Lws_utf8_p8_0
 .Lws_utf8_p8_12:
   movs r1, #7
   movs r0, r1
-  bl .Lws_utf8_p8_0
 .Lws_utf8_p8_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_fromAccept, .-ws_utf8_fromAccept
 
 .text
-.align 2
+.align 1
 .global ws_utf8_anyCont
 .type ws_utf8_anyCont, %function
 .thumb_func
@@ -801,19 +760,18 @@ ws_utf8_anyCont:
   bl ws_utf8_isCont
   cmp r0, #1
   bne .Lws_utf8_p9_M0
-  bl .Lws_utf8_p9_1
+  b .Lws_utf8_p9_1
 .Lws_utf8_p9_M0:
   movs r0, #8
-  bl .Lws_utf8_p9_0
+  b .Lws_utf8_p9_0
 .Lws_utf8_p9_1:
   movs r0, r4
-  bl .Lws_utf8_p9_0
 .Lws_utf8_p9_0:
   pop {r4, pc}
 .size ws_utf8_anyCont, .-ws_utf8_anyCont
 
 .text
-.align 2
+.align 1
 .global ws_utf8_utf8Next
 .type ws_utf8_utf8Next, %function
 .thumb_func
@@ -822,44 +780,44 @@ ws_utf8_utf8Next:
   sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p10_M0
-  bl .Lws_utf8_p10_1
+  b .Lws_utf8_p10_1
 .Lws_utf8_p10_M0:
   cmp r0, #1
   bne .Lws_utf8_p10_M1
-  bl .Lws_utf8_p10_2
+  b .Lws_utf8_p10_2
 .Lws_utf8_p10_M1:
   cmp r0, #2
   bne .Lws_utf8_p10_M2
-  bl .Lws_utf8_p10_3
+  b .Lws_utf8_p10_3
 .Lws_utf8_p10_M2:
   cmp r0, #3
   bne .Lws_utf8_p10_M3
-  bl .Lws_utf8_p10_4
+  b .Lws_utf8_p10_4
 .Lws_utf8_p10_M3:
   cmp r0, #4
   bne .Lws_utf8_p10_M4
-  bl .Lws_utf8_p10_5
+  b .Lws_utf8_p10_5
 .Lws_utf8_p10_M4:
   cmp r0, #5
   bne .Lws_utf8_p10_M5
-  bl .Lws_utf8_p10_6
+  b .Lws_utf8_p10_6
 .Lws_utf8_p10_M5:
   cmp r0, #6
   bne .Lws_utf8_p10_M6
-  bl .Lws_utf8_p10_7
+  b .Lws_utf8_p10_7
 .Lws_utf8_p10_M6:
   cmp r0, #7
   bne .Lws_utf8_p10_M7
-  bl .Lws_utf8_p10_8
+  b .Lws_utf8_p10_8
 .Lws_utf8_p10_M7:
   movs r0, #8
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_1:
   movs r0, r1
   bl ws_utf8_fromAccept
   movs r2, r0
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_2:
   movs r2, #0
   movs r0, r1
@@ -867,7 +825,7 @@ ws_utf8_utf8Next:
   bl ws_utf8_anyCont
   movs r2, r0
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_3:
   movs r2, #1
   movs r0, r1
@@ -875,7 +833,7 @@ ws_utf8_utf8Next:
   bl ws_utf8_anyCont
   movs r2, r0
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_4:
   movs r2, #2
   movs r0, r1
@@ -883,422 +841,417 @@ ws_utf8_utf8Next:
   bl ws_utf8_anyCont
   movs r2, r0
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_5:
   cmp r1, #0
   bne .Lws_utf8_p10_M8
-  bl .Lws_utf8_p10_10
+  b .Lws_utf8_p10_10
 .Lws_utf8_p10_M8:
   cmp r1, #1
   bne .Lws_utf8_p10_M9
-  bl .Lws_utf8_p10_11
+  b .Lws_utf8_p10_11
 .Lws_utf8_p10_M9:
   cmp r1, #2
   bne .Lws_utf8_p10_M10
-  bl .Lws_utf8_p10_12
+  b .Lws_utf8_p10_12
 .Lws_utf8_p10_M10:
   cmp r1, #3
   bne .Lws_utf8_p10_M11
-  bl .Lws_utf8_p10_13
+  b .Lws_utf8_p10_13
 .Lws_utf8_p10_M11:
   cmp r1, #4
   bne .Lws_utf8_p10_M12
-  bl .Lws_utf8_p10_14
+  b .Lws_utf8_p10_14
 .Lws_utf8_p10_M12:
   cmp r1, #5
   bne .Lws_utf8_p10_M13
-  bl .Lws_utf8_p10_15
+  b .Lws_utf8_p10_15
 .Lws_utf8_p10_M13:
   cmp r1, #6
   bne .Lws_utf8_p10_M14
-  bl .Lws_utf8_p10_16
+  b .Lws_utf8_p10_16
 .Lws_utf8_p10_M14:
   cmp r1, #7
   bne .Lws_utf8_p10_M15
-  bl .Lws_utf8_p10_17
+  b .Lws_utf8_p10_17
 .Lws_utf8_p10_M15:
   cmp r1, #8
   bne .Lws_utf8_p10_M16
-  bl .Lws_utf8_p10_18
+  b .Lws_utf8_p10_18
 .Lws_utf8_p10_M16:
   cmp r1, #9
   bne .Lws_utf8_p10_M17
-  bl .Lws_utf8_p10_19
+  b .Lws_utf8_p10_19
 .Lws_utf8_p10_M17:
   cmp r1, #10
   bne .Lws_utf8_p10_M18
-  bl .Lws_utf8_p10_20
+  b .Lws_utf8_p10_20
 .Lws_utf8_p10_M18:
   cmp r1, #11
   bne .Lws_utf8_p10_M19
-  bl .Lws_utf8_p10_21
+  b .Lws_utf8_p10_21
 .Lws_utf8_p10_M19:
   movs r2, #8
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_10:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_11:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_12:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_13:
   movs r3, #1
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_14:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_15:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_16:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_17:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_18:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_19:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_20:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
+  b .Lws_utf8_p10_9
 .Lws_utf8_p10_21:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_9
 .Lws_utf8_p10_9:
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_6:
   cmp r1, #0
   bne .Lws_utf8_p10_M20
-  bl .Lws_utf8_p10_23
+  b .Lws_utf8_p10_23
 .Lws_utf8_p10_M20:
   cmp r1, #1
   bne .Lws_utf8_p10_M21
-  bl .Lws_utf8_p10_24
+  b .Lws_utf8_p10_24
 .Lws_utf8_p10_M21:
   cmp r1, #2
   bne .Lws_utf8_p10_M22
-  bl .Lws_utf8_p10_25
+  b .Lws_utf8_p10_25
 .Lws_utf8_p10_M22:
   cmp r1, #3
   bne .Lws_utf8_p10_M23
-  bl .Lws_utf8_p10_26
+  b .Lws_utf8_p10_26
 .Lws_utf8_p10_M23:
   cmp r1, #4
   bne .Lws_utf8_p10_M24
-  bl .Lws_utf8_p10_27
+  b .Lws_utf8_p10_27
 .Lws_utf8_p10_M24:
   cmp r1, #5
   bne .Lws_utf8_p10_M25
-  bl .Lws_utf8_p10_28
+  b .Lws_utf8_p10_28
 .Lws_utf8_p10_M25:
   cmp r1, #6
   bne .Lws_utf8_p10_M26
-  bl .Lws_utf8_p10_29
+  b .Lws_utf8_p10_29
 .Lws_utf8_p10_M26:
   cmp r1, #7
   bne .Lws_utf8_p10_M27
-  bl .Lws_utf8_p10_30
+  b .Lws_utf8_p10_30
 .Lws_utf8_p10_M27:
   cmp r1, #8
   bne .Lws_utf8_p10_M28
-  bl .Lws_utf8_p10_31
+  b .Lws_utf8_p10_31
 .Lws_utf8_p10_M28:
   cmp r1, #9
   bne .Lws_utf8_p10_M29
-  bl .Lws_utf8_p10_32
+  b .Lws_utf8_p10_32
 .Lws_utf8_p10_M29:
   cmp r1, #10
   bne .Lws_utf8_p10_M30
-  bl .Lws_utf8_p10_33
+  b .Lws_utf8_p10_33
 .Lws_utf8_p10_M30:
   cmp r1, #11
   bne .Lws_utf8_p10_M31
-  bl .Lws_utf8_p10_34
+  b .Lws_utf8_p10_34
 .Lws_utf8_p10_M31:
   movs r2, #8
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_23:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_24:
   movs r3, #1
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_25:
   movs r3, #1
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_26:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_27:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_28:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_29:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_30:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_31:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_32:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_33:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
+  b .Lws_utf8_p10_22
 .Lws_utf8_p10_34:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_22
 .Lws_utf8_p10_22:
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_7:
   cmp r1, #0
   bne .Lws_utf8_p10_M32
-  bl .Lws_utf8_p10_36
+  b .Lws_utf8_p10_36
 .Lws_utf8_p10_M32:
   cmp r1, #1
   bne .Lws_utf8_p10_M33
-  bl .Lws_utf8_p10_37
+  b .Lws_utf8_p10_37
 .Lws_utf8_p10_M33:
   cmp r1, #2
   bne .Lws_utf8_p10_M34
-  bl .Lws_utf8_p10_38
+  b .Lws_utf8_p10_38
 .Lws_utf8_p10_M34:
   cmp r1, #3
   bne .Lws_utf8_p10_M35
-  bl .Lws_utf8_p10_39
+  b .Lws_utf8_p10_39
 .Lws_utf8_p10_M35:
   cmp r1, #4
   bne .Lws_utf8_p10_M36
-  bl .Lws_utf8_p10_40
+  b .Lws_utf8_p10_40
 .Lws_utf8_p10_M36:
   cmp r1, #5
   bne .Lws_utf8_p10_M37
-  bl .Lws_utf8_p10_41
+  b .Lws_utf8_p10_41
 .Lws_utf8_p10_M37:
   cmp r1, #6
   bne .Lws_utf8_p10_M38
-  bl .Lws_utf8_p10_42
+  b .Lws_utf8_p10_42
 .Lws_utf8_p10_M38:
   cmp r1, #7
   bne .Lws_utf8_p10_M39
-  bl .Lws_utf8_p10_43
+  b .Lws_utf8_p10_43
 .Lws_utf8_p10_M39:
   cmp r1, #8
   bne .Lws_utf8_p10_M40
-  bl .Lws_utf8_p10_44
+  b .Lws_utf8_p10_44
 .Lws_utf8_p10_M40:
   cmp r1, #9
   bne .Lws_utf8_p10_M41
-  bl .Lws_utf8_p10_45
+  b .Lws_utf8_p10_45
 .Lws_utf8_p10_M41:
   cmp r1, #10
   bne .Lws_utf8_p10_M42
-  bl .Lws_utf8_p10_46
+  b .Lws_utf8_p10_46
 .Lws_utf8_p10_M42:
   cmp r1, #11
   bne .Lws_utf8_p10_M43
-  bl .Lws_utf8_p10_47
+  b .Lws_utf8_p10_47
 .Lws_utf8_p10_M43:
   movs r2, #8
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_36:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_37:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_38:
   movs r3, #2
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_39:
   movs r3, #2
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_40:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_41:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_42:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_43:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_44:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_45:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_46:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
+  b .Lws_utf8_p10_35
 .Lws_utf8_p10_47:
   movs r3, #8
   movs r2, r3
-  bl .Lws_utf8_p10_35
 .Lws_utf8_p10_35:
   movs r0, r2
-  bl .Lws_utf8_p10_0
+  b .Lws_utf8_p10_0
 .Lws_utf8_p10_8:
   cmp r1, #0
   bne .Lws_utf8_p10_M44
-  bl .Lws_utf8_p10_49
+  b .Lws_utf8_p10_49
 .Lws_utf8_p10_M44:
   cmp r1, #1
   bne .Lws_utf8_p10_M45
-  bl .Lws_utf8_p10_50
+  b .Lws_utf8_p10_50
 .Lws_utf8_p10_M45:
   cmp r1, #2
   bne .Lws_utf8_p10_M46
-  bl .Lws_utf8_p10_51
+  b .Lws_utf8_p10_51
 .Lws_utf8_p10_M46:
   cmp r1, #3
   bne .Lws_utf8_p10_M47
-  bl .Lws_utf8_p10_52
+  b .Lws_utf8_p10_52
 .Lws_utf8_p10_M47:
   cmp r1, #4
   bne .Lws_utf8_p10_M48
-  bl .Lws_utf8_p10_53
+  b .Lws_utf8_p10_53
 .Lws_utf8_p10_M48:
   cmp r1, #5
   bne .Lws_utf8_p10_M49
-  bl .Lws_utf8_p10_54
+  b .Lws_utf8_p10_54
 .Lws_utf8_p10_M49:
   cmp r1, #6
   bne .Lws_utf8_p10_M50
-  bl .Lws_utf8_p10_55
+  b .Lws_utf8_p10_55
 .Lws_utf8_p10_M50:
   cmp r1, #7
   bne .Lws_utf8_p10_M51
-  bl .Lws_utf8_p10_56
+  b .Lws_utf8_p10_56
 .Lws_utf8_p10_M51:
   cmp r1, #8
   bne .Lws_utf8_p10_M52
-  bl .Lws_utf8_p10_57
+  b .Lws_utf8_p10_57
 .Lws_utf8_p10_M52:
   cmp r1, #9
   bne .Lws_utf8_p10_M53
-  bl .Lws_utf8_p10_58
+  b .Lws_utf8_p10_58
 .Lws_utf8_p10_M53:
   cmp r1, #10
   bne .Lws_utf8_p10_M54
-  bl .Lws_utf8_p10_59
+  b .Lws_utf8_p10_59
 .Lws_utf8_p10_M54:
   cmp r1, #11
   bne .Lws_utf8_p10_M55
-  bl .Lws_utf8_p10_60
+  b .Lws_utf8_p10_60
 .Lws_utf8_p10_M55:
   movs r1, #8
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_49:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_50:
   movs r2, #2
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_51:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_52:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_53:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_54:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_55:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_56:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_57:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_58:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_59:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
+  b .Lws_utf8_p10_48
 .Lws_utf8_p10_60:
   movs r2, #8
   movs r1, r2
-  bl .Lws_utf8_p10_48
 .Lws_utf8_p10_48:
   movs r0, r1
-  bl .Lws_utf8_p10_0
 .Lws_utf8_p10_0:
   add sp, #4
   pop {pc}
 .size ws_utf8_utf8Next, .-ws_utf8_utf8Next
 
 .text
-.align 2
+.align 1
 .global ws_utf8_utf8Step
 .type ws_utf8_utf8Step, %function
 .thumb_func
@@ -1314,7 +1267,7 @@ ws_utf8_utf8Step:
 .size ws_utf8_utf8Step, .-ws_utf8_utf8Step
 
 .text
-.align 2
+.align 1
 .global ws_utf8_utf8Feed
 .type ws_utf8_utf8Feed, %function
 .thumb_func
@@ -1327,7 +1280,7 @@ ws_utf8_utf8Feed:
 .Lws_utf8_p12_0:
   cmp r6, #0
   bne .Lws_utf8_p12_M0
-  bl .Lws_utf8_p12_1
+  b .Lws_utf8_p12_1
 .Lws_utf8_p12_M0:
   movs r0, r5
   movs r1, r6
@@ -1342,7 +1295,7 @@ ws_utf8_utf8Feed:
   movs r3, r4
   bl ws_utf8_step0
   movs r4, r0
-  bl .Lws_utf8_p12_0
+  b .Lws_utf8_p12_0
 .Lws_utf8_p12_1:
   movs r0, r4
   add sp, #32
@@ -1350,7 +1303,7 @@ ws_utf8_utf8Feed:
 .size ws_utf8_utf8Feed, .-ws_utf8_utf8Feed
 
 .text
-.align 2
+.align 1
 .type ws_utf8_step0, %function
 .thumb_func
 ws_utf8_step0:
@@ -1364,86 +1317,82 @@ ws_utf8_step0:
 .size ws_utf8_step0, .-ws_utf8_step0
 
 .text
-.align 2
+.align 1
 .global ws_utf8_textOf
 .type ws_utf8_textOf, %function
 .thumb_func
 ws_utf8_textOf:
-  push {lr}
-  sub sp, #4
   cmp r0, #0
   bne .Lws_utf8_p14_M0
-  bl .Lws_utf8_p14_1
+  b .Lws_utf8_p14_1
 .Lws_utf8_p14_M0:
   cmp r0, #1
   bne .Lws_utf8_p14_M1
-  bl .Lws_utf8_p14_2
+  b .Lws_utf8_p14_2
 .Lws_utf8_p14_M1:
   cmp r0, #2
   bne .Lws_utf8_p14_M2
-  bl .Lws_utf8_p14_3
+  b .Lws_utf8_p14_3
 .Lws_utf8_p14_M2:
   cmp r0, #3
   bne .Lws_utf8_p14_M3
-  bl .Lws_utf8_p14_4
+  b .Lws_utf8_p14_4
 .Lws_utf8_p14_M3:
   cmp r0, #4
   bne .Lws_utf8_p14_M4
-  bl .Lws_utf8_p14_5
+  b .Lws_utf8_p14_5
 .Lws_utf8_p14_M4:
   cmp r0, #5
   bne .Lws_utf8_p14_M5
-  bl .Lws_utf8_p14_6
+  b .Lws_utf8_p14_6
 .Lws_utf8_p14_M5:
   cmp r0, #6
   bne .Lws_utf8_p14_M6
-  bl .Lws_utf8_p14_7
+  b .Lws_utf8_p14_7
 .Lws_utf8_p14_M6:
   cmp r0, #7
   bne .Lws_utf8_p14_M7
-  bl .Lws_utf8_p14_8
+  b .Lws_utf8_p14_8
 .Lws_utf8_p14_M7:
   movs r0, #2
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_1:
   movs r1, #0
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_2:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_3:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_4:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_5:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_6:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_7:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
+  b .Lws_utf8_p14_0
 .Lws_utf8_p14_8:
   movs r1, #1
   movs r0, r1
-  bl .Lws_utf8_p14_0
 .Lws_utf8_p14_0:
-  add sp, #4
-  pop {pc}
+  bx lr
 .size ws_utf8_textOf, .-ws_utf8_textOf
 
 .text
-.align 2
+.align 1
 .global ws_utf8_utf8Check
 .type ws_utf8_utf8Check, %function
 .thumb_func
@@ -1460,7 +1409,7 @@ ws_utf8_utf8Check:
 .size ws_utf8_utf8Check, .-ws_utf8_utf8Check
 
 .text
-.align 2
+.align 1
 .global ws_utf8_utf8Split
 .type ws_utf8_utf8Split, %function
 .thumb_func
