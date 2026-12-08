@@ -36,7 +36,7 @@ jobs:
       - name: Check README size tables
         run: sh scripts/size-report.sh --strict --check-readme README.md
 
-  # Muro is pinned to the v0.27.5 commit.
+  # Muro is pinned to the v0.27.5 commit, the Hex release.
   # Elixir 1.20.4 / OTP 28.1 is the newer pair in the Muro CI matrix.
   # mix.exs accepts Elixir ~> 1.15. MIX_ENV=dev matches the committed
   # assembly. murolang/muro and murolang/muro-http are public.
