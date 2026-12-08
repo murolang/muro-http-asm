@@ -152,6 +152,68 @@ if not data.startswith(b"HTTP/1.1 413"):
 print("PASS 413")
 PY
 
+# A GET that declares a body of exactly the buffered body limit, and sends
+# it, is served with 200 and keep-alive. The body is consumed, so a second
+# request on the same connection is answered too.
+python3 - "$PORT" << 'PY'
+import re
+import socket
+import sys
+import time
+
+port = int(sys.argv[1])
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+body = int(re.search(r"#define MURO_BODY_LIMIT (\d+)", limits).group(1))
+
+def read_response(sock, deadline):
+    data = b""
+    closed = False
+    while time.time() < deadline:
+        sock.settimeout(0.5)
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            continue
+        if not chunk:
+            closed = True
+            break
+        data += chunk
+        mark = data.find(b"\r\n\r\n")
+        if mark < 0:
+            continue
+        head = data[:mark].decode("latin1")
+        length = 0
+        for line in head.split("\r\n"):
+            if line.lower().startswith("content-length:"):
+                length = int(line.split(":", 1)[1].strip())
+        end = mark + 4 + length
+        if len(data) >= end:
+            return data[:end], data[end:], closed
+    return data, b"", closed
+
+first = (
+    "GET / HTTP/1.1\r\nHost: h\r\nContent-Length: %d\r\n\r\n" % body
+).encode() + b"x" * body
+sock = socket.create_connection(("127.0.0.1", port), 5)
+sock.sendall(first)
+resp1, rest, closed = read_response(sock, time.time() + 8)
+if not resp1.startswith(b"HTTP/1.1 200") or b"connection: keep-alive" not in resp1.lower():
+    sys.stderr.write("FAIL body-limit first got %r\n" % resp1[:200])
+    raise SystemExit(1)
+if closed or rest:
+    sys.stderr.write("FAIL body-limit first closed=%s rest=%r\n" % (closed, rest[:200]))
+    raise SystemExit(1)
+print("PASS body-limit %d buffered" % body)
+
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+resp2, rest, closed = read_response(sock, time.time() + 8)
+sock.close()
+if not resp2.startswith(b"HTTP/1.1 200") or b"hello" not in resp2:
+    sys.stderr.write("FAIL body-limit second got %r\n" % resp2[:200])
+    raise SystemExit(1)
+print("PASS body-limit keep-alive")
+PY
+
 # -o applies to one URL. Repeat it so later bodies do not mix into -w.
 curl -sS --http1.1 --max-time 8 \
   -o /dev/null -w '%{http_code} %{num_connects}\n' "http://127.0.0.1:$PORT/" \

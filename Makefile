@@ -106,11 +106,14 @@ build/test-lan-rx: scripts/test-lan-rx.c board/lan_frame.h | build
 size: build/http.elf
 	sh scripts/size-report.sh
 
-# Size check only, not a runnable image. step.s is linked next to conn.s with
+# Size check only, not a runnable image. step.s is linked before conn.s with
 # stepFact kept live. Both books import the request book, so the shared
 # symbols are defined twice; the first definition wins (-z muldefs).
-build/http-step.elf: $(OBJS) build/core.step.o board/link.ld | build
-	$(LD) --gc-sections -z noexecstack -z muldefs -u stepFact -T board/link.ld -Map=build/http-step.map -o $@ $(OBJS) build/core.step.o
+# step.o comes first, so its copies of the shared names win. begin and
+# step are defined only in conn.s and still come from conn.o. The result
+# is a hybrid of the two books: a size check, not a bound on a wired image.
+build/http-step.elf: build/core.step.o $(OBJS) board/link.ld | build
+	$(LD) --gc-sections -z noexecstack -z muldefs -u stepFact -T board/link.ld -Map=build/http-step.map -o $@ build/core.step.o $(OBJS)
 
 size-step: build/http-step.elf
 	sh scripts/size-report.sh build/http-step.elf build/http-step.map /dev/null

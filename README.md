@@ -15,6 +15,7 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 - a malformed request returns 400
 - `POST /` returns 501
 - `Content-Length` above the buffered body limit returns 413, and the body is not read
+- a `GET` with `Content-Length` equal to the buffered body limit and that body returns 200, and a second request on the same connection returns 200
 - three `GET /` responses share one TCP connection
 - one `GET /` sent a byte at a time returns a single 200
 - three pipelined `GET /` requests return three 200 responses, in order
@@ -25,7 +26,7 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 - four simultaneous keep-alive connections are all served, and a fifth is aborted
 - the LAN9118 receive plan drops a short, failed, or oversized frame and still counts every FIFO word
 
-`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the runnable image, and `make size-step` shows that it fits. Linked next to `conn.s` with `stepFact` kept live (both books define the request book's functions, and the first definition wins), the core is 70960 bytes against 43096 for the connection image, and flash on clang-18 is 107860 bytes, 23212 under the 128 KiB region. CI runs that check. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
+`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the runnable image, and `make size-step` shows that it fits. That target links `step.s` before `conn.s` with `stepFact` kept live. Both books define the request book's functions, and the first definition wins, so `step.s` comes first and its copies of the shared names win, while `begin` and `step` are defined only in `conn.s`. This is a hybrid size check, not a bound on a wired image. In that link the core is 71304 bytes against 43096 for the connection image, and flash on clang-18 is 108204 bytes, 22868 under the 128 KiB region. CI runs that check. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
 
 The glue sends no idle ticks. A tick in the read or idle phase shuts the connection, so this image leaves that event unused.
 
@@ -64,7 +65,7 @@ MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev sh scripts/emit.sh
 
 ## What is verified, and what is trusted
 
-`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, an oversized header, a request that fills the receive buffer, keep-alive, four simultaneous connections and a refused fifth, the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
+`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, an oversized header, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
 
 Trusted on this image: the Muro asm emitter, lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
 
@@ -86,7 +87,7 @@ From the CI image, built with clang-18 on Ubuntu 24.04. Totals come from `arm-no
 | lwIP | 32999 | 10449 |
 | board | 6883 | 1524 |
 
-The linked connection step is 42.1 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 78.1 KiB, inside the 96 KiB target and the 128 KiB hard cap. With `step.s` linked as well (`make size-step`), flash is 107860 bytes (105.3 KiB), inside the hard cap and over the target. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked connection step is 42.1 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 78.1 KiB, inside the 96 KiB target and the 128 KiB hard cap. With `step.s` linked as well (`make size-step`), flash is 108204 bytes (105.7 KiB), inside the hard cap and over the target. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
