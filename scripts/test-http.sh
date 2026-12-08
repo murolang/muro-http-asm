@@ -1231,6 +1231,73 @@ try:
 except OSError:
     pass
 
+
+# Idle: the server sends Close 1001 once the 30 s WebSocket idle budget
+# runs out, then closes TCP after the 2 s peer-close wait if the client
+# does not answer. The glue samples the clock from the 2 s TCP poll, so
+# each deadline can fire up to one poll late, and the guest clock can
+# lag wall-clock time, so the read waits up to 90 s and only a lower
+# bound is checked: the connection must not end before the 30 s budget. The test sends nothing on the connection until it has the
+# Close. The second case sends a text frame 20 s in, which restarts the
+# budget, so the connection must last at least 50 s from the upgrade.
+def idle_read(sock, pending, timeout):
+    """Return (reason, data). reason is eof, reset, or timeout."""
+    sock.settimeout(timeout)
+    data = pending
+    try:
+        while True:
+            chunk = sock.recv(256)
+            if not chunk:
+                return "eof", data
+            data += chunk
+    except socket.timeout:
+        return "timeout", data
+    except ConnectionResetError:
+        return "reset", data
+
+
+sock, status, hs, rest = open_ws()
+if status != b"HTTP/1.1 101 Switching Protocols":
+    fail("ws idle 1001 upgrade got %r" % status)
+started = time.monotonic()
+reason, data = idle_read(sock, rest, 90)
+elapsed = time.monotonic() - started
+if reason != "eof":
+    fail("ws idle 1001 %s after %.1f s, got %r" % (reason, elapsed, data[:64]))
+if len(data) != 4 or data[:2] != b"\x88\x02" or data[2:] != b"\x03\xe9":
+    fail("ws idle 1001 want one unmasked Close 1001 frame, got %r" % data[:64])
+if elapsed < 30:
+    fail("ws idle 1001 closed after %.1f s, before the 30 s idle budget" % elapsed)
+print("PASS ws idle 1001")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+if status != b"HTTP/1.1 101 Switching Protocols":
+    fail("ws idle restart upgrade got %r" % status)
+started = time.monotonic()
+time.sleep(20)
+sock.sendall(frame(0x1, b"alive"))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame(timeout=5)
+if masked or fin != 1 or op != 0x1 or payload != b"alive":
+    fail("ws idle restart echo fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+reason, data = idle_read(sock, rd.buf, 90)
+elapsed = time.monotonic() - started
+if reason != "eof":
+    fail("ws idle restart %s after %.1f s, got %r" % (reason, elapsed, data[:64]))
+if len(data) != 4 or data[:2] != b"\x88\x02" or data[2:] != b"\x03\xe9":
+    fail("ws idle restart want one unmasked Close 1001 frame, got %r" % data[:64])
+if elapsed < 50:
+    fail("ws idle restart closed after %.1f s, the text frame did not restart the idle budget" % elapsed)
+print("PASS ws idle restart 1001")
+try:
+    sock.close()
+except OSError:
+    pass
+
 expect_protocol_close(lambda: frame(0x1, b"hi", mask=False), 1002, "ws unmasked 1002")
 expect_protocol_close(lambda: frame(0x1, b"hi", rsv=1), 1002, "ws rsv 1002")
 expect_protocol_close(lambda: frame(0x3, b"hi"), 1002, "ws reserved opcode 1002")
