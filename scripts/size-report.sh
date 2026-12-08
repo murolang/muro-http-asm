@@ -13,16 +13,16 @@
 #   scripts/size-report.sh --check-readme README.md [elf [map [log]]]
 #   scripts/size-report.sh --strict --check-readme README.md [elf [map [log]]]
 #
-# --markdown prints the README tables. Those tables are documentation
-# from the CI reference toolchain (clang-18 on Ubuntu 24.04).
+# --markdown prints the README tables from the current image.
 # --check-readme reports drift as a warning and does not fail. The stack
 # row may differ from the image by up to 64 bytes, in the bytes column and
-# in the KiB column (see check_readme). With --check-readme, the step flash
-# figure in README.md and core/README.md (the prose that names make
-# size-step) is compared with the image from make size-step,
-# build/http-step.elf, when that image is built.
-# --strict with --check-readme fails on drift; CI uses that on the
-# pinned toolchain. make test never passes --strict.
+# in the KiB column (see check_readme). It also checks the sentence
+# "The linked core is N bytes" in the README it was given and in
+# core/README.md beside that file. N is the linked core bucket.
+# --strict with --check-readme fails on drift, on a missing README, on a
+# missing core/README.md, and on a missing or empty stack log.
+# A missing elf or map fails on every run. make test never passes --strict.
+# make size does not pass --check-readme, so a missing log does not fail it.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -85,6 +85,12 @@ import sys
 elf, map_path, log_path, markdown, readme, strict, root = sys.argv[1:]
 markdown = markdown == "1"
 strict = strict == "1"
+if not os.path.isfile(elf):
+    print("FAIL missing elf")
+    sys.exit(1)
+if not os.path.isfile(map_path):
+    print("FAIL missing map")
+    sys.exit(1)
 FLASH_HARD = 128 * 1024
 RAM_HARD = 64 * 1024
 STACK_RESERVE = 8 * 1024
@@ -233,7 +239,7 @@ def emit_markdown():
     print()
     print("| component | flash bytes | RAM bytes |")
     print("| --- | ---: | ---: |")
-    print("| core (`conn.s`) | %d | %d |" % (comp["core"], comp_ram["core"]))
+    print("| core (`step.s`) | %d | %d |" % (comp["core"], comp_ram["core"]))
     print("| glue | %d | %d |" % (comp["glue"], comp_ram["glue"]))
     print("| lwIP | %d | %d |" % (comp["lwip"], comp_ram["lwip"]))
     print("| board | %d | %d |" % (comp["board"], comp_ram["board"]))
@@ -253,6 +259,18 @@ def row_key(label):
     return ""
 
 def check_readme(path):
+    if not os.path.isfile(path):
+        print("FAIL missing readme")
+        return False
+    core_doc = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
+    same_doc = os.path.abspath(core_doc) == os.path.abspath(path)
+    if not same_doc and not os.path.isfile(core_doc):
+        if strict:
+            print("FAIL missing core readme")
+            return False
+    if strict and not os.path.isfile(log_path):
+        print("FAIL missing stack log")
+        return False
     body = open(path, encoding="utf-8", errors="replace").read().splitlines()
     found = {}
     for line in body:
@@ -301,6 +319,8 @@ def check_readme(path):
             )
     if stack is None:
         print("stack not measured, readme stack not checked")
+        if strict:
+            problems.append("stack log has no stack sample")
     comps = {
         "core": (str(comp["core"]), str(comp_ram["core"])),
         "glue": (str(comp["glue"]), str(comp_ram["glue"])),
@@ -318,7 +338,7 @@ def check_readme(path):
                 "README %s component is %s / %s, image is %s / %s"
                 % (key, parts[1], parts[2], nflash, nram)
             )
-    check_step_flash(path, problems)
+    check_core_bytes(path, problems)
     if problems:
         tag = "FAIL readme " if strict else "WARN readme "
         for item in problems:
@@ -330,74 +350,28 @@ def check_readme(path):
     print("readme ok")
     return True
 
-def flash_of(path):
-    total = 0
-    for line in run(["arm-none-eabi-size", "-A", path]).splitlines():
-        parts = line.split()
-        if len(parts) < 2 or not parts[1].isdigit():
-            continue
-        name, size = parts[0], int(parts[1])
-        if not name.startswith("."):
-            continue
-        if name in skip_flash or name.startswith(".note"):
-            continue
-        total += size
-    return total
+# The sentence "The linked core is N bytes" in README.md and core/README.md.
+CORE_BYTES = re.compile(r"The linked core is (\d+) bytes")
 
-# Prose figures for the make size-step image. Each pattern captures the
-# flash bytes, and optionally the margin under the 128 KiB region or the
-# KiB cell.
-STEP_FLASH_PATTERNS = (
-    re.compile(r"flash on clang-18 is (\d+) bytes, (\d+) under the 128 KiB region"),
-    re.compile(
-        r"flash on the reference toolchain \(clang-18\) is (\d+) bytes,"
-        r" (\d+) under the 128 KiB region"
-    ),
-    re.compile(
-        r"`make size-step`\), flash is (\d+) bytes \((\d+\.\d+) KiB\)"
-    ),
-)
-
-def check_step_flash(path, problems):
-    step_elf = os.path.join(os.path.dirname(os.path.abspath(elf)), "http-step.elf")
+def check_core_bytes(path, problems):
     docs = [path]
-    core_readme = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
-    if os.path.exists(core_readme) and os.path.abspath(core_readme) != os.path.abspath(path):
-        docs.append(core_readme)
-    if not os.path.exists(step_elf):
-        print("step image not built (make size-step), step flash figure not checked")
-        return
-    step_flash = flash_of(step_elf)
+    core_doc = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
+    if os.path.isfile(core_doc) and os.path.abspath(core_doc) != os.path.abspath(path):
+        docs.append(core_doc)
+    elif not os.path.isfile(core_doc):
+        problems.append("core README is missing")
     for doc in docs:
         text = open(doc, encoding="utf-8", errors="replace").read()
         label = os.path.relpath(doc, root)
-        hits = 0
-        for pattern in STEP_FLASH_PATTERNS:
-            for m in pattern.finditer(text):
-                hits += 1
-                stated = int(m.group(1))
-                if stated != step_flash:
-                    problems.append(
-                        "%s step flash is %d, size-step image is %d"
-                        % (label, stated, step_flash)
-                    )
-                extra = m.group(2)
-                if "." in extra:
-                    want = kib_cell(step_flash)
-                    if extra != want:
-                        problems.append(
-                            "%s step flash KiB is %s, size-step image is %s"
-                            % (label, extra, want)
-                        )
-                else:
-                    want = FLASH_HARD - step_flash
-                    if int(extra) != want:
-                        problems.append(
-                            "%s step flash margin is %s, size-step image is %d under 128 KiB"
-                            % (label, extra, want)
-                        )
-        if hits == 0:
-            problems.append("%s has no step flash figure" % label)
+        found = CORE_BYTES.findall(text)
+        if not found:
+            problems.append("%s has no linked core figure" % label)
+            continue
+        for stated in found:
+            if int(stated) != comp["core"]:
+                problems.append(
+                    "%s linked core is %s, image is %d" % (label, stated, comp["core"])
+                )
 
 if markdown and not readme:
     emit_markdown()
