@@ -21,6 +21,10 @@ The image runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the 
 - three pipelined `GET /` requests return three 200 responses, in order
 - a pipelined 404 between two `GET /` requests returns 200, then 404, then the connection closes
 - a finished header block of exactly the header limit returns 200
+- `POST /` with `Expect: 100-continue` and the body sent later returns an interim `100 Continue`, then 501 with `Connection: close`; the same request with the body sent together with the headers returns 501 with no interim
+- `GET /` with `Content-Length: 3` and `Expect: 100-continue`, body sent later, returns an interim `100 Continue`, then 200, and a pipelined `GET /` after the body returns 200 on the same connection
+- `GET /` with `Content-Length: 3` and `Expect: 100-continue`, with the body and a pipelined `GET /` sent together with the headers, returns two 200 responses on the same connection
+- `GET /` with an unsupported `Expect` value returns 417 with `Connection: close`
 - a request line longer than the header limit, with a space and no line feed in that window, returns 414 with `Connection: close`, then a new connection returns 200 and keep-alive still works
 - a request line that fits, with a header block one byte past the header limit and no blank line, returns 431 with `Connection: close`, then a new connection returns 200 and keep-alive still works
 - more bytes than the receive buffer on one connection returns 431 with `Connection: close`, and the next `GET /` returns 200

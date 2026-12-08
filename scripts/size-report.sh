@@ -19,7 +19,8 @@
 # in the KiB column (see check_readme). It also checks the sentence
 # "The linked core is N bytes" in the README it was given and in
 # core/README.md beside that file. N is the linked core bucket.
-# --strict with --check-readme fails on drift, on a missing README, on a
+# --strict fails on its own when the stack log is missing or has no sample.
+# --strict with --check-readme also fails on drift, on a missing README, on a
 # missing core/README.md, and on a missing or empty stack log.
 # A missing elf or map fails on every run. make test never passes --strict.
 # make size does not pass --check-readme, so a missing log does not fail it.
@@ -395,6 +396,11 @@ if bad:
     print("FAIL heap symbols")
     for line in bad:
         print(line)
+    fail = True
+# --strict fails closed on its own when the stack high-water was not
+# measured: the log is missing, or it has no "stack N" line.
+if strict and stack is None:
+    print("FAIL stack not measured")
     fail = True
 if fail:
     sys.exit(1)

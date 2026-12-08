@@ -1,5 +1,5 @@
 #!/bin/sh
-# Boot QEMU, check 200 / 404 / 400 / 413 / 414 / 431 / 501 / keep-alive, then stop that QEMU.
+# Boot QEMU, check 200 / 404 / 400 / 413 / 414 / 417 / 431 / 501 / 100 Continue / keep-alive, then stop that QEMU.
 
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -743,6 +743,143 @@ if not data.startswith(b"HTTP/1.1 200"):
     sys.stderr.write("FAIL after-full got %r\n" % data[:200])
     raise SystemExit(1)
 print("PASS after slots free")
+PY
+
+python3 - "$PORT" << 'PY'
+import socket
+import sys
+
+port = int(sys.argv[1])
+GET = b"GET / HTTP/1.1\r\nHost: h\r\n\r\n"
+
+
+def fail(msg):
+    sys.stderr.write("FAIL " + msg + "\n")
+    raise SystemExit(1)
+
+
+def conn():
+    sock = socket.create_connection(("127.0.0.1", port), 5)
+    sock.settimeout(5)
+    return sock
+
+
+def read_quiet(sock, want, label):
+    """Read until the response count reaches want, or the peer is quiet."""
+    data = b""
+    closed = False
+    while data.count(b"HTTP/1.1 ") < want and len(data) < 8192:
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            break
+        if not chunk:
+            closed = True
+            break
+        data += chunk
+    return data, closed
+
+
+def read_to_close(sock):
+    data = b""
+    while len(data) < 8192:
+        try:
+            chunk = sock.recv(4096)
+        except socket.timeout:
+            break
+        if not chunk:
+            break
+        data += chunk
+    return data
+
+
+def statuses(data):
+    return [int(part[:3]) for part in data.split(b"HTTP/1.1 ")[1:]]
+
+
+def expect_req(method, cl, expect):
+    return (
+        b"%s / HTTP/1.1\r\nHost: h\r\nContent-Length: %d\r\nExpect: %s\r\n\r\n"
+        % (method, cl, expect)
+    )
+
+
+def fresh_200(label):
+    sock = conn()
+    sock.sendall(GET)
+    data, _ = read_quiet(sock, 1, label)
+    sock.close()
+    if statuses(data) != [200]:
+        fail("%s fresh connection got %r" % (label, data[:200]))
+
+
+# (a) POST, Expect: 100-continue, body sent after the interim.
+# POST is 501 in this image, and a 5xx closes, so the connection
+# does not stay open. The server must still accept a new one.
+sock = conn()
+sock.sendall(expect_req(b"POST", 5, b"100-continue"))
+data, closed = read_quiet(sock, 2, "expect-split")
+if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+    fail("expect-split interim got %r" % data[:300])
+print("PASS expect-split 100")
+sock.sendall(b"hello")
+data = read_to_close(sock)
+sock.close()
+if statuses(data) != [501] or b"connection: close" not in data.lower():
+    fail("expect-split final got %r" % data[:300])
+print("PASS expect-split 501 close")
+fresh_200("after-expect-split")
+
+# Same split flow on a method this image serves, so the final
+# response keeps the connection and a later request on it works.
+sock = conn()
+sock.sendall(expect_req(b"GET", 3, b"100-continue"))
+data, _ = read_quiet(sock, 2, "expect-split-get")
+if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+    fail("expect-split-get interim got %r" % data[:300])
+sock.sendall(b"abc" + GET)
+data, closed = read_quiet(sock, 2, "expect-split-get")
+if statuses(data) != [200, 200] or closed:
+    fail("expect-split-get final got %r closed=%r" % (data[:400], closed))
+print("PASS expect-split-get 100 then 200 and pipelined 200")
+
+# (b) GET, Expect: 100-continue, body and a pipelined GET already
+# sent with the headers. No interim is owed. The wrote of the first
+# response must not hide the buffered tail.
+sock.sendall(expect_req(b"GET", 3, b"100-continue") + b"abc" + GET)
+data, closed = read_quiet(sock, 2, "expect-together")
+sock.close()
+if statuses(data) != [200, 200] or closed:
+    fail("expect-together got %r closed=%r" % (data[:400], closed))
+print("PASS expect-together 200 and pipelined 200")
+
+# (b) POST variant: the body is with the headers. 501 closes.
+sock = conn()
+sock.sendall(expect_req(b"POST", 5, b"100-continue") + b"hello")
+data = read_to_close(sock)
+sock.close()
+if statuses(data) != [501] or b"connection: close" not in data.lower():
+    fail("expect-together-post got %r" % data[:300])
+print("PASS expect-together-post 501 close")
+
+# (c) An unsupported Expect value is 417 and closes. The pipelined
+# GET after it is not answered.
+sock = conn()
+sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\nExpect: foo\r\n\r\n" + GET)
+data = read_to_close(sock)
+sock.close()
+if statuses(data) != [417] or b"connection: close" not in data.lower():
+    fail("expect-417 got %r" % data[:300])
+print("PASS expect 417 close")
+
+# (d) Keep-alive recovery on a new connection.
+sock = conn()
+sock.sendall(GET + GET)
+data, closed = read_quiet(sock, 2, "after-expect")
+sock.close()
+if statuses(data) != [200, 200] or b"connection: keep-alive" not in data.lower():
+    fail("after-expect keep-alive got %r" % data[:400])
+print("PASS after-expect keep-alive")
 PY
 
 sleep 0.3
