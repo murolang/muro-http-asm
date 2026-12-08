@@ -1251,6 +1251,73 @@ expect_protocol_close(lambda: frame(0x1, b"\xff"), 1007, "ws bad utf-8 1007")
 expect_protocol_close(lambda: frame(0x8, b"\x03\xed"), 1002, "ws bad close code 1002")
 expect_protocol_close(lambda: frame(0x8, b"\x00"), 1002, "ws one-byte close 1002")
 
+expect_protocol_close(lambda: frame(0x8, b"\x03\xe8\xff"), 1007, "ws close bad reason 1007")
+expect_protocol_close(
+    lambda: frame(0x1, b"x" * 1500, fin=0) + frame(0x0, b"y" * 1000),
+    1009,
+    "ws message over cap 1009",
+)
+expect_protocol_close(
+    lambda: frame(0x2, b"z" * (cap + 1)),
+    1009,
+    "ws oversize payload skipped 1009",
+)
+
+
+def echo_check(send, want_op, want, label):
+    sock, status, hs, rest = open_ws()
+    if status != b"HTTP/1.1 101 Switching Protocols":
+        fail(label + " upgrade got %r" % status)
+    sock.sendall(send)
+    rd = Reader(sock, rest)
+    try:
+        fin, op, masked, payload = rd.frame(timeout=8)
+    except EOFError as exc:
+        fail("%s %s" % (label, exc))
+    if masked or fin != 1 or op != want_op or payload != want:
+        fail("%s fin=%s op=%s masked=%s len=%d" % (label, fin, op, masked, len(payload)))
+    print("PASS " + label)
+    try:
+        sock.close()
+    except OSError:
+        pass
+
+
+full = bytes((i * 7) % 256 for i in range(cap))
+echo_check(frame(0x2, full), 0x2, full, "ws cap-size echo")
+echo_check(
+    frame(0x2, full[:1024], fin=0) + frame(0x0, full[1024:]),
+    0x2,
+    full,
+    "ws cap-size fragmented echo",
+)
+
+# A frame in the same segment as the upgrade request is the first
+# WebSocket input.
+sock = connect()
+sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+sock.sendall(upgrade_request() + frame(0x1, b"early"))
+sock.settimeout(5)
+data = b""
+while b"\r\n\r\n" not in data:
+    chunk = sock.recv(1024)
+    if not chunk:
+        fail("ws early frame closed, got %r" % data[:300])
+    data += chunk
+head, rest = data.split(b"\r\n\r\n", 1)
+if not head.startswith(b"HTTP/1.1 101"):
+    fail("ws early frame upgrade got %r" % head[:200])
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame()
+if masked or fin != 1 or op != 0x1 or payload != b"early":
+    fail("ws early frame fin=%s op=%s masked=%s payload=%r" % (fin, op, masked, payload))
+print("PASS ws frame with the upgrade")
+try:
+    sock.close()
+except OSError:
+    pass
+
+
 sock = connect()
 sock.sendall(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
 sock.settimeout(5)
