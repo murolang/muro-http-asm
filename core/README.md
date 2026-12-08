@@ -10,7 +10,7 @@ These files are produced by `scripts/emit.sh`. Do not edit them by hand.
 | `ws_frame.s` | `priv/muro/ws/frame.muro` (linked) |
 | `ws_upgrade.s` | `priv/muro/ws/upgrade.muro` (linked) |
 
-Muro: 0.27.4 (the Hex release), commit `c09c240b41448289c21655e1573032f584310357`, tag `v0.27.4`.
+Muro: 0.27.5 (the Hex release), commit `17b04bd6f1ebbe77ff5c3ce27509178c632257d9`, tag `v0.27.5`.
 
 muro-http: commit `6727eec85056d1860becc31d29cd798ec0a04797` (main after murolang/muro-http#87). The asm image replaces `limits.muro` so the header block limit and the buffered body limit are both 4096. `core/muro_limits.h` is that same pair, plus `MURO_WS_MAX_MESSAGE` (2048). `BUF_N` is the sum of the two HTTP limits. 2048 is the glue cap for one WebSocket frame and one reassembled message. It is not a book constant. The books receive it as `parseHead`'s `maxLen`. Four 4096-byte message buffers would overlap the 8 KiB stack reservation, so the cap is 2048.
 
