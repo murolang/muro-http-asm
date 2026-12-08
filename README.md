@@ -25,7 +25,7 @@ M1 runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image a
 - four simultaneous keep-alive connections are all served, and a fifth is aborted
 - the LAN9118 receive plan drops a short, failed, or oversized frame and still counts every FIFO word
 
-`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the link. A garbage-collected `stepFact` image is 94065 bytes (93912 of text and 153 of rodata). The bytes that are not already in the connection image are 33820 of step-only text plus 17820 of connection functions that only `stepFact` reaches. Added to the connection image that is 51648 bytes, and the 128 KiB flash region overflows by 13936. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
+`make` links `conn.s`. `request.s` and `step.s` are in the tree because they emit and assemble. `step.s` stays out of the runnable image, and `make size-step` shows that it fits. Linked next to `conn.s` with `stepFact` kept live (both books define the request book's functions, and the first definition wins), the core is 70960 bytes against 43096 for the connection image, and flash on clang-18 is 107860 bytes, 23212 under the 128 KiB region. CI runs that check. A header block the connection step calls malformed is answered 400 (origin 1). The 431 and 414 split stays in `step.muro`. The C glue does not reimplement it.
 
 The glue sends no idle ticks. A tick in the read or idle phase shuts the connection, so this image leaves that event unused.
 
@@ -42,6 +42,7 @@ make
 make run
 make test
 make size
+make size-step
 ```
 
 `PORT` defaults to 18080. `make run` starts:
@@ -73,39 +74,39 @@ From the CI image, built with clang-18 on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 96220 | 94.0 | target 96 KiB, hard 128 KiB |
+| flash | 79992 | 78.1 | target 96 KiB, hard 128 KiB |
 | RAM | 45600 | 44.5 | target 48 KiB, hard 64 KiB |
-| stack high-water | 6232 | 6.1 | target 4 KiB, hard 8 KiB |
+| stack high-water | 3156 | 3.1 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
-| core (`conn.s`) | 59324 | 0 |
+| core (`conn.s`) | 43096 | 0 |
 | glue | 2242 | 33592 |
 | lwIP | 32999 | 10449 |
 | board | 6883 | 1524 |
 
-The linked connection step is 57.9 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 94.0 KiB, inside the 96 KiB target and the 128 KiB hard cap. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked connection step is 42.1 KiB. The aim for the emitted core was under 32 KiB. On clang-18, flash is 78.1 KiB, inside the 96 KiB target and the 128 KiB hard cap. With `step.s` linked as well (`make size-step`), flash is 107860 bytes (105.3 KiB), inside the hard cap and over the target. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
-The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` on the CI clang-18 image the painted high-water is 6232 bytes, so the reservation stays 8 KiB. Startup fills that range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
+The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` on the CI clang-18 image the painted high-water is 3156 bytes, which is inside that aim. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
 
 `clang -fstack-usage` on the C files tops out at 96 bytes (`tcp_write`). The receive path nests these book frames. The size is the pushed registers plus every prologue `sub sp`:
 
 | function | frame bytes |
 | --- | ---: |
-| `step` | 728 |
-| `stepAt` | 408 |
-| `onRead` | 368 |
-| `onBytes` | 192 |
-| `classify` | 272 |
-| `classifySt` | 496 |
-| `statusOfSt` | 1296 |
+| `step` | 344 |
+| `stepAt` | 304 |
+| `onRead` | 264 |
+| `onBytes` | 88 |
+| `classify` | 160 |
+| `classifySt` | 128 |
+| `statusOfSt` | 144 |
 
-Those seven frames are 3760 bytes. `muro_call_step` adds 168 bytes to copy the connection and the event onto the stack. `statusOfSt` then calls helpers whose frames reach 600 bytes (`teChunkSt`). With the lwIP receive frames (`lan9118_poll` 40, `ethernet_input` 16, `ip4_input` 32, `tcp_input` 64, `recv_cb` 32, `pump` 56) the painted mark on clang-18 is 6232. The largest prologue in `conn.s` is `sawHalfDone` at 1512 bytes. That function calls `step` from a book witness. It is not the server entry.
+Those seven frames are 1432 bytes, and `muro_call_step` adds 168 bytes to copy the connection and the event onto the stack. The largest prologue in `conn.s` is `sawHalfDone` at 912 bytes. That function calls `step` from a book witness. It is not the server entry.
 
-A 4 KiB reservation would overlap this chain. Moving the 152 byte copy in `muro_call_step` to static storage would not close the gap. `pump` can run again from a receive callback, so that copy stays on the call.
+The reservation stays 8 KiB. The measured mark leaves 940 bytes under 4 KiB, but it is the deepest chain that `make test` drives, not a bound on every chain, so shrinking the reservation is a separate change that needs a worst-case bound first.
 
 ## Layout
 
@@ -115,7 +116,7 @@ A 4 KiB reservation would overlap this chain. Moving the 152 byte copy in `muro_
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), checks that the README size tables match that image, and writes `make size` plus the markdown tables to the job summary. A second job checks out Muro `e2223ffcf06a106841d240d85f9975762b9e5a53` and muro-http `d2bb6a59fe3c96bfd78073ba03ea0ff11af9bbbc`, re-emits `core/*.s`, and requires an empty diff. That Muro commit is not a Hex release yet.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), checks that `step.s` fits in flash with `make size-step`, writes `make size`, the markdown tables, and the `make size-step` sizes to the job summary, and checks that the README size tables match the image. A second job checks out Muro `c09c240b41448289c21655e1573032f584310357` (v0.27.4) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
 
 ## License
 
