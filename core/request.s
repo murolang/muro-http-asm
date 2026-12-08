@@ -3690,7 +3690,7 @@ versionOk:
   b .Lp75_e1
   .align 2
 .Lp75_e0:
-  .word muro_b_c7b7e1d08e579f89
+  .word muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9
 .Lp75_e1:
   movs r3, #8
   bl spanEq
@@ -3702,7 +3702,7 @@ versionOk:
   b .Lp75_e3
   .align 2
 .Lp75_e2:
-  .word muro_b_03191eea4e69115a
+  .word muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .Lp75_e3:
   movs r3, #8
   bl spanEq
@@ -3763,7 +3763,7 @@ keepDefault:
   b .Lp77_e1
   .align 2
 .Lp77_e0:
-  .word muro_b_03191eea4e69115a
+  .word muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .Lp77_e1:
   movs r3, #8
   bl spanEq
@@ -3954,7 +3954,7 @@ whichOf:
   b .Lp80_e1
   .align 2
 .Lp80_e0:
-  .word muro_b_67853e7f375520a3
+  .word muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108
 .Lp80_e1:
   movs r1, #14
   movs r2, r0
@@ -3970,7 +3970,7 @@ whichOf:
   b .Lp80_e3
   .align 2
 .Lp80_e2:
-  .word muro_b_4740ae6347b0172c
+  .word muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145
 .Lp80_e3:
   movs r1, #4
   movs r2, r0
@@ -3986,7 +3986,7 @@ whichOf:
   b .Lp80_e5
   .align 2
 .Lp80_e4:
-  .word muro_b_b38d9d168c3aedf1
+  .word muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f
 .Lp80_e5:
   movs r1, #10
   movs r2, r0
@@ -4002,7 +4002,7 @@ whichOf:
   b .Lp80_e7
   .align 2
 .Lp80_e6:
-  .word muro_b_ed80a026f91c334e
+  .word muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a
 .Lp80_e7:
   movs r1, #17
   movs r2, r0
@@ -4018,7 +4018,7 @@ whichOf:
   b .Lp80_e9
   .align 2
 .Lp80_e8:
-  .word muro_b_77f2f036726eaa17
+  .word muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a
 .Lp80_e9:
   movs r1, #6
   movs r2, r0
@@ -4314,7 +4314,7 @@ finishConn:
   b .Lp84_e1
   .align 2
 .Lp84_e0:
-  .word muro_b_310ff200149b44a3
+  .word muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36
 .Lp84_e1:
   movs r3, #5
   bl hasToken
@@ -4329,7 +4329,7 @@ finishConn:
   b .Lp84_e3
   .align 2
 .Lp84_e2:
-  .word muro_b_ef4f616f9b068e6b
+  .word muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f
 .Lp84_e3:
   movs r3, #10
   bl hasToken
@@ -6316,7 +6316,7 @@ teApply:
   b .Lp103_e1
   .align 2
 .Lp103_e0:
-  .word muro_b_03191eea4e69115a
+  .word muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .Lp103_e1:
   movs r3, #8
   bl spanEq
@@ -6411,7 +6411,7 @@ expApply:
   b .Lp104_e1
   .align 2
 .Lp104_e0:
-  .word muro_b_a15195c535b9af02
+  .word muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83
 .Lp104_e1:
   movs r3, #12
   bl nameEq
@@ -9701,7 +9701,7 @@ hostFlagsOf:
   b .Lp136_e1
   .align 2
 .Lp136_e0:
-  .word muro_b_03191eea4e69115a
+  .word muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .Lp136_e1:
   mov r12, r0
   movs r0, #8
@@ -13989,7 +13989,7 @@ hostBadSt:
   b .Lp178_e1
   .align 2
 .Lp178_e0:
-  .word muro_b_03191eea4e69115a
+  .word muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .Lp178_e1:
   movs r3, #8
   bl spanEq
@@ -15463,7 +15463,7 @@ knownMethod:
   b .Lp195_e1
   .align 2
 .Lp195_e0:
-  .word muro_b_14e30cd163c73291
+  .word muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8
 .Lp195_e1:
   movs r1, #3
   movs r2, r0
@@ -15476,7 +15476,7 @@ knownMethod:
   b .Lp195_e3
   .align 2
 .Lp195_e2:
-  .word muro_b_b5180223165af358
+  .word muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330
 .Lp195_e3:
   movs r1, #4
   movs r2, r0
@@ -15489,7 +15489,7 @@ knownMethod:
   b .Lp195_e5
   .align 2
 .Lp195_e4:
-  .word muro_b_9aee6b1bcdf617d8
+  .word muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293
 .Lp195_e5:
   movs r1, #4
   movs r2, r0
@@ -15502,7 +15502,7 @@ knownMethod:
   b .Lp195_e7
   .align 2
 .Lp195_e6:
-  .word muro_b_907bf9a40f9ce996
+  .word muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19
 .Lp195_e7:
   movs r1, #3
   movs r2, r0
@@ -15515,7 +15515,7 @@ knownMethod:
   b .Lp195_e9
   .align 2
 .Lp195_e8:
-  .word muro_b_65daeb378bdec35d
+  .word muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350
 .Lp195_e9:
   movs r1, #6
   movs r2, r0
@@ -15528,7 +15528,7 @@ knownMethod:
   b .Lp195_e11
   .align 2
 .Lp195_e10:
-  .word muro_b_d0b1a869600d2107
+  .word muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e
 .Lp195_e11:
   movs r1, #7
   movs r2, r0
@@ -15541,7 +15541,7 @@ knownMethod:
   b .Lp195_e13
   .align 2
 .Lp195_e12:
-  .word muro_b_8dce33b49f31396a
+  .word muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c
 .Lp195_e13:
   movs r1, #5
   movs r2, r0
@@ -15606,7 +15606,7 @@ methodCode:
   b .Lp196_e1
   .align 2
 .Lp196_e0:
-  .word muro_b_684888c0ebb17f37
+  .word muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1
 .Lp196_e1:
   movs r3, #1
   bl spanEq
@@ -15618,7 +15618,7 @@ methodCode:
   b .Lp196_e3
   .align 2
 .Lp196_e2:
-  .word muro_b_d0b1a869600d2107
+  .word muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e
 .Lp196_e3:
   movs r3, #7
   bl spanEq
@@ -29883,7 +29883,7 @@ badNameSp:
   b .Lp338_e1
   .align 2
 .Lp338_e0:
-  .word muro_b_a1b41530d80d3ea1
+  .word muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181
 .Lp338_e1:
   movs r1, #35
   bx lr
@@ -29899,7 +29899,7 @@ badNameAt:
   b .Lp339_e1
   .align 2
 .Lp339_e0:
-  .word muro_b_2e35f82e42220303
+  .word muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2
 .Lp339_e1:
   movs r1, #35
   bx lr
@@ -29915,7 +29915,7 @@ badNameEmpty:
   b .Lp340_e1
   .align 2
 .Lp340_e0:
-  .word muro_b_07f013c5cddf3a27
+  .word muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65
 .Lp340_e1:
   movs r1, #32
   bx lr
@@ -29931,7 +29931,7 @@ badNameColon:
   b .Lp341_e1
   .align 2
 .Lp341_e0:
-  .word muro_b_7806d985070bc527
+  .word muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046
 .Lp341_e1:
   movs r1, #28
   bx lr
@@ -29947,7 +29947,7 @@ badValNul:
   b .Lp342_e1
   .align 2
 .Lp342_e0:
-  .word muro_b_7c14379875f96a31
+  .word muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9
 .Lp342_e1:
   movs r1, #37
   bx lr
@@ -29963,7 +29963,7 @@ badValCtl:
   b .Lp343_e1
   .align 2
 .Lp343_e0:
-  .word muro_b_64b8053d47d6ebd0
+  .word muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64
 .Lp343_e1:
   movs r1, #37
   bx lr
@@ -29979,7 +29979,7 @@ badValCr:
   b .Lp344_e1
   .align 2
 .Lp344_e0:
-  .word muro_b_aa68021f3a021516
+  .word muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41
 .Lp344_e1:
   movs r1, #37
   bx lr
@@ -29995,7 +29995,7 @@ badTargetNul:
   b .Lp345_e1
   .align 2
 .Lp345_e0:
-  .word muro_b_1379a2bef2b9c3bb
+  .word muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb
 .Lp345_e1:
   movs r1, #33
   bx lr
@@ -30011,7 +30011,7 @@ okValTab:
   b .Lp346_e1
   .align 2
 .Lp346_e0:
-  .word muro_b_87d05beca8b84ed7
+  .word muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee
 .Lp346_e1:
   movs r1, #35
   bx lr
@@ -30027,7 +30027,7 @@ okValObs:
   b .Lp347_e1
   .align 2
 .Lp347_e0:
-  .word muro_b_3e1cb9d540de5c9f
+  .word muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440
 .Lp347_e1:
   movs r1, #37
   bx lr
@@ -30043,7 +30043,7 @@ okNameMark:
   b .Lp348_e1
   .align 2
 .Lp348_e0:
-  .word muro_b_e8c26db554daf10f
+  .word muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7
 .Lp348_e1:
   movs r1, #39
   bx lr
@@ -30059,7 +30059,7 @@ dripPre:
   b .Lp349_e1
   .align 2
 .Lp349_e0:
-  .word muro_b_125fda5f6af3a32a
+  .word muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1
 .Lp349_e1:
   movs r1, #19
   bx lr
@@ -30075,7 +30075,7 @@ dripCr:
   b .Lp350_e1
   .align 2
 .Lp350_e0:
-  .word muro_b_a75f43766eb88957
+  .word muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51
 .Lp350_e1:
   movs r1, #26
   bx lr
@@ -30091,7 +30091,7 @@ dripFull:
   b .Lp351_e1
   .align 2
 .Lp351_e0:
-  .word muro_b_1df10e13e48f4afa
+  .word muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17
 .Lp351_e1:
   movs r1, #27
   bx lr
@@ -30107,7 +30107,7 @@ ckTrNulName:
   b .Lp352_e1
   .align 2
 .Lp352_e0:
-  .word muro_b_d5edce43957adcb2
+  .word muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a
 .Lp352_e1:
   movs r1, #70
   bx lr
@@ -30123,7 +30123,7 @@ ckTrNulVal:
   b .Lp353_e1
   .align 2
 .Lp353_e0:
-  .word muro_b_565519f0bc2bfa41
+  .word muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425
 .Lp353_e1:
   movs r1, #71
   bx lr
@@ -30139,7 +30139,7 @@ ckTrCtlVal:
   b .Lp354_e1
   .align 2
 .Lp354_e0:
-  .word muro_b_abb2ea2242d53be8
+  .word muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9
 .Lp354_e1:
   movs r1, #71
   bx lr
@@ -30155,7 +30155,7 @@ ckTrTabName:
   b .Lp355_e1
   .align 2
 .Lp355_e0:
-  .word muro_b_1737b8537cab8a2a
+  .word muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d
 .Lp355_e1:
   movs r1, #70
   bx lr
@@ -30171,7 +30171,7 @@ ckTrTabVal:
   b .Lp356_e1
   .align 2
 .Lp356_e0:
-  .word muro_b_f7b87dc6a6f4cac4
+  .word muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49
 .Lp356_e1:
   movs r1, #70
   bx lr
@@ -30187,7 +30187,7 @@ ckTrEmptyName:
   b .Lp357_e1
   .align 2
 .Lp357_e0:
-  .word muro_b_5a9bcbc2340b3859
+  .word muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e
 .Lp357_e1:
   movs r1, #67
   bx lr
@@ -30203,7 +30203,7 @@ ckTrEmptyVal:
   b .Lp358_e1
   .align 2
 .Lp358_e0:
-  .word muro_b_d07d748bec3c97e5
+  .word muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435
 .Lp358_e1:
   movs r1, #68
   bx lr
@@ -30219,7 +30219,7 @@ ckTrOk:
   b .Lp359_e1
   .align 2
 .Lp359_e0:
-  .word muro_b_5cbba773084ae613
+  .word muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7
 .Lp359_e1:
   movs r1, #70
   bx lr
@@ -30235,7 +30235,7 @@ badTargetUtf:
   b .Lp360_e1
   .align 2
 .Lp360_e0:
-  .word muro_b_54ce1fb23d8d09f4
+  .word muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc
 .Lp360_e1:
   movs r1, #32
   bx lr
@@ -30251,7 +30251,7 @@ badTargetOver:
   b .Lp361_e1
   .align 2
 .Lp361_e0:
-  .word muro_b_d527d427e373ae72
+  .word muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06
 .Lp361_e1:
   movs r1, #31
   bx lr
@@ -30267,7 +30267,7 @@ okTargetPct:
   b .Lp362_e1
   .align 2
 .Lp362_e0:
-  .word muro_b_4ef1d8e679bf69fe
+  .word muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a
 .Lp362_e1:
   movs r1, #36
   bx lr
@@ -30283,7 +30283,7 @@ okTargetOverPct:
   b .Lp363_e1
   .align 2
 .Lp363_e0:
-  .word muro_b_de8bd8cadeb278e4
+  .word muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2
 .Lp363_e1:
   movs r1, #41
   bx lr
@@ -30299,7 +30299,7 @@ loneGet:
   b .Lp364_e1
   .align 2
 .Lp364_e0:
-  .word muro_b_1df10e13e48f4afa
+  .word muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17
 .Lp364_e1:
   movs r1, #27
   bx lr
@@ -30315,7 +30315,7 @@ pipeGet:
   b .Lp365_e1
   .align 2
 .Lp365_e0:
-  .word muro_b_1757228b44c1e0f6
+  .word muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794
 .Lp365_e1:
   movs r1, #76
   bx lr
@@ -30331,7 +30331,7 @@ postLone:
   b .Lp366_e1
   .align 2
 .Lp366_e0:
-  .word muro_b_94a49dbb6766346c
+  .word muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20
 .Lp366_e1:
   movs r1, #52
   bx lr
@@ -30347,7 +30347,7 @@ postPipe:
   b .Lp367_e1
   .align 2
 .Lp367_e0:
-  .word muro_b_3e65174e98c01d9a
+  .word muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1
 .Lp367_e1:
   movs r1, #79
   bx lr
@@ -30363,7 +30363,7 @@ postPart:
   b .Lp368_e1
   .align 2
 .Lp368_e0:
-  .word muro_b_f6279c699a37098e
+  .word muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d
 .Lp368_e1:
   movs r1, #50
   bx lr
@@ -30379,7 +30379,7 @@ chunkLone:
   b .Lp369_e1
   .align 2
 .Lp369_e0:
-  .word muro_b_1b41b9105daa4b13
+  .word muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9
 .Lp369_e1:
   movs r1, #62
   bx lr
@@ -30395,7 +30395,7 @@ chunkPipeReq:
   b .Lp370_e1
   .align 2
 .Lp370_e0:
-  .word muro_b_3e512573fe4e1118
+  .word muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65
 .Lp370_e1:
   movs r1, #89
   bx lr
@@ -30411,7 +30411,7 @@ chunkOpen:
   b .Lp371_e1
   .align 2
 .Lp371_e0:
-  .word muro_b_96d97fda85bc0132
+  .word muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910
 .Lp371_e1:
   movs r1, #62
   bx lr
@@ -30427,7 +30427,7 @@ openHead:
   b .Lp372_e1
   .align 2
 .Lp372_e0:
-  .word muro_b_0a8482265527ca20
+  .word muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763
 .Lp372_e1:
   movs r1, #25
   bx lr
@@ -30443,7 +30443,7 @@ bareLf:
   b .Lp373_e1
   .align 2
 .Lp373_e0:
-  .word muro_b_923a3f9e7b3254a9
+  .word muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f
 .Lp373_e1:
   movs r1, #24
   bx lr
@@ -30459,7 +30459,7 @@ bareMore:
   b .Lp374_e1
   .align 2
 .Lp374_e0:
-  .word muro_b_508a3ed62dbeefd4
+  .word muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb
 .Lp374_e1:
   movs r1, #51
   bx lr
@@ -30475,7 +30475,7 @@ streamOpen:
   b .Lp375_e1
   .align 2
 .Lp375_e0:
-  .word muro_b_2cb593f85db6e922
+  .word muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b
 .Lp375_e1:
   movs r1, #52
   bx lr
@@ -30491,7 +30491,7 @@ streamByte:
   b .Lp376_e1
   .align 2
 .Lp376_e0:
-  .word muro_b_cd51ae5b9a0f9578
+  .word muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed
 .Lp376_e1:
   movs r1, #53
   bx lr
@@ -30744,397 +30744,397 @@ muro_slice_after:
   .ltorg
 .size muro_slice_after, .-muro_slice_after
 
-.section .rodata.muro_b_c7b7e1d08e579f89,"aG",%progbits,muro_b_c7b7e1d08e579f89,comdat
-.weak muro_b_c7b7e1d08e579f89
+.section .rodata.muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9,"aG",%progbits,muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9,comdat
+.weak muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9
 .align 2
-muro_b_c7b7e1d08e579f89:
+muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9:
   .byte 72, 84, 84, 80, 47, 49, 46, 49
-.size muro_b_c7b7e1d08e579f89, 8
+.size muro_b_c7b7e1d08e579f897ed5222e28f251b4b02106cb067eeac4aaed7d8ae44586c9, 8
 
-.section .rodata.muro_b_03191eea4e69115a,"aG",%progbits,muro_b_03191eea4e69115a,comdat
-.weak muro_b_03191eea4e69115a
+.section .rodata.muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda,"aG",%progbits,muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda,comdat
+.weak muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda
 .align 2
-muro_b_03191eea4e69115a:
+muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda:
   .byte 72, 84, 84, 80, 47, 49, 46, 48
-.size muro_b_03191eea4e69115a, 8
+.size muro_b_03191eea4e69115a0a75aa3e06c3d893e47e4e8e78d5f337653c61b2aa9f9cda, 8
 
-.section .rodata.muro_b_67853e7f375520a3,"aG",%progbits,muro_b_67853e7f375520a3,comdat
-.weak muro_b_67853e7f375520a3
+.section .rodata.muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108,"aG",%progbits,muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108,comdat
+.weak muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108
 .align 2
-muro_b_67853e7f375520a3:
+muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108:
   .byte 99, 111, 110, 116, 101, 110, 116, 45, 108, 101, 110, 103, 116, 104
-.size muro_b_67853e7f375520a3, 14
+.size muro_b_67853e7f375520a3fdf6629db771eb31fc8af955236085281d1d4f857b374108, 14
 
-.section .rodata.muro_b_4740ae6347b0172c,"aG",%progbits,muro_b_4740ae6347b0172c,comdat
-.weak muro_b_4740ae6347b0172c
+.section .rodata.muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145,"aG",%progbits,muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145,comdat
+.weak muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145
 .align 2
-muro_b_4740ae6347b0172c:
+muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145:
   .byte 104, 111, 115, 116
-.size muro_b_4740ae6347b0172c, 4
+.size muro_b_4740ae6347b0172c01254ff55bae5aff5199f4446e7f6d643d40185b3f475145, 4
 
-.section .rodata.muro_b_b38d9d168c3aedf1,"aG",%progbits,muro_b_b38d9d168c3aedf1,comdat
-.weak muro_b_b38d9d168c3aedf1
+.section .rodata.muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f,"aG",%progbits,muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f,comdat
+.weak muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f
 .align 2
-muro_b_b38d9d168c3aedf1:
+muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f:
   .byte 99, 111, 110, 110, 101, 99, 116, 105, 111, 110
-.size muro_b_b38d9d168c3aedf1, 10
+.size muro_b_b38d9d168c3aedf156f4f249b81adaef4b738790510573f57b502cca0c35f16f, 10
 
-.section .rodata.muro_b_ed80a026f91c334e,"aG",%progbits,muro_b_ed80a026f91c334e,comdat
-.weak muro_b_ed80a026f91c334e
+.section .rodata.muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a,"aG",%progbits,muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a,comdat
+.weak muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a
 .align 2
-muro_b_ed80a026f91c334e:
+muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a:
   .byte 116, 114, 97, 110, 115, 102, 101, 114, 45, 101, 110, 99, 111, 100, 105, 110, 103
-.size muro_b_ed80a026f91c334e, 17
+.size muro_b_ed80a026f91c334e84b6beac69b7e09ba22aae9176960054a3ec705a00f4e20a, 17
 
-.section .rodata.muro_b_77f2f036726eaa17,"aG",%progbits,muro_b_77f2f036726eaa17,comdat
-.weak muro_b_77f2f036726eaa17
+.section .rodata.muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a,"aG",%progbits,muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a,comdat
+.weak muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a
 .align 2
-muro_b_77f2f036726eaa17:
+muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a:
   .byte 101, 120, 112, 101, 99, 116
-.size muro_b_77f2f036726eaa17, 6
+.size muro_b_77f2f036726eaa17f75c9a6bdd9f613862b1a17951469921026e482e66ea046a, 6
 
-.section .rodata.muro_b_310ff200149b44a3,"aG",%progbits,muro_b_310ff200149b44a3,comdat
-.weak muro_b_310ff200149b44a3
+.section .rodata.muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36,"aG",%progbits,muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36,comdat
+.weak muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36
 .align 2
-muro_b_310ff200149b44a3:
+muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36:
   .byte 99, 108, 111, 115, 101
-.size muro_b_310ff200149b44a3, 5
+.size muro_b_310ff200149b44a32f124023d7caba19a1a890763a980606813d3a3d4a085d36, 5
 
-.section .rodata.muro_b_ef4f616f9b068e6b,"aG",%progbits,muro_b_ef4f616f9b068e6b,comdat
-.weak muro_b_ef4f616f9b068e6b
+.section .rodata.muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f,"aG",%progbits,muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f,comdat
+.weak muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f
 .align 2
-muro_b_ef4f616f9b068e6b:
+muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f:
   .byte 107, 101, 101, 112, 45, 97, 108, 105, 118, 101
-.size muro_b_ef4f616f9b068e6b, 10
+.size muro_b_ef4f616f9b068e6b527a81c47581f91cfea5f381da967bedb52ea8c53500328f, 10
 
-.section .rodata.muro_b_a15195c535b9af02,"aG",%progbits,muro_b_a15195c535b9af02,comdat
-.weak muro_b_a15195c535b9af02
+.section .rodata.muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83,"aG",%progbits,muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83,comdat
+.weak muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83
 .align 2
-muro_b_a15195c535b9af02:
+muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83:
   .byte 49, 48, 48, 45, 99, 111, 110, 116, 105, 110, 117, 101
-.size muro_b_a15195c535b9af02, 12
+.size muro_b_a15195c535b9af02aec80f97ded25567cf870ebf20adc384154739d0433a7d83, 12
 
-.section .rodata.muro_b_14e30cd163c73291,"aG",%progbits,muro_b_14e30cd163c73291,comdat
-.weak muro_b_14e30cd163c73291
+.section .rodata.muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8,"aG",%progbits,muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8,comdat
+.weak muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8
 .align 2
-muro_b_14e30cd163c73291:
+muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8:
   .byte 71, 69, 84
-.size muro_b_14e30cd163c73291, 3
+.size muro_b_14e30cd163c732912e048c4c837e15c4e90c062ebb795ab947d57706e2d10dd8, 3
 
-.section .rodata.muro_b_b5180223165af358,"aG",%progbits,muro_b_b5180223165af358,comdat
-.weak muro_b_b5180223165af358
+.section .rodata.muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330,"aG",%progbits,muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330,comdat
+.weak muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330
 .align 2
-muro_b_b5180223165af358:
+muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330:
   .byte 72, 69, 65, 68
-.size muro_b_b5180223165af358, 4
+.size muro_b_b5180223165af3583fd0724209986caf2a62692654b74c525027dda592404330, 4
 
-.section .rodata.muro_b_9aee6b1bcdf617d8,"aG",%progbits,muro_b_9aee6b1bcdf617d8,comdat
-.weak muro_b_9aee6b1bcdf617d8
+.section .rodata.muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293,"aG",%progbits,muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293,comdat
+.weak muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293
 .align 2
-muro_b_9aee6b1bcdf617d8:
+muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293:
   .byte 80, 79, 83, 84
-.size muro_b_9aee6b1bcdf617d8, 4
+.size muro_b_9aee6b1bcdf617d8e39bb1f2b624c68ea33deb9d48e0364aeaded836d3d00293, 4
 
-.section .rodata.muro_b_907bf9a40f9ce996,"aG",%progbits,muro_b_907bf9a40f9ce996,comdat
-.weak muro_b_907bf9a40f9ce996
+.section .rodata.muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19,"aG",%progbits,muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19,comdat
+.weak muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19
 .align 2
-muro_b_907bf9a40f9ce996:
+muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19:
   .byte 80, 85, 84
-.size muro_b_907bf9a40f9ce996, 3
+.size muro_b_907bf9a40f9ce9967d9811779df472faa3c5418d189735e007761e04447e5e19, 3
 
-.section .rodata.muro_b_65daeb378bdec35d,"aG",%progbits,muro_b_65daeb378bdec35d,comdat
-.weak muro_b_65daeb378bdec35d
+.section .rodata.muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350,"aG",%progbits,muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350,comdat
+.weak muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350
 .align 2
-muro_b_65daeb378bdec35d:
+muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350:
   .byte 68, 69, 76, 69, 84, 69
-.size muro_b_65daeb378bdec35d, 6
+.size muro_b_65daeb378bdec35d90224389f6e10917bcc0b94c90c489014ba156dd6cbf9350, 6
 
-.section .rodata.muro_b_d0b1a869600d2107,"aG",%progbits,muro_b_d0b1a869600d2107,comdat
-.weak muro_b_d0b1a869600d2107
+.section .rodata.muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e,"aG",%progbits,muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e,comdat
+.weak muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e
 .align 2
-muro_b_d0b1a869600d2107:
+muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e:
   .byte 79, 80, 84, 73, 79, 78, 83
-.size muro_b_d0b1a869600d2107, 7
+.size muro_b_d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e, 7
 
-.section .rodata.muro_b_8dce33b49f31396a,"aG",%progbits,muro_b_8dce33b49f31396a,comdat
-.weak muro_b_8dce33b49f31396a
+.section .rodata.muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c,"aG",%progbits,muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c,comdat
+.weak muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c
 .align 2
-muro_b_8dce33b49f31396a:
+muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c:
   .byte 80, 65, 84, 67, 72
-.size muro_b_8dce33b49f31396a, 5
+.size muro_b_8dce33b49f31396a100fb4baf9f8a5dd5d27a4e29d3e244b8eb7b3ae3e619d2c, 5
 
-.section .rodata.muro_b_684888c0ebb17f37,"aG",%progbits,muro_b_684888c0ebb17f37,comdat
-.weak muro_b_684888c0ebb17f37
+.section .rodata.muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1,"aG",%progbits,muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1,comdat
+.weak muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1
 .align 2
-muro_b_684888c0ebb17f37:
+muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1:
   .byte 42
-.size muro_b_684888c0ebb17f37, 1
+.size muro_b_684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1, 1
 
-.section .rodata.muro_b_a1b41530d80d3ea1,"aG",%progbits,muro_b_a1b41530d80d3ea1,comdat
-.weak muro_b_a1b41530d80d3ea1
+.section .rodata.muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181,"aG",%progbits,muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181,comdat
+.weak muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181
 .align 2
-muro_b_a1b41530d80d3ea1:
+muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 32, 65, 58, 32, 98, 13, 10, 13, 10
-.size muro_b_a1b41530d80d3ea1, 35
+.size muro_b_a1b41530d80d3ea1c5b985a4688f92885c13859a7dbbc27f524a529b56dda181, 35
 
-.section .rodata.muro_b_2e35f82e42220303,"aG",%progbits,muro_b_2e35f82e42220303,comdat
-.weak muro_b_2e35f82e42220303
+.section .rodata.muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2,"aG",%progbits,muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2,comdat
+.weak muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2
 .align 2
-muro_b_2e35f82e42220303:
+muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 64, 65, 58, 32, 98, 13, 10, 13, 10
-.size muro_b_2e35f82e42220303, 35
+.size muro_b_2e35f82e422203032ec67d9379f2f5e4d1c9f28a6746898ccf5006fceead3fc2, 35
 
-.section .rodata.muro_b_07f013c5cddf3a27,"aG",%progbits,muro_b_07f013c5cddf3a27,comdat
-.weak muro_b_07f013c5cddf3a27
+.section .rodata.muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65,"aG",%progbits,muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65,comdat
+.weak muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65
 .align 2
-muro_b_07f013c5cddf3a27:
+muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 58, 32, 118, 13, 10, 13, 10
-.size muro_b_07f013c5cddf3a27, 32
+.size muro_b_07f013c5cddf3a270eb99c10e8b56eb7fad8a54ef6fea4994e1679937666cb65, 32
 
-.section .rodata.muro_b_7806d985070bc527,"aG",%progbits,muro_b_7806d985070bc527,comdat
-.weak muro_b_7806d985070bc527
+.section .rodata.muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046,"aG",%progbits,muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046,comdat
+.weak muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046
 .align 2
-muro_b_7806d985070bc527:
+muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 32, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_7806d985070bc527, 28
+.size muro_b_7806d985070bc5273d4a6f7bcc02879ce5c50fdda5e96d069df7fad3a8b54046, 28
 
-.section .rodata.muro_b_7c14379875f96a31,"aG",%progbits,muro_b_7c14379875f96a31,comdat
-.weak muro_b_7c14379875f96a31
+.section .rodata.muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9,"aG",%progbits,muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9,comdat
+.weak muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9
 .align 2
-muro_b_7c14379875f96a31:
+muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 0, 99, 13, 10, 13, 10
-.size muro_b_7c14379875f96a31, 37
+.size muro_b_7c14379875f96a3187afa7f52106f77eaeee2c913ddc0c6d38fcbde639b663c9, 37
 
-.section .rodata.muro_b_64b8053d47d6ebd0,"aG",%progbits,muro_b_64b8053d47d6ebd0,comdat
-.weak muro_b_64b8053d47d6ebd0
+.section .rodata.muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64,"aG",%progbits,muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64,comdat
+.weak muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64
 .align 2
-muro_b_64b8053d47d6ebd0:
+muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 1, 99, 13, 10, 13, 10
-.size muro_b_64b8053d47d6ebd0, 37
+.size muro_b_64b8053d47d6ebd0c1a5a67110b484ffe326972213bb3d6fa9a62a96457fbf64, 37
 
-.section .rodata.muro_b_aa68021f3a021516,"aG",%progbits,muro_b_aa68021f3a021516,comdat
-.weak muro_b_aa68021f3a021516
+.section .rodata.muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41,"aG",%progbits,muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41,comdat
+.weak muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41
 .align 2
-muro_b_aa68021f3a021516:
+muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 13, 99, 13, 10, 13, 10
-.size muro_b_aa68021f3a021516, 37
+.size muro_b_aa68021f3a021516e534ae9b47fdd08cdb4833d09fc241c679e5061bbb44ac41, 37
 
-.section .rodata.muro_b_1379a2bef2b9c3bb,"aG",%progbits,muro_b_1379a2bef2b9c3bb,comdat
-.weak muro_b_1379a2bef2b9c3bb
+.section .rodata.muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb,"aG",%progbits,muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb,comdat
+.weak muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb
 .align 2
-muro_b_1379a2bef2b9c3bb:
+muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb:
   .byte 71, 69, 84, 32, 47, 104, 101, 108, 0, 108, 111, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_1379a2bef2b9c3bb, 33
+.size muro_b_1379a2bef2b9c3bb30fb57710a2e30c2aec7094edb5e6427b7ec2972d80013eb, 33
 
-.section .rodata.muro_b_87d05beca8b84ed7,"aG",%progbits,muro_b_87d05beca8b84ed7,comdat
-.weak muro_b_87d05beca8b84ed7
+.section .rodata.muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee,"aG",%progbits,muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee,comdat
+.weak muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee
 .align 2
-muro_b_87d05beca8b84ed7:
+muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 9, 98, 13, 10, 13, 10
-.size muro_b_87d05beca8b84ed7, 35
+.size muro_b_87d05beca8b84ed76a1f21b0e0db88bbedbda1142b1dbd374a956ebc352fd0ee, 35
 
-.section .rodata.muro_b_3e1cb9d540de5c9f,"aG",%progbits,muro_b_3e1cb9d540de5c9f,comdat
-.weak muro_b_3e1cb9d540de5c9f
+.section .rodata.muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440,"aG",%progbits,muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440,comdat
+.weak muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440
 .align 2
-muro_b_3e1cb9d540de5c9f:
+muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 58, 32, 98, 128, 99, 13, 10, 13, 10
-.size muro_b_3e1cb9d540de5c9f, 37
+.size muro_b_3e1cb9d540de5c9fcf99ced3cadf3901887e3b5a37e25129fbf89cbef3141440, 37
 
-.section .rodata.muro_b_e8c26db554daf10f,"aG",%progbits,muro_b_e8c26db554daf10f,comdat
-.weak muro_b_e8c26db554daf10f
+.section .rodata.muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7,"aG",%progbits,muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7,comdat
+.weak muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7
 .align 2
-muro_b_e8c26db554daf10f:
+muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 88, 45, 65, 95, 98, 46, 121, 58, 32, 122, 13, 10, 13, 10
-.size muro_b_e8c26db554daf10f, 39
+.size muro_b_e8c26db554daf10ff02a2aadab859eac587ad00bb888de2c4a65be64c60bb8b7, 39
 
-.section .rodata.muro_b_125fda5f6af3a32a,"aG",%progbits,muro_b_125fda5f6af3a32a,comdat
-.weak muro_b_125fda5f6af3a32a
+.section .rodata.muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1,"aG",%progbits,muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1,comdat
+.weak muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1
 .align 2
-muro_b_125fda5f6af3a32a:
+muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115
-.size muro_b_125fda5f6af3a32a, 19
+.size muro_b_125fda5f6af3a32a73105ccff0cca378823d7636d493a7df03bdf78329df06b1, 19
 
-.section .rodata.muro_b_a75f43766eb88957,"aG",%progbits,muro_b_a75f43766eb88957,comdat
-.weak muro_b_a75f43766eb88957
+.section .rodata.muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51,"aG",%progbits,muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51,comdat
+.weak muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51
 .align 2
-muro_b_a75f43766eb88957:
+muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13
-.size muro_b_a75f43766eb88957, 26
+.size muro_b_a75f43766eb88957a988ec7e94b3bd815014a625d712e497eded115229427e51, 26
 
-.section .rodata.muro_b_1df10e13e48f4afa,"aG",%progbits,muro_b_1df10e13e48f4afa,comdat
-.weak muro_b_1df10e13e48f4afa
+.section .rodata.muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17,"aG",%progbits,muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17,comdat
+.weak muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17
 .align 2
-muro_b_1df10e13e48f4afa:
+muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
-.size muro_b_1df10e13e48f4afa, 27
+.size muro_b_1df10e13e48f4afa63a7a157f89f54c313945e1f0e22a3e6b2d0905a39b20d17, 27
 
-.section .rodata.muro_b_d5edce43957adcb2,"aG",%progbits,muro_b_d5edce43957adcb2,comdat
-.weak muro_b_d5edce43957adcb2
+.section .rodata.muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a,"aG",%progbits,muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a,comdat
+.weak muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a
 .align 2
-muro_b_d5edce43957adcb2:
+muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 0, 65, 58, 32, 98, 13, 10, 13, 10
-.size muro_b_d5edce43957adcb2, 70
+.size muro_b_d5edce43957adcb28ff1f71f8b60ea1bd694e8f007678e3547b6b8ca2eeec69a, 70
 
-.section .rodata.muro_b_565519f0bc2bfa41,"aG",%progbits,muro_b_565519f0bc2bfa41,comdat
-.weak muro_b_565519f0bc2bfa41
+.section .rodata.muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425,"aG",%progbits,muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425,comdat
+.weak muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425
 .align 2
-muro_b_565519f0bc2bfa41:
+muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 0, 13, 10, 13, 10
-.size muro_b_565519f0bc2bfa41, 71
+.size muro_b_565519f0bc2bfa414c564b267fa4dd71d43b111908aee37066e6e404ec807425, 71
 
-.section .rodata.muro_b_abb2ea2242d53be8,"aG",%progbits,muro_b_abb2ea2242d53be8,comdat
-.weak muro_b_abb2ea2242d53be8
+.section .rodata.muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9,"aG",%progbits,muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9,comdat
+.weak muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9
 .align 2
-muro_b_abb2ea2242d53be8:
+muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 1, 13, 10, 13, 10
-.size muro_b_abb2ea2242d53be8, 71
+.size muro_b_abb2ea2242d53be8c0bcf6579fce0cd7e5c264d6bfe188ca2e91dbeaa6b7e1a9, 71
 
-.section .rodata.muro_b_1737b8537cab8a2a,"aG",%progbits,muro_b_1737b8537cab8a2a,comdat
-.weak muro_b_1737b8537cab8a2a
+.section .rodata.muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d,"aG",%progbits,muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d,comdat
+.weak muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d
 .align 2
-muro_b_1737b8537cab8a2a:
+muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 9, 65, 58, 32, 98, 13, 10, 13, 10
-.size muro_b_1737b8537cab8a2a, 70
+.size muro_b_1737b8537cab8a2a10c279847a2a70c1fb248c5e3c8744a5ba0a3368a0c1f97d, 70
 
-.section .rodata.muro_b_f7b87dc6a6f4cac4,"aG",%progbits,muro_b_f7b87dc6a6f4cac4,comdat
-.weak muro_b_f7b87dc6a6f4cac4
+.section .rodata.muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49,"aG",%progbits,muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49,comdat
+.weak muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49
 .align 2
-muro_b_f7b87dc6a6f4cac4:
+muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 9, 98, 13, 10, 13, 10
-.size muro_b_f7b87dc6a6f4cac4, 70
+.size muro_b_f7b87dc6a6f4cac45238cdbf54e4ee97ad6cf72a50bd29313e532c01ade8ad49, 70
 
-.section .rodata.muro_b_5a9bcbc2340b3859,"aG",%progbits,muro_b_5a9bcbc2340b3859,comdat
-.weak muro_b_5a9bcbc2340b3859
+.section .rodata.muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e,"aG",%progbits,muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e,comdat
+.weak muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e
 .align 2
-muro_b_5a9bcbc2340b3859:
+muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 58, 32, 118, 13, 10, 13, 10
-.size muro_b_5a9bcbc2340b3859, 67
+.size muro_b_5a9bcbc2340b38597e9d708ce312277a28b4767229dc2006e426864d9ee0cf7e, 67
 
-.section .rodata.muro_b_d07d748bec3c97e5,"aG",%progbits,muro_b_d07d748bec3c97e5,comdat
-.weak muro_b_d07d748bec3c97e5
+.section .rodata.muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435,"aG",%progbits,muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435,comdat
+.weak muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435
 .align 2
-muro_b_d07d748bec3c97e5:
+muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 13, 10, 13, 10
-.size muro_b_d07d748bec3c97e5, 68
+.size muro_b_d07d748bec3c97e5e1ae07689d703c240b7078a5d8140fc97637db2e9ac90435, 68
 
-.section .rodata.muro_b_5cbba773084ae613,"aG",%progbits,muro_b_5cbba773084ae613,comdat
-.weak muro_b_5cbba773084ae613
+.section .rodata.muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7,"aG",%progbits,muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7,comdat
+.weak muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7
 .align 2
-muro_b_5cbba773084ae613:
+muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 88, 45, 65, 58, 32, 98, 13, 10, 13, 10
-.size muro_b_5cbba773084ae613, 70
+.size muro_b_5cbba773084ae613ecb8e3e31bb96ec3956a3b5621a981a4cfce0980f45990a7, 70
 
-.section .rodata.muro_b_54ce1fb23d8d09f4,"aG",%progbits,muro_b_54ce1fb23d8d09f4,comdat
-.weak muro_b_54ce1fb23d8d09f4
+.section .rodata.muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc,"aG",%progbits,muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc,comdat
+.weak muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc
 .align 2
-muro_b_54ce1fb23d8d09f4:
+muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc:
   .byte 71, 69, 84, 32, 47, 99, 97, 102, 195, 169, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_54ce1fb23d8d09f4, 32
+.size muro_b_54ce1fb23d8d09f444a2a2653529eddd15928156a9b5ed31f5ef43259b13c8dc, 32
 
-.section .rodata.muro_b_d527d427e373ae72,"aG",%progbits,muro_b_d527d427e373ae72,comdat
-.weak muro_b_d527d427e373ae72
+.section .rodata.muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06,"aG",%progbits,muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06,comdat
+.weak muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06
 .align 2
-muro_b_d527d427e373ae72:
+muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06:
   .byte 71, 69, 84, 32, 47, 120, 47, 192, 175, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_d527d427e373ae72, 31
+.size muro_b_d527d427e373ae72979de47a95cddd6f30fee92af594a8b109b23fa19a2ead06, 31
 
-.section .rodata.muro_b_4ef1d8e679bf69fe,"aG",%progbits,muro_b_4ef1d8e679bf69fe,comdat
-.weak muro_b_4ef1d8e679bf69fe
+.section .rodata.muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a,"aG",%progbits,muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a,comdat
+.weak muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a
 .align 2
-muro_b_4ef1d8e679bf69fe:
+muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a:
   .byte 71, 69, 84, 32, 47, 99, 97, 102, 37, 67, 51, 37, 65, 57, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_4ef1d8e679bf69fe, 36
+.size muro_b_4ef1d8e679bf69fe466a4aa539b50606a6d68a7c79a96b91833a94cee508064a, 36
 
-.section .rodata.muro_b_de8bd8cadeb278e4,"aG",%progbits,muro_b_de8bd8cadeb278e4,comdat
-.weak muro_b_de8bd8cadeb278e4
+.section .rodata.muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2,"aG",%progbits,muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2,comdat
+.weak muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2
 .align 2
-muro_b_de8bd8cadeb278e4:
+muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2:
   .byte 71, 69, 84, 32, 47, 120, 47, 46, 46, 37, 67, 48, 37, 65, 70, 101, 99, 104, 111, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 116, 13, 10, 13, 10
-.size muro_b_de8bd8cadeb278e4, 41
+.size muro_b_de8bd8cadeb278e484076f0877bcaf561e6d1ed6d50a223d965e8100eb784ca2, 41
 
-.section .rodata.muro_b_1757228b44c1e0f6,"aG",%progbits,muro_b_1757228b44c1e0f6,comdat
-.weak muro_b_1757228b44c1e0f6
+.section .rodata.muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794,"aG",%progbits,muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794,comdat
+.weak muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794
 .align 2
-muro_b_1757228b44c1e0f6:
+muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10, 80, 79, 83, 84, 32, 47, 122, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 13, 10, 13, 10, 90
-.size muro_b_1757228b44c1e0f6, 76
+.size muro_b_1757228b44c1e0f681533ea0dee98ae0661cd25500d838d0f4a20cdaa115d794, 76
 
-.section .rodata.muro_b_94a49dbb6766346c,"aG",%progbits,muro_b_94a49dbb6766346c,comdat
-.weak muro_b_94a49dbb6766346c
+.section .rodata.muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20,"aG",%progbits,muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20,comdat
+.weak muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20
 .align 2
-muro_b_94a49dbb6766346c:
+muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98, 99, 100
-.size muro_b_94a49dbb6766346c, 52
+.size muro_b_94a49dbb6766346c3f3d8d80dc89d8988ceb5a0176ae05ede21539d734f65f20, 52
 
-.section .rodata.muro_b_3e65174e98c01d9a,"aG",%progbits,muro_b_3e65174e98c01d9a,comdat
-.weak muro_b_3e65174e98c01d9a
+.section .rodata.muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1,"aG",%progbits,muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1,comdat
+.weak muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1
 .align 2
-muro_b_3e65174e98c01d9a:
+muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98, 99, 100, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
-.size muro_b_3e65174e98c01d9a, 79
+.size muro_b_3e65174e98c01d9a84262ffcaf40869ebb3dee7bfe10456129eaa92277cdb0a1, 79
 
-.section .rodata.muro_b_f6279c699a37098e,"aG",%progbits,muro_b_f6279c699a37098e,comdat
-.weak muro_b_f6279c699a37098e
+.section .rodata.muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d,"aG",%progbits,muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d,comdat
+.weak muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d
 .align 2
-muro_b_f6279c699a37098e:
+muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 52, 13, 10, 13, 10, 97, 98
-.size muro_b_f6279c699a37098e, 50
+.size muro_b_f6279c699a37098e074347aa738cfd1c29a3a6ff6e983663c763cc6e09f6b07d, 50
 
-.section .rodata.muro_b_1b41b9105daa4b13,"aG",%progbits,muro_b_1b41b9105daa4b13,comdat
-.weak muro_b_1b41b9105daa4b13
+.section .rodata.muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9,"aG",%progbits,muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9,comdat
+.weak muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9
 .align 2
-muro_b_1b41b9105daa4b13:
+muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 13, 10
-.size muro_b_1b41b9105daa4b13, 62
+.size muro_b_1b41b9105daa4b13f6a9eaa4ebcd0effa8ed0ee7aed72ebaaec930296d498fc9, 62
 
-.section .rodata.muro_b_3e512573fe4e1118,"aG",%progbits,muro_b_3e512573fe4e1118,comdat
-.weak muro_b_3e512573fe4e1118
+.section .rodata.muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65,"aG",%progbits,muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65,comdat
+.weak muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65
 .align 2
-muro_b_3e512573fe4e1118:
+muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 48, 13, 10, 13, 10, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
-.size muro_b_3e512573fe4e1118, 89
+.size muro_b_3e512573fe4e1118b68f7e65516e6e0ef1188d3ab3b13b63b052f6a95f35bc65, 89
 
-.section .rodata.muro_b_96d97fda85bc0132,"aG",%progbits,muro_b_96d97fda85bc0132,comdat
-.weak muro_b_96d97fda85bc0132
+.section .rodata.muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910,"aG",%progbits,muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910,comdat
+.weak muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910
 .align 2
-muro_b_96d97fda85bc0132:
+muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 84, 114, 97, 110, 115, 102, 101, 114, 45, 69, 110, 99, 111, 100, 105, 110, 103, 58, 32, 99, 104, 117, 110, 107, 101, 100, 13, 10, 13, 10, 53, 13, 10, 104, 105
-.size muro_b_96d97fda85bc0132, 62
+.size muro_b_96d97fda85bc0132f5eaecaca10878ae9e4039b03af5653f98b1835da59a5910, 62
 
-.section .rodata.muro_b_0a8482265527ca20,"aG",%progbits,muro_b_0a8482265527ca20,comdat
-.weak muro_b_0a8482265527ca20
+.section .rodata.muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763,"aG",%progbits,muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763,comdat
+.weak muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763
 .align 2
-muro_b_0a8482265527ca20:
+muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10
-.size muro_b_0a8482265527ca20, 25
+.size muro_b_0a8482265527ca20dd8f30b282c67f6b5de6b04ecac95ea6bb78c501a4e11763, 25
 
-.section .rodata.muro_b_923a3f9e7b3254a9,"aG",%progbits,muro_b_923a3f9e7b3254a9,comdat
-.weak muro_b_923a3f9e7b3254a9
+.section .rodata.muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f,"aG",%progbits,muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f,comdat
+.weak muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f
 .align 2
-muro_b_923a3f9e7b3254a9:
+muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 10, 72, 111, 115, 116, 58, 32, 104, 10, 10
-.size muro_b_923a3f9e7b3254a9, 24
+.size muro_b_923a3f9e7b3254a93022e9b193a1f8f9caacae3961fe150b1d3ecee5b694195f, 24
 
-.section .rodata.muro_b_508a3ed62dbeefd4,"aG",%progbits,muro_b_508a3ed62dbeefd4,comdat
-.weak muro_b_508a3ed62dbeefd4
+.section .rodata.muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb,"aG",%progbits,muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb,comdat
+.weak muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb
 .align 2
-muro_b_508a3ed62dbeefd4:
+muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb:
   .byte 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 10, 72, 111, 115, 116, 58, 32, 104, 10, 10, 71, 69, 84, 32, 47, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 13, 10
-.size muro_b_508a3ed62dbeefd4, 51
+.size muro_b_508a3ed62dbeefd4b412db74d93e8610f99df02c5b20968d5403565f17d359eb, 51
 
-.section .rodata.muro_b_2cb593f85db6e922,"aG",%progbits,muro_b_2cb593f85db6e922,comdat
-.weak muro_b_2cb593f85db6e922
+.section .rodata.muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b,"aG",%progbits,muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b,comdat
+.weak muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b
 .align 2
-muro_b_2cb593f85db6e922:
+muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 54, 51, 56, 53, 13, 10, 13, 10
-.size muro_b_2cb593f85db6e922, 52
+.size muro_b_2cb593f85db6e9220ec8cadaaeb13fd942e74846dd5bc959097825fae7d02b6b, 52
 
-.section .rodata.muro_b_cd51ae5b9a0f9578,"aG",%progbits,muro_b_cd51ae5b9a0f9578,comdat
-.weak muro_b_cd51ae5b9a0f9578
+.section .rodata.muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed,"aG",%progbits,muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed,comdat
+.weak muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed
 .align 2
-muro_b_cd51ae5b9a0f9578:
+muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed:
   .byte 80, 79, 83, 84, 32, 47, 112, 32, 72, 84, 84, 80, 47, 49, 46, 49, 13, 10, 72, 111, 115, 116, 58, 32, 104, 13, 10, 67, 111, 110, 116, 101, 110, 116, 45, 76, 101, 110, 103, 116, 104, 58, 32, 49, 54, 51, 56, 53, 13, 10, 13, 10, 120
-.size muro_b_cd51ae5b9a0f9578, 53
+.size muro_b_cd51ae5b9a0f95783d8bf9b8233ee135946a616b209db9ab53be76367b6027ed, 53
 
 .section .rodata.muro_empty_bytes,"aG",%progbits,muro_empty_bytes,comdat
 .weak muro_empty_bytes

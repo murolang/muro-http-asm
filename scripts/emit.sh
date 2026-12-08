@@ -15,12 +15,12 @@
 # imports the same request book, and seven of its names mean something else
 # in the step book.
 # The WebSocket books are copied from priv/muro/ws/. Evidence is dropped.
-# A run whose signature mentions Nat is outside the asm protocol fragment
-# and would make the whole book asm:scope. Those runs are the Nat wrappers
-# for closed test equations (frame: headKindAt, headLen, headSize, codeOk;
-# upgrade: upgradeOf). Nothing else calls them. They are dropped, and the
-# script stops if a dropped name is still referenced from code.
-
+# They are emitted with --asm-skip-unsupported: a run outside the asm
+# fragment (the Nat wrappers for closed test equations, frame: headKindAt,
+# headLen, headSize, codeOk; upgrade: upgradeOf) is left out with a comment
+# in the .s, and Muro refuses the book if an emitted run calls one. Each
+# WebSocket book takes its own --asm-prefix (ws_frame_, ws_upgrade_,
+# ws_utf8_), so has, hasToken, and lower do not collide with step.s.
 set -eu
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 MURO_SRC=${MURO_SRC:-"$root/../muro"}
@@ -57,16 +57,12 @@ EOF
 # blank lines after it. An evidence declaration is dropped whole, even
 # when its statement or proof spans several lines. The script stops if
 # the word evidence is still in any code (not comment) line after that.
-# On the WebSocket books it also drops every run whose signature
-# mentions Nat, then stops if that name is still used from code.
 python3 - "$work" << 'PY'
 import pathlib, re, sys
 
 work = pathlib.Path(sys.argv[1])
 evidence_head = re.compile(r"^def\s+\S+\s*:\s*evidence\b")
-run_head = re.compile(r"^def\s+(\S+)\s*:\s*run\b")
 word = re.compile(r"\bevidence\b")
-nat_word = re.compile(r"\bNat\b")
 
 
 def blocks(lines):
@@ -84,60 +80,36 @@ def code(ln):
     return ln.split("--", 1)[0]
 
 
-def signature(block):
-    parts = []
-    for ln in block:
-        piece = code(ln)
-        if ":=" in piece:
-            parts.append(piece.split(":=", 1)[0])
-            break
-        parts.append(piece)
-    return " ".join(parts)
-
-
-def strip_book(name, drop_nat):
+def strip_book(name):
     path = work / name
     kept = []
-    dropped = []
     for block in blocks(path.read_text(encoding="utf-8").split("\n")):
         flat = " ".join(code(ln).strip() for ln in block)
         if evidence_head.match(flat):
             continue
-        if drop_nat:
-            match = run_head.match(flat)
-            if match and nat_word.search(signature(block)):
-                dropped.append(match.group(1))
-                continue
         kept.extend(block)
     text = "\n".join(kept)
     lines = text.split("\n")
     left = [i + 1 for i, ln in enumerate(lines) if word.search(code(ln))]
     if left:
         sys.exit(f"emit.sh: evidence survives in {name} at stripped lines {left[:5]}")
-    coded = "\n".join(code(ln) for ln in lines)
-    for run in dropped:
-        hit = re.compile(r"\b" + re.escape(run) + r"\b")
-        where = [i + 1 for i, ln in enumerate(coded.split("\n")) if hit.search(ln)]
-        if where:
-            sys.exit(
-                f"emit.sh: dropped run {run} is still referenced in {name} "
-                f"at stripped lines {where[:5]}"
-            )
     path.write_text(text, encoding="utf-8")
-    if dropped:
-        print(f"emit.sh: dropped Nat runs in {name}: {', '.join(dropped)}")
 
 
 for name in ("request.muro", "step.muro"):
-    strip_book(name, False)
+    strip_book(name)
 for name in ("utf8.muro", "frame.muro", "upgrade.muro"):
-    strip_book(name, True)
+    strip_book(name)
 PY
 
 (
   cd "$MURO_SRC"
-  for book in request step utf8 frame upgrade; do
+  for book in request step; do
     mix muro.emit "$work/$book.muro" --backend asm --fuel 5000000
+  done
+  for book in utf8 frame upgrade; do
+    mix muro.emit "$work/$book.muro" --backend asm --fuel 5000000 \
+      --asm-skip-unsupported --asm-prefix "ws_${book}_"
   done
 )
 

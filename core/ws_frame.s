@@ -4,13 +4,17 @@
 .arch armv6-m
 .cpu cortex-m0
 .thumb
+@ skipped: headKindAt: asm:scope
+@ skipped: headLen: asm:scope
+@ skipped: headSize: asm:scope
+@ skipped: codeOk: asm:scope
 
 .text
 .align 2
-.global isNil
-.type isNil, %function
+.global ws_frame_isNil
+.type ws_frame_isNil, %function
 .thumb_func
-isNil:
+ws_frame_isNil:
   sub sp, #32
   movs r2, #0
   movs r3, #0
@@ -22,14 +26,14 @@ isNil:
   adcs r0, r0
   add sp, #32
   bx lr
-.size isNil, .-isNil
+.size ws_frame_isNil, .-ws_frame_isNil
 
 .text
 .align 2
-.global same
-.type same, %function
+.global ws_frame_same
+.type ws_frame_same, %function
 .thumb_func
-same:
+ws_frame_same:
   sub sp, #32
   eors r0, r2
   eors r1, r3
@@ -39,124 +43,124 @@ same:
   adcs r0, r0
   add sp, #32
   bx lr
-.size same, .-same
+.size ws_frame_same, .-ws_frame_same
 
 .text
 .align 2
-.global wnot
-.type wnot, %function
+.global ws_frame_wnot
+.type ws_frame_wnot, %function
 .thumb_func
-wnot:
+ws_frame_wnot:
   push {lr}
   sub sp, #4
   cmp r0, #1
-  bne .Lp2_M0
-  bl .Lp2_1
-.Lp2_M0:
+  bne .Lws_frame_p2_M0
+  bl .Lws_frame_p2_1
+.Lws_frame_p2_M0:
   movs r0, #1
-  bl .Lp2_0
-.Lp2_1:
+  bl .Lws_frame_p2_0
+.Lws_frame_p2_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp2_0
-.Lp2_0:
+  bl .Lws_frame_p2_0
+.Lws_frame_p2_0:
   add sp, #4
   pop {pc}
-.size wnot, .-wnot
+.size ws_frame_wnot, .-ws_frame_wnot
 
 .text
 .align 2
-.global wor
-.type wor, %function
+.global ws_frame_wor
+.type ws_frame_wor, %function
 .thumb_func
-wor:
+ws_frame_wor:
   push {lr}
   sub sp, #4
   cmp r0, #1
-  bne .Lp3_M0
-  bl .Lp3_1
-.Lp3_M0:
+  bne .Lws_frame_p3_M0
+  bl .Lws_frame_p3_1
+.Lws_frame_p3_M0:
   movs r0, r1
-  bl .Lp3_0
-.Lp3_1:
+  bl .Lws_frame_p3_0
+.Lws_frame_p3_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp3_0
-.Lp3_0:
+  bl .Lws_frame_p3_0
+.Lws_frame_p3_0:
   add sp, #4
   pop {pc}
-.size wor, .-wor
+.size ws_frame_wor, .-ws_frame_wor
 
 .text
 .align 2
-.global wand
-.type wand, %function
+.global ws_frame_wand
+.type ws_frame_wand, %function
 .thumb_func
-wand:
+ws_frame_wand:
   push {lr}
   sub sp, #4
   cmp r0, #1
-  bne .Lp4_M0
-  bl .Lp4_1
-.Lp4_M0:
+  bne .Lws_frame_p4_M0
+  bl .Lws_frame_p4_1
+.Lws_frame_p4_M0:
   movs r0, #0
-  bl .Lp4_0
-.Lp4_1:
+  bl .Lws_frame_p4_0
+.Lws_frame_p4_1:
   movs r0, r1
-  bl .Lp4_0
-.Lp4_0:
+  bl .Lws_frame_p4_0
+.Lws_frame_p4_0:
   add sp, #4
   pop {pc}
-.size wand, .-wand
+.size ws_frame_wand, .-ws_frame_wand
 
 .text
 .align 2
-.global has
-.type has, %function
+.global ws_frame_has
+.type ws_frame_has, %function
 .thumb_func
-has:
+ws_frame_has:
   push {lr}
   sub sp, #36
   ands r0, r2
   ands r1, r3
-  bl isNil
-  bl wnot
+  bl ws_frame_isNil
+  bl ws_frame_wnot
   add sp, #36
   pop {pc}
-.size has, .-has
+.size ws_frame_has, .-ws_frame_has
 
 .text
 .align 2
-.global bit
-.type bit, %function
+.global ws_frame_bit
+.type ws_frame_bit, %function
 .thumb_func
-bit:
+ws_frame_bit:
   push {lr}
   sub sp, #4
   cmp r0, #1
-  bne .Lp6_M0
-  bl .Lp6_1
-.Lp6_M0:
+  bne .Lws_frame_p6_M0
+  bl .Lws_frame_p6_1
+.Lws_frame_p6_M0:
   movs r0, #0
   movs r1, #0
-  bl .Lp6_0
-.Lp6_1:
+  bl .Lws_frame_p6_0
+.Lws_frame_p6_1:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp6_0
-.Lp6_0:
+  bl .Lws_frame_p6_0
+.Lws_frame_p6_0:
   add sp, #4
   pop {pc}
-.size bit, .-bit
+.size ws_frame_bit, .-ws_frame_bit
 
 .text
 .align 2
-.global within
-.type within, %function
+.global ws_frame_within
+.type ws_frame_within, %function
 .thumb_func
-within:
+ws_frame_within:
   push {r4, r5, r7, lr}
   sub sp, #32
   ldr r4, [sp, #48]
@@ -186,94 +190,94 @@ within:
   ldr r2, [sp, #0]
   movs r1, r0
   movs r0, r2
-  bl wand
+  bl ws_frame_wand
   add sp, #32
   pop {r4, r5, r7, pc}
-.size within, .-within
+.size ws_frame_within, .-ws_frame_within
 
 .text
 .align 2
-.global codeNormal
-.type codeNormal, %function
+.global ws_frame_codeNormal
+.type ws_frame_codeNormal, %function
 .thumb_func
-codeNormal:
+ws_frame_codeNormal:
   movs r0, #3
   lsls r0, r0, #8
   adds r0, #232
   movs r1, #0
   bx lr
-.size codeNormal, .-codeNormal
+.size ws_frame_codeNormal, .-ws_frame_codeNormal
 
 .text
 .align 2
-.global codeProtocol
-.type codeProtocol, %function
+.global ws_frame_codeProtocol
+.type ws_frame_codeProtocol, %function
 .thumb_func
-codeProtocol:
+ws_frame_codeProtocol:
   movs r0, #3
   lsls r0, r0, #8
   adds r0, #234
   movs r1, #0
   bx lr
-.size codeProtocol, .-codeProtocol
+.size ws_frame_codeProtocol, .-ws_frame_codeProtocol
 
 .text
 .align 2
-.global codeInvalid
-.type codeInvalid, %function
+.global ws_frame_codeInvalid
+.type ws_frame_codeInvalid, %function
 .thumb_func
-codeInvalid:
+ws_frame_codeInvalid:
   movs r0, #3
   lsls r0, r0, #8
   adds r0, #239
   movs r1, #0
   bx lr
-.size codeInvalid, .-codeInvalid
+.size ws_frame_codeInvalid, .-ws_frame_codeInvalid
 
 .text
 .align 2
-.global codeTooBig
-.type codeTooBig, %function
+.global ws_frame_codeTooBig
+.type ws_frame_codeTooBig, %function
 .thumb_func
-codeTooBig:
+ws_frame_codeTooBig:
   movs r0, #3
   lsls r0, r0, #8
   adds r0, #241
   movs r1, #0
   bx lr
-.size codeTooBig, .-codeTooBig
+.size ws_frame_codeTooBig, .-ws_frame_codeTooBig
 
 .text
 .align 2
-.global maxControl
-.type maxControl, %function
+.global ws_frame_maxControl
+.type ws_frame_maxControl, %function
 .thumb_func
-maxControl:
+ws_frame_maxControl:
   movs r0, #125
   movs r1, #0
   bx lr
-.size maxControl, .-maxControl
+.size ws_frame_maxControl, .-ws_frame_maxControl
 
 .text
 .align 2
-.global defaultMaxLen
-.type defaultMaxLen, %function
+.global ws_frame_defaultMaxLen
+.type ws_frame_defaultMaxLen, %function
 .thumb_func
-defaultMaxLen:
+ws_frame_defaultMaxLen:
   movs r0, #1
   lsls r0, r0, #8
   lsls r0, r0, #8
   lsls r0, r0, #8
   movs r1, #0
   bx lr
-.size defaultMaxLen, .-defaultMaxLen
+.size ws_frame_defaultMaxLen, .-ws_frame_defaultMaxLen
 
 .text
 .align 2
-.global oct
-.type oct, %function
+.global ws_frame_oct
+.type ws_frame_oct, %function
 .thumb_func
-oct:
+ws_frame_oct:
   push {r7, lr}
   sub sp, #32
   movs r7, r2
@@ -283,40 +287,40 @@ oct:
   movs r3, r1
   movs r1, r7
   cmp r1, #0
-  bne .Lp14_e0
+  bne .Lws_frame_p14_e0
   cmp r0, r3
-  bhs .Lp14_e0
+  bhs .Lws_frame_p14_e0
   ldrb r1, [r2, r0]
   movs r0, #1
-  b .Lp14_e1
-.Lp14_e0:
+  b .Lws_frame_p14_e1
+.Lws_frame_p14_e0:
   movs r0, #0
   movs r1, #0
-.Lp14_e1:
+.Lws_frame_p14_e1:
   cmp r0, #1
-  bne .Lp14_M0
-  bl .Lp14_1
-.Lp14_M0:
+  bne .Lws_frame_p14_M0
+  bl .Lws_frame_p14_1
+.Lws_frame_p14_M0:
   movs r0, #0
   movs r2, #0
-  bl .Lp14_0
-.Lp14_1:
+  bl .Lws_frame_p14_0
+.Lws_frame_p14_1:
   movs r3, #0
   movs r0, r1
   movs r2, r3
-  bl .Lp14_0
-.Lp14_0:
+  bl .Lws_frame_p14_0
+.Lws_frame_p14_0:
   movs r1, r2
   add sp, #32
   pop {r7, pc}
-.size oct, .-oct
+.size ws_frame_oct, .-ws_frame_oct
 
 .text
 .align 2
-.global be16
-.type be16, %function
+.global ws_frame_be16
+.type ws_frame_be16, %function
 .thumb_func
-be16:
+ws_frame_be16:
   push {r4, r5, r6, r7, lr}
   sub sp, #52
   mov r7, r8
@@ -333,11 +337,11 @@ be16:
   movs r1, r5
   movs r2, r6
   mov r3, r8
-  bl oct
+  bl ws_frame_oct
   movs r2, #1
   lsls r2, r2, #8
   movs r3, #0
-  bl muro_umul64
+  bl ws_frame_muro_umul64
   mov r9, r0
   mov r10, r1
   movs r0, #1
@@ -352,7 +356,7 @@ be16:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl oct
+  bl ws_frame_oct
   movs r2, r0
   mov r0, r9
   movs r3, r1
@@ -367,14 +371,14 @@ be16:
   mov r10, r7
   add sp, #52
   pop {r4, r5, r6, r7, pc}
-.size be16, .-be16
+.size ws_frame_be16, .-ws_frame_be16
 
 .text
 .align 2
-.global be32
-.type be32, %function
+.global ws_frame_be32
+.type ws_frame_be32, %function
 .thumb_func
-be32:
+ws_frame_be32:
   push {r4, r5, r6, r7, lr}
   sub sp, #52
   mov r7, r8
@@ -391,12 +395,12 @@ be32:
   movs r1, r5
   movs r2, r6
   mov r3, r8
-  bl be16
+  bl ws_frame_be16
   movs r2, #1
   lsls r2, r2, #8
   lsls r2, r2, #8
   movs r3, #0
-  bl muro_umul64
+  bl ws_frame_muro_umul64
   mov r9, r0
   mov r10, r1
   movs r0, #2
@@ -411,7 +415,7 @@ be32:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl be16
+  bl ws_frame_be16
   movs r2, r0
   mov r0, r9
   movs r3, r1
@@ -426,14 +430,14 @@ be32:
   mov r10, r7
   add sp, #52
   pop {r4, r5, r6, r7, pc}
-.size be32, .-be32
+.size ws_frame_be32, .-ws_frame_be32
 
 .text
 .align 2
-.global be64
-.type be64, %function
+.global ws_frame_be64
+.type ws_frame_be64, %function
 .thumb_func
-be64:
+ws_frame_be64:
   push {r4, r5, r6, r7, lr}
   sub sp, #52
   mov r7, r8
@@ -450,10 +454,10 @@ be64:
   movs r1, r5
   movs r2, r6
   mov r3, r8
-  bl be32
+  bl ws_frame_be32
   movs r2, #0
   movs r3, #1
-  bl muro_umul64
+  bl ws_frame_muro_umul64
   mov r9, r0
   mov r10, r1
   movs r0, #4
@@ -468,7 +472,7 @@ be64:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl be32
+  bl ws_frame_be32
   movs r2, r0
   mov r0, r9
   movs r3, r1
@@ -483,14 +487,14 @@ be64:
   mov r10, r7
   add sp, #52
   pop {r4, r5, r6, r7, pc}
-.size be64, .-be64
+.size ws_frame_be64, .-ws_frame_be64
 
 .text
 .align 2
-.global opOf
-.type opOf, %function
+.global ws_frame_opOf
+.type ws_frame_opOf, %function
 .thumb_func
-opOf:
+ws_frame_opOf:
   push {r4, r5, lr}
   sub sp, #4
   movs r4, r0
@@ -501,189 +505,189 @@ opOf:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M0
-  bl .Lp18_1
-.Lp18_M0:
+  bne .Lws_frame_p18_M0
+  bl .Lws_frame_p18_1
+.Lws_frame_p18_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M1
-  bl .Lp18_3
-.Lp18_M1:
+  bne .Lws_frame_p18_M1
+  bl .Lws_frame_p18_3
+.Lws_frame_p18_M1:
   movs r0, #2
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M2
-  bl .Lp18_5
-.Lp18_M2:
+  bne .Lws_frame_p18_M2
+  bl .Lws_frame_p18_5
+.Lws_frame_p18_M2:
   movs r0, #8
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M3
-  bl .Lp18_7
-.Lp18_M3:
+  bne .Lws_frame_p18_M3
+  bl .Lws_frame_p18_7
+.Lws_frame_p18_M3:
   movs r0, #9
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M4
-  bl .Lp18_9
-.Lp18_M4:
+  bne .Lws_frame_p18_M4
+  bl .Lws_frame_p18_9
+.Lws_frame_p18_M4:
   movs r0, #10
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp18_M5
-  bl .Lp18_11
-.Lp18_M5:
+  bne .Lws_frame_p18_M5
+  bl .Lws_frame_p18_11
+.Lws_frame_p18_M5:
   movs r0, #6
-  bl .Lp18_10
-.Lp18_11:
+  bl .Lws_frame_p18_10
+.Lws_frame_p18_11:
   movs r1, #5
   movs r0, r1
-  bl .Lp18_10
-.Lp18_10:
-  bl .Lp18_8
-.Lp18_9:
+  bl .Lws_frame_p18_10
+.Lws_frame_p18_10:
+  bl .Lws_frame_p18_8
+.Lws_frame_p18_9:
   movs r1, #4
   movs r0, r1
-  bl .Lp18_8
-.Lp18_8:
-  bl .Lp18_6
-.Lp18_7:
+  bl .Lws_frame_p18_8
+.Lws_frame_p18_8:
+  bl .Lws_frame_p18_6
+.Lws_frame_p18_7:
   movs r1, #3
   movs r0, r1
-  bl .Lp18_6
-.Lp18_6:
-  bl .Lp18_4
-.Lp18_5:
+  bl .Lws_frame_p18_6
+.Lws_frame_p18_6:
+  bl .Lws_frame_p18_4
+.Lws_frame_p18_5:
   movs r1, #2
   movs r0, r1
-  bl .Lp18_4
-.Lp18_4:
-  bl .Lp18_2
-.Lp18_3:
+  bl .Lws_frame_p18_4
+.Lws_frame_p18_4:
+  bl .Lws_frame_p18_2
+.Lws_frame_p18_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp18_2
-.Lp18_2:
-  bl .Lp18_0
-.Lp18_1:
+  bl .Lws_frame_p18_2
+.Lws_frame_p18_2:
+  bl .Lws_frame_p18_0
+.Lws_frame_p18_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp18_0
-.Lp18_0:
+  bl .Lws_frame_p18_0
+.Lws_frame_p18_0:
   add sp, #4
   pop {r4, r5, pc}
-.size opOf, .-opOf
+.size ws_frame_opOf, .-ws_frame_opOf
 
 .text
 .align 2
-.global opWord
-.type opWord, %function
+.global ws_frame_opWord
+.type ws_frame_opWord, %function
 .thumb_func
-opWord:
+ws_frame_opWord:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp19_M0
-  bl .Lp19_1
-.Lp19_M0:
+  bne .Lws_frame_p19_M0
+  bl .Lws_frame_p19_1
+.Lws_frame_p19_M0:
   cmp r0, #1
-  bne .Lp19_M1
-  bl .Lp19_2
-.Lp19_M1:
+  bne .Lws_frame_p19_M1
+  bl .Lws_frame_p19_2
+.Lws_frame_p19_M1:
   cmp r0, #2
-  bne .Lp19_M2
-  bl .Lp19_3
-.Lp19_M2:
+  bne .Lws_frame_p19_M2
+  bl .Lws_frame_p19_3
+.Lws_frame_p19_M2:
   cmp r0, #3
-  bne .Lp19_M3
-  bl .Lp19_4
-.Lp19_M3:
+  bne .Lws_frame_p19_M3
+  bl .Lws_frame_p19_4
+.Lws_frame_p19_M3:
   cmp r0, #4
-  bne .Lp19_M4
-  bl .Lp19_5
-.Lp19_M4:
+  bne .Lws_frame_p19_M4
+  bl .Lws_frame_p19_5
+.Lws_frame_p19_M4:
   cmp r0, #5
-  bne .Lp19_M5
-  bl .Lp19_6
-.Lp19_M5:
+  bne .Lws_frame_p19_M5
+  bl .Lws_frame_p19_6
+.Lws_frame_p19_M5:
   movs r0, #3
   movs r1, #0
-  bl .Lp19_0
-.Lp19_1:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_1:
   movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_2:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_2:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_3:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_3:
   movs r2, #2
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_4:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_4:
   movs r2, #8
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_5:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_5:
   movs r2, #9
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_6:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_6:
   movs r2, #10
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp19_0
-.Lp19_0:
+  bl .Lws_frame_p19_0
+.Lws_frame_p19_0:
   add sp, #4
   pop {pc}
-.size opWord, .-opWord
+.size ws_frame_opWord, .-ws_frame_opWord
 
 .text
 .align 2
-.global formOf
-.type formOf, %function
+.global ws_frame_formOf
+.type ws_frame_formOf, %function
 .thumb_func
-formOf:
+ws_frame_formOf:
   push {lr}
   sub sp, #36
   movs r2, #126
@@ -700,394 +704,394 @@ formOf:
   ldr r0, [sp, #0]
   ldr r1, [sp, #4]
   cmp r2, #1
-  bne .Lp20_M0
-  bl .Lp20_1
-.Lp20_M0:
+  bne .Lws_frame_p20_M0
+  bl .Lws_frame_p20_1
+.Lws_frame_p20_M0:
   movs r2, #126
   movs r3, #0
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp20_M1
-  bl .Lp20_3
-.Lp20_M1:
+  bne .Lws_frame_p20_M1
+  bl .Lws_frame_p20_3
+.Lws_frame_p20_M1:
   movs r0, #2
-  bl .Lp20_2
-.Lp20_3:
+  bl .Lws_frame_p20_2
+.Lws_frame_p20_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp20_2
-.Lp20_2:
-  bl .Lp20_0
-.Lp20_1:
+  bl .Lws_frame_p20_2
+.Lws_frame_p20_2:
+  bl .Lws_frame_p20_0
+.Lws_frame_p20_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp20_0
-.Lp20_0:
+  bl .Lws_frame_p20_0
+.Lws_frame_p20_0:
   add sp, #36
   pop {pc}
-.size formOf, .-formOf
+.size ws_frame_formOf, .-ws_frame_formOf
 
 .text
 .align 2
-.global isControl
-.type isControl, %function
+.global ws_frame_isControl
+.type ws_frame_isControl, %function
 .thumb_func
-isControl:
+ws_frame_isControl:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp21_M0
-  bl .Lp21_1
-.Lp21_M0:
+  bne .Lws_frame_p21_M0
+  bl .Lws_frame_p21_1
+.Lws_frame_p21_M0:
   cmp r0, #1
-  bne .Lp21_M1
-  bl .Lp21_2
-.Lp21_M1:
+  bne .Lws_frame_p21_M1
+  bl .Lws_frame_p21_2
+.Lws_frame_p21_M1:
   cmp r0, #2
-  bne .Lp21_M2
-  bl .Lp21_3
-.Lp21_M2:
+  bne .Lws_frame_p21_M2
+  bl .Lws_frame_p21_3
+.Lws_frame_p21_M2:
   cmp r0, #3
-  bne .Lp21_M3
-  bl .Lp21_4
-.Lp21_M3:
+  bne .Lws_frame_p21_M3
+  bl .Lws_frame_p21_4
+.Lws_frame_p21_M3:
   cmp r0, #4
-  bne .Lp21_M4
-  bl .Lp21_5
-.Lp21_M4:
+  bne .Lws_frame_p21_M4
+  bl .Lws_frame_p21_5
+.Lws_frame_p21_M4:
   cmp r0, #5
-  bne .Lp21_M5
-  bl .Lp21_6
-.Lp21_M5:
+  bne .Lws_frame_p21_M5
+  bl .Lws_frame_p21_6
+.Lws_frame_p21_M5:
   movs r0, #0
-  bl .Lp21_0
-.Lp21_1:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp21_0
-.Lp21_2:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp21_0
-.Lp21_3:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp21_0
-.Lp21_4:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_4:
   movs r1, #1
   movs r0, r1
-  bl .Lp21_0
-.Lp21_5:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_5:
   movs r1, #1
   movs r0, r1
-  bl .Lp21_0
-.Lp21_6:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_6:
   movs r1, #1
   movs r0, r1
-  bl .Lp21_0
-.Lp21_0:
+  bl .Lws_frame_p21_0
+.Lws_frame_p21_0:
   add sp, #4
   pop {pc}
-.size isControl, .-isControl
+.size ws_frame_isControl, .-ws_frame_isControl
 
 .text
 .align 2
-.global isData
-.type isData, %function
+.global ws_frame_isData
+.type ws_frame_isData, %function
 .thumb_func
-isData:
+ws_frame_isData:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp22_M0
-  bl .Lp22_1
-.Lp22_M0:
+  bne .Lws_frame_p22_M0
+  bl .Lws_frame_p22_1
+.Lws_frame_p22_M0:
   cmp r0, #1
-  bne .Lp22_M1
-  bl .Lp22_2
-.Lp22_M1:
+  bne .Lws_frame_p22_M1
+  bl .Lws_frame_p22_2
+.Lws_frame_p22_M1:
   cmp r0, #2
-  bne .Lp22_M2
-  bl .Lp22_3
-.Lp22_M2:
+  bne .Lws_frame_p22_M2
+  bl .Lws_frame_p22_3
+.Lws_frame_p22_M2:
   cmp r0, #3
-  bne .Lp22_M3
-  bl .Lp22_4
-.Lp22_M3:
+  bne .Lws_frame_p22_M3
+  bl .Lws_frame_p22_4
+.Lws_frame_p22_M3:
   cmp r0, #4
-  bne .Lp22_M4
-  bl .Lp22_5
-.Lp22_M4:
+  bne .Lws_frame_p22_M4
+  bl .Lws_frame_p22_5
+.Lws_frame_p22_M4:
   cmp r0, #5
-  bne .Lp22_M5
-  bl .Lp22_6
-.Lp22_M5:
+  bne .Lws_frame_p22_M5
+  bl .Lws_frame_p22_6
+.Lws_frame_p22_M5:
   movs r0, #0
-  bl .Lp22_0
-.Lp22_1:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp22_0
-.Lp22_2:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_2:
   movs r1, #1
   movs r0, r1
-  bl .Lp22_0
-.Lp22_3:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp22_0
-.Lp22_4:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp22_0
-.Lp22_5:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp22_0
-.Lp22_6:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_6:
   movs r1, #0
   movs r0, r1
-  bl .Lp22_0
-.Lp22_0:
+  bl .Lws_frame_p22_0
+.Lws_frame_p22_0:
   add sp, #4
   pop {pc}
-.size isData, .-isData
+.size ws_frame_isData, .-ws_frame_isData
 
 .text
 .align 2
-.global isStart
-.type isStart, %function
+.global ws_frame_isStart
+.type ws_frame_isStart, %function
 .thumb_func
-isStart:
+ws_frame_isStart:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp23_M0
-  bl .Lp23_1
-.Lp23_M0:
+  bne .Lws_frame_p23_M0
+  bl .Lws_frame_p23_1
+.Lws_frame_p23_M0:
   cmp r0, #1
-  bne .Lp23_M1
-  bl .Lp23_2
-.Lp23_M1:
+  bne .Lws_frame_p23_M1
+  bl .Lws_frame_p23_2
+.Lws_frame_p23_M1:
   cmp r0, #2
-  bne .Lp23_M2
-  bl .Lp23_3
-.Lp23_M2:
+  bne .Lws_frame_p23_M2
+  bl .Lws_frame_p23_3
+.Lws_frame_p23_M2:
   cmp r0, #3
-  bne .Lp23_M3
-  bl .Lp23_4
-.Lp23_M3:
+  bne .Lws_frame_p23_M3
+  bl .Lws_frame_p23_4
+.Lws_frame_p23_M3:
   cmp r0, #4
-  bne .Lp23_M4
-  bl .Lp23_5
-.Lp23_M4:
+  bne .Lws_frame_p23_M4
+  bl .Lws_frame_p23_5
+.Lws_frame_p23_M4:
   cmp r0, #5
-  bne .Lp23_M5
-  bl .Lp23_6
-.Lp23_M5:
+  bne .Lws_frame_p23_M5
+  bl .Lws_frame_p23_6
+.Lws_frame_p23_M5:
   movs r0, #0
-  bl .Lp23_0
-.Lp23_1:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp23_0
-.Lp23_2:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_2:
   movs r1, #1
   movs r0, r1
-  bl .Lp23_0
-.Lp23_3:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp23_0
-.Lp23_4:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp23_0
-.Lp23_5:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp23_0
-.Lp23_6:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_6:
   movs r1, #0
   movs r0, r1
-  bl .Lp23_0
-.Lp23_0:
+  bl .Lws_frame_p23_0
+.Lws_frame_p23_0:
   add sp, #4
   pop {pc}
-.size isStart, .-isStart
+.size ws_frame_isStart, .-ws_frame_isStart
 
 .text
 .align 2
-.global isReservedOp
-.type isReservedOp, %function
+.global ws_frame_isReservedOp
+.type ws_frame_isReservedOp, %function
 .thumb_func
-isReservedOp:
+ws_frame_isReservedOp:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp24_M0
-  bl .Lp24_1
-.Lp24_M0:
+  bne .Lws_frame_p24_M0
+  bl .Lws_frame_p24_1
+.Lws_frame_p24_M0:
   cmp r0, #1
-  bne .Lp24_M1
-  bl .Lp24_2
-.Lp24_M1:
+  bne .Lws_frame_p24_M1
+  bl .Lws_frame_p24_2
+.Lws_frame_p24_M1:
   cmp r0, #2
-  bne .Lp24_M2
-  bl .Lp24_3
-.Lp24_M2:
+  bne .Lws_frame_p24_M2
+  bl .Lws_frame_p24_3
+.Lws_frame_p24_M2:
   cmp r0, #3
-  bne .Lp24_M3
-  bl .Lp24_4
-.Lp24_M3:
+  bne .Lws_frame_p24_M3
+  bl .Lws_frame_p24_4
+.Lws_frame_p24_M3:
   cmp r0, #4
-  bne .Lp24_M4
-  bl .Lp24_5
-.Lp24_M4:
+  bne .Lws_frame_p24_M4
+  bl .Lws_frame_p24_5
+.Lws_frame_p24_M4:
   cmp r0, #5
-  bne .Lp24_M5
-  bl .Lp24_6
-.Lp24_M5:
+  bne .Lws_frame_p24_M5
+  bl .Lws_frame_p24_6
+.Lws_frame_p24_M5:
   movs r0, #1
-  bl .Lp24_0
-.Lp24_1:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_2:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_3:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_4:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_5:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_6:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_6:
   movs r1, #0
   movs r0, r1
-  bl .Lp24_0
-.Lp24_0:
+  bl .Lws_frame_p24_0
+.Lws_frame_p24_0:
   add sp, #4
   pop {pc}
-.size isReservedOp, .-isReservedOp
+.size ws_frame_isReservedOp, .-ws_frame_isReservedOp
 
 .text
 .align 2
-.global isForm7
-.type isForm7, %function
+.global ws_frame_isForm7
+.type ws_frame_isForm7, %function
 .thumb_func
-isForm7:
+ws_frame_isForm7:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp25_M0
-  bl .Lp25_1
-.Lp25_M0:
+  bne .Lws_frame_p25_M0
+  bl .Lws_frame_p25_1
+.Lws_frame_p25_M0:
   cmp r0, #1
-  bne .Lp25_M1
-  bl .Lp25_2
-.Lp25_M1:
+  bne .Lws_frame_p25_M1
+  bl .Lws_frame_p25_2
+.Lws_frame_p25_M1:
   movs r0, #0
-  bl .Lp25_0
-.Lp25_1:
+  bl .Lws_frame_p25_0
+.Lws_frame_p25_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp25_0
-.Lp25_2:
+  bl .Lws_frame_p25_0
+.Lws_frame_p25_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp25_0
-.Lp25_0:
+  bl .Lws_frame_p25_0
+.Lws_frame_p25_0:
   add sp, #4
   pop {pc}
-.size isForm7, .-isForm7
+.size ws_frame_isForm7, .-ws_frame_isForm7
 
 .text
 .align 2
-.global maskOk
-.type maskOk, %function
+.global ws_frame_maskOk
+.type ws_frame_maskOk, %function
 .thumb_func
-maskOk:
+ws_frame_maskOk:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp26_M0
-  bl .Lp26_1
-.Lp26_M0:
+  bne .Lws_frame_p26_M0
+  bl .Lws_frame_p26_1
+.Lws_frame_p26_M0:
   movs r0, r1
-  bl wnot
-  bl .Lp26_0
-.Lp26_1:
+  bl ws_frame_wnot
+  bl .Lws_frame_p26_0
+.Lws_frame_p26_1:
   movs r0, r1
-  bl .Lp26_0
-.Lp26_0:
+  bl .Lws_frame_p26_0
+.Lws_frame_p26_0:
   add sp, #4
   pop {pc}
-.size maskOk, .-maskOk
+.size ws_frame_maskOk, .-ws_frame_maskOk
 
 .text
 .align 2
-.global ctlFault
-.type ctlFault, %function
+.global ws_frame_ctlFault
+.type ws_frame_ctlFault, %function
 .thumb_func
-ctlFault:
+ws_frame_ctlFault:
   push {r4, r5, lr}
   sub sp, #4
   movs r4, r1
   movs r5, r2
-  bl isControl
+  bl ws_frame_isControl
   cmp r0, #1
-  bne .Lp27_M0
-  bl .Lp27_1
-.Lp27_M0:
+  bne .Lws_frame_p27_M0
+  bl .Lws_frame_p27_1
+.Lws_frame_p27_M0:
   movs r0, #0
-  bl .Lp27_0
-.Lp27_1:
+  bl .Lws_frame_p27_0
+.Lws_frame_p27_1:
   cmp r4, #1
-  bne .Lp27_M1
-  bl .Lp27_3
-.Lp27_M1:
+  bne .Lws_frame_p27_M1
+  bl .Lws_frame_p27_3
+.Lws_frame_p27_M1:
   movs r1, #4
-  bl .Lp27_2
-.Lp27_3:
+  bl .Lws_frame_p27_2
+.Lws_frame_p27_3:
   movs r0, r5
-  bl isForm7
+  bl ws_frame_isForm7
   movs r2, r0
   cmp r2, #1
-  bne .Lp27_M2
-  bl .Lp27_5
-.Lp27_M2:
+  bne .Lws_frame_p27_M2
+  bl .Lws_frame_p27_5
+.Lws_frame_p27_M2:
   movs r2, #5
-  bl .Lp27_4
-.Lp27_5:
+  bl .Lws_frame_p27_4
+.Lws_frame_p27_5:
   movs r3, #0
   movs r2, r3
-  bl .Lp27_4
-.Lp27_4:
+  bl .Lws_frame_p27_4
+.Lws_frame_p27_4:
   movs r1, r2
-  bl .Lp27_2
-.Lp27_2:
+  bl .Lws_frame_p27_2
+.Lws_frame_p27_2:
   movs r0, r1
-  bl .Lp27_0
-.Lp27_0:
+  bl .Lws_frame_p27_0
+.Lws_frame_p27_0:
   add sp, #4
   pop {r4, r5, pc}
-.size ctlFault, .-ctlFault
+.size ws_frame_ctlFault, .-ws_frame_ctlFault
 
 .text
 .align 2
-.global headFault
-.type headFault, %function
+.global ws_frame_headFault
+.type ws_frame_headFault, %function
 .thumb_func
-headFault:
+ws_frame_headFault:
   push {r4, r5, r6, r7, lr}
   sub sp, #44
   mov r7, r8
@@ -1103,281 +1107,281 @@ headFault:
   ldr r7, [sp, #68]
   mov r9, r7
   cmp r0, #1
-  bne .Lp28_M0
-  bl .Lp28_1
-.Lp28_M0:
+  bne .Lws_frame_p28_M0
+  bl .Lws_frame_p28_1
+.Lws_frame_p28_M0:
   movs r0, #1
-  bl .Lp28_0
-.Lp28_1:
+  bl .Lws_frame_p28_0
+.Lws_frame_p28_1:
   movs r0, r5
-  bl isReservedOp
+  bl ws_frame_isReservedOp
   movs r1, r0
   cmp r1, #1
-  bne .Lp28_M1
-  bl .Lp28_3
-.Lp28_M1:
+  bne .Lws_frame_p28_M1
+  bl .Lws_frame_p28_3
+.Lws_frame_p28_M1:
   mov r0, r8
   movs r1, r6
-  bl maskOk
+  bl ws_frame_maskOk
   movs r1, r0
   cmp r1, #1
-  bne .Lp28_M2
-  bl .Lp28_5
-.Lp28_M2:
+  bne .Lws_frame_p28_M2
+  bl .Lws_frame_p28_5
+.Lws_frame_p28_M2:
   movs r1, #3
-  bl .Lp28_4
-.Lp28_5:
+  bl .Lws_frame_p28_4
+.Lws_frame_p28_5:
   movs r0, r5
   movs r1, r4
   mov r2, r9
-  bl ctlFault
+  bl ws_frame_ctlFault
   movs r2, r0
   movs r1, r2
-  bl .Lp28_4
-.Lp28_4:
-  bl .Lp28_2
-.Lp28_3:
+  bl .Lws_frame_p28_4
+.Lws_frame_p28_4:
+  bl .Lws_frame_p28_2
+.Lws_frame_p28_3:
   movs r2, #2
   movs r1, r2
-  bl .Lp28_2
-.Lp28_2:
+  bl .Lws_frame_p28_2
+.Lws_frame_p28_2:
   movs r0, r1
-  bl .Lp28_0
-.Lp28_0:
+  bl .Lws_frame_p28_0
+.Lws_frame_p28_0:
   ldr r7, [sp, #0]
   mov r8, r7
   ldr r7, [sp, #4]
   mov r9, r7
   add sp, #44
   pop {r4, r5, r6, r7, pc}
-.size headFault, .-headFault
+.size ws_frame_headFault, .-ws_frame_headFault
 
 .text
 .align 2
-.global isNoFault
-.type isNoFault, %function
+.global ws_frame_isNoFault
+.type ws_frame_isNoFault, %function
 .thumb_func
-isNoFault:
+ws_frame_isNoFault:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp29_M0
-  bl .Lp29_1
-.Lp29_M0:
+  bne .Lws_frame_p29_M0
+  bl .Lws_frame_p29_1
+.Lws_frame_p29_M0:
   cmp r0, #1
-  bne .Lp29_M1
-  bl .Lp29_2
-.Lp29_M1:
+  bne .Lws_frame_p29_M1
+  bl .Lws_frame_p29_2
+.Lws_frame_p29_M1:
   cmp r0, #2
-  bne .Lp29_M2
-  bl .Lp29_3
-.Lp29_M2:
+  bne .Lws_frame_p29_M2
+  bl .Lws_frame_p29_3
+.Lws_frame_p29_M2:
   cmp r0, #3
-  bne .Lp29_M3
-  bl .Lp29_4
-.Lp29_M3:
+  bne .Lws_frame_p29_M3
+  bl .Lws_frame_p29_4
+.Lws_frame_p29_M3:
   cmp r0, #4
-  bne .Lp29_M4
-  bl .Lp29_5
-.Lp29_M4:
+  bne .Lws_frame_p29_M4
+  bl .Lws_frame_p29_5
+.Lws_frame_p29_M4:
   movs r0, #0
-  bl .Lp29_0
-.Lp29_1:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp29_0
-.Lp29_2:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp29_0
-.Lp29_3:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp29_0
-.Lp29_4:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp29_0
-.Lp29_5:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp29_0
-.Lp29_0:
+  bl .Lws_frame_p29_0
+.Lws_frame_p29_0:
   add sp, #4
   pop {pc}
-.size isNoFault, .-isNoFault
+.size ws_frame_isNoFault, .-ws_frame_isNoFault
 
 .text
 .align 2
-.global isMaskFault
-.type isMaskFault, %function
+.global ws_frame_isMaskFault
+.type ws_frame_isMaskFault, %function
 .thumb_func
-isMaskFault:
+ws_frame_isMaskFault:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp30_M0
-  bl .Lp30_1
-.Lp30_M0:
+  bne .Lws_frame_p30_M0
+  bl .Lws_frame_p30_1
+.Lws_frame_p30_M0:
   cmp r0, #1
-  bne .Lp30_M1
-  bl .Lp30_2
-.Lp30_M1:
+  bne .Lws_frame_p30_M1
+  bl .Lws_frame_p30_2
+.Lws_frame_p30_M1:
   cmp r0, #2
-  bne .Lp30_M2
-  bl .Lp30_3
-.Lp30_M2:
+  bne .Lws_frame_p30_M2
+  bl .Lws_frame_p30_3
+.Lws_frame_p30_M2:
   cmp r0, #3
-  bne .Lp30_M3
-  bl .Lp30_4
-.Lp30_M3:
+  bne .Lws_frame_p30_M3
+  bl .Lws_frame_p30_4
+.Lws_frame_p30_M3:
   cmp r0, #4
-  bne .Lp30_M4
-  bl .Lp30_5
-.Lp30_M4:
+  bne .Lws_frame_p30_M4
+  bl .Lws_frame_p30_5
+.Lws_frame_p30_M4:
   movs r0, #0
-  bl .Lp30_0
-.Lp30_1:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp30_0
-.Lp30_2:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp30_0
-.Lp30_3:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp30_0
-.Lp30_4:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_4:
   movs r1, #1
   movs r0, r1
-  bl .Lp30_0
-.Lp30_5:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp30_0
-.Lp30_0:
+  bl .Lws_frame_p30_0
+.Lws_frame_p30_0:
   add sp, #4
   pop {pc}
-.size isMaskFault, .-isMaskFault
+.size ws_frame_isMaskFault, .-ws_frame_isMaskFault
 
 .text
 .align 2
-.global isFinFault
-.type isFinFault, %function
+.global ws_frame_isFinFault
+.type ws_frame_isFinFault, %function
 .thumb_func
-isFinFault:
+ws_frame_isFinFault:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp31_M0
-  bl .Lp31_1
-.Lp31_M0:
+  bne .Lws_frame_p31_M0
+  bl .Lws_frame_p31_1
+.Lws_frame_p31_M0:
   cmp r0, #1
-  bne .Lp31_M1
-  bl .Lp31_2
-.Lp31_M1:
+  bne .Lws_frame_p31_M1
+  bl .Lws_frame_p31_2
+.Lws_frame_p31_M1:
   cmp r0, #2
-  bne .Lp31_M2
-  bl .Lp31_3
-.Lp31_M2:
+  bne .Lws_frame_p31_M2
+  bl .Lws_frame_p31_3
+.Lws_frame_p31_M2:
   cmp r0, #3
-  bne .Lp31_M3
-  bl .Lp31_4
-.Lp31_M3:
+  bne .Lws_frame_p31_M3
+  bl .Lws_frame_p31_4
+.Lws_frame_p31_M3:
   cmp r0, #4
-  bne .Lp31_M4
-  bl .Lp31_5
-.Lp31_M4:
+  bne .Lws_frame_p31_M4
+  bl .Lws_frame_p31_5
+.Lws_frame_p31_M4:
   movs r0, #0
-  bl .Lp31_0
-.Lp31_1:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp31_0
-.Lp31_2:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp31_0
-.Lp31_3:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp31_0
-.Lp31_4:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp31_0
-.Lp31_5:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_5:
   movs r1, #1
   movs r0, r1
-  bl .Lp31_0
-.Lp31_0:
+  bl .Lws_frame_p31_0
+.Lws_frame_p31_0:
   add sp, #4
   pop {pc}
-.size isFinFault, .-isFinFault
+.size ws_frame_isFinFault, .-ws_frame_isFinFault
 
 .text
 .align 2
-.global isLenFault
-.type isLenFault, %function
+.global ws_frame_isLenFault
+.type ws_frame_isLenFault, %function
 .thumb_func
-isLenFault:
+ws_frame_isLenFault:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp32_M0
-  bl .Lp32_1
-.Lp32_M0:
+  bne .Lws_frame_p32_M0
+  bl .Lws_frame_p32_1
+.Lws_frame_p32_M0:
   cmp r0, #1
-  bne .Lp32_M1
-  bl .Lp32_2
-.Lp32_M1:
+  bne .Lws_frame_p32_M1
+  bl .Lws_frame_p32_2
+.Lws_frame_p32_M1:
   cmp r0, #2
-  bne .Lp32_M2
-  bl .Lp32_3
-.Lp32_M2:
+  bne .Lws_frame_p32_M2
+  bl .Lws_frame_p32_3
+.Lws_frame_p32_M2:
   cmp r0, #3
-  bne .Lp32_M3
-  bl .Lp32_4
-.Lp32_M3:
+  bne .Lws_frame_p32_M3
+  bl .Lws_frame_p32_4
+.Lws_frame_p32_M3:
   cmp r0, #4
-  bne .Lp32_M4
-  bl .Lp32_5
-.Lp32_M4:
+  bne .Lws_frame_p32_M4
+  bl .Lws_frame_p32_5
+.Lws_frame_p32_M4:
   movs r0, #1
-  bl .Lp32_0
-.Lp32_1:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp32_0
-.Lp32_2:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp32_0
-.Lp32_3:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp32_0
-.Lp32_4:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_4:
   movs r1, #0
   movs r0, r1
-  bl .Lp32_0
-.Lp32_5:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_5:
   movs r1, #0
   movs r0, r1
-  bl .Lp32_0
-.Lp32_0:
+  bl .Lws_frame_p32_0
+.Lws_frame_p32_0:
   add sp, #4
   pop {pc}
-.size isLenFault, .-isLenFault
+.size ws_frame_isLenFault, .-ws_frame_isLenFault
 
 .text
 .align 2
-.global hMore
-.type hMore, %function
+.global ws_frame_hMore
+.type ws_frame_hMore, %function
 .thumb_func
-hMore:
+ws_frame_hMore:
   movs r1, #1
   movs r2, #0
   str r1, [r0, #0]
@@ -1407,14 +1411,14 @@ hMore:
   str r1, [r0, #48]
   str r2, [r0, #52]
   bx lr
-.size hMore, .-hMore
+.size ws_frame_hMore, .-ws_frame_hMore
 
 .text
 .align 2
-.global hFail
-.type hFail, %function
+.global ws_frame_hFail
+.type ws_frame_hFail, %function
 .thumb_func
-hFail:
+ws_frame_hFail:
   push {r4}
   sub sp, #4
   movs r1, r2
@@ -1448,88 +1452,88 @@ hFail:
   add sp, #4
   pop {r4}
   bx lr
-.size hFail, .-hFail
+.size ws_frame_hFail, .-ws_frame_hFail
 
 .text
 .align 2
-.global finOf
-.type finOf, %function
+.global ws_frame_finOf
+.type ws_frame_finOf, %function
 .thumb_func
-finOf:
+ws_frame_finOf:
   push {lr}
   sub sp, #4
   movs r2, #128
   movs r3, #0
-  bl has
+  bl ws_frame_has
   add sp, #4
   pop {pc}
-.size finOf, .-finOf
+.size ws_frame_finOf, .-ws_frame_finOf
 
 .text
 .align 2
-.global rsvZero
-.type rsvZero, %function
+.global ws_frame_rsvZero
+.type ws_frame_rsvZero, %function
 .thumb_func
-rsvZero:
+ws_frame_rsvZero:
   push {lr}
   sub sp, #36
   movs r2, #112
   movs r3, #0
   ands r0, r2
   ands r1, r3
-  bl isNil
+  bl ws_frame_isNil
   add sp, #36
   pop {pc}
-.size rsvZero, .-rsvZero
+.size ws_frame_rsvZero, .-ws_frame_rsvZero
 
 .text
 .align 2
-.global maskedOf
-.type maskedOf, %function
+.global ws_frame_maskedOf
+.type ws_frame_maskedOf, %function
 .thumb_func
-maskedOf:
+ws_frame_maskedOf:
   push {lr}
   sub sp, #4
   movs r2, #128
   movs r3, #0
-  bl has
+  bl ws_frame_has
   add sp, #4
   pop {pc}
-.size maskedOf, .-maskedOf
+.size ws_frame_maskedOf, .-ws_frame_maskedOf
 
 .text
 .align 2
-.global keyLen
-.type keyLen, %function
+.global ws_frame_keyLen
+.type ws_frame_keyLen, %function
 .thumb_func
-keyLen:
+ws_frame_keyLen:
   push {lr}
   sub sp, #4
-  bl maskedOf
+  bl ws_frame_maskedOf
   cmp r0, #1
-  bne .Lp38_M0
-  bl .Lp38_1
-.Lp38_M0:
+  bne .Lws_frame_p38_M0
+  bl .Lws_frame_p38_1
+.Lws_frame_p38_M0:
   movs r0, #0
   movs r1, #0
-  bl .Lp38_0
-.Lp38_1:
+  bl .Lws_frame_p38_0
+.Lws_frame_p38_1:
   movs r2, #4
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp38_0
-.Lp38_0:
+  bl .Lws_frame_p38_0
+.Lws_frame_p38_0:
   add sp, #4
   pop {pc}
-.size keyLen, .-keyLen
+.size ws_frame_keyLen, .-ws_frame_keyLen
 
 .text
 .align 2
-.global sized
-.type sized, %function
+.global ws_frame_sized
+.type ws_frame_sized, %function
 .thumb_func
-sized:
+ws_frame_sized:
   push {r4, r5, r6, r7, lr}
   sub sp, #68
   mov r7, r8
@@ -1571,16 +1575,16 @@ sized:
   movs r1, r0
   ldr r0, [sp, #32]
   cmp r1, #1
-  bne .Lp39_M0
-  bl .Lp39_1
-.Lp39_M0:
+  bne .Lws_frame_p39_M0
+  bl .Lws_frame_p39_1
+.Lws_frame_p39_M0:
   movs r1, r0
   mov r8, r1
   movs r0, #0
   mov r9, r0
   ldr r0, [sp, #4]
   ldr r1, [sp, #8]
-  bl keyLen
+  bl ws_frame_keyLen
   movs r2, r0
   movs r0, r4
   movs r3, r1
@@ -1598,9 +1602,9 @@ sized:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp39_M1
-  bl .Lp39_3
-.Lp39_M1:
+  bne .Lws_frame_p39_M1
+  bl .Lws_frame_p39_3
+.Lws_frame_p39_M1:
   movs r0, #0
   movs r1, #0
   ldr r2, [sp, #0]
@@ -1615,8 +1619,8 @@ sized:
   str r1, [r0, #12]
   movs r0, r5
   movs r1, r6
-  bl finOf
-  bl bit
+  bl ws_frame_finOf
+  bl ws_frame_bit
   ldr r2, [sp, #0]
   str r0, [r2, #16]
   ldr r0, [sp, #0]
@@ -1641,7 +1645,7 @@ sized:
   str r0, [r1, #36]
   ldr r0, [sp, #4]
   ldr r1, [sp, #8]
-  bl keyLen
+  bl ws_frame_keyLen
   movs r2, r0
   movs r0, r4
   movs r3, r1
@@ -1654,27 +1658,27 @@ sized:
   str r1, [r0, #44]
   ldr r0, [sp, #4]
   ldr r1, [sp, #8]
-  bl maskedOf
-  bl bit
+  bl ws_frame_maskedOf
+  bl ws_frame_bit
   ldr r2, [sp, #0]
   str r0, [r2, #48]
   ldr r0, [sp, #0]
   str r1, [r0, #52]
-  bl .Lp39_2
-.Lp39_3:
+  bl .Lws_frame_p39_2
+.Lws_frame_p39_3:
   ldr r0, [sp, #0]
-  bl hMore
-  bl .Lp39_2
-.Lp39_2:
-  bl .Lp39_0
-.Lp39_1:
-  bl codeTooBig
+  bl ws_frame_hMore
+  bl .Lws_frame_p39_2
+.Lws_frame_p39_2:
+  bl .Lws_frame_p39_0
+.Lws_frame_p39_1:
+  bl ws_frame_codeTooBig
   movs r2, r0
   ldr r0, [sp, #0]
   movs r3, r1
-  bl hFail
-  bl .Lp39_0
-.Lp39_0:
+  bl ws_frame_hFail
+  bl .Lws_frame_p39_0
+.Lws_frame_p39_0:
   ldr r0, [sp, #0]
   ldr r7, [sp, #16]
   mov r8, r7
@@ -1686,14 +1690,14 @@ sized:
   mov r11, r7
   add sp, #68
   pop {r4, r5, r6, r7, pc}
-.size sized, .-sized
+.size ws_frame_sized, .-ws_frame_sized
 
 .text
 .align 2
-.global len16
-.type len16, %function
+.global ws_frame_len16
+.type ws_frame_len16, %function
 .thumb_func
-len16:
+ws_frame_len16:
   push {r4, r5, r6, r7, lr}
   sub sp, #100
   mov r7, r8
@@ -1728,16 +1732,16 @@ len16:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp40_M0
-  bl .Lp40_1
-.Lp40_M0:
+  bne .Lws_frame_p40_M0
+  bl .Lws_frame_p40_1
+.Lws_frame_p40_M0:
   movs r0, #2
   movs r1, #0
   movs r2, r0
   movs r0, r5
   movs r3, r1
   ldr r1, [sp, #44]
-  bl be16
+  bl ws_frame_be16
   movs r2, #126
   movs r3, #0
   subs r0, r0, r2
@@ -1747,16 +1751,16 @@ len16:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp40_M1
-  bl .Lp40_3
-.Lp40_M1:
+  bne .Lws_frame_p40_M1
+  bl .Lws_frame_p40_3
+.Lws_frame_p40_M1:
   movs r0, #2
   movs r1, #0
   movs r2, r0
   movs r0, r5
   movs r3, r1
   ldr r1, [sp, #44]
-  bl be16
+  bl ws_frame_be16
   movs r2, #4
   movs r3, #0
   mov r7, r8
@@ -1776,22 +1780,22 @@ len16:
   ldr r0, [sp, #40]
   movs r1, r5
   ldr r2, [sp, #44]
-  bl sized
-  bl .Lp40_2
-.Lp40_3:
-  bl codeProtocol
+  bl ws_frame_sized
+  bl .Lws_frame_p40_2
+.Lws_frame_p40_3:
+  bl ws_frame_codeProtocol
   movs r2, r0
   ldr r0, [sp, #40]
   movs r3, r1
-  bl hFail
-  bl .Lp40_2
-.Lp40_2:
-  bl .Lp40_0
-.Lp40_1:
+  bl ws_frame_hFail
+  bl .Lws_frame_p40_2
+.Lws_frame_p40_2:
+  bl .Lws_frame_p40_0
+.Lws_frame_p40_1:
   ldr r0, [sp, #40]
-  bl hMore
-  bl .Lp40_0
-.Lp40_0:
+  bl ws_frame_hMore
+  bl .Lws_frame_p40_0
+.Lws_frame_p40_0:
   ldr r0, [sp, #40]
   ldr r7, [sp, #48]
   mov r8, r7
@@ -1803,14 +1807,14 @@ len16:
   mov r11, r7
   add sp, #100
   pop {r4, r5, r6, r7, pc}
-.size len16, .-len16
+.size ws_frame_len16, .-ws_frame_len16
 
 .text
 .align 2
-.global len64
-.type len64, %function
+.global ws_frame_len64
+.type ws_frame_len64, %function
 .thumb_func
-len64:
+ws_frame_len64:
   push {r4, r5, r6, r7, lr}
   sub sp, #108
   mov r7, r8
@@ -1846,9 +1850,9 @@ len64:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp41_M0
-  bl .Lp41_1
-.Lp41_M0:
+  bne .Lws_frame_p41_M0
+  bl .Lws_frame_p41_1
+.Lws_frame_p41_M0:
   movs r5, #128
   movs r6, #0
   movs r0, #2
@@ -1857,7 +1861,7 @@ len64:
   ldr r0, [sp, #44]
   movs r3, r1
   ldr r1, [sp, #48]
-  bl oct
+  bl ws_frame_oct
   movs r2, r0
   movs r0, r5
   movs r3, r1
@@ -1867,16 +1871,16 @@ len64:
   movs r0, #0
   adcs r0, r0
   cmp r0, #1
-  bne .Lp41_M1
-  bl .Lp41_3
-.Lp41_M1:
+  bne .Lws_frame_p41_M1
+  bl .Lws_frame_p41_3
+.Lws_frame_p41_M1:
   movs r0, #2
   movs r1, #0
   movs r2, r0
   ldr r0, [sp, #44]
   movs r3, r1
   ldr r1, [sp, #48]
-  bl be64
+  bl ws_frame_be64
   movs r2, #1
   lsls r2, r2, #8
   lsls r2, r2, #8
@@ -1888,16 +1892,16 @@ len64:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp41_M2
-  bl .Lp41_5
-.Lp41_M2:
+  bne .Lws_frame_p41_M2
+  bl .Lws_frame_p41_5
+.Lws_frame_p41_M2:
   movs r0, #2
   movs r1, #0
   movs r2, r0
   ldr r0, [sp, #44]
   movs r3, r1
   ldr r1, [sp, #48]
-  bl be64
+  bl ws_frame_be64
   movs r2, #10
   movs r3, #0
   mov r7, r8
@@ -1918,31 +1922,31 @@ len64:
   ldr r0, [sp, #40]
   ldr r1, [sp, #44]
   ldr r2, [sp, #48]
-  bl sized
-  bl .Lp41_4
-.Lp41_5:
-  bl codeProtocol
+  bl ws_frame_sized
+  bl .Lws_frame_p41_4
+.Lws_frame_p41_5:
+  bl ws_frame_codeProtocol
   movs r2, r0
   ldr r0, [sp, #40]
   movs r3, r1
-  bl hFail
-  bl .Lp41_4
-.Lp41_4:
-  bl .Lp41_2
-.Lp41_3:
-  bl codeProtocol
+  bl ws_frame_hFail
+  bl .Lws_frame_p41_4
+.Lws_frame_p41_4:
+  bl .Lws_frame_p41_2
+.Lws_frame_p41_3:
+  bl ws_frame_codeProtocol
   movs r2, r0
   ldr r0, [sp, #40]
   movs r3, r1
-  bl hFail
-  bl .Lp41_2
-.Lp41_2:
-  bl .Lp41_0
-.Lp41_1:
+  bl ws_frame_hFail
+  bl .Lws_frame_p41_2
+.Lws_frame_p41_2:
+  bl .Lws_frame_p41_0
+.Lws_frame_p41_1:
   ldr r0, [sp, #40]
-  bl hMore
-  bl .Lp41_0
-.Lp41_0:
+  bl ws_frame_hMore
+  bl .Lws_frame_p41_0
+.Lws_frame_p41_0:
   ldr r0, [sp, #40]
   ldr r7, [sp, #56]
   mov r8, r7
@@ -1954,14 +1958,14 @@ len64:
   mov r11, r7
   add sp, #108
   pop {r4, r5, r6, r7, pc}
-.size len64, .-len64
+.size ws_frame_len64, .-ws_frame_len64
 
 .text
 .align 2
-.global lenStage
-.type lenStage, %function
+.global ws_frame_lenStage
+.type ws_frame_lenStage, %function
 .thumb_func
-lenStage:
+ws_frame_lenStage:
   push {r4, r5, r6, r7, lr}
   sub sp, #100
   mov r7, r8
@@ -1989,14 +1993,14 @@ lenStage:
   mov r9, r7
   mov r4, r12
   cmp r4, #0
-  bne .Lp42_M0
-  bl .Lp42_1
-.Lp42_M0:
+  bne .Lws_frame_p42_M0
+  bl .Lws_frame_p42_1
+.Lws_frame_p42_M0:
   mov r4, r12
   cmp r4, #1
-  bne .Lp42_M1
-  bl .Lp42_2
-.Lp42_M1:
+  bne .Lws_frame_p42_M1
+  bl .Lws_frame_p42_2
+.Lws_frame_p42_M1:
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r5, [sp, #8]
@@ -2008,9 +2012,9 @@ lenStage:
   movs r2, r1
   movs r1, r0
   ldr r0, [sp, #40]
-  bl len64
-  bl .Lp42_0
-.Lp42_1:
+  bl ws_frame_len64
+  bl .Lws_frame_p42_0
+.Lws_frame_p42_1:
   movs r4, #127
   mov r12, r4
   movs r4, #0
@@ -2052,9 +2056,9 @@ lenStage:
   movs r2, r1
   movs r1, r0
   ldr r0, [sp, #40]
-  bl sized
-  bl .Lp42_0
-.Lp42_2:
+  bl ws_frame_sized
+  bl .Lws_frame_p42_0
+.Lws_frame_p42_2:
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r5, [sp, #8]
@@ -2066,9 +2070,9 @@ lenStage:
   movs r2, r1
   movs r1, r0
   ldr r0, [sp, #40]
-  bl len16
-  bl .Lp42_0
-.Lp42_0:
+  bl ws_frame_len16
+  bl .Lws_frame_p42_0
+.Lws_frame_p42_0:
   ldr r0, [sp, #40]
   ldr r7, [sp, #44]
   mov r8, r7
@@ -2082,14 +2086,14 @@ lenStage:
   mov r12, r7
   add sp, #100
   pop {r4, r5, r6, r7, pc}
-.size lenStage, .-lenStage
+.size ws_frame_lenStage, .-ws_frame_lenStage
 
 .text
 .align 2
-.global headAt
-.type headAt, %function
+.global ws_frame_headAt
+.type ws_frame_headAt, %function
 .thumb_func
-headAt:
+ws_frame_headAt:
   push {r4, r5, r6, r7, lr}
   sub sp, #116
   mov r7, r8
@@ -2118,11 +2122,11 @@ headAt:
   str r7, [sp, #56]
   mov r0, r8
   mov r1, r9
-  bl finOf
+  bl ws_frame_finOf
   movs r5, r0
   mov r0, r8
   mov r1, r9
-  bl rsvZero
+  bl ws_frame_rsvZero
   movs r6, r0
   movs r0, #15
   movs r1, #0
@@ -2132,11 +2136,11 @@ headAt:
   mov r1, r9
   ands r0, r2
   ands r1, r3
-  bl opOf
+  bl ws_frame_opOf
   mov r11, r0
   ldr r0, [sp, #44]
   ldr r1, [sp, #48]
-  bl maskedOf
+  bl ws_frame_maskedOf
   mov r10, r0
   movs r0, #127
   movs r1, #0
@@ -2146,26 +2150,26 @@ headAt:
   ldr r1, [sp, #48]
   ands r0, r2
   ands r1, r3
-  bl formOf
+  bl ws_frame_formOf
   str r4, [sp, #0]
   str r0, [sp, #4]
   movs r0, r5
   movs r1, r6
   mov r2, r11
   mov r3, r10
-  bl headFault
-  bl isNoFault
+  bl ws_frame_headFault
+  bl ws_frame_isNoFault
   cmp r0, #1
-  bne .Lp43_M0
-  bl .Lp43_1
-.Lp43_M0:
-  bl codeProtocol
+  bne .Lws_frame_p43_M0
+  bl .Lws_frame_p43_1
+.Lws_frame_p43_M0:
+  bl ws_frame_codeProtocol
   movs r2, r0
   ldr r0, [sp, #32]
   movs r3, r1
-  bl hFail
-  bl .Lp43_0
-.Lp43_1:
+  bl ws_frame_hFail
+  bl .Lws_frame_p43_0
+.Lws_frame_p43_1:
   movs r0, #127
   movs r1, #0
   movs r2, r0
@@ -2174,7 +2178,7 @@ headAt:
   ldr r1, [sp, #48]
   ands r0, r2
   ands r1, r3
-  bl formOf
+  bl ws_frame_formOf
   mov r7, r8
   str r7, [sp, #0]
   mov r7, r9
@@ -2191,9 +2195,9 @@ headAt:
   ldr r0, [sp, #32]
   ldr r1, [sp, #36]
   ldr r2, [sp, #40]
-  bl lenStage
-  bl .Lp43_0
-.Lp43_0:
+  bl ws_frame_lenStage
+  bl .Lws_frame_p43_0
+.Lws_frame_p43_0:
   ldr r0, [sp, #32]
   ldr r7, [sp, #60]
   mov r8, r7
@@ -2205,14 +2209,14 @@ headAt:
   mov r11, r7
   add sp, #116
   pop {r4, r5, r6, r7, pc}
-.size headAt, .-headAt
+.size ws_frame_headAt, .-ws_frame_headAt
 
 .text
 .align 2
-.global parseHead
-.type parseHead, %function
+.global ws_frame_parseHead
+.type ws_frame_parseHead, %function
 .thumb_func
-parseHead:
+ws_frame_parseHead:
   push {r4, r5, r6, r7, lr}
   sub sp, #92
   mov r7, r8
@@ -2242,16 +2246,16 @@ parseHead:
   movs r1, #1
   eors r0, r1
   cmp r0, #1
-  bne .Lp44_M0
-  bl .Lp44_1
-.Lp44_M0:
+  bne .Lws_frame_p44_M0
+  bl .Lws_frame_p44_1
+.Lws_frame_p44_M0:
   movs r0, #0
   movs r1, #0
   movs r2, r0
   movs r0, r5
   movs r3, r1
   movs r1, r6
-  bl oct
+  bl ws_frame_oct
   mov r11, r0
   movs r4, r1
   movs r0, #1
@@ -2260,7 +2264,7 @@ parseHead:
   movs r0, r5
   movs r3, r1
   movs r1, r6
-  bl oct
+  bl ws_frame_oct
   mov r7, r11
   str r7, [sp, #0]
   str r4, [sp, #4]
@@ -2275,13 +2279,13 @@ parseHead:
   ldr r0, [sp, #32]
   movs r1, r5
   movs r2, r6
-  bl headAt
-  bl .Lp44_0
-.Lp44_1:
+  bl ws_frame_headAt
+  bl .Lws_frame_p44_0
+.Lws_frame_p44_1:
   ldr r0, [sp, #32]
-  bl hMore
-  bl .Lp44_0
-.Lp44_0:
+  bl ws_frame_hMore
+  bl .Lws_frame_p44_0
+.Lws_frame_p44_0:
   ldr r0, [sp, #32]
   ldr r7, [sp, #36]
   mov r8, r7
@@ -2293,14 +2297,14 @@ parseHead:
   mov r11, r7
   add sp, #92
   pop {r4, r5, r6, r7, pc}
-.size parseHead, .-parseHead
+.size ws_frame_parseHead, .-ws_frame_parseHead
 
 .text
 .align 2
-.global kindOf
-.type kindOf, %function
+.global ws_frame_kindOf
+.type ws_frame_kindOf, %function
 .thumb_func
-kindOf:
+ws_frame_kindOf:
   push {r4, r5, r6, r7, lr}
   sub sp, #44
   mov r7, r8
@@ -2315,113 +2319,113 @@ kindOf:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp45_M0
-  bl .Lp45_1
-.Lp45_M0:
+  bne .Lws_frame_p45_M0
+  bl .Lws_frame_p45_1
+.Lws_frame_p45_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp45_M1
-  bl .Lp45_3
-.Lp45_M1:
-  bl codeTooBig
+  bne .Lws_frame_p45_M1
+  bl .Lws_frame_p45_3
+.Lws_frame_p45_M1:
+  bl ws_frame_codeTooBig
   movs r2, r0
   movs r0, r6
   movs r3, r1
   mov r1, r8
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp45_M2
-  bl .Lp45_5
-.Lp45_M2:
+  bne .Lws_frame_p45_M2
+  bl .Lws_frame_p45_5
+.Lws_frame_p45_M2:
   movs r0, #2
-  bl .Lp45_4
-.Lp45_5:
+  bl .Lws_frame_p45_4
+.Lws_frame_p45_5:
   movs r1, #3
   movs r0, r1
-  bl .Lp45_4
-.Lp45_4:
-  bl .Lp45_2
-.Lp45_3:
+  bl .Lws_frame_p45_4
+.Lws_frame_p45_4:
+  bl .Lws_frame_p45_2
+.Lws_frame_p45_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp45_2
-.Lp45_2:
-  bl .Lp45_0
-.Lp45_1:
+  bl .Lws_frame_p45_2
+.Lws_frame_p45_2:
+  bl .Lws_frame_p45_0
+.Lws_frame_p45_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp45_0
-.Lp45_0:
+  bl .Lws_frame_p45_0
+.Lws_frame_p45_0:
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
   pop {r4, r5, r6, r7, pc}
-.size kindOf, .-kindOf
+.size ws_frame_kindOf, .-ws_frame_kindOf
 
 .text
 .align 2
-.global headOpOf
-.type headOpOf, %function
+.global ws_frame_headOpOf
+.type ws_frame_headOpOf, %function
 .thumb_func
-headOpOf:
+ws_frame_headOpOf:
   push {lr}
   sub sp, #4
   ldr r0, [sp, #16]
   ldr r1, [sp, #20]
-  bl opOf
+  bl ws_frame_opOf
   add sp, #4
   pop {pc}
-.size headOpOf, .-headOpOf
+.size ws_frame_headOpOf, .-ws_frame_headOpOf
 
 .text
 .align 2
-.global headLenOf
-.type headLenOf, %function
+.global ws_frame_headLenOf
+.type ws_frame_headLenOf, %function
 .thumb_func
-headLenOf:
+ws_frame_headLenOf:
   ldr r0, [sp, #16]
   ldr r1, [sp, #20]
   bx lr
-.size headLenOf, .-headLenOf
+.size ws_frame_headLenOf, .-ws_frame_headLenOf
 
 .text
 .align 2
-.global headSizeOf
-.type headSizeOf, %function
+.global ws_frame_headSizeOf
+.type ws_frame_headSizeOf, %function
 .thumb_func
-headSizeOf:
+ws_frame_headSizeOf:
   ldr r0, [sp, #24]
   ldr r1, [sp, #28]
   bx lr
-.size headSizeOf, .-headSizeOf
+.size ws_frame_headSizeOf, .-ws_frame_headSizeOf
 
 .text
 .align 2
-.global headKind
-.type headKind, %function
+.global ws_frame_headKind
+.type ws_frame_headKind, %function
 .thumb_func
-headKind:
+ws_frame_headKind:
   push {r4, r5, r6, lr}
   sub sp, #96
   movs r4, r0
   movs r5, r1
   movs r6, r2
-  bl defaultMaxLen
+  bl ws_frame_defaultMaxLen
   str r0, [sp, #0]
   str r1, [sp, #4]
   add r0, sp, #40
   movs r1, r4
   movs r2, r5
   movs r3, r6
-  bl parseHead
+  bl ws_frame_parseHead
   ldr r0, [sp, #40]
   ldr r1, [sp, #44]
   ldr r2, [sp, #48]
@@ -2446,30 +2450,30 @@ headKind:
   str r4, [sp, #32]
   ldr r4, [sp, #92]
   str r4, [sp, #36]
-  bl kindOf
+  bl ws_frame_kindOf
   add sp, #96
   pop {r4, r5, r6, pc}
-.size headKind, .-headKind
+.size ws_frame_headKind, .-ws_frame_headKind
 
 .text
 .align 2
-.global headOp
-.type headOp, %function
+.global ws_frame_headOp
+.type ws_frame_headOp, %function
 .thumb_func
-headOp:
+ws_frame_headOp:
   push {r4, r5, r6, lr}
   sub sp, #96
   movs r4, r0
   movs r5, r1
   movs r6, r2
-  bl defaultMaxLen
+  bl ws_frame_defaultMaxLen
   str r0, [sp, #0]
   str r1, [sp, #4]
   add r0, sp, #40
   movs r1, r4
   movs r2, r5
   movs r3, r6
-  bl parseHead
+  bl ws_frame_parseHead
   ldr r0, [sp, #40]
   ldr r1, [sp, #44]
   ldr r2, [sp, #48]
@@ -2494,260 +2498,260 @@ headOp:
   str r4, [sp, #32]
   ldr r4, [sp, #92]
   str r4, [sp, #36]
-  bl headOpOf
+  bl ws_frame_headOpOf
   add sp, #96
   pop {r4, r5, r6, pc}
-.size headOp, .-headOp
+.size ws_frame_headOp, .-ws_frame_headOp
 
 .text
 .align 2
-.global fragFault
-.type fragFault, %function
+.global ws_frame_fragFault
+.type ws_frame_fragFault, %function
 .thumb_func
-fragFault:
+ws_frame_fragFault:
   push {lr}
   sub sp, #4
   cmp r1, #0
-  bne .Lp51_M0
-  bl .Lp51_1
-.Lp51_M0:
+  bne .Lws_frame_p51_M0
+  bl .Lws_frame_p51_1
+.Lws_frame_p51_M0:
   cmp r1, #1
-  bne .Lp51_M1
-  bl .Lp51_2
-.Lp51_M1:
+  bne .Lws_frame_p51_M1
+  bl .Lws_frame_p51_2
+.Lws_frame_p51_M1:
   cmp r1, #2
-  bne .Lp51_M2
-  bl .Lp51_3
-.Lp51_M2:
+  bne .Lws_frame_p51_M2
+  bl .Lws_frame_p51_3
+.Lws_frame_p51_M2:
   cmp r1, #3
-  bne .Lp51_M3
-  bl .Lp51_4
-.Lp51_M3:
+  bne .Lws_frame_p51_M3
+  bl .Lws_frame_p51_4
+.Lws_frame_p51_M3:
   cmp r1, #4
-  bne .Lp51_M4
-  bl .Lp51_5
-.Lp51_M4:
+  bne .Lws_frame_p51_M4
+  bl .Lws_frame_p51_5
+.Lws_frame_p51_M4:
   cmp r1, #5
-  bne .Lp51_M5
-  bl .Lp51_6
-.Lp51_M5:
+  bne .Lws_frame_p51_M5
+  bl .Lws_frame_p51_6
+.Lws_frame_p51_M5:
   movs r1, #3
-  bl .Lp51_0
-.Lp51_1:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_1:
   cmp r0, #0
-  bne .Lp51_M6
-  bl .Lp51_8
-.Lp51_M6:
+  bne .Lws_frame_p51_M6
+  bl .Lws_frame_p51_8
+.Lws_frame_p51_M6:
   cmp r0, #1
-  bne .Lp51_M7
-  bl .Lp51_9
-.Lp51_M7:
+  bne .Lws_frame_p51_M7
+  bl .Lws_frame_p51_9
+.Lws_frame_p51_M7:
   movs r2, #0
-  bl .Lp51_7
-.Lp51_8:
+  bl .Lws_frame_p51_7
+.Lws_frame_p51_8:
   movs r3, #1
   movs r2, r3
-  bl .Lp51_7
-.Lp51_9:
+  bl .Lws_frame_p51_7
+.Lws_frame_p51_9:
   movs r3, #0
   movs r2, r3
-  bl .Lp51_7
-.Lp51_7:
+  bl .Lws_frame_p51_7
+.Lws_frame_p51_7:
   movs r1, r2
-  bl .Lp51_0
-.Lp51_2:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_2:
   cmp r0, #0
-  bne .Lp51_M8
-  bl .Lp51_11
-.Lp51_M8:
+  bne .Lws_frame_p51_M8
+  bl .Lws_frame_p51_11
+.Lws_frame_p51_M8:
   cmp r0, #1
-  bne .Lp51_M9
-  bl .Lp51_12
-.Lp51_M9:
+  bne .Lws_frame_p51_M9
+  bl .Lws_frame_p51_12
+.Lws_frame_p51_M9:
   movs r2, #2
-  bl .Lp51_10
-.Lp51_11:
+  bl .Lws_frame_p51_10
+.Lws_frame_p51_11:
   movs r3, #0
   movs r2, r3
-  bl .Lp51_10
-.Lp51_12:
+  bl .Lws_frame_p51_10
+.Lws_frame_p51_12:
   movs r3, #2
   movs r2, r3
-  bl .Lp51_10
-.Lp51_10:
+  bl .Lws_frame_p51_10
+.Lws_frame_p51_10:
   movs r1, r2
-  bl .Lp51_0
-.Lp51_3:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_3:
   cmp r0, #0
-  bne .Lp51_M10
-  bl .Lp51_14
-.Lp51_M10:
+  bne .Lws_frame_p51_M10
+  bl .Lws_frame_p51_14
+.Lws_frame_p51_M10:
   cmp r0, #1
-  bne .Lp51_M11
-  bl .Lp51_15
-.Lp51_M11:
+  bne .Lws_frame_p51_M11
+  bl .Lws_frame_p51_15
+.Lws_frame_p51_M11:
   movs r0, #2
-  bl .Lp51_13
-.Lp51_14:
+  bl .Lws_frame_p51_13
+.Lws_frame_p51_14:
   movs r2, #0
   movs r0, r2
-  bl .Lp51_13
-.Lp51_15:
+  bl .Lws_frame_p51_13
+.Lws_frame_p51_15:
   movs r2, #2
   movs r0, r2
-  bl .Lp51_13
-.Lp51_13:
+  bl .Lws_frame_p51_13
+.Lws_frame_p51_13:
   movs r1, r0
-  bl .Lp51_0
-.Lp51_4:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_4:
   movs r0, #0
   movs r1, r0
-  bl .Lp51_0
-.Lp51_5:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_5:
   movs r0, #0
   movs r1, r0
-  bl .Lp51_0
-.Lp51_6:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_6:
   movs r0, #0
   movs r1, r0
-  bl .Lp51_0
-.Lp51_0:
+  bl .Lws_frame_p51_0
+.Lws_frame_p51_0:
   movs r0, r1
   add sp, #4
   pop {pc}
-.size fragFault, .-fragFault
+.size ws_frame_fragFault, .-ws_frame_fragFault
 
 .text
 .align 2
-.global fragMove
-.type fragMove, %function
+.global ws_frame_fragMove
+.type ws_frame_fragMove, %function
 .thumb_func
-fragMove:
+ws_frame_fragMove:
   push {r4, lr}
   cmp r1, #0
-  bne .Lp52_M0
-  bl .Lp52_1
-.Lp52_M0:
+  bne .Lws_frame_p52_M0
+  bl .Lws_frame_p52_1
+.Lws_frame_p52_M0:
   cmp r1, #1
-  bne .Lp52_M1
-  bl .Lp52_2
-.Lp52_M1:
+  bne .Lws_frame_p52_M1
+  bl .Lws_frame_p52_2
+.Lws_frame_p52_M1:
   cmp r1, #2
-  bne .Lp52_M2
-  bl .Lp52_3
-.Lp52_M2:
+  bne .Lws_frame_p52_M2
+  bl .Lws_frame_p52_3
+.Lws_frame_p52_M2:
   cmp r1, #3
-  bne .Lp52_M3
-  bl .Lp52_4
-.Lp52_M3:
+  bne .Lws_frame_p52_M3
+  bl .Lws_frame_p52_4
+.Lws_frame_p52_M3:
   cmp r1, #4
-  bne .Lp52_M4
-  bl .Lp52_5
-.Lp52_M4:
+  bne .Lws_frame_p52_M4
+  bl .Lws_frame_p52_5
+.Lws_frame_p52_M4:
   cmp r1, #5
-  bne .Lp52_M5
-  bl .Lp52_6
-.Lp52_M5:
+  bne .Lws_frame_p52_M5
+  bl .Lws_frame_p52_6
+.Lws_frame_p52_M5:
   movs r1, r0
-  bl .Lp52_0
-.Lp52_1:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_1:
   cmp r2, #1
-  bne .Lp52_M6
-  bl .Lp52_8
-.Lp52_M6:
+  bne .Lws_frame_p52_M6
+  bl .Lws_frame_p52_8
+.Lws_frame_p52_M6:
   movs r3, r0
-  bl .Lp52_7
-.Lp52_8:
+  bl .Lws_frame_p52_7
+.Lws_frame_p52_8:
   movs r4, #0
   movs r3, r4
-  bl .Lp52_7
-.Lp52_7:
+  bl .Lws_frame_p52_7
+.Lws_frame_p52_7:
   movs r1, r3
-  bl .Lp52_0
-.Lp52_2:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_2:
   cmp r2, #1
-  bne .Lp52_M7
-  bl .Lp52_10
-.Lp52_M7:
+  bne .Lws_frame_p52_M7
+  bl .Lws_frame_p52_10
+.Lws_frame_p52_M7:
   movs r3, #1
-  bl .Lp52_9
-.Lp52_10:
+  bl .Lws_frame_p52_9
+.Lws_frame_p52_10:
   movs r4, #0
   movs r3, r4
-  bl .Lp52_9
-.Lp52_9:
+  bl .Lws_frame_p52_9
+.Lws_frame_p52_9:
   movs r1, r3
-  bl .Lp52_0
-.Lp52_3:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_3:
   cmp r2, #1
-  bne .Lp52_M8
-  bl .Lp52_12
-.Lp52_M8:
+  bne .Lws_frame_p52_M8
+  bl .Lws_frame_p52_12
+.Lws_frame_p52_M8:
   movs r2, #2
-  bl .Lp52_11
-.Lp52_12:
+  bl .Lws_frame_p52_11
+.Lws_frame_p52_12:
   movs r3, #0
   movs r2, r3
-  bl .Lp52_11
-.Lp52_11:
+  bl .Lws_frame_p52_11
+.Lws_frame_p52_11:
   movs r1, r2
-  bl .Lp52_0
-.Lp52_4:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_4:
   movs r1, r0
-  bl .Lp52_0
-.Lp52_5:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_5:
   movs r1, r0
-  bl .Lp52_0
-.Lp52_6:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_6:
   movs r1, r0
-  bl .Lp52_0
-.Lp52_0:
+  bl .Lws_frame_p52_0
+.Lws_frame_p52_0:
   movs r0, r1
   pop {r4, pc}
-.size fragMove, .-fragMove
+.size ws_frame_fragMove, .-ws_frame_fragMove
 
 .text
 .align 2
-.global fragKeep
-.type fragKeep, %function
+.global ws_frame_fragKeep
+.type ws_frame_fragKeep, %function
 .thumb_func
-fragKeep:
+ws_frame_fragKeep:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp53_M0
-  bl .Lp53_1
-.Lp53_M0:
+  bne .Lws_frame_p53_M0
+  bl .Lws_frame_p53_1
+.Lws_frame_p53_M0:
   cmp r0, #1
-  bne .Lp53_M1
-  bl .Lp53_2
-.Lp53_M1:
+  bne .Lws_frame_p53_M1
+  bl .Lws_frame_p53_2
+.Lws_frame_p53_M1:
   cmp r0, #2
-  bne .Lp53_M2
-  bl .Lp53_3
-.Lp53_M2:
+  bne .Lws_frame_p53_M2
+  bl .Lws_frame_p53_3
+.Lws_frame_p53_M2:
   movs r0, r1
-  bl .Lp53_0
-.Lp53_1:
+  bl .Lws_frame_p53_0
+.Lws_frame_p53_1:
   movs r0, r2
-  bl .Lp53_0
-.Lp53_2:
+  bl .Lws_frame_p53_0
+.Lws_frame_p53_2:
   movs r0, r1
-  bl .Lp53_0
-.Lp53_3:
+  bl .Lws_frame_p53_0
+.Lws_frame_p53_3:
   movs r0, r1
-  bl .Lp53_0
-.Lp53_0:
+  bl .Lws_frame_p53_0
+.Lws_frame_p53_0:
   add sp, #4
   pop {pc}
-.size fragKeep, .-fragKeep
+.size ws_frame_fragKeep, .-ws_frame_fragKeep
 
 .text
 .align 2
-.global fragNext
-.type fragNext, %function
+.global ws_frame_fragNext
+.type ws_frame_fragNext, %function
 .thumb_func
-fragNext:
+ws_frame_fragNext:
   push {r4, r5, r6, r7, lr}
   sub sp, #44
   mov r7, r8
@@ -2758,255 +2762,255 @@ fragNext:
   movs r0, r4
   movs r1, r5
   movs r2, r6
-  bl fragFault
+  bl ws_frame_fragFault
   mov r8, r0
   movs r0, r4
   movs r1, r5
   movs r2, r6
-  bl fragMove
+  bl ws_frame_fragMove
   movs r1, r4
   movs r2, r0
   mov r0, r8
-  bl fragKeep
+  bl ws_frame_fragKeep
   ldr r7, [sp, #0]
   mov r8, r7
   add sp, #44
   pop {r4, r5, r6, r7, pc}
-.size fragNext, .-fragNext
+.size ws_frame_fragNext, .-ws_frame_fragNext
 
 .text
 .align 2
-.global fragTextual
-.type fragTextual, %function
+.global ws_frame_fragTextual
+.type ws_frame_fragTextual, %function
 .thumb_func
-fragTextual:
+ws_frame_fragTextual:
   push {lr}
   sub sp, #4
   cmp r1, #0
-  bne .Lp55_M0
-  bl .Lp55_1
-.Lp55_M0:
+  bne .Lws_frame_p55_M0
+  bl .Lws_frame_p55_1
+.Lws_frame_p55_M0:
   cmp r1, #1
-  bne .Lp55_M1
-  bl .Lp55_2
-.Lp55_M1:
+  bne .Lws_frame_p55_M1
+  bl .Lws_frame_p55_2
+.Lws_frame_p55_M1:
   cmp r1, #2
-  bne .Lp55_M2
-  bl .Lp55_3
-.Lp55_M2:
+  bne .Lws_frame_p55_M2
+  bl .Lws_frame_p55_3
+.Lws_frame_p55_M2:
   cmp r1, #3
-  bne .Lp55_M3
-  bl .Lp55_4
-.Lp55_M3:
+  bne .Lws_frame_p55_M3
+  bl .Lws_frame_p55_4
+.Lws_frame_p55_M3:
   cmp r1, #4
-  bne .Lp55_M4
-  bl .Lp55_5
-.Lp55_M4:
+  bne .Lws_frame_p55_M4
+  bl .Lws_frame_p55_5
+.Lws_frame_p55_M4:
   cmp r1, #5
-  bne .Lp55_M5
-  bl .Lp55_6
-.Lp55_M5:
+  bne .Lws_frame_p55_M5
+  bl .Lws_frame_p55_6
+.Lws_frame_p55_M5:
   movs r1, #0
-  bl .Lp55_0
-.Lp55_1:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_1:
   cmp r0, #0
-  bne .Lp55_M6
-  bl .Lp55_8
-.Lp55_M6:
+  bne .Lws_frame_p55_M6
+  bl .Lws_frame_p55_8
+.Lws_frame_p55_M6:
   cmp r0, #1
-  bne .Lp55_M7
-  bl .Lp55_9
-.Lp55_M7:
+  bne .Lws_frame_p55_M7
+  bl .Lws_frame_p55_9
+.Lws_frame_p55_M7:
   movs r0, #0
-  bl .Lp55_7
-.Lp55_8:
+  bl .Lws_frame_p55_7
+.Lws_frame_p55_8:
   movs r2, #0
   movs r0, r2
-  bl .Lp55_7
-.Lp55_9:
+  bl .Lws_frame_p55_7
+.Lws_frame_p55_9:
   movs r2, #1
   movs r0, r2
-  bl .Lp55_7
-.Lp55_7:
+  bl .Lws_frame_p55_7
+.Lws_frame_p55_7:
   movs r1, r0
-  bl .Lp55_0
-.Lp55_2:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_2:
   movs r0, #1
   movs r1, r0
-  bl .Lp55_0
-.Lp55_3:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_3:
   movs r0, #0
   movs r1, r0
-  bl .Lp55_0
-.Lp55_4:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_4:
   movs r0, #0
   movs r1, r0
-  bl .Lp55_0
-.Lp55_5:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_5:
   movs r0, #0
   movs r1, r0
-  bl .Lp55_0
-.Lp55_6:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_6:
   movs r0, #0
   movs r1, r0
-  bl .Lp55_0
-.Lp55_0:
+  bl .Lws_frame_p55_0
+.Lws_frame_p55_0:
   movs r0, r1
   add sp, #4
   pop {pc}
-.size fragTextual, .-fragTextual
+.size ws_frame_fragTextual, .-ws_frame_fragTextual
 
 .text
 .align 2
-.global isIdle
-.type isIdle, %function
+.global ws_frame_isIdle
+.type ws_frame_isIdle, %function
 .thumb_func
-isIdle:
+ws_frame_isIdle:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp56_M0
-  bl .Lp56_1
-.Lp56_M0:
+  bne .Lws_frame_p56_M0
+  bl .Lws_frame_p56_1
+.Lws_frame_p56_M0:
   cmp r0, #1
-  bne .Lp56_M1
-  bl .Lp56_2
-.Lp56_M1:
+  bne .Lws_frame_p56_M1
+  bl .Lws_frame_p56_2
+.Lws_frame_p56_M1:
   movs r0, #0
-  bl .Lp56_0
-.Lp56_1:
+  bl .Lws_frame_p56_0
+.Lws_frame_p56_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp56_0
-.Lp56_2:
+  bl .Lws_frame_p56_0
+.Lws_frame_p56_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp56_0
-.Lp56_0:
+  bl .Lws_frame_p56_0
+.Lws_frame_p56_0:
   add sp, #4
   pop {pc}
-.size isIdle, .-isIdle
+.size ws_frame_isIdle, .-ws_frame_isIdle
 
 .text
 .align 2
-.global fragRank
-.type fragRank, %function
+.global ws_frame_fragRank
+.type ws_frame_fragRank, %function
 .thumb_func
-fragRank:
+ws_frame_fragRank:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp57_M0
-  bl .Lp57_1
-.Lp57_M0:
+  bne .Lws_frame_p57_M0
+  bl .Lws_frame_p57_1
+.Lws_frame_p57_M0:
   cmp r0, #1
-  bne .Lp57_M1
-  bl .Lp57_2
-.Lp57_M1:
+  bne .Lws_frame_p57_M1
+  bl .Lws_frame_p57_2
+.Lws_frame_p57_M1:
   movs r0, #2
   movs r1, #0
-  bl .Lp57_0
-.Lp57_1:
+  bl .Lws_frame_p57_0
+.Lws_frame_p57_1:
   movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp57_0
-.Lp57_2:
+  bl .Lws_frame_p57_0
+.Lws_frame_p57_2:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  bl .Lp57_0
-.Lp57_0:
+  bl .Lws_frame_p57_0
+.Lws_frame_p57_0:
   add sp, #4
   pop {pc}
-.size fragRank, .-fragRank
+.size ws_frame_fragRank, .-ws_frame_fragRank
 
 .text
 .align 2
-.global isFragOk
-.type isFragOk, %function
+.global ws_frame_isFragOk
+.type ws_frame_isFragOk, %function
 .thumb_func
-isFragOk:
+ws_frame_isFragOk:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp58_M0
-  bl .Lp58_1
-.Lp58_M0:
+  bne .Lws_frame_p58_M0
+  bl .Lws_frame_p58_1
+.Lws_frame_p58_M0:
   cmp r0, #1
-  bne .Lp58_M1
-  bl .Lp58_2
-.Lp58_M1:
+  bne .Lws_frame_p58_M1
+  bl .Lws_frame_p58_2
+.Lws_frame_p58_M1:
   cmp r0, #2
-  bne .Lp58_M2
-  bl .Lp58_3
-.Lp58_M2:
+  bne .Lws_frame_p58_M2
+  bl .Lws_frame_p58_3
+.Lws_frame_p58_M2:
   movs r0, #0
-  bl .Lp58_0
-.Lp58_1:
+  bl .Lws_frame_p58_0
+.Lws_frame_p58_1:
   movs r1, #1
   movs r0, r1
-  bl .Lp58_0
-.Lp58_2:
+  bl .Lws_frame_p58_0
+.Lws_frame_p58_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp58_0
-.Lp58_3:
+  bl .Lws_frame_p58_0
+.Lws_frame_p58_3:
   movs r1, #0
   movs r0, r1
-  bl .Lp58_0
-.Lp58_0:
+  bl .Lws_frame_p58_0
+.Lws_frame_p58_0:
   add sp, #4
   pop {pc}
-.size isFragOk, .-isFragOk
+.size ws_frame_isFragOk, .-ws_frame_isFragOk
 
 .text
 .align 2
-.global isInterleaved
-.type isInterleaved, %function
+.global ws_frame_isInterleaved
+.type ws_frame_isInterleaved, %function
 .thumb_func
-isInterleaved:
+ws_frame_isInterleaved:
   push {lr}
   sub sp, #4
   cmp r0, #0
-  bne .Lp59_M0
-  bl .Lp59_1
-.Lp59_M0:
+  bne .Lws_frame_p59_M0
+  bl .Lws_frame_p59_1
+.Lws_frame_p59_M0:
   cmp r0, #1
-  bne .Lp59_M1
-  bl .Lp59_2
-.Lp59_M1:
+  bne .Lws_frame_p59_M1
+  bl .Lws_frame_p59_2
+.Lws_frame_p59_M1:
   cmp r0, #2
-  bne .Lp59_M2
-  bl .Lp59_3
-.Lp59_M2:
+  bne .Lws_frame_p59_M2
+  bl .Lws_frame_p59_3
+.Lws_frame_p59_M2:
   movs r0, #0
-  bl .Lp59_0
-.Lp59_1:
+  bl .Lws_frame_p59_0
+.Lws_frame_p59_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp59_0
-.Lp59_2:
+  bl .Lws_frame_p59_0
+.Lws_frame_p59_2:
   movs r1, #0
   movs r0, r1
-  bl .Lp59_0
-.Lp59_3:
+  bl .Lws_frame_p59_0
+.Lws_frame_p59_3:
   movs r1, #1
   movs r0, r1
-  bl .Lp59_0
-.Lp59_0:
+  bl .Lws_frame_p59_0
+.Lws_frame_p59_0:
   add sp, #4
   pop {pc}
-.size isInterleaved, .-isInterleaved
+.size ws_frame_isInterleaved, .-ws_frame_isInterleaved
 
 .text
 .align 2
-.global validCode
-.type validCode, %function
+.global ws_frame_validCode
+.type ws_frame_validCode, %function
 .thumb_func
-validCode:
+ws_frame_validCode:
   push {r4, r5, r6, r7, lr}
   sub sp, #52
   mov r7, r8
@@ -3027,7 +3031,7 @@ validCode:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl within
+  bl ws_frame_within
   movs r6, r0
   movs r0, #3
   lsls r0, r0, #8
@@ -3043,7 +3047,7 @@ validCode:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl within
+  bl ws_frame_within
   mov r8, r0
   movs r0, #11
   lsls r0, r0, #8
@@ -3059,25 +3063,25 @@ validCode:
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl within
+  bl ws_frame_within
   movs r1, r0
   mov r0, r8
-  bl wor
+  bl ws_frame_wor
   movs r1, r0
   movs r0, r6
-  bl wor
+  bl ws_frame_wor
   ldr r7, [sp, #8]
   mov r8, r7
   add sp, #52
   pop {r4, r5, r6, r7, pc}
-.size validCode, .-validCode
+.size ws_frame_validCode, .-ws_frame_validCode
 
 .text
 .align 2
-.global closeKind
-.type closeKind, %function
+.global ws_frame_closeKind
+.type ws_frame_closeKind, %function
 .thumb_func
-closeKind:
+ws_frame_closeKind:
   push {r4, r5, r6, r7, lr}
   sub sp, #44
   mov r7, r8
@@ -3092,132 +3096,132 @@ closeKind:
   mov r9, r7
   movs r0, r4
   movs r1, r5
-  bl isNil
+  bl ws_frame_isNil
   cmp r0, #1
-  bne .Lp61_M0
-  bl .Lp61_1
-.Lp61_M0:
+  bne .Lws_frame_p61_M0
+  bl .Lws_frame_p61_1
+.Lws_frame_p61_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
-  bl same
+  bl ws_frame_same
   cmp r0, #1
-  bne .Lp61_M1
-  bl .Lp61_3
-.Lp61_M1:
+  bne .Lws_frame_p61_M1
+  bl .Lws_frame_p61_3
+.Lws_frame_p61_M1:
   movs r0, r6
   mov r1, r8
-  bl validCode
+  bl ws_frame_validCode
   cmp r0, #1
-  bne .Lp61_M2
-  bl .Lp61_5
-.Lp61_M2:
+  bne .Lws_frame_p61_M2
+  bl .Lws_frame_p61_5
+.Lws_frame_p61_M2:
   movs r0, #3
-  bl .Lp61_4
-.Lp61_5:
+  bl .Lws_frame_p61_4
+.Lws_frame_p61_5:
   mov r0, r9
   cmp r0, #1
-  bne .Lp61_M3
-  bl .Lp61_7
-.Lp61_M3:
+  bne .Lws_frame_p61_M3
+  bl .Lws_frame_p61_7
+.Lws_frame_p61_M3:
   movs r1, #4
-  bl .Lp61_6
-.Lp61_7:
+  bl .Lws_frame_p61_6
+.Lws_frame_p61_7:
   movs r2, #1
   movs r1, r2
-  bl .Lp61_6
-.Lp61_6:
+  bl .Lws_frame_p61_6
+.Lws_frame_p61_6:
   movs r0, r1
-  bl .Lp61_4
-.Lp61_4:
-  bl .Lp61_2
-.Lp61_3:
+  bl .Lws_frame_p61_4
+.Lws_frame_p61_4:
+  bl .Lws_frame_p61_2
+.Lws_frame_p61_3:
   movs r1, #2
   movs r0, r1
-  bl .Lp61_2
-.Lp61_2:
-  bl .Lp61_0
-.Lp61_1:
+  bl .Lws_frame_p61_2
+.Lws_frame_p61_2:
+  bl .Lws_frame_p61_0
+.Lws_frame_p61_1:
   movs r1, #0
   movs r0, r1
-  bl .Lp61_0
-.Lp61_0:
+  bl .Lws_frame_p61_0
+.Lws_frame_p61_0:
   ldr r7, [sp, #0]
   mov r8, r7
   ldr r7, [sp, #4]
   mov r9, r7
   add sp, #44
   pop {r4, r5, r6, r7, pc}
-.size closeKind, .-closeKind
+.size ws_frame_closeKind, .-ws_frame_closeKind
 
 .text
 .align 2
-.global closeReply
-.type closeReply, %function
+.global ws_frame_closeReply
+.type ws_frame_closeReply, %function
 .thumb_func
-closeReply:
+ws_frame_closeReply:
   push {r4, r5, lr}
   sub sp, #4
   movs r1, r2
   movs r2, r3
   cmp r0, #0
-  bne .Lp62_M0
-  bl .Lp62_1
-.Lp62_M0:
+  bne .Lws_frame_p62_M0
+  bl .Lws_frame_p62_1
+.Lws_frame_p62_M0:
   cmp r0, #1
-  bne .Lp62_M1
-  bl .Lp62_2
-.Lp62_M1:
+  bne .Lws_frame_p62_M1
+  bl .Lws_frame_p62_2
+.Lws_frame_p62_M1:
   cmp r0, #2
-  bne .Lp62_M2
-  bl .Lp62_3
-.Lp62_M2:
+  bne .Lws_frame_p62_M2
+  bl .Lws_frame_p62_3
+.Lws_frame_p62_M2:
   cmp r0, #3
-  bne .Lp62_M3
-  bl .Lp62_4
-.Lp62_M3:
-  bl codeInvalid
+  bne .Lws_frame_p62_M3
+  bl .Lws_frame_p62_4
+.Lws_frame_p62_M3:
+  bl ws_frame_codeInvalid
   movs r3, r1
-  bl .Lp62_0
-.Lp62_1:
+  bl .Lws_frame_p62_0
+.Lws_frame_p62_1:
   movs r4, #0
   movs r5, #0
   movs r0, r4
   movs r3, r5
-  bl .Lp62_0
-.Lp62_2:
+  bl .Lws_frame_p62_0
+.Lws_frame_p62_2:
   movs r0, r1
   movs r3, r2
-  bl .Lp62_0
-.Lp62_3:
-  bl codeProtocol
+  bl .Lws_frame_p62_0
+.Lws_frame_p62_3:
+  bl ws_frame_codeProtocol
   movs r2, r1
   movs r1, r0
   movs r0, r1
   movs r3, r2
-  bl .Lp62_0
-.Lp62_4:
-  bl codeProtocol
+  bl .Lws_frame_p62_0
+.Lws_frame_p62_4:
+  bl ws_frame_codeProtocol
   movs r2, r1
   movs r1, r0
   movs r0, r1
   movs r3, r2
-  bl .Lp62_0
-.Lp62_0:
+  bl .Lws_frame_p62_0
+.Lws_frame_p62_0:
   movs r1, r3
   add sp, #4
   pop {r4, r5, pc}
-.size closeReply, .-closeReply
+.size ws_frame_closeReply, .-ws_frame_closeReply
 
 .text
 .align 2
-.global closeOf
-.type closeOf, %function
+.global ws_frame_closeOf
+.type ws_frame_closeOf, %function
 .thumb_func
-closeOf:
+ws_frame_closeOf:
   push {r4, r5, r6, lr}
   sub sp, #8
   movs r4, r2
@@ -3225,22 +3229,22 @@ closeOf:
   movs r6, #0
   movs r2, #0
   movs r3, #0
-  bl be16
+  bl ws_frame_be16
   str r4, [sp, #0]
   movs r2, r0
   movs r0, r5
   movs r3, r1
   movs r1, r6
-  bl closeKind
+  bl ws_frame_closeKind
   add sp, #8
   pop {r4, r5, r6, pc}
-.size closeOf, .-closeOf
+.size ws_frame_closeOf, .-ws_frame_closeOf
 
 .text
 .align 2
-.type muro_umul64, %function
+.type ws_frame_muro_umul64, %function
 .thumb_func
-muro_umul64:
+ws_frame_muro_umul64:
   push {r4, r5, r6, r7, lr}
   muls r1, r2, r1
   muls r3, r0, r3
@@ -3265,4 +3269,4 @@ muro_umul64:
   adcs r5, r4
   adds r1, r1, r5
   pop {r4, r5, r6, r7, pc}
-.size muro_umul64, .-muro_umul64
+.size ws_frame_muro_umul64, .-ws_frame_muro_umul64
