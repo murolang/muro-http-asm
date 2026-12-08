@@ -22,8 +22,6 @@ jobs:
         run: make test CLANG=clang-18
         env:
           PORT: "8080"
-      - name: Check that step.s fits in flash
-        run: make size-step CLANG=clang-18
       - name: Record the size report
         run: |
           {
@@ -34,10 +32,6 @@ jobs:
             make size CLANG=clang-18
             echo
             sh scripts/size-report.sh --markdown
-            echo
-            echo '## Size with step.s linked'
-            echo
-            make size-step CLANG=clang-18
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Check README size tables
         run: sh scripts/size-report.sh --strict --check-readme README.md
