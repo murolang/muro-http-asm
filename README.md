@@ -143,7 +143,7 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `c09c240b41448289c21655e1573032f584310357` (v0.27.4) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `8d4a8771d7f7575fc04f4292549d5beee9180d51` (v0.27.6) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
 
 ## License
 
