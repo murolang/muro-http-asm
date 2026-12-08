@@ -15,7 +15,8 @@
 #
 # --markdown prints the README tables. Those tables are documentation
 # from the CI reference toolchain (clang-18 on Ubuntu 24.04).
-# --check-readme reports drift as a warning and does not fail.
+# --check-readme reports drift as a warning and does not fail. The stack
+# row may differ from the image by up to 64 bytes (see check_readme).
 # --strict with --check-readme fails on drift; CI uses that on the
 # pinned toolchain. make test never passes --strict.
 
@@ -82,6 +83,7 @@ strict = strict == "1"
 FLASH_HARD = 128 * 1024
 RAM_HARD = 64 * 1024
 STACK_RESERVE = 8 * 1024
+STACK_JITTER = 64
 FORBIDDEN = ("malloc", "free", "calloc", "realloc", "sbrk")
 
 def run(cmd):
@@ -270,7 +272,13 @@ def check_readme(path):
         if parts is None:
             problems.append("README has no %s row" % key)
             continue
-        same = parts[1] == nbytes and parts[2] == nkib
+        if key == "stack":
+            # The painted mark includes a SysTick exception frame that lands
+            # at whatever depth the main loop has when the tick fires, so it
+            # moves by a few words between runs of the same image.
+            same = abs(int(parts[1]) - int(nbytes)) <= STACK_JITTER
+        else:
+            same = parts[1] == nbytes and parts[2] == nkib
         if not same:
             problems.append(
                 "README %s is %s / %s, image is %s / %s"

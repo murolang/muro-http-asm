@@ -90,7 +90,7 @@ The linked connection step is 42.1 KiB. The aim for the emitted core was under 3
 
 ## Stack
 
-The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` on the CI clang-18 image the painted high-water is 3156 bytes, which is inside that aim. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
+The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` on the CI clang-18 image the painted high-water is about 3156 bytes, which is inside that aim. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image (3156 and 3176 on CI). The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
 
 `clang -fstack-usage` on the C files tops out at 96 bytes (`tcp_write`). The receive path nests these book frames. The size is the pushed registers plus every prologue `sub sp`:
 
