@@ -420,6 +420,7 @@ python3 - "$PORT" << 'PY'
 import re
 import socket
 import sys
+import time
 
 port = int(sys.argv[1])
 limits = open("core/muro_limits.h", encoding="utf-8").read()
@@ -502,17 +503,51 @@ if len(req) != header + 1:
 if b"\n" in req or b" " not in req:
     sys.stderr.write("FAIL oversize shape\n")
     raise SystemExit(1)
+# The read waits 45 s, past the 30 s HTTP idle timeout, so a request
+# whose tail never arrived ends with the idle close instead of a read
+# timeout, and the failure text names how the TCP connection ended.
+def read_oversize(sock, timeout):
+    data = b""
+    end = "open"
+    started = time.monotonic()
+    sock.settimeout(timeout)
+    try:
+        while len(data) < 4096:
+            chunk = sock.recv(1024)
+            if not chunk:
+                end = "eof"
+                break
+            data += chunk
+    except socket.timeout:
+        end = "timeout"
+    except ConnectionResetError:
+        end = "reset"
+    try:
+        sock.close()
+    except OSError:
+        pass
+    return data, end, time.monotonic() - started
+
+
 sock = socket.create_connection(("127.0.0.1", port), 5)
 sock.sendall(req)
-data, closed = read_closed(sock)
+data, end, elapsed = read_oversize(sock, 45)
 if not data.startswith(b"HTTP/1.1 414"):
-    sys.stderr.write("FAIL oversize got %r\n" % data[:300])
+    if not data and end == "timeout":
+        how = "timeout with no bytes"
+    elif not data and end == "reset":
+        how = "reset with no bytes"
+    elif not data and end == "eof":
+        how = "EOF with no bytes"
+    else:
+        how = "%s, got %r" % (end, data[:300])
+    sys.stderr.write("FAIL oversize after %.2f s: %s\n" % (elapsed, how))
     raise SystemExit(1)
 if b"connection: close" not in data.lower():
     sys.stderr.write("FAIL oversize missing Connection: close\n")
     raise SystemExit(1)
-if not closed:
-    sys.stderr.write("FAIL oversize socket stayed open\n")
+if end not in ("eof", "reset"):
+    sys.stderr.write("FAIL oversize socket stayed open after %.2f s: %s\n" % (elapsed, end))
     raise SystemExit(1)
 print("PASS oversize")
 
@@ -1226,6 +1261,128 @@ if masked or fin != 1 or op != 0x8 or payload != b"\x03\xe8":
 if not tcp_closed(sock, 4):
     fail("ws close 1000 tcp stayed open")
 print("PASS ws close 1000")
+try:
+    sock.close()
+except OSError:
+    pass
+
+
+# Idle: the server sends Close 1001 once the 30 s WebSocket idle budget
+# runs out, then closes TCP after the 2 s peer-close wait if the client
+# does not answer. The glue samples the clock from the 2 s TCP poll, so
+# each deadline can fire up to one poll late, and the guest clock can
+# lag wall-clock time, so the reads wait up to 90 s and only lower
+# bounds are checked. Bounds apply to the arrival of the Close frame on
+# the wire, not to the later TCP EOF. The first case sends nothing. The
+# second case sends a text frame 15 s in, which restarts the budget when
+# the server receives it. Its echo reaches the client no earlier than
+# that restart, so the Close must arrive at least 30 s after the echo,
+# and no Close may arrive before the echo. As a stronger check against
+# guest clock lag, the second case also compares with the first: with
+# the restart, the Close follows the echo by about as long as the idle
+# Close of the first case follows its upgrade. Without the restart, it
+# follows the echo about 15 s sooner. The Close must follow the echo by
+# at least the first case's delay minus 5 s.
+IDLE_CLOSE = b"\x88\x02\x03\xe9"
+
+
+class WireLog:
+    """Collect server bytes with the arrival time of each chunk."""
+
+    def __init__(self, sock, pending):
+        self.sock = sock
+        self.data = pending
+        now = time.monotonic()
+        self.chunks = [(now, pending)] if pending else []
+        self.end = None
+        self.reason = None
+
+    def pump(self, until):
+        """Read until the TCP end or the monotonic time `until`."""
+        while self.reason is None:
+            left = until - time.monotonic()
+            if left <= 0:
+                return
+            self.sock.settimeout(left)
+            try:
+                chunk = self.sock.recv(256)
+            except socket.timeout:
+                return
+            except ConnectionResetError:
+                self.reason = "reset"
+                self.end = time.monotonic()
+                return
+            if not chunk:
+                self.reason = "eof"
+                self.end = time.monotonic()
+                return
+            self.chunks.append((time.monotonic(), chunk))
+            self.data += chunk
+
+    def arrival(self, offset):
+        """Arrival time of the byte at `offset`, or None if not received."""
+        pos = 0
+        for at, chunk in self.chunks:
+            pos += len(chunk)
+            if offset < pos:
+                return at
+        return None
+
+
+def check_idle_tail(log, offset, label):
+    """The bytes from `offset` are one Close 1001, then a clean TCP EOF."""
+    if log.reason != "eof":
+        fail("%s tcp end is %s, got %r" % (label, log.reason or "timeout", log.data[:64]))
+    if log.data[offset:] != IDLE_CLOSE:
+        fail("%s want one unmasked Close 1001 frame, got %r" % (label, log.data[offset:][:64]))
+    if log.end < log.arrival(offset):
+        fail("%s tcp eof before the Close frame" % label)
+
+
+sock, status, hs, rest = open_ws()
+if status != b"HTTP/1.1 101 Switching Protocols":
+    fail("ws idle 1001 upgrade got %r" % status)
+upgraded = time.monotonic()
+idle = WireLog(sock, rest)
+idle.pump(upgraded + 90)
+check_idle_tail(idle, 0, "ws idle 1001")
+idle_delay = idle.arrival(0) - upgraded
+if idle_delay < 30:
+    fail("ws idle 1001 Close frame arrived after %.1f s, before the 30 s idle budget" % idle_delay)
+print("PASS ws idle 1001")
+try:
+    sock.close()
+except OSError:
+    pass
+
+sock, status, hs, rest = open_ws()
+if status != b"HTTP/1.1 101 Switching Protocols":
+    fail("ws idle restart upgrade got %r" % status)
+log = WireLog(sock, rest)
+log.pump(time.monotonic() + 15)
+if log.data or log.reason is not None:
+    fail("ws idle restart server sent %r (%s) before the text frame" % (log.data[:64], log.reason))
+sock.sendall(frame(0x1, b"alive"))
+echo = frame(0x1, b"alive", mask=False)
+deadline = time.monotonic() + 10
+while len(log.data) < len(echo) and log.reason is None and time.monotonic() < deadline:
+    log.pump(deadline)
+if not log.data.startswith(echo):
+    fail("ws idle restart echo got %r" % log.data[:64])
+echoed = log.arrival(len(echo) - 1)
+if log.data != echo or log.reason is not None:
+    fail("ws idle restart got %r (%s) with the echo, before the idle budget" % (log.data[:64], log.reason))
+log.pump(echoed + 90)
+check_idle_tail(log, len(echo), "ws idle restart")
+after_echo = log.arrival(len(echo)) - echoed
+if after_echo < 30:
+    fail("ws idle restart Close frame arrived %.1f s after the echo, before the 30 s idle budget" % after_echo)
+if after_echo < idle_delay - 5:
+    fail(
+        "ws idle restart Close frame arrived %.1f s after the echo, the idle Close came %.1f s after its upgrade, the text frame did not restart the idle budget"
+        % (after_echo, idle_delay)
+    )
+print("PASS ws idle restart 1001")
 try:
     sock.close()
 except OSError:
