@@ -306,13 +306,11 @@ ws_frame_oct:
 .thumb_func
 ws_frame_be16:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -347,13 +345,11 @@ ws_frame_be16:
   mov r1, r10
   orrs r0, r2
   orrs r1, r3
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_be16, .-ws_frame_be16
 
@@ -364,13 +360,11 @@ ws_frame_be16:
 .thumb_func
 ws_frame_be32:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -406,13 +400,11 @@ ws_frame_be32:
   mov r1, r10
   orrs r0, r2
   orrs r1, r3
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_be32, .-ws_frame_be32
 
@@ -423,13 +415,11 @@ ws_frame_be32:
 .thumb_func
 ws_frame_be64:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -463,13 +453,11 @@ ws_frame_be64:
   mov r1, r10
   orrs r0, r2
   orrs r1, r3
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_be64, .-ws_frame_be64
 
@@ -1041,11 +1029,10 @@ ws_frame_ctlFault:
 .thumb_func
 ws_frame_headFault:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r0, r1
   movs r5, r2
@@ -1093,11 +1080,10 @@ ws_frame_headFault:
 .Lws_frame_p28_2:
   movs r0, r1
 .Lws_frame_p28_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_headFault, .-ws_frame_headFault
 
@@ -1463,33 +1449,24 @@ ws_frame_keyLen:
 .thumb_func
 ws_frame_sized:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r0, r2
-  ldr r5, [sp, #88]
-  ldr r6, [sp, #92]
+  ldr r5, [sp, #80]
+  ldr r6, [sp, #84]
   ldr r7, [sp, #96]
-  str r7, [sp, #4]
-  ldr r7, [sp, #100]
-  str r7, [sp, #8]
-  ldr r7, [sp, #104]
   mov r10, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r11, r7
-  ldr r4, [sp, #112]
-  ldr r7, [sp, #116]
-  str r7, [sp, #12]
-  ldr r1, [sp, #120]
-  ldr r2, [sp, #124]
-  str r0, [sp, #32]
+  ldr r4, [sp, #104]
+  ldr r1, [sp, #112]
+  ldr r2, [sp, #116]
+  str r0, [sp, #4]
   movs r0, r1
   movs r1, r2
   mov r2, r10
@@ -1501,7 +1478,7 @@ ws_frame_sized:
   movs r1, #1
   eors r0, r1
   movs r1, r0
-  ldr r0, [sp, #32]
+  ldr r0, [sp, #4]
   cmp r1, #1
   bne .Lws_frame_p39_M0
   b .Lws_frame_p39_1
@@ -1510,13 +1487,13 @@ ws_frame_sized:
   mov r8, r1
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #4]
-  ldr r1, [sp, #8]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
   bl ws_frame_keyLen
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r2, r0
@@ -1571,21 +1548,21 @@ ws_frame_sized:
   mov r0, r11
   ldr r1, [sp, #0]
   str r0, [r1, #36]
-  ldr r0, [sp, #4]
-  ldr r1, [sp, #8]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
   bl ws_frame_keyLen
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #0]
   str r0, [r2, #40]
   ldr r0, [sp, #0]
   str r1, [r0, #44]
-  ldr r0, [sp, #4]
-  ldr r1, [sp, #8]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
   bl ws_frame_maskedOf
   bl ws_frame_bit
   ldr r2, [sp, #0]
@@ -1605,15 +1582,12 @@ ws_frame_sized:
   bl ws_frame_hFail
 .Lws_frame_p39_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_sized, .-ws_frame_sized
 
@@ -1624,15 +1598,12 @@ ws_frame_sized:
 .thumb_func
 ws_frame_len16:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
-  mov r7, r10
-  str r7, [sp, #56]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #60]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #40]
   movs r5, r1
   str r2, [sp, #44]
@@ -1719,15 +1690,12 @@ ws_frame_len16:
   bl ws_frame_hMore
 .Lws_frame_p40_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  ldr r7, [sp, #56]
-  mov r10, r7
-  ldr r7, [sp, #60]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_len16, .-ws_frame_len16
 
@@ -1738,15 +1706,12 @@ ws_frame_len16:
 .thumb_func
 ws_frame_len64:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #68]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   str r0, [sp, #40]
   str r1, [sp, #44]
   str r2, [sp, #48]
@@ -1759,8 +1724,6 @@ ws_frame_len64:
   ldr r7, [sp, #140]
   mov r11, r7
   ldr r4, [sp, #144]
-  ldr r7, [sp, #148]
-  str r7, [sp, #52]
   ldr r0, [sp, #48]
   movs r1, #0
   movs r2, #10
@@ -1839,7 +1802,7 @@ ws_frame_len64:
   str r2, [sp, #24]
   str r3, [sp, #28]
   str r4, [sp, #32]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #148]
   str r7, [sp, #36]
   ldr r0, [sp, #40]
   ldr r1, [sp, #44]
@@ -1865,15 +1828,12 @@ ws_frame_len64:
   bl ws_frame_hMore
 .Lws_frame_p41_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  ldr r7, [sp, #68]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_len64, .-ws_frame_len64
 
@@ -1884,17 +1844,12 @@ ws_frame_len64:
 .thumb_func
 ws_frame_lenStage:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
-  mov r7, r12
-  str r7, [sp, #60]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #40]
   movs r0, r1
   movs r1, r2
@@ -1936,10 +1891,10 @@ ws_frame_lenStage:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  str r0, [sp, #64]
-  str r1, [sp, #68]
-  str r2, [sp, #72]
-  str r3, [sp, #76]
+  str r0, [sp, #44]
+  str r1, [sp, #48]
+  str r2, [sp, #52]
+  str r3, [sp, #56]
   movs r0, r5
   movs r1, r6
   mov r2, r12
@@ -1948,10 +1903,10 @@ ws_frame_lenStage:
   ands r1, r3
   mov r12, r0
   mov r10, r1
-  ldr r0, [sp, #64]
-  ldr r1, [sp, #68]
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
+  ldr r0, [sp, #44]
+  ldr r1, [sp, #48]
+  ldr r2, [sp, #52]
+  ldr r3, [sp, #56]
   movs r4, #2
   mov r11, r4
   movs r4, #0
@@ -1990,17 +1945,12 @@ ws_frame_lenStage:
   bl ws_frame_len16
 .Lws_frame_p42_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #60]
-  mov r12, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_lenStage, .-ws_frame_lenStage
 
@@ -2011,31 +1961,20 @@ ws_frame_lenStage:
 .thumb_func
 ws_frame_headAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  mov r7, r10
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #72]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #32]
   str r1, [sp, #36]
   str r2, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #120]
   mov r8, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #124]
   mov r9, r7
-  ldr r7, [sp, #144]
-  str r7, [sp, #44]
-  ldr r7, [sp, #148]
-  str r7, [sp, #48]
-  ldr r4, [sp, #152]
-  ldr r7, [sp, #160]
-  str r7, [sp, #52]
-  ldr r7, [sp, #164]
-  str r7, [sp, #56]
+  ldr r4, [sp, #136]
   mov r0, r8
   mov r1, r9
   bl ws_frame_finOf
@@ -2054,16 +1993,16 @@ ws_frame_headAt:
   ands r1, r3
   bl ws_frame_opOf
   mov r11, r0
-  ldr r0, [sp, #44]
-  ldr r1, [sp, #48]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
   bl ws_frame_maskedOf
   mov r10, r0
   movs r0, #127
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #48]
+  ldr r1, [sp, #132]
   ands r0, r2
   ands r1, r3
   bl ws_frame_formOf
@@ -2089,9 +2028,9 @@ ws_frame_headAt:
   movs r0, #127
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #48]
+  ldr r1, [sp, #132]
   ands r0, r2
   ands r1, r3
   bl ws_frame_formOf
@@ -2099,14 +2038,14 @@ ws_frame_headAt:
   str r7, [sp, #0]
   mov r7, r9
   str r7, [sp, #4]
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #128]
   str r7, [sp, #8]
-  ldr r7, [sp, #48]
+  ldr r7, [sp, #132]
   str r7, [sp, #12]
   str r0, [sp, #16]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #144]
   str r7, [sp, #24]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #148]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
   ldr r1, [sp, #36]
@@ -2114,15 +2053,12 @@ ws_frame_headAt:
   bl ws_frame_lenStage
 .Lws_frame_p43_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #60]
-  mov r8, r7
-  ldr r7, [sp, #64]
-  mov r9, r7
-  ldr r7, [sp, #68]
-  mov r10, r7
-  ldr r7, [sp, #72]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_headAt, .-ws_frame_headAt
 
@@ -2133,15 +2069,12 @@ ws_frame_headAt:
 .thumb_func
 ws_frame_parseHead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #36]
-  mov r7, r9
-  str r7, [sp, #40]
-  mov r7, r10
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #48]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
@@ -2201,15 +2134,12 @@ ws_frame_parseHead:
   bl ws_frame_hMore
 .Lws_frame_p44_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #36]
-  mov r8, r7
-  ldr r7, [sp, #40]
-  mov r9, r7
-  ldr r7, [sp, #44]
-  mov r10, r7
-  ldr r7, [sp, #48]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_parseHead, .-ws_frame_parseHead
 
@@ -2220,9 +2150,9 @@ ws_frame_parseHead:
 .thumb_func
 ws_frame_kindOf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -2275,9 +2205,9 @@ ws_frame_kindOf:
   movs r1, #0
   movs r0, r1
 .Lws_frame_p45_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_kindOf, .-ws_frame_kindOf
 
@@ -2652,9 +2582,9 @@ ws_frame_fragKeep:
 .thumb_func
 ws_frame_fragNext:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -2671,9 +2601,9 @@ ws_frame_fragNext:
   movs r2, r0
   mov r0, r8
   bl ws_frame_fragKeep
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_fragNext, .-ws_frame_fragNext
 
@@ -2890,9 +2820,9 @@ ws_frame_isInterleaved:
 .thumb_func
 ws_frame_validCode:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #8]
+  mov r4, r8
+  push {r4}
+  sub sp, #40
   movs r4, r0
   movs r5, r1
   movs r0, #3
@@ -2948,9 +2878,9 @@ ws_frame_validCode:
   movs r1, r0
   movs r0, r6
   bl ws_frame_wor
-  ldr r7, [sp, #8]
-  mov r8, r7
-  add sp, #52
+  add sp, #40
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_validCode, .-ws_frame_validCode
 
@@ -2961,11 +2891,10 @@ ws_frame_validCode:
 .thumb_func
 ws_frame_closeKind:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -3023,11 +2952,10 @@ ws_frame_closeKind:
   movs r1, #0
   movs r0, r1
 .Lws_frame_p61_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ws_frame_closeKind, .-ws_frame_closeKind
 
