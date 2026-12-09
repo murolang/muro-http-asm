@@ -14,7 +14,9 @@
 #define LWIP_IPV4 1
 #define LWIP_IPV6 0
 #define LWIP_ARP 1
-#define LWIP_ICMP 1
+/* Echo and destination-unreachable are unused. TCP in this image does
+   not consult ICMP: the send MSS is capped at 536 and fragments are off. */
+#define LWIP_ICMP 0
 #define LWIP_TCP 1
 #define LWIP_UDP 0
 #define LWIP_DHCP 0
@@ -54,9 +56,17 @@
 #define LWIP_TCP_KEEPALIVE 0
 #define LWIP_TCP_TIMESTAMPS 0
 #define LWIP_TCP_SACK_OUT 0
+/* Do not reserve a tail past the bytes of this tcp_write. The glue
+   copies at most 400 bytes so the copy fits the 512-byte pool. A
+   reserved MSS does not. Out-of-order segments stay queued:
+   TCP_QUEUE_OOSEQ keeps the default, because a real network reorders. */
+#define TCP_OVERSIZE 0
 
 #define LWIP_STATS 0
 #define LWIP_DEBUG 0
+/* Leave out assertion checks and their strings. A failing invariant
+   does not print or halt. */
+#define LWIP_NOASSERT
 #define LWIP_PROVIDE_ERRNO 0
 #define CHECKSUM_GEN_IP 1
 #define CHECKSUM_GEN_ICMP 1

@@ -557,9 +557,9 @@ static void absorb_ws(struct slot *s) {
 
    tcp_write copies into a PBUF_RAM from the 512-byte mem pool. The
    pbuf and the transport header take about 72 bytes, so one copy
-   stays at or below 400. TCP_WRITE_FLAG_MORE makes lwIP reserve a
-   full MSS as well, and that does not fit the pool. Nagle is off, so
-   the short copies still leave promptly. */
+   stays at or below 400. TCP_OVERSIZE is 0, so a write does not
+   reserve a further tail. Nagle is off, so the short copies still
+   leave promptly. */
 #define WS_WRITE_CHUNK 400u
 static int drain_ws(struct slot *s) {
   struct ws_eng *w = &s->ws;

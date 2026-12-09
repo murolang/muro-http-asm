@@ -140,7 +140,7 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `core/`: assembly emitted from the muro-http books
 - `glue/`: fixed connection table, byte movement, constant responses for the statuses the book names, and the WebSocket engine
 - `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
-- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
+- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
 GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `c7d4a0b6f89ba838dc1a8c747c8aeb9ebcd73484` (v0.27.8) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
