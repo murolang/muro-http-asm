@@ -131,7 +131,7 @@ The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB.
 | `upgradeCheck` | 112 |
 | `parseHead` | 112 |
 
-`muro_call_step_fact` adds 144 bytes to marshal `stepFact`. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
+`muro_call_step_fact` adds 136 bytes to marshal `stepFact`: 16 bytes of saved registers and 120 bytes of outgoing arguments. The result pointer is reloaded from its incoming stack slot, so the frame has no spill slot of its own. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
 
 The reservation stays 8 KiB. The measured mark is the deepest chain that `make test` drives, not a bound on every chain, so shrinking the reservation is a separate change that needs a worst-case bound first.
 
