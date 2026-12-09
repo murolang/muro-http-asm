@@ -1409,6 +1409,9 @@ expect_protocol_close(lambda: frame(0x8, b"\x03\xed"), 1002, "ws bad close code 
 expect_protocol_close(lambda: frame(0x8, b"\x00"), 1002, "ws one-byte close 1002")
 
 expect_protocol_close(lambda: frame(0x8, b"\x03\xe8\xff"), 1007, "ws close bad reason 1007")
+# One write. The first fragment is buffered, then the continuation
+# header is over the cap. The continuation payload is already in that
+# write, so this does not show that the header alone is enough.
 expect_protocol_close(
     lambda: frame(0x1, b"x" * 1500, fin=0) + frame(0x0, b"y" * 1000),
     1009,
@@ -1498,6 +1501,24 @@ except OSError:
     pass
 
 
+def quiet_for(sock, label, pause):
+    sock.settimeout(pause)
+    try:
+        early = sock.recv(64)
+    except socket.timeout:
+        return
+    fail(label + " server sent %r before the continuation" % early[:40])
+
+
+def read_close(rd, code, label, timeout):
+    fin, op, masked, payload = rd.frame(timeout=timeout)
+    if masked or fin != 1 or op != 0x8 or len(payload) < 2:
+        fail("%s close frame fin=%s op=%s masked=%s payload=%r" % (label, fin, op, masked, payload))
+    got = (payload[0] << 8) | payload[1]
+    if got != code:
+        fail("%s close code %d want %d" % (label, got, code))
+
+
 def raw_head(op, form, n, fin=1):
     # A masked frame header with a chosen length form, whatever n is.
     out = bytearray([((fin & 1) << 7) | (op & 0x0F)])
@@ -1509,6 +1530,64 @@ def raw_head(op, form, n, fin=1):
         out.append(0x80 | 127)
         out += n.to_bytes(8, "big")
     return bytes(out) + b"\x11\x22\x33\x44"
+
+
+# The open fragment is buffered before the continuation is written.
+# The whole continuation is in the second write. Peer Close, then TCP close.
+label = "ws continuation over cap on a later write 1009"
+sock, status, hs, rest = open_ws()
+try:
+    if status != b"HTTP/1.1 101 Switching Protocols":
+        fail(label + " upgrade got %r" % status)
+    if rest:
+        fail(label + " bytes before the frames %r" % rest[:40])
+    sock.sendall(frame(0x1, b"x" * 1500, fin=0))
+    quiet_for(sock, label, 0.4)
+    sock.sendall(frame(0x0, b"y" * 1000))
+    read_close(Reader(sock, b""), 1009, label, 5)
+    finish_close(sock, label, 4)
+except EOFError as exc:
+    fail("%s %s" % (label, exc))
+print("PASS " + label)
+
+# The continuation header is enough. Close 1009 arrives before any
+# continuation payload byte. The payload then arrives in two writes
+# and is skipped, and the peer Close ends TCP.
+label = "ws continuation header over cap before payload 1009"
+sock, status, hs, rest = open_ws()
+try:
+    if status != b"HTTP/1.1 101 Switching Protocols":
+        fail(label + " upgrade got %r" % status)
+    if rest:
+        fail(label + " bytes before the frames %r" % rest[:40])
+    sock.sendall(frame(0x1, b"x" * 1500, fin=0))
+    quiet_for(sock, label, 0.4)
+    sock.sendall(raw_head(0x0, 16, 600))
+    read_close(Reader(sock, b""), 1009, label, 4)
+    sock.sendall(b"z" * 200)
+    time.sleep(0.05)
+    sock.sendall(b"z" * 400)
+    finish_close(sock, label, 4)
+except EOFError as exc:
+    fail("%s %s" % (label, exc))
+print("PASS " + label)
+
+# 1024 + 1024 is the echoed cap. A full first fragment plus one byte is 2049.
+expect_protocol_close(
+    lambda: frame(0x2, bytes((i * 3) % 256 for i in range(cap)), fin=0) + frame(0x0, b"y"),
+    1009,
+    "ws continuation one past cap 1009",
+)
+expect_protocol_close(
+    lambda: frame(0x2, b"x" * 1500, fin=0) + frame(0x0, b"y" * 600),
+    1009,
+    "ws binary continuation over cap 1009",
+)
+expect_protocol_close(
+    lambda: frame(0x1, b"a" * 800, fin=0) + frame(0x0, b"b" * 800, fin=0) + frame(0x0, b"c" * 500),
+    1009,
+    "ws three fragments over cap 1009",
+)
 
 
 # Length forms. A 64-bit length is minimal only from 65536, which is
