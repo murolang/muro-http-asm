@@ -119,20 +119,18 @@ readSt:
 .thumb_func
 arm:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r9, r7
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r10, r7
   movs r0, #0
   movs r1, #0
@@ -160,13 +158,11 @@ arm:
   movs r0, r2
   movs r1, r3
 .Lp7_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size arm, .-arm
 
@@ -177,166 +173,153 @@ arm:
 .thumb_func
 moreAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #28]
-  mov r7, r9
-  str r7, [sp, #32]
-  mov r7, r10
-  str r7, [sp, #36]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #104]
-  ldr r3, [sp, #108]
-  ldr r5, [sp, #112]
-  ldr r6, [sp, #116]
-  ldr r7, [sp, #120]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
+  ldr r5, [sp, #96]
+  ldr r6, [sp, #100]
+  ldr r7, [sp, #104]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #108]
   mov r9, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #112]
   mov r10, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #116]
   mov r11, r7
-  ldr r7, [sp, #136]
-  str r7, [sp, #12]
-  ldr r7, [sp, #140]
-  str r7, [sp, #16]
-  ldr r7, [sp, #144]
-  str r7, [sp, #20]
-  ldr r7, [sp, #148]
-  str r7, [sp, #24]
   movs r4, #0
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   mov r0, r12
-  str r1, [sp, #52]
+  str r1, [sp, #16]
   ldr r1, [sp, #8]
   str r0, [r1, #0]
-  ldr r0, [sp, #48]
-  ldr r1, [sp, #52]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  ldr r1, [sp, #16]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #4]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #8]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #12]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #16]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #20]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #24]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #28]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #1
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #32]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #36]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #40]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #44]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #48]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #52]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #56]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #60]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #64]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #68]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   str r5, [sp, #0]
   str r6, [sp, #4]
   bl arm
@@ -362,30 +345,25 @@ moreAt:
   mov r0, r11
   ldr r1, [sp, #8]
   str r0, [r1, #100]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #8]
   str r0, [r1, #104]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #8]
   str r0, [r1, #108]
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #8]
   str r0, [r1, #112]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #8]
   str r0, [r1, #116]
   ldr r0, [sp, #8]
-  ldr r7, [sp, #28]
-  mov r8, r7
-  ldr r7, [sp, #32]
-  mov r9, r7
-  ldr r7, [sp, #36]
-  mov r10, r7
-  ldr r7, [sp, #40]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size moreAt, .-moreAt
 
@@ -396,17 +374,12 @@ moreAt:
 .thumb_func
 more:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  mov r7, r10
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #72]
-  mov r7, r12
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   str r0, [sp, #48]
   movs r0, #0
   str r0, [sp, #52]
@@ -451,17 +424,12 @@ more:
   ldr r3, [sp, #56]
   bl moreAt
   ldr r0, [sp, #48]
-  ldr r7, [sp, #60]
-  mov r8, r7
-  ldr r7, [sp, #64]
-  mov r9, r7
-  ldr r7, [sp, #68]
-  mov r10, r7
-  ldr r7, [sp, #72]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #76]
-  mov r12, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size more, .-more
 
@@ -472,17 +440,12 @@ more:
 .thumb_func
 moreEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  mov r7, r10
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #72]
-  mov r7, r12
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   str r0, [sp, #48]
   movs r0, r2
   movs r1, r3
@@ -501,14 +464,14 @@ moreEnd:
   movs r4, #0
   mov r11, r4
   movs r4, #0
-  str r0, [sp, #80]
+  str r0, [sp, #60]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #80]
-  str r0, [sp, #80]
+  ldr r0, [sp, #60]
+  str r0, [sp, #60]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #60]
   mov r7, r11
   str r7, [sp, #0]
   str r4, [sp, #4]
@@ -531,17 +494,12 @@ moreEnd:
   ldr r3, [sp, #56]
   bl moreAt
   ldr r0, [sp, #48]
-  ldr r7, [sp, #60]
-  mov r8, r7
-  ldr r7, [sp, #64]
-  mov r9, r7
-  ldr r7, [sp, #68]
-  mov r10, r7
-  ldr r7, [sp, #72]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #76]
-  mov r12, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size moreEnd, .-moreEnd
 
@@ -552,17 +510,12 @@ moreEnd:
 .thumb_func
 parked:
   push {r4, r5, r6, r7, lr}
-  sub sp, #348
-  mov r7, r8
-  str r7, [sp, #72]
-  mov r7, r9
-  str r7, [sp, #76]
-  mov r7, r10
-  str r7, [sp, #80]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #84]
-  mov r7, r12
-  str r7, [sp, #88]
+  push {r4, r5, r6, r7}
+  sub sp, #324
   str r0, [sp, #64]
   movs r5, r1
   movs r6, r2
@@ -570,71 +523,71 @@ parked:
   mov r8, r0
   movs r0, #0
   str r0, [sp, #68]
-  add r0, sp, #128
+  add r0, sp, #104
   movs r1, r5
   movs r2, r6
   bl scan
   movs r0, r6
   movs r1, #0
-  ldr r2, [sp, #128]
-  ldr r3, [sp, #132]
-  ldr r7, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
+  ldr r7, [sp, #112]
   mov r12, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #120]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #124]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #128]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #132]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #144]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #148]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #160]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #164]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #168]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #172]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -647,108 +600,108 @@ parked:
   bl packCur
   mov r10, r0
   mov r11, r1
-  add r0, sp, #200
+  add r0, sp, #176
   movs r1, r5
   movs r2, r6
   bl scan
-  ldr r0, [sp, #200]
-  ldr r1, [sp, #204]
-  ldr r2, [sp, #208]
-  ldr r3, [sp, #212]
-  ldr r7, [sp, #216]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #184]
+  ldr r3, [sp, #188]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #232]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #236]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #264]
+  ldr r7, [sp, #240]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #268]
+  ldr r7, [sp, #244]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
   bl packFl
   movs r4, r0
   mov r9, r1
-  add r0, sp, #272
+  add r0, sp, #248
   movs r1, r5
   movs r2, r6
   bl scan
-  ldr r0, [sp, #272]
-  ldr r1, [sp, #276]
-  ldr r2, [sp, #280]
-  ldr r3, [sp, #284]
-  ldr r5, [sp, #288]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
+  ldr r3, [sp, #260]
+  ldr r5, [sp, #264]
   str r5, [sp, #0]
-  ldr r5, [sp, #292]
+  ldr r5, [sp, #268]
   str r5, [sp, #4]
-  ldr r5, [sp, #296]
+  ldr r5, [sp, #272]
   str r5, [sp, #8]
-  ldr r5, [sp, #300]
+  ldr r5, [sp, #276]
   str r5, [sp, #12]
-  ldr r5, [sp, #304]
+  ldr r5, [sp, #280]
   str r5, [sp, #16]
-  ldr r5, [sp, #308]
+  ldr r5, [sp, #284]
   str r5, [sp, #20]
-  ldr r5, [sp, #312]
+  ldr r5, [sp, #288]
   str r5, [sp, #24]
-  ldr r5, [sp, #316]
+  ldr r5, [sp, #292]
   str r5, [sp, #28]
-  ldr r5, [sp, #320]
+  ldr r5, [sp, #296]
   str r5, [sp, #32]
-  ldr r5, [sp, #324]
+  ldr r5, [sp, #300]
   str r5, [sp, #36]
-  ldr r5, [sp, #328]
+  ldr r5, [sp, #304]
   str r5, [sp, #40]
-  ldr r5, [sp, #332]
+  ldr r5, [sp, #308]
   str r5, [sp, #44]
-  ldr r5, [sp, #336]
+  ldr r5, [sp, #312]
   str r5, [sp, #48]
-  ldr r5, [sp, #340]
+  ldr r5, [sp, #316]
   str r5, [sp, #52]
   bl scanCL
   mov r7, r10
@@ -765,17 +718,12 @@ parked:
   ldr r3, [sp, #68]
   bl moreEnd
   ldr r0, [sp, #64]
-  ldr r7, [sp, #72]
-  mov r8, r7
-  ldr r7, [sp, #76]
-  mov r9, r7
-  ldr r7, [sp, #80]
-  mov r10, r7
-  ldr r7, [sp, #84]
+  add sp, #324
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #88]
-  mov r12, r7
-  add sp, #348
   pop {r4, r5, r6, r7, pc}
 .size parked, .-parked
 
@@ -786,162 +734,160 @@ parked:
 .thumb_func
 idleAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r12
-  str r7, [sp, #12]
+  mov r4, r8
+  push {r4}
+  sub sp, #40
   movs r4, r0
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
-  ldr r5, [sp, #80]
-  ldr r6, [sp, #84]
-  str r0, [sp, #16]
+  ldr r2, [sp, #64]
+  ldr r3, [sp, #68]
+  ldr r5, [sp, #72]
+  ldr r6, [sp, #76]
+  str r0, [sp, #8]
   movs r0, #4
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #0]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #4]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #8]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #12]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #16]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #20]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #24]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #28]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #1
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #32]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #36]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #40]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #44]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #48]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #52]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #56]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #60]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r12
   str r0, [r4, #64]
-  ldr r0, [sp, #16]
-  str r0, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
   mov r0, r8
   str r0, [r4, #68]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #8]
   str r5, [sp, #0]
   str r6, [sp, #4]
   bl arm
@@ -968,11 +914,9 @@ idleAt:
   str r0, [r4, #112]
   str r1, [r4, #116]
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r12, r7
-  add sp, #52
+  add sp, #40
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size idleAt, .-idleAt
 
@@ -1226,47 +1170,34 @@ statusNow:
 .thumb_func
 still:
   push {r4, r5, r6, r7}
-  sub sp, #72
-  mov r7, r8
-  str r7, [sp, #20]
-  mov r7, r9
-  str r7, [sp, #24]
-  mov r7, r10
-  str r7, [sp, #28]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #32]
-  mov r7, r12
-  str r7, [sp, #36]
+  push {r4, r5, r6, r7}
+  sub sp, #40
   str r0, [sp, #0]
   movs r1, r2
   movs r2, r3
-  ldr r3, [sp, #88]
-  ldr r4, [sp, #92]
-  ldr r5, [sp, #96]
-  ldr r6, [sp, #100]
-  ldr r7, [sp, #104]
+  ldr r3, [sp, #72]
+  ldr r4, [sp, #76]
+  ldr r5, [sp, #80]
+  ldr r6, [sp, #84]
+  ldr r7, [sp, #88]
   mov r12, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #92]
   mov r8, r7
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #96]
   mov r9, r7
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #100]
   mov r10, r7
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #104]
   mov r11, r7
-  ldr r0, [sp, #124]
-  ldr r7, [sp, #128]
-  str r7, [sp, #4]
-  ldr r7, [sp, #132]
-  str r7, [sp, #8]
-  ldr r7, [sp, #136]
-  str r7, [sp, #12]
-  ldr r7, [sp, #140]
-  str r7, [sp, #16]
-  str r0, [sp, #40]
+  ldr r0, [sp, #108]
+  str r0, [sp, #4]
   ldr r0, [sp, #0]
   str r1, [r0, #0]
-  ldr r0, [sp, #40]
+  ldr r0, [sp, #4]
   ldr r1, [sp, #0]
   str r2, [r1, #4]
   ldr r1, [sp, #0]
@@ -1336,30 +1267,25 @@ still:
   str r1, [r2, #96]
   ldr r1, [sp, #0]
   str r0, [r1, #100]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #112]
   ldr r1, [sp, #0]
   str r0, [r1, #104]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #116]
   ldr r1, [sp, #0]
   str r0, [r1, #108]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #0]
   str r0, [r1, #112]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #0]
   str r0, [r1, #116]
   ldr r0, [sp, #0]
-  ldr r7, [sp, #20]
-  mov r8, r7
-  ldr r7, [sp, #24]
-  mov r9, r7
-  ldr r7, [sp, #28]
-  mov r10, r7
-  ldr r7, [sp, #32]
+  add sp, #40
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #36]
-  mov r12, r7
-  add sp, #72
   pop {r4, r5, r6, r7}
   bx lr
 .size still, .-still
@@ -1371,49 +1297,40 @@ still:
 .thumb_func
 owe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
-  mov r7, r12
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   str r0, [sp, #56]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r5, [sp, #160]
-  ldr r6, [sp, #164]
-  ldr r7, [sp, #168]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r5, [sp, #152]
+  ldr r6, [sp, #156]
+  ldr r7, [sp, #160]
   mov r12, r7
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r8, r7
-  ldr r7, [sp, #176]
-  str r7, [sp, #60]
-  ldr r7, [sp, #180]
-  str r7, [sp, #64]
   movs r4, #1
-  str r4, [sp, #68]
+  str r4, [sp, #60]
   movs r4, #0
-  str r4, [sp, #72]
+  str r4, [sp, #64]
   movs r4, #0
-  str r0, [sp, #96]
+  str r0, [sp, #68]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #1
   mov r10, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #68]
   str r0, [sp, #0]
   str r1, [sp, #4]
   str r4, [sp, #8]
@@ -1431,26 +1348,21 @@ owe:
   str r7, [sp, #40]
   mov r7, r8
   str r7, [sp, #44]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #168]
   str r7, [sp, #48]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #172]
   str r7, [sp, #52]
   ldr r0, [sp, #56]
-  ldr r2, [sp, #68]
-  ldr r3, [sp, #72]
+  ldr r2, [sp, #60]
+  ldr r3, [sp, #64]
   bl still
   ldr r0, [sp, #56]
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #92]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size owe, .-owe
 
@@ -1461,49 +1373,40 @@ owe:
 .thumb_func
 reply:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
-  mov r7, r12
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   str r0, [sp, #56]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r5, [sp, #160]
-  ldr r6, [sp, #164]
-  ldr r7, [sp, #168]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r5, [sp, #152]
+  ldr r6, [sp, #156]
+  ldr r7, [sp, #160]
   mov r12, r7
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r8, r7
-  ldr r7, [sp, #176]
-  str r7, [sp, #60]
-  ldr r7, [sp, #180]
-  str r7, [sp, #64]
   movs r4, #3
-  str r4, [sp, #68]
+  str r4, [sp, #60]
   movs r4, #0
-  str r4, [sp, #72]
+  str r4, [sp, #64]
   movs r4, #0
-  str r0, [sp, #96]
+  str r0, [sp, #68]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #68]
   str r4, [sp, #0]
   mov r7, r11
   str r7, [sp, #4]
@@ -1521,26 +1424,21 @@ reply:
   str r7, [sp, #40]
   mov r7, r8
   str r7, [sp, #44]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #168]
   str r7, [sp, #48]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #172]
   str r7, [sp, #52]
   ldr r0, [sp, #56]
-  ldr r2, [sp, #68]
-  ldr r3, [sp, #72]
+  ldr r2, [sp, #60]
+  ldr r3, [sp, #64]
   bl still
   ldr r0, [sp, #56]
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #92]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size reply, .-reply
 
@@ -1723,9 +1621,9 @@ methodUnimpl:
 .thumb_func
 tooLong:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -1753,9 +1651,9 @@ tooLong:
   movs r1, r0
   movs r0, r1
 .Lp32_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size tooLong, .-tooLong
 
@@ -1828,11 +1726,10 @@ streamed:
 .thumb_func
 ckHot:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r0, #2
@@ -1875,11 +1772,10 @@ ckHot:
   movs r1, r0
   movs r0, r6
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ckHot, .-ckHot
 
@@ -1890,20 +1786,18 @@ ckHot:
 .thumb_func
 chunkOver:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #96]
   mov r9, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r10, r7
   movs r0, #9
   movs r1, #0
@@ -1916,8 +1810,8 @@ chunkOver:
   bne .Lp37_M0
   b .Lp37_1
 .Lp37_M0:
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
   movs r2, r0
   mov r0, r9
   movs r3, r1
@@ -1958,8 +1852,8 @@ chunkOver:
 .Lp37_6:
   b .Lp37_4
 .Lp37_5:
-  ldr r1, [sp, #72]
-  ldr r2, [sp, #76]
+  ldr r1, [sp, #64]
+  ldr r2, [sp, #68]
   mov r0, r9
   movs r3, r2
   movs r2, r1
@@ -1970,8 +1864,8 @@ chunkOver:
   bne .Lp37_M4
   b .Lp37_9
 .Lp37_M4:
-  ldr r1, [sp, #72]
-  ldr r2, [sp, #76]
+  ldr r1, [sp, #64]
+  ldr r2, [sp, #68]
   mov r0, r9
   movs r3, r2
   movs r2, r1
@@ -1980,8 +1874,8 @@ chunkOver:
   sbcs r1, r1, r3
   movs r2, r1
   movs r1, r0
-  ldr r3, [sp, #80]
-  ldr r4, [sp, #84]
+  ldr r3, [sp, #72]
+  ldr r4, [sp, #76]
   movs r0, r1
   movs r1, r2
   movs r2, r3
@@ -2005,13 +1899,11 @@ chunkOver:
   movs r1, #1
   movs r0, r1
 .Lp37_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size chunkOver, .-chunkOver
 
@@ -2022,26 +1914,21 @@ chunkOver:
 .thumb_func
 chunkPol:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #144]
   mov r9, r7
-  ldr r7, [sp, #156]
-  str r7, [sp, #40]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r10, r7
   movs r0, #9
   movs r1, #0
@@ -2054,21 +1941,21 @@ chunkPol:
   bne .Lp38_M0
   b .Lp38_1
 .Lp38_M0:
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
   mov r7, r11
   str r7, [sp, #32]
@@ -2084,7 +1971,7 @@ chunkPol:
   b .Lp38_3
 .Lp38_M1:
   mov r0, r9
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #148]
   bl ver11
   movs r4, r0
   movs r0, #2
@@ -2092,7 +1979,7 @@ chunkPol:
   movs r2, r0
   mov r0, r9
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #148]
   bl expectIs
   movs r1, r0
   movs r0, r4
@@ -2128,15 +2015,12 @@ chunkPol:
   movs r0, r2
   movs r1, r3
 .Lp38_0:
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size chunkPol, .-chunkPol
 
@@ -2191,48 +2075,46 @@ chunkedHs:
 .thumb_func
 tooLongHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r9, r7
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r10, r7
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #0]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #4]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #8]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #12]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #16]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #20]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #24]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #28]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #32]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #36]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #40]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #44]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #48]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -2246,33 +2128,33 @@ tooLongHs:
   movs r0, #1
   b .Lp40_0
 .Lp40_1:
-  ldr r1, [sp, #128]
+  ldr r1, [sp, #120]
   str r1, [sp, #0]
-  ldr r1, [sp, #132]
+  ldr r1, [sp, #124]
   str r1, [sp, #4]
-  ldr r1, [sp, #136]
+  ldr r1, [sp, #128]
   str r1, [sp, #8]
-  ldr r1, [sp, #140]
+  ldr r1, [sp, #132]
   str r1, [sp, #12]
-  ldr r1, [sp, #144]
+  ldr r1, [sp, #136]
   str r1, [sp, #16]
-  ldr r1, [sp, #148]
+  ldr r1, [sp, #140]
   str r1, [sp, #20]
-  ldr r1, [sp, #152]
+  ldr r1, [sp, #144]
   str r1, [sp, #24]
-  ldr r1, [sp, #156]
+  ldr r1, [sp, #148]
   str r1, [sp, #28]
-  ldr r1, [sp, #160]
+  ldr r1, [sp, #152]
   str r1, [sp, #32]
-  ldr r1, [sp, #164]
+  ldr r1, [sp, #156]
   str r1, [sp, #36]
-  ldr r1, [sp, #168]
+  ldr r1, [sp, #160]
   str r1, [sp, #40]
-  ldr r1, [sp, #172]
+  ldr r1, [sp, #164]
   str r1, [sp, #44]
-  ldr r1, [sp, #176]
+  ldr r1, [sp, #168]
   str r1, [sp, #48]
-  ldr r1, [sp, #180]
+  ldr r1, [sp, #172]
   str r1, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -2289,13 +2171,11 @@ tooLongHs:
   movs r1, r0
   movs r0, r1
 .Lp40_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  add sp, #108
+  add sp, #88
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size tooLongHs, .-tooLongHs
 
@@ -2352,11 +2232,10 @@ expectIsHs:
 .thumb_func
 streamedHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -2436,11 +2315,10 @@ streamedHs:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  add sp, #108
+  add sp, #100
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size streamedHs, .-streamedHs
 
@@ -2451,15 +2329,12 @@ streamedHs:
 .thumb_func
 chunkPolHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -2585,15 +2460,12 @@ chunkPolHs:
   movs r0, r2
   movs r1, r3
 .Lp43_0:
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size chunkPolHs, .-chunkPolHs
 
@@ -2604,28 +2476,19 @@ chunkPolHs:
 .thumb_func
 policyHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #236
-  mov r7, r8
-  str r7, [sp, #128]
-  mov r7, r9
-  str r7, [sp, #132]
-  mov r7, r10
-  str r7, [sp, #136]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #140]
-  mov r7, r12
-  str r7, [sp, #144]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   movs r4, r2
-  ldr r5, [sp, #328]
-  ldr r6, [sp, #332]
-  ldr r7, [sp, #336]
+  ldr r5, [sp, #312]
+  ldr r6, [sp, #316]
+  ldr r7, [sp, #320]
   mov r8, r7
-  ldr r7, [sp, #340]
+  ldr r7, [sp, #324]
   mov r9, r7
-  ldr r7, [sp, #344]
-  str r7, [sp, #120]
-  ldr r7, [sp, #348]
-  str r7, [sp, #124]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -2633,63 +2496,63 @@ policyHs:
   bne .Lp44_M0
   b .Lp44_1
 .Lp44_M0:
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
-  ldr r2, [sp, #264]
-  ldr r3, [sp, #268]
-  ldr r7, [sp, #272]
+  ldr r0, [sp, #240]
+  ldr r1, [sp, #244]
+  ldr r2, [sp, #248]
+  ldr r3, [sp, #252]
+  ldr r7, [sp, #256]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #276]
+  ldr r7, [sp, #260]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #280]
+  ldr r7, [sp, #264]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #284]
+  ldr r7, [sp, #268]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #288]
+  ldr r7, [sp, #272]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #292]
+  ldr r7, [sp, #276]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #280]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #284]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #304]
+  ldr r7, [sp, #288]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #308]
+  ldr r7, [sp, #292]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #312]
+  ldr r7, [sp, #296]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #316]
+  ldr r7, [sp, #300]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #304]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #308]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -2698,69 +2561,69 @@ policyHs:
   bne .Lp44_M1
   b .Lp44_3
 .Lp44_M1:
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
-  ldr r2, [sp, #264]
-  ldr r3, [sp, #268]
-  ldr r7, [sp, #272]
+  ldr r0, [sp, #240]
+  ldr r1, [sp, #244]
+  ldr r2, [sp, #248]
+  ldr r3, [sp, #252]
+  ldr r7, [sp, #256]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #276]
+  ldr r7, [sp, #260]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #280]
+  ldr r7, [sp, #264]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #284]
+  ldr r7, [sp, #268]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #288]
+  ldr r7, [sp, #272]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #292]
+  ldr r7, [sp, #276]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #280]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #284]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #304]
+  ldr r7, [sp, #288]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #308]
+  ldr r7, [sp, #292]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #312]
+  ldr r7, [sp, #296]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #316]
+  ldr r7, [sp, #300]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #304]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #308]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #328]
   str r7, [sp, #56]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #332]
   str r7, [sp, #60]
   bl tooLongHs
   cmp r0, #0
@@ -2769,65 +2632,65 @@ policyHs:
 .Lp44_M2:
   movs r0, #2
   movs r1, #0
-  ldr r2, [sp, #256]
-  ldr r3, [sp, #260]
-  ldr r7, [sp, #264]
+  ldr r2, [sp, #240]
+  ldr r3, [sp, #244]
+  ldr r7, [sp, #248]
   mov r12, r7
-  ldr r7, [sp, #268]
+  ldr r7, [sp, #252]
   mov r11, r7
-  ldr r7, [sp, #272]
+  ldr r7, [sp, #256]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #0]
-  ldr r7, [sp, #276]
+  ldr r7, [sp, #260]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #4]
-  ldr r7, [sp, #280]
+  ldr r7, [sp, #264]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #8]
-  ldr r7, [sp, #284]
+  ldr r7, [sp, #268]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #12]
-  ldr r7, [sp, #288]
+  ldr r7, [sp, #272]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #16]
-  ldr r7, [sp, #292]
+  ldr r7, [sp, #276]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #20]
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #280]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #24]
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #284]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #28]
-  ldr r7, [sp, #304]
+  ldr r7, [sp, #288]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #32]
-  ldr r7, [sp, #308]
+  ldr r7, [sp, #292]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #36]
-  ldr r7, [sp, #312]
+  ldr r7, [sp, #296]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #40]
-  ldr r7, [sp, #316]
+  ldr r7, [sp, #300]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #44]
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #304]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #48]
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #308]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #52]
@@ -2871,87 +2734,87 @@ policyHs:
   str r7, [sp, #0]
   mov r7, r9
   str r7, [sp, #4]
-  add r2, sp, #184
+  add r2, sp, #152
   movs r0, r2
   movs r2, r5
   movs r3, r6
   bl chunkScanAt
-  ldr r2, [sp, #184]
-  ldr r3, [sp, #188]
-  ldr r5, [sp, #192]
-  ldr r6, [sp, #196]
-  ldr r7, [sp, #200]
+  ldr r2, [sp, #152]
+  ldr r3, [sp, #156]
+  ldr r5, [sp, #160]
+  ldr r6, [sp, #164]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
   str r4, [sp, #32]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #240]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #244]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #248]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #252]
   str r4, [sp, #52]
-  ldr r4, [sp, #272]
+  ldr r4, [sp, #256]
   str r4, [sp, #56]
-  ldr r4, [sp, #276]
+  ldr r4, [sp, #260]
   str r4, [sp, #60]
-  ldr r4, [sp, #280]
+  ldr r4, [sp, #264]
   str r4, [sp, #64]
-  ldr r4, [sp, #284]
+  ldr r4, [sp, #268]
   str r4, [sp, #68]
-  ldr r4, [sp, #288]
+  ldr r4, [sp, #272]
   str r4, [sp, #72]
-  ldr r4, [sp, #292]
+  ldr r4, [sp, #276]
   str r4, [sp, #76]
-  ldr r4, [sp, #296]
+  ldr r4, [sp, #280]
   str r4, [sp, #80]
-  ldr r4, [sp, #300]
+  ldr r4, [sp, #284]
   str r4, [sp, #84]
-  ldr r4, [sp, #304]
+  ldr r4, [sp, #288]
   str r4, [sp, #88]
-  ldr r4, [sp, #308]
+  ldr r4, [sp, #292]
   str r4, [sp, #92]
-  ldr r4, [sp, #312]
+  ldr r4, [sp, #296]
   str r4, [sp, #96]
-  ldr r4, [sp, #316]
+  ldr r4, [sp, #300]
   str r4, [sp, #100]
-  ldr r4, [sp, #320]
+  ldr r4, [sp, #304]
   str r4, [sp, #104]
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #308]
   str r4, [sp, #108]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #328]
   str r7, [sp, #112]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #332]
   str r7, [sp, #116]
   movs r0, r2
   movs r1, r3
@@ -2972,17 +2835,12 @@ policyHs:
   movs r0, r2
   movs r1, r3
 .Lp44_0:
-  ldr r7, [sp, #128]
-  mov r8, r7
-  ldr r7, [sp, #132]
-  mov r9, r7
-  ldr r7, [sp, #136]
-  mov r10, r7
-  ldr r7, [sp, #140]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #144]
-  mov r12, r7
-  add sp, #236
   pop {r4, r5, r6, r7, pc}
 .size policyHs, .-policyHs
 
@@ -2993,54 +2851,49 @@ policyHs:
 .thumb_func
 reqCompleteHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #180
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
+  push {r4, r5, r6, r7}
+  sub sp, #156
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #248]
   mov r9, r7
-  ldr r7, [sp, #260]
-  str r7, [sp, #72]
-  ldr r7, [sp, #264]
+  ldr r7, [sp, #256]
   mov r11, r7
-  ldr r7, [sp, #268]
+  ldr r7, [sp, #260]
   mov r10, r7
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #0]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #4]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #8]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #12]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #16]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #20]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #24]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #28]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #32]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #36]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #40]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #44]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #240]
   str r0, [sp, #48]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #244]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -3054,40 +2907,40 @@ reqCompleteHs:
   str r6, [sp, #0]
   mov r7, r8
   str r7, [sp, #4]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #8]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #12]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #16]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #20]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #24]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #28]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #32]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #36]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #40]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #44]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #48]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #52]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #240]
   str r0, [sp, #56]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #244]
   str r0, [sp, #60]
   mov r7, r11
   str r7, [sp, #64]
   mov r7, r10
   str r7, [sp, #68]
   mov r0, r9
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #252]
   movs r2, r4
   movs r3, r5
   bl bodyShortAt
@@ -3107,30 +2960,30 @@ reqCompleteHs:
   str r7, [sp, #0]
   mov r7, r10
   str r7, [sp, #4]
-  add r1, sp, #128
+  add r1, sp, #104
   movs r0, r1
   mov r2, r9
-  ldr r3, [sp, #72]
+  ldr r3, [sp, #252]
   bl chunkScanAt
-  ldr r1, [sp, #128]
-  ldr r2, [sp, #132]
-  ldr r3, [sp, #136]
-  ldr r4, [sp, #140]
-  ldr r5, [sp, #144]
+  ldr r1, [sp, #104]
+  ldr r2, [sp, #108]
+  ldr r3, [sp, #112]
+  ldr r4, [sp, #116]
+  ldr r5, [sp, #120]
   str r5, [sp, #0]
-  ldr r5, [sp, #148]
+  ldr r5, [sp, #124]
   str r5, [sp, #4]
-  ldr r5, [sp, #152]
+  ldr r5, [sp, #128]
   str r5, [sp, #8]
-  ldr r5, [sp, #156]
+  ldr r5, [sp, #132]
   str r5, [sp, #12]
-  ldr r5, [sp, #160]
+  ldr r5, [sp, #136]
   str r5, [sp, #16]
-  ldr r5, [sp, #164]
+  ldr r5, [sp, #140]
   str r5, [sp, #20]
-  ldr r5, [sp, #168]
+  ldr r5, [sp, #144]
   str r5, [sp, #24]
-  ldr r5, [sp, #172]
+  ldr r5, [sp, #148]
   str r5, [sp, #28]
   movs r0, r1
   movs r1, r2
@@ -3140,15 +2993,12 @@ reqCompleteHs:
   movs r1, r0
   movs r0, r1
 .Lp45_0:
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #156
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #180
   pop {r4, r5, r6, r7, pc}
 .size reqCompleteHs, .-reqCompleteHs
 
@@ -3159,25 +3009,20 @@ reqCompleteHs:
 .thumb_func
 wantContHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #72]
-  mov r7, r9
-  str r7, [sp, #76]
-  mov r7, r10
-  str r7, [sp, #80]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #84]
-  mov r7, r12
-  str r7, [sp, #88]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #216]
-  ldr r7, [sp, #220]
+  ldr r6, [sp, #208]
+  ldr r7, [sp, #212]
   mov r8, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #216]
   mov r9, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #220]
   mov r10, r7
   cmp r0, #0
   bne .Lp46_M0
@@ -3188,62 +3033,62 @@ wantContHs:
 .Lp46_1:
   movs r1, #1
   movs r2, #0
-  ldr r3, [sp, #152]
-  ldr r7, [sp, #156]
+  ldr r3, [sp, #144]
+  ldr r7, [sp, #148]
   mov r12, r7
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -3270,61 +3115,61 @@ wantContHs:
   bne .Lp46_M2
   b .Lp46_5
 .Lp46_M2:
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -3358,17 +3203,12 @@ wantContHs:
 .Lp46_2:
   movs r0, r1
 .Lp46_0:
-  ldr r7, [sp, #72]
-  mov r8, r7
-  ldr r7, [sp, #76]
-  mov r9, r7
-  ldr r7, [sp, #80]
-  mov r10, r7
-  ldr r7, [sp, #84]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #88]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size wantContHs, .-wantContHs
 
@@ -3379,15 +3219,11 @@ wantContHs:
 .thumb_func
 policy:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
-  mov r7, r10
-  str r7, [sp, #56]
-  mov r7, r12
-  str r7, [sp, #60]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #128
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -3455,46 +3291,46 @@ policy:
 .Lp47_4:
   b .Lp47_2
 .Lp47_3:
-  add r2, sp, #96
+  add r2, sp, #80
   movs r0, r2
   movs r1, r4
   movs r2, r5
   bl chunkScan
-  ldr r2, [sp, #96]
-  ldr r3, [sp, #100]
-  ldr r7, [sp, #104]
+  ldr r2, [sp, #80]
+  ldr r3, [sp, #84]
+  ldr r7, [sp, #88]
   mov r12, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #92]
   mov r9, r7
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #96]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #0]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #100]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #4]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #104]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #8]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #108]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #12]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #112]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #16]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #116]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #20]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #120]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #24]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #124]
   mov r10, r7
   mov r7, r10
   str r7, [sp, #28]
@@ -3522,15 +3358,11 @@ policy:
   movs r0, r2
   movs r1, r3
 .Lp47_0:
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  ldr r7, [sp, #56]
-  mov r10, r7
-  ldr r7, [sp, #60]
-  mov r12, r7
-  add sp, #148
+  add sp, #128
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size policy, .-policy
 
@@ -3701,166 +3533,153 @@ wantCont:
 .thumb_func
 contAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #28]
-  mov r7, r9
-  str r7, [sp, #32]
-  mov r7, r10
-  str r7, [sp, #36]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #104]
-  ldr r3, [sp, #108]
-  ldr r5, [sp, #112]
-  ldr r6, [sp, #116]
-  ldr r7, [sp, #120]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
+  ldr r5, [sp, #96]
+  ldr r6, [sp, #100]
+  ldr r7, [sp, #104]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #108]
   mov r9, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #112]
   mov r10, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #116]
   mov r11, r7
-  ldr r7, [sp, #136]
-  str r7, [sp, #12]
-  ldr r7, [sp, #140]
-  str r7, [sp, #16]
-  ldr r7, [sp, #144]
-  str r7, [sp, #20]
-  ldr r7, [sp, #148]
-  str r7, [sp, #24]
   movs r4, #6
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   mov r0, r12
-  str r1, [sp, #52]
+  str r1, [sp, #16]
   ldr r1, [sp, #8]
   str r0, [r1, #0]
-  ldr r0, [sp, #48]
-  ldr r1, [sp, #52]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  ldr r1, [sp, #16]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #4]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #100
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #8]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #12]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #16]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #20]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #24]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #28]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #32]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #36]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #1
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #40]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #44]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #6
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #48]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #52]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #56]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #60]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #64]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #68]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   str r5, [sp, #0]
   str r6, [sp, #4]
   bl arm
@@ -3886,30 +3705,25 @@ contAt:
   mov r0, r11
   ldr r1, [sp, #8]
   str r0, [r1, #100]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #8]
   str r0, [r1, #104]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #8]
   str r0, [r1, #108]
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #8]
   str r0, [r1, #112]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #8]
   str r0, [r1, #116]
   ldr r0, [sp, #8]
-  ldr r7, [sp, #28]
-  mov r8, r7
-  ldr r7, [sp, #32]
-  mov r9, r7
-  ldr r7, [sp, #36]
-  mov r10, r7
-  ldr r7, [sp, #40]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size contAt, .-contAt
 
@@ -3920,107 +3734,90 @@ contAt:
 .thumb_func
 contHold:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #36]
-  mov r7, r9
-  str r7, [sp, #40]
-  mov r7, r10
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #48]
-  mov r7, r12
-  str r7, [sp, #52]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
-  ldr r5, [sp, #120]
-  ldr r6, [sp, #124]
-  ldr r7, [sp, #128]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
+  ldr r5, [sp, #96]
+  ldr r6, [sp, #100]
+  ldr r7, [sp, #104]
   mov r12, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #108]
   mov r8, r7
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #148]
-  ldr r7, [sp, #152]
-  str r7, [sp, #12]
-  ldr r7, [sp, #156]
-  str r7, [sp, #16]
-  ldr r7, [sp, #160]
-  str r7, [sp, #20]
-  ldr r7, [sp, #164]
-  str r7, [sp, #24]
-  ldr r7, [sp, #168]
-  str r7, [sp, #28]
-  ldr r7, [sp, #172]
-  str r7, [sp, #32]
-  str r1, [sp, #56]
+  ldr r4, [sp, #124]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #0]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #4]
   movs r0, #100
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #8]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #12]
   movs r0, #0
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #16]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #20]
   movs r0, #0
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #28]
   movs r0, #0
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #32]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #36]
   movs r0, #1
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #40]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #44]
   movs r0, #6
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #48]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #52]
   movs r0, #0
   movs r1, #0
-  str r1, [sp, #56]
+  str r1, [sp, #12]
   ldr r1, [sp, #8]
   str r0, [r1, #56]
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #12]
   ldr r0, [sp, #8]
   str r1, [r0, #60]
   ldr r0, [sp, #8]
@@ -4051,36 +3848,31 @@ contHold:
   str r0, [r1, #88]
   ldr r0, [sp, #8]
   str r4, [r0, #92]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #8]
   str r0, [r1, #96]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #8]
   str r0, [r1, #100]
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #136]
   ldr r1, [sp, #8]
   str r0, [r1, #104]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #140]
   ldr r1, [sp, #8]
   str r0, [r1, #108]
-  ldr r0, [sp, #28]
+  ldr r0, [sp, #144]
   ldr r1, [sp, #8]
   str r0, [r1, #112]
-  ldr r0, [sp, #32]
+  ldr r0, [sp, #148]
   ldr r1, [sp, #8]
   str r0, [r1, #116]
   ldr r0, [sp, #8]
-  ldr r7, [sp, #36]
-  mov r8, r7
-  ldr r7, [sp, #40]
-  mov r9, r7
-  ldr r7, [sp, #44]
-  mov r10, r7
-  ldr r7, [sp, #48]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #52]
-  mov r12, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size contHold, .-contHold
 
@@ -4091,166 +3883,153 @@ contHold:
 .thumb_func
 moreSent:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #28]
-  mov r7, r9
-  str r7, [sp, #32]
-  mov r7, r10
-  str r7, [sp, #36]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #104]
-  ldr r3, [sp, #108]
-  ldr r5, [sp, #112]
-  ldr r6, [sp, #116]
-  ldr r7, [sp, #120]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
+  ldr r5, [sp, #96]
+  ldr r6, [sp, #100]
+  ldr r7, [sp, #104]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #108]
   mov r9, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #112]
   mov r10, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #116]
   mov r11, r7
-  ldr r7, [sp, #136]
-  str r7, [sp, #12]
-  ldr r7, [sp, #140]
-  str r7, [sp, #16]
-  ldr r7, [sp, #144]
-  str r7, [sp, #20]
-  ldr r7, [sp, #148]
-  str r7, [sp, #24]
   movs r4, #7
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   mov r0, r12
-  str r1, [sp, #52]
+  str r1, [sp, #16]
   ldr r1, [sp, #8]
   str r0, [r1, #0]
-  ldr r0, [sp, #48]
-  ldr r1, [sp, #52]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  ldr r1, [sp, #16]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #4]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #8]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #12]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #16]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #20]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #24]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #28]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #1
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #32]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #36]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #40]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #44]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #48]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #52]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #56]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #60]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   movs r4, #0
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #48]
-  str r0, [sp, #48]
+  ldr r0, [sp, #12]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #64]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   mov r4, r12
-  str r0, [sp, #48]
+  str r0, [sp, #12]
   ldr r0, [sp, #8]
   str r4, [r0, #68]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #12]
   str r5, [sp, #0]
   str r6, [sp, #4]
   bl arm
@@ -4276,30 +4055,25 @@ moreSent:
   mov r0, r11
   ldr r1, [sp, #8]
   str r0, [r1, #100]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #8]
   str r0, [r1, #104]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #8]
   str r0, [r1, #108]
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #8]
   str r0, [r1, #112]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #8]
   str r0, [r1, #116]
   ldr r0, [sp, #8]
-  ldr r7, [sp, #28]
-  mov r8, r7
-  ldr r7, [sp, #32]
-  mov r9, r7
-  ldr r7, [sp, #36]
-  mov r10, r7
-  ldr r7, [sp, #40]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size moreSent, .-moreSent
 
@@ -4310,43 +4084,26 @@ moreSent:
 .thumb_func
 parkRead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
-  mov r7, r10
-  str r7, [sp, #88]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   str r0, [sp, #48]
   movs r0, r2
   movs r1, r3
-  ldr r7, [sp, #152]
-  str r7, [sp, #52]
-  ldr r7, [sp, #156]
-  str r7, [sp, #56]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r8, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   mov r9, r7
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #144]
   mov r10, r7
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #148]
   mov r11, r7
-  ldr r4, [sp, #176]
-  ldr r6, [sp, #180]
-  ldr r5, [sp, #184]
-  ldr r7, [sp, #188]
-  str r7, [sp, #60]
-  ldr r7, [sp, #192]
-  str r7, [sp, #64]
-  ldr r7, [sp, #196]
-  str r7, [sp, #68]
-  ldr r7, [sp, #200]
-  str r7, [sp, #72]
-  ldr r7, [sp, #204]
-  str r7, [sp, #76]
+  ldr r4, [sp, #152]
+  ldr r6, [sp, #156]
+  ldr r5, [sp, #160]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -4365,19 +4122,19 @@ parkRead:
   str r4, [sp, #16]
   str r6, [sp, #20]
   str r5, [sp, #24]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #164]
   str r7, [sp, #28]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #168]
   str r7, [sp, #32]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #172]
   str r7, [sp, #36]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #176]
   str r7, [sp, #40]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #180]
   str r7, [sp, #44]
   ldr r0, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl moreAt
   b .Lp54_0
 .Lp54_1:
@@ -4392,31 +4149,28 @@ parkRead:
   str r4, [sp, #16]
   str r6, [sp, #20]
   str r5, [sp, #24]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #164]
   str r7, [sp, #28]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #168]
   str r7, [sp, #32]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #172]
   str r7, [sp, #36]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #176]
   str r7, [sp, #40]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #180]
   str r7, [sp, #44]
   ldr r0, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl moreSent
 .Lp54_0:
   ldr r0, [sp, #48]
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  ldr r7, [sp, #88]
-  mov r10, r7
-  ldr r7, [sp, #92]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size parkRead, .-parkRead
 
@@ -4510,22 +4264,20 @@ capStep:
 .type capScan, %function
 .thumb_func
 capScan:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  push {r4, r5, r6, lr}
+  sub sp, #40
   movs r2, #0
   movs r3, #0
   movs r4, #0
   movs r5, #0
   movs r6, #16
   lsls r6, r6, #8
-  str r0, [sp, #12]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #12]
-  str r2, [sp, #12]
-  str r3, [sp, #16]
+  ldr r0, [sp, #8]
+  str r2, [sp, #8]
+  str r3, [sp, #12]
   movs r2, r4
   movs r3, r5
   movs r4, r0
@@ -4553,8 +4305,8 @@ capScan:
 .Lp57_e3:
   movs r1, #0
 .Lp57_e1:
-  ldr r2, [sp, #12]
-  ldr r3, [sp, #16]
+  ldr r2, [sp, #8]
+  ldr r3, [sp, #12]
   movs r4, r0
   movs r5, r1
 .Lp57_0:
@@ -4562,7 +4314,7 @@ capScan:
   bne .Lp57_M0
   b .Lp57_1
 .Lp57_M0:
-  str r2, [sp, #12]
+  str r2, [sp, #8]
   movs r0, r4
   movs r1, r5
   ldrb r2, [r0]
@@ -4571,7 +4323,7 @@ capScan:
   movs r4, r0
   movs r0, r2
   movs r5, r1
-  ldr r2, [sp, #12]
+  ldr r2, [sp, #8]
   str r2, [sp, #0]
   str r3, [sp, #4]
   movs r1, r4
@@ -4583,10 +4335,8 @@ capScan:
 .Lp57_1:
   movs r0, r2
   movs r1, r3
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
-  pop {r4, r5, r6, r7, pc}
+  add sp, #40
+  pop {r4, r5, r6, pc}
 .size capScan, .-capScan
 
 .text
@@ -4704,37 +4454,33 @@ capCode:
 .thumb_func
 replyKeep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #32]
-  mov r7, r9
-  str r7, [sp, #36]
-  mov r7, r10
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #64
   movs r4, r0
   movs r0, r1
   movs r1, r2
   movs r2, r3
-  ldr r3, [sp, #104]
-  ldr r5, [sp, #108]
-  ldr r6, [sp, #112]
-  ldr r7, [sp, #116]
+  ldr r3, [sp, #96]
+  ldr r5, [sp, #100]
+  ldr r6, [sp, #104]
+  ldr r7, [sp, #108]
   mov r12, r7
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r9, r7
   cmp r0, #0
   bne .Lp61_M0
   b .Lp61_1
 .Lp61_M0:
   movs r0, #1
-  str r0, [sp, #48]
+  str r0, [sp, #32]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #32]
   str r1, [sp, #0]
   str r2, [sp, #4]
   str r3, [sp, #8]
@@ -4753,10 +4499,10 @@ replyKeep:
   b .Lp61_0
 .Lp61_1:
   movs r0, #0
-  str r0, [sp, #48]
+  str r0, [sp, #32]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #32]
   str r1, [sp, #0]
   str r2, [sp, #4]
   str r3, [sp, #8]
@@ -4774,15 +4520,11 @@ replyKeep:
   bl reply
 .Lp61_0:
   movs r0, r4
-  ldr r7, [sp, #32]
-  mov r8, r7
-  ldr r7, [sp, #36]
-  mov r9, r7
-  ldr r7, [sp, #40]
-  mov r10, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #84
+  add sp, #64
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size replyKeep, .-replyKeep
 
@@ -4793,49 +4535,24 @@ replyKeep:
 .thumb_func
 usePol:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r8
-  str r7, [sp, #96]
-  mov r7, r9
-  str r7, [sp, #100]
-  mov r7, r10
-  str r7, [sp, #104]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #108]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   str r0, [sp, #48]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #128]
   mov r8, r7
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #132]
   mov r9, r7
-  ldr r7, [sp, #176]
-  str r7, [sp, #52]
-  ldr r7, [sp, #180]
-  str r7, [sp, #56]
-  ldr r4, [sp, #184]
-  ldr r7, [sp, #188]
+  ldr r4, [sp, #144]
+  ldr r7, [sp, #148]
   mov r11, r7
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #152]
   mov r10, r7
-  ldr r7, [sp, #196]
-  str r7, [sp, #60]
-  ldr r7, [sp, #200]
-  str r7, [sp, #64]
-  ldr r7, [sp, #204]
-  str r7, [sp, #68]
-  ldr r7, [sp, #208]
-  str r7, [sp, #72]
-  ldr r7, [sp, #212]
-  str r7, [sp, #76]
-  ldr r7, [sp, #216]
-  str r7, [sp, #80]
-  ldr r7, [sp, #220]
-  str r7, [sp, #84]
-  ldr r7, [sp, #224]
-  str r7, [sp, #88]
-  ldr r7, [sp, #228]
-  str r7, [sp, #92]
   movs r0, #0
   movs r1, #0
   movs r2, r0
@@ -4858,21 +4575,21 @@ usePol:
   bne .Lp62_M1
   b .Lp62_3
 .Lp62_M1:
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #160]
   str r7, [sp, #0]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #164]
   str r7, [sp, #4]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #168]
   str r7, [sp, #8]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #172]
   str r7, [sp, #12]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #176]
   str r7, [sp, #16]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #180]
   str r7, [sp, #20]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #184]
   str r7, [sp, #24]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #188]
   str r7, [sp, #28]
   ldr r0, [sp, #48]
   movs r2, r5
@@ -4891,39 +4608,36 @@ usePol:
   str r7, [sp, #4]
   mov r7, r10
   str r7, [sp, #8]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #156]
   str r7, [sp, #12]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #160]
   str r7, [sp, #16]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #164]
   str r7, [sp, #20]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #168]
   str r7, [sp, #24]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #172]
   str r7, [sp, #28]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #176]
   str r7, [sp, #32]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #180]
   str r7, [sp, #36]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #184]
   str r7, [sp, #40]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #188]
   str r7, [sp, #44]
   ldr r0, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #136]
+  ldr r3, [sp, #140]
   bl moreAt
 .Lp62_0:
   ldr r0, [sp, #48]
-  ldr r7, [sp, #96]
-  mov r8, r7
-  ldr r7, [sp, #100]
-  mov r9, r7
-  ldr r7, [sp, #104]
-  mov r10, r7
-  ldr r7, [sp, #108]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #148
   pop {r4, r5, r6, r7, pc}
 .size usePol, .-usePol
 
@@ -4934,33 +4648,24 @@ usePol:
 .thumb_func
 finOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
-  mov r7, r10
-  str r7, [sp, #56]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #60]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r9, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r10, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #124]
   mov r11, r7
-  ldr r4, [sp, #136]
-  ldr r7, [sp, #140]
-  str r7, [sp, #36]
-  ldr r7, [sp, #144]
-  str r7, [sp, #40]
-  ldr r7, [sp, #148]
-  str r7, [sp, #44]
+  ldr r4, [sp, #128]
   movs r0, #0
   movs r1, #0
   movs r2, r0
@@ -4981,11 +4686,11 @@ finOk:
   mov r7, r11
   str r7, [sp, #12]
   str r4, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #136]
   str r7, [sp, #24]
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #140]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
   movs r2, r5
@@ -5004,11 +4709,11 @@ finOk:
   mov r7, r11
   str r7, [sp, #12]
   str r4, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #136]
   str r7, [sp, #24]
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #140]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -5016,15 +4721,12 @@ finOk:
   bl reply
 .Lp63_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  ldr r7, [sp, #56]
-  mov r10, r7
-  ldr r7, [sp, #60]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size finOk, .-finOk
 
@@ -5035,27 +4737,20 @@ finOk:
 .thumb_func
 headerEndFromHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
-  mov r7, r12
-  str r7, [sp, #32]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r6, r2
   str r3, [sp, #8]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #88]
   mov r9, r7
-  ldr r7, [sp, #100]
-  str r7, [sp, #12]
   mov r0, r9
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   bl tagged
   mov r11, r0
   ldr r0, [sp, #8]
@@ -5064,7 +4759,7 @@ headerEndFromHe:
   movs r0, #0
   mov r10, r0
   mov r0, r9
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   bl cursorDone
   movs r2, r0
   mov r0, r8
@@ -5084,7 +4779,7 @@ headerEndFromHe:
   b .Lp64_0
 .Lp64_1:
   mov r0, r9
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   bl cursorDone
   movs r2, r0
   movs r3, r1
@@ -5099,7 +4794,7 @@ headerEndFromHe:
   movs r0, #0
   mov r10, r0
   mov r0, r9
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   bl cursorDone
   movs r2, r0
   movs r3, r1
@@ -5144,7 +4839,7 @@ headerEndFromHe:
   movs r4, r0
   movs r5, r1
   mov r0, r9
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   bl cursorDone
   movs r2, r0
   movs r3, r1
@@ -5168,17 +4863,12 @@ headerEndFromHe:
   movs r0, r2
   movs r1, r3
 .Lp64_0:
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #32]
-  mov r12, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size headerEndFromHe, .-headerEndFromHe
 
@@ -5189,15 +4879,12 @@ headerEndFromHe:
 .thumb_func
 rememberHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -5236,15 +4923,12 @@ rememberHe:
   movs r0, r6
   ldr r1, [sp, #8]
 .Lp65_0:
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size rememberHe, .-rememberHe
 
@@ -5296,15 +4980,15 @@ headersDoneHe:
 .thumb_func
 headerEndHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #64]
-  ldr r1, [sp, #68]
+  ldr r0, [sp, #56]
+  ldr r1, [sp, #60]
   movs r2, r0
   movs r0, r6
   movs r3, r1
@@ -5321,9 +5005,9 @@ headerEndHe:
   movs r0, r6
   mov r1, r8
 .Lp67_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size headerEndHe, .-headerEndHe
 
@@ -5334,9 +5018,9 @@ headerEndHe:
 .thumb_func
 headOkHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -5414,9 +5098,9 @@ headOkHe:
   movs r1, r0
   movs r0, r1
 .Lp68_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size headOkHe, .-headOkHe
 
@@ -5663,88 +5347,75 @@ keepV10:
 .thumb_func
 statusHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r8
-  str r7, [sp, #88]
-  mov r7, r9
-  str r7, [sp, #92]
-  mov r7, r10
-  str r7, [sp, #96]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #100]
-  mov r7, r12
-  str r7, [sp, #104]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #144]
   mov r9, r7
+  ldr r0, [sp, #160]
+  ldr r1, [sp, #164]
+  ldr r2, [sp, #168]
+  ldr r3, [sp, #172]
   ldr r7, [sp, #176]
-  str r7, [sp, #72]
-  ldr r7, [sp, #180]
-  str r7, [sp, #76]
-  ldr r7, [sp, #256]
-  str r7, [sp, #80]
-  ldr r7, [sp, #260]
-  str r7, [sp, #84]
-  ldr r0, [sp, #184]
-  ldr r1, [sp, #188]
-  ldr r2, [sp, #192]
-  ldr r3, [sp, #196]
-  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -5757,14 +5428,14 @@ statusHe:
   bne .Lp71_M0
   b .Lp71_1
 .Lp71_M0:
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #232]
   str r7, [sp, #0]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #236]
   str r7, [sp, #4]
   movs r0, r4
   movs r1, r5
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
+  ldr r2, [sp, #152]
+  ldr r3, [sp, #156]
   bl headersDoneHe
   cmp r0, #0
   bne .Lp71_M1
@@ -5773,7 +5444,7 @@ statusHe:
   movs r0, #16
   lsls r0, r0, #8
   movs r1, #0
-  ldr r2, [sp, #84]
+  ldr r2, [sp, #236]
   movs r3, #0
   bl u64lt
   cmp r0, #0
@@ -5793,14 +5464,10 @@ statusHe:
   mov r11, r0
   movs r0, #0
   mov r10, r0
-  ldr r7, [sp, #80]
-  str r7, [sp, #0]
-  ldr r7, [sp, #84]
-  str r7, [sp, #4]
   movs r0, r4
   movs r1, r5
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
+  ldr r2, [sp, #152]
+  ldr r3, [sp, #156]
   bl headerEndHe
   movs r2, r1
   movs r1, r0
@@ -5814,8 +5481,8 @@ statusHe:
   bne .Lp71_M3
   b .Lp71_7
 .Lp71_M3:
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
+  ldr r0, [sp, #232]
+  ldr r1, [sp, #236]
   bl lineOk
   movs r1, r0
   cmp r1, #0
@@ -5825,65 +5492,65 @@ statusHe:
   movs r1, #1
   b .Lp71_8
 .Lp71_9:
-  ldr r2, [sp, #184]
-  ldr r3, [sp, #188]
-  ldr r7, [sp, #192]
+  ldr r2, [sp, #160]
+  ldr r3, [sp, #164]
+  ldr r7, [sp, #168]
   mov r12, r7
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #172]
   mov r10, r7
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #176]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -5895,8 +5562,8 @@ statusHe:
   mov r10, r0
   movs r0, r4
   movs r1, r5
-  ldr r2, [sp, #80]
-  ldr r3, [sp, #84]
+  ldr r2, [sp, #232]
+  ldr r3, [sp, #236]
   bl headOkHe
   movs r2, r0
   mov r0, r10
@@ -5918,64 +5585,64 @@ statusHe:
   movs r3, r4
   bl u64eq
   movs r4, r0
-  ldr r3, [sp, #184]
-  ldr r5, [sp, #188]
-  ldr r6, [sp, #192]
-  ldr r7, [sp, #196]
+  ldr r3, [sp, #160]
+  ldr r5, [sp, #164]
+  ldr r6, [sp, #168]
+  ldr r7, [sp, #172]
   mov r12, r7
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #176]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #28]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #32]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #36]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #40]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #44]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #48]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #52]
@@ -5985,69 +5652,69 @@ statusHe:
   mov r3, r12
   bl teBadSt
   movs r5, r0
-  ldr r3, [sp, #184]
-  ldr r6, [sp, #188]
-  ldr r7, [sp, #192]
+  ldr r3, [sp, #160]
+  ldr r6, [sp, #164]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #56]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #60]
@@ -6068,63 +5735,63 @@ statusHe:
   bne .Lp71_M6
   b .Lp71_13
 .Lp71_M6:
-  ldr r3, [sp, #184]
-  ldr r4, [sp, #188]
-  ldr r5, [sp, #192]
-  ldr r6, [sp, #196]
-  ldr r7, [sp, #200]
+  ldr r3, [sp, #160]
+  ldr r4, [sp, #164]
+  ldr r5, [sp, #168]
+  ldr r6, [sp, #172]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -6138,63 +5805,63 @@ statusHe:
   bne .Lp71_M7
   b .Lp71_15
 .Lp71_M7:
-  ldr r3, [sp, #184]
-  ldr r4, [sp, #188]
-  ldr r5, [sp, #192]
-  ldr r6, [sp, #196]
-  ldr r7, [sp, #200]
+  ldr r3, [sp, #160]
+  ldr r4, [sp, #164]
+  ldr r5, [sp, #168]
+  ldr r6, [sp, #172]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #216]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #220]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #224]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #228]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -6208,46 +5875,46 @@ statusHe:
   bne .Lp71_M8
   b .Lp71_17
 .Lp71_M8:
-  ldr r3, [sp, #184]
-  ldr r4, [sp, #188]
-  ldr r5, [sp, #192]
+  ldr r3, [sp, #160]
+  ldr r4, [sp, #164]
+  ldr r5, [sp, #168]
   str r5, [sp, #0]
-  ldr r5, [sp, #196]
+  ldr r5, [sp, #172]
   str r5, [sp, #4]
-  ldr r5, [sp, #200]
+  ldr r5, [sp, #176]
   str r5, [sp, #8]
-  ldr r5, [sp, #204]
+  ldr r5, [sp, #180]
   str r5, [sp, #12]
-  ldr r5, [sp, #208]
+  ldr r5, [sp, #184]
   str r5, [sp, #16]
-  ldr r5, [sp, #212]
+  ldr r5, [sp, #188]
   str r5, [sp, #20]
-  ldr r5, [sp, #216]
+  ldr r5, [sp, #192]
   str r5, [sp, #24]
-  ldr r5, [sp, #220]
+  ldr r5, [sp, #196]
   str r5, [sp, #28]
-  ldr r5, [sp, #224]
+  ldr r5, [sp, #200]
   str r5, [sp, #32]
-  ldr r5, [sp, #228]
+  ldr r5, [sp, #204]
   str r5, [sp, #36]
-  ldr r5, [sp, #232]
+  ldr r5, [sp, #208]
   str r5, [sp, #40]
-  ldr r5, [sp, #236]
+  ldr r5, [sp, #212]
   str r5, [sp, #44]
-  ldr r5, [sp, #240]
+  ldr r5, [sp, #216]
   str r5, [sp, #48]
-  ldr r5, [sp, #244]
+  ldr r5, [sp, #220]
   str r5, [sp, #52]
-  ldr r5, [sp, #248]
+  ldr r5, [sp, #224]
   str r5, [sp, #56]
-  ldr r5, [sp, #252]
+  ldr r5, [sp, #228]
   str r5, [sp, #60]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #232]
   str r7, [sp, #64]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #236]
   str r7, [sp, #68]
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
   movs r2, r3
   movs r3, r4
   bl streamLenAt
@@ -6256,46 +5923,42 @@ statusHe:
   bne .Lp71_M9
   b .Lp71_19
 .Lp71_M9:
-  ldr r3, [sp, #184]
-  ldr r4, [sp, #188]
-  ldr r5, [sp, #192]
+  ldr r3, [sp, #160]
+  ldr r4, [sp, #164]
+  ldr r5, [sp, #168]
   str r5, [sp, #0]
-  ldr r5, [sp, #196]
+  ldr r5, [sp, #172]
   str r5, [sp, #4]
-  ldr r5, [sp, #200]
+  ldr r5, [sp, #176]
   str r5, [sp, #8]
-  ldr r5, [sp, #204]
+  ldr r5, [sp, #180]
   str r5, [sp, #12]
-  ldr r5, [sp, #208]
+  ldr r5, [sp, #184]
   str r5, [sp, #16]
-  ldr r5, [sp, #212]
+  ldr r5, [sp, #188]
   str r5, [sp, #20]
-  ldr r5, [sp, #216]
+  ldr r5, [sp, #192]
   str r5, [sp, #24]
-  ldr r5, [sp, #220]
+  ldr r5, [sp, #196]
   str r5, [sp, #28]
-  ldr r5, [sp, #224]
+  ldr r5, [sp, #200]
   str r5, [sp, #32]
-  ldr r5, [sp, #228]
+  ldr r5, [sp, #204]
   str r5, [sp, #36]
-  ldr r5, [sp, #232]
+  ldr r5, [sp, #208]
   str r5, [sp, #40]
-  ldr r5, [sp, #236]
+  ldr r5, [sp, #212]
   str r5, [sp, #44]
-  ldr r5, [sp, #240]
+  ldr r5, [sp, #216]
   str r5, [sp, #48]
-  ldr r5, [sp, #244]
+  ldr r5, [sp, #220]
   str r5, [sp, #52]
-  ldr r5, [sp, #248]
+  ldr r5, [sp, #224]
   str r5, [sp, #56]
-  ldr r5, [sp, #252]
+  ldr r5, [sp, #228]
   str r5, [sp, #60]
-  ldr r7, [sp, #80]
-  str r7, [sp, #64]
-  ldr r7, [sp, #84]
-  str r7, [sp, #68]
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
   movs r2, r3
   movs r3, r4
   bl bodyShortAt
@@ -6317,10 +5980,10 @@ statusHe:
 .Lp71_18:
   b .Lp71_16
 .Lp71_17:
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
-  ldr r2, [sp, #80]
-  ldr r3, [sp, #84]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #232]
+  ldr r3, [sp, #236]
   bl chunkStatusAt
   movs r4, r0
   movs r3, r4
@@ -6351,17 +6014,12 @@ statusHe:
   movs r1, #1
   movs r0, r1
 .Lp71_0:
-  ldr r7, [sp, #88]
-  mov r8, r7
-  ldr r7, [sp, #92]
-  mov r9, r7
-  ldr r7, [sp, #96]
-  mov r10, r7
-  ldr r7, [sp, #100]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #104]
-  mov r12, r7
-  add sp, #148
   pop {r4, r5, r6, r7, pc}
 .size statusHe, .-statusHe
 
@@ -6372,57 +6030,28 @@ statusHe:
 .thumb_func
 onOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #144]
-  mov r7, r9
-  str r7, [sp, #148]
-  mov r7, r10
-  str r7, [sp, #152]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #156]
+  push {r4, r5, r6, r7}
+  sub sp, #132
   str r0, [sp, #80]
   str r2, [sp, #84]
   str r3, [sp, #88]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #168]
   mov r8, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #172]
   mov r9, r7
-  ldr r7, [sp, #296]
-  str r7, [sp, #92]
+  ldr r0, [sp, #280]
+  ldr r1, [sp, #284]
+  ldr r5, [sp, #288]
+  ldr r6, [sp, #292]
+  ldr r4, [sp, #296]
   ldr r7, [sp, #300]
-  str r7, [sp, #96]
-  ldr r7, [sp, #304]
-  str r7, [sp, #100]
-  ldr r7, [sp, #308]
-  str r7, [sp, #104]
-  ldr r7, [sp, #312]
-  str r7, [sp, #108]
-  ldr r7, [sp, #316]
-  str r7, [sp, #112]
-  ldr r7, [sp, #320]
-  str r7, [sp, #116]
-  ldr r7, [sp, #324]
-  str r7, [sp, #120]
-  ldr r0, [sp, #328]
-  ldr r1, [sp, #332]
-  ldr r5, [sp, #336]
-  ldr r6, [sp, #340]
-  ldr r4, [sp, #344]
-  ldr r7, [sp, #348]
   mov r11, r7
-  ldr r7, [sp, #352]
-  str r7, [sp, #124]
-  ldr r7, [sp, #356]
-  str r7, [sp, #128]
-  ldr r7, [sp, #360]
+  ldr r7, [sp, #312]
   mov r10, r7
-  ldr r7, [sp, #364]
-  str r7, [sp, #132]
-  ldr r7, [sp, #368]
-  str r7, [sp, #136]
-  ldr r7, [sp, #372]
-  str r7, [sp, #140]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -6445,33 +6074,33 @@ onOk:
   movs r1, #0
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #304]
   str r7, [sp, #8]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #308]
   str r7, [sp, #12]
   mov r7, r10
   str r7, [sp, #16]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #316]
   str r7, [sp, #20]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #320]
   str r7, [sp, #24]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #324]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #272]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #276]
   str r7, [sp, #60]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -6487,43 +6116,43 @@ onOk:
   movs r1, r6
   bl u64eq
   movs r5, r0
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
-  ldr r2, [sp, #232]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #184]
   str r2, [sp, #0]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #188]
   str r2, [sp, #4]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #192]
   str r2, [sp, #8]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #196]
   str r2, [sp, #12]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #200]
   str r2, [sp, #16]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #204]
   str r2, [sp, #20]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #208]
   str r2, [sp, #24]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #212]
   str r2, [sp, #28]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #216]
   str r2, [sp, #32]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #220]
   str r2, [sp, #36]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #224]
   str r2, [sp, #40]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #228]
   str r2, [sp, #44]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #232]
   str r2, [sp, #48]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #236]
   str r2, [sp, #52]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #240]
   str r2, [sp, #56]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #244]
   str r2, [sp, #60]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #64]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #68]
   str r4, [sp, #72]
   mov r7, r11
@@ -6539,108 +6168,108 @@ onOk:
   bne .Lp72_M2
   b .Lp72_5
 .Lp72_M2:
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
-  ldr r2, [sp, #232]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #184]
   str r2, [sp, #0]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #188]
   str r2, [sp, #4]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #192]
   str r2, [sp, #8]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #196]
   str r2, [sp, #12]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #200]
   str r2, [sp, #16]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #204]
   str r2, [sp, #20]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #208]
   str r2, [sp, #24]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #212]
   str r2, [sp, #28]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #216]
   str r2, [sp, #32]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #220]
   str r2, [sp, #36]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #224]
   str r2, [sp, #40]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #228]
   str r2, [sp, #44]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #232]
   str r2, [sp, #48]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #236]
   str r2, [sp, #52]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #240]
   str r2, [sp, #56]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #244]
   str r2, [sp, #60]
   movs r2, r0
   mov r0, r9
   movs r3, r1
   bl keepV10
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #0]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #4]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #8]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #12]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #272]
   str r7, [sp, #16]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #276]
   str r7, [sp, #20]
   movs r1, r0
   ldr r0, [sp, #80]
-  ldr r2, [sp, #92]
-  ldr r3, [sp, #96]
+  ldr r2, [sp, #248]
+  ldr r3, [sp, #252]
   bl replyKeep
   b .Lp72_0
 .Lp72_5:
   mov r7, r10
   str r7, [sp, #0]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #316]
   str r7, [sp, #4]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #320]
   str r7, [sp, #8]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #324]
   str r7, [sp, #12]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #16]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #20]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #24]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #28]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #32]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #36]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #272]
   str r7, [sp, #40]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #276]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #124]
-  ldr r3, [sp, #128]
+  ldr r2, [sp, #304]
+  ldr r3, [sp, #308]
   bl contAt
   b .Lp72_0
 .Lp72_1:
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #272]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #276]
   str r7, [sp, #28]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -6648,15 +6277,12 @@ onOk:
   bl finOk
 .Lp72_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #144]
-  mov r8, r7
-  ldr r7, [sp, #148]
-  mov r9, r7
-  ldr r7, [sp, #152]
-  mov r10, r7
-  ldr r7, [sp, #156]
+  add sp, #132
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size onOk, .-onOk
 
@@ -6667,55 +6293,24 @@ onOk:
 .thumb_func
 onShort:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #140]
-  mov r7, r9
-  str r7, [sp, #144]
-  mov r7, r10
-  str r7, [sp, #148]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #152]
+  push {r4, r5, r6, r7}
+  sub sp, #124
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #160]
   mov r8, r7
-  ldr r7, [sp, #296]
-  str r7, [sp, #84]
-  ldr r7, [sp, #300]
-  str r7, [sp, #88]
-  ldr r7, [sp, #304]
-  str r7, [sp, #92]
-  ldr r7, [sp, #308]
-  str r7, [sp, #96]
-  ldr r7, [sp, #312]
-  str r7, [sp, #100]
-  ldr r7, [sp, #316]
-  str r7, [sp, #104]
-  ldr r7, [sp, #320]
-  str r7, [sp, #108]
-  ldr r7, [sp, #324]
-  str r7, [sp, #112]
-  ldr r4, [sp, #328]
-  ldr r7, [sp, #332]
+  ldr r4, [sp, #272]
+  ldr r7, [sp, #276]
   mov r11, r7
-  ldr r7, [sp, #336]
+  ldr r7, [sp, #280]
   mov r10, r7
-  ldr r7, [sp, #340]
+  ldr r7, [sp, #284]
   mov r9, r7
-  ldr r7, [sp, #344]
-  str r7, [sp, #116]
-  ldr r7, [sp, #348]
-  str r7, [sp, #120]
-  ldr r7, [sp, #352]
-  str r7, [sp, #124]
-  ldr r7, [sp, #356]
-  str r7, [sp, #128]
-  ldr r7, [sp, #360]
-  str r7, [sp, #132]
-  ldr r7, [sp, #364]
-  str r7, [sp, #136]
   movs r0, #0
   movs r1, #0
   movs r2, r0
@@ -6731,33 +6326,33 @@ onShort:
   movs r1, #0
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #288]
   str r7, [sp, #8]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #292]
   str r7, [sp, #12]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #296]
   str r7, [sp, #16]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #300]
   str r7, [sp, #20]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #304]
   str r7, [sp, #24]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #308]
   str r7, [sp, #28]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #240]
   str r7, [sp, #32]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #244]
   str r7, [sp, #36]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #40]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #44]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #48]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #52]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #56]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #60]
   ldr r0, [sp, #80]
   movs r2, r5
@@ -6773,43 +6368,43 @@ onShort:
   mov r1, r11
   bl u64eq
   movs r5, r0
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
-  ldr r2, [sp, #232]
+  ldr r0, [sp, #168]
+  ldr r1, [sp, #172]
+  ldr r2, [sp, #176]
   str r2, [sp, #0]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #180]
   str r2, [sp, #4]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #184]
   str r2, [sp, #8]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #188]
   str r2, [sp, #12]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #192]
   str r2, [sp, #16]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #196]
   str r2, [sp, #20]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #200]
   str r2, [sp, #24]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #204]
   str r2, [sp, #28]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #208]
   str r2, [sp, #32]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #212]
   str r2, [sp, #36]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #216]
   str r2, [sp, #40]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #220]
   str r2, [sp, #44]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #224]
   str r2, [sp, #48]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #228]
   str r2, [sp, #52]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #232]
   str r2, [sp, #56]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #236]
   str r2, [sp, #60]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #240]
   str r7, [sp, #64]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #244]
   str r7, [sp, #68]
   mov r7, r10
   str r7, [sp, #72]
@@ -6826,33 +6421,33 @@ onShort:
   bne .Lp73_M1
   b .Lp73_3
 .Lp73_M1:
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #288]
   str r7, [sp, #0]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #292]
   str r7, [sp, #4]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #296]
   str r7, [sp, #8]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #300]
   str r7, [sp, #12]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #304]
   str r7, [sp, #16]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #308]
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #240]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #244]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #52]
   ldr r0, [sp, #80]
   movs r2, r4
@@ -6860,45 +6455,42 @@ onShort:
   bl parkRead
   b .Lp73_0
 .Lp73_3:
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #296]
   str r7, [sp, #0]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #300]
   str r7, [sp, #4]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #304]
   str r7, [sp, #8]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #308]
   str r7, [sp, #12]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #240]
   str r7, [sp, #16]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #244]
   str r7, [sp, #20]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #248]
   str r7, [sp, #24]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #252]
   str r7, [sp, #28]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #256]
   str r7, [sp, #32]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #260]
   str r7, [sp, #36]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #264]
   str r7, [sp, #40]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #268]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #116]
-  ldr r3, [sp, #120]
+  ldr r2, [sp, #288]
+  ldr r3, [sp, #292]
   bl contAt
 .Lp73_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #140]
-  mov r8, r7
-  ldr r7, [sp, #144]
-  mov r9, r7
-  ldr r7, [sp, #148]
-  mov r10, r7
-  ldr r7, [sp, #152]
+  add sp, #124
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size onShort, .-onShort
 
@@ -6909,72 +6501,21 @@ onShort:
 .thumb_func
 onStatus:
   push {r4, r5, r6, r7, lr}
-  sub sp, #324
-  mov r7, r8
-  str r7, [sp, #264]
-  mov r7, r9
-  str r7, [sp, #268]
-  mov r7, r10
-  str r7, [sp, #272]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #276]
-  mov r7, r12
-  str r7, [sp, #280]
+  push {r4, r5, r6, r7}
+  sub sp, #212
   str r0, [sp, #160]
   movs r0, r1
   str r2, [sp, #164]
   str r3, [sp, #168]
-  ldr r7, [sp, #344]
-  str r7, [sp, #172]
-  ldr r7, [sp, #348]
-  str r7, [sp, #176]
-  ldr r7, [sp, #352]
-  str r7, [sp, #180]
-  ldr r7, [sp, #356]
+  ldr r7, [sp, #260]
   mov r11, r7
-  ldr r7, [sp, #432]
-  str r7, [sp, #184]
-  ldr r7, [sp, #436]
-  str r7, [sp, #188]
-  ldr r7, [sp, #440]
-  str r7, [sp, #192]
-  ldr r7, [sp, #444]
-  str r7, [sp, #196]
-  ldr r7, [sp, #448]
-  str r7, [sp, #200]
-  ldr r7, [sp, #452]
-  str r7, [sp, #204]
-  ldr r7, [sp, #456]
-  str r7, [sp, #208]
-  ldr r7, [sp, #460]
-  str r7, [sp, #212]
-  ldr r4, [sp, #464]
-  ldr r7, [sp, #468]
+  ldr r4, [sp, #368]
+  ldr r7, [sp, #372]
   mov r10, r7
-  ldr r7, [sp, #472]
-  str r7, [sp, #216]
-  ldr r7, [sp, #476]
-  str r7, [sp, #220]
-  ldr r7, [sp, #480]
-  str r7, [sp, #224]
-  ldr r7, [sp, #484]
-  str r7, [sp, #228]
-  ldr r7, [sp, #488]
-  str r7, [sp, #232]
-  ldr r7, [sp, #492]
-  str r7, [sp, #236]
-  ldr r7, [sp, #496]
-  str r7, [sp, #240]
-  ldr r7, [sp, #500]
-  str r7, [sp, #244]
-  ldr r7, [sp, #504]
-  str r7, [sp, #248]
-  ldr r7, [sp, #508]
-  str r7, [sp, #252]
-  ldr r7, [sp, #512]
-  str r7, [sp, #256]
-  ldr r7, [sp, #516]
-  str r7, [sp, #260]
   cmp r0, #0
   bne .Lp74_M0
   b .Lp74_1
@@ -6991,21 +6532,21 @@ onStatus:
   lsls r0, r0, #8
   adds r0, #245
   movs r1, #0
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #344]
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #348]
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #352]
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #356]
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #360]
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #364]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7013,136 +6554,136 @@ onStatus:
   bl owe
   b .Lp74_0
 .Lp74_1:
-  ldr r0, [sp, #360]
+  ldr r0, [sp, #264]
   str r0, [sp, #0]
-  ldr r0, [sp, #364]
+  ldr r0, [sp, #268]
   str r0, [sp, #4]
-  ldr r0, [sp, #368]
+  ldr r0, [sp, #272]
   str r0, [sp, #8]
-  ldr r0, [sp, #372]
+  ldr r0, [sp, #276]
   str r0, [sp, #12]
-  ldr r0, [sp, #376]
+  ldr r0, [sp, #280]
   str r0, [sp, #16]
-  ldr r0, [sp, #380]
+  ldr r0, [sp, #284]
   str r0, [sp, #20]
-  ldr r0, [sp, #384]
+  ldr r0, [sp, #288]
   str r0, [sp, #24]
-  ldr r0, [sp, #388]
+  ldr r0, [sp, #292]
   str r0, [sp, #28]
-  ldr r0, [sp, #392]
+  ldr r0, [sp, #296]
   str r0, [sp, #32]
-  ldr r0, [sp, #396]
+  ldr r0, [sp, #300]
   str r0, [sp, #36]
-  ldr r0, [sp, #400]
+  ldr r0, [sp, #304]
   str r0, [sp, #40]
-  ldr r0, [sp, #404]
+  ldr r0, [sp, #308]
   str r0, [sp, #44]
-  ldr r0, [sp, #408]
+  ldr r0, [sp, #312]
   str r0, [sp, #48]
-  ldr r0, [sp, #412]
+  ldr r0, [sp, #316]
   str r0, [sp, #52]
-  ldr r0, [sp, #416]
+  ldr r0, [sp, #320]
   str r0, [sp, #56]
-  ldr r0, [sp, #420]
+  ldr r0, [sp, #324]
   str r0, [sp, #60]
-  ldr r0, [sp, #424]
+  ldr r0, [sp, #328]
   str r0, [sp, #64]
-  ldr r0, [sp, #428]
+  ldr r0, [sp, #332]
   str r0, [sp, #68]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #72]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #76]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #384]
   str r7, [sp, #80]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #388]
   str r7, [sp, #84]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #392]
   str r7, [sp, #88]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #396]
   str r7, [sp, #92]
-  ldr r0, [sp, #172]
-  ldr r1, [sp, #176]
-  ldr r2, [sp, #180]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
   bl policyHs
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #256]
   str r7, [sp, #0]
   mov r7, r11
   str r7, [sp, #4]
-  ldr r2, [sp, #360]
+  ldr r2, [sp, #264]
   str r2, [sp, #8]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #268]
   str r2, [sp, #12]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #272]
   str r2, [sp, #16]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #276]
   str r2, [sp, #20]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #280]
   str r2, [sp, #24]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #284]
   str r2, [sp, #28]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #288]
   str r2, [sp, #32]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #292]
   str r2, [sp, #36]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #296]
   str r2, [sp, #40]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #300]
   str r2, [sp, #44]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #304]
   str r2, [sp, #48]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #308]
   str r2, [sp, #52]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #312]
   str r2, [sp, #56]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #316]
   str r2, [sp, #60]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #320]
   str r2, [sp, #64]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #324]
   str r2, [sp, #68]
-  ldr r2, [sp, #424]
+  ldr r2, [sp, #328]
   str r2, [sp, #72]
-  ldr r2, [sp, #428]
+  ldr r2, [sp, #332]
   str r2, [sp, #76]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #80]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #84]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #344]
   str r7, [sp, #88]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #348]
   str r7, [sp, #92]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #352]
   str r7, [sp, #96]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #356]
   str r7, [sp, #100]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #360]
   str r7, [sp, #104]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #364]
   str r7, [sp, #108]
   str r4, [sp, #112]
   mov r7, r10
   str r7, [sp, #116]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #376]
   str r7, [sp, #120]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #380]
   str r7, [sp, #124]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #384]
   str r7, [sp, #128]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #388]
   str r7, [sp, #132]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #400]
   str r7, [sp, #136]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #404]
   str r7, [sp, #140]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #408]
   str r7, [sp, #144]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #412]
   str r7, [sp, #148]
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #416]
   str r7, [sp, #152]
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #420]
   str r7, [sp, #156]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7150,14 +6691,14 @@ onStatus:
   bl onOk
   b .Lp74_0
 .Lp74_2:
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #384]
   str r7, [sp, #0]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #388]
   str r7, [sp, #4]
   ldr r0, [sp, #164]
   ldr r1, [sp, #168]
-  ldr r2, [sp, #184]
-  ldr r3, [sp, #188]
+  ldr r2, [sp, #336]
+  ldr r3, [sp, #340]
   bl headersDoneHe
   cmp r0, #0
   bne .Lp74_M3
@@ -7166,7 +6707,7 @@ onStatus:
   movs r0, #16
   lsls r0, r0, #8
   movs r1, #0
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #388]
   movs r3, #0
   bl u64lt
   cmp r0, #0
@@ -7207,8 +6748,8 @@ onStatus:
   bl owe
   b .Lp74_0
 .Lp74_7:
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #384]
+  ldr r1, [sp, #388]
   bl capCode
   movs r2, #0
   movs r3, #0
@@ -7243,14 +6784,10 @@ onStatus:
   movs r5, #16
   lsls r5, r5, #8
   movs r6, #0
-  ldr r7, [sp, #224]
-  str r7, [sp, #0]
-  ldr r7, [sp, #228]
-  str r7, [sp, #4]
   ldr r0, [sp, #164]
   ldr r1, [sp, #168]
-  ldr r2, [sp, #184]
-  ldr r3, [sp, #188]
+  ldr r2, [sp, #336]
+  ldr r3, [sp, #340]
   bl headerEndHe
   movs r2, r0
   movs r0, r5
@@ -7265,21 +6802,21 @@ onStatus:
   lsls r0, r0, #8
   adds r0, #144
   movs r1, #0
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #344]
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #348]
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #352]
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #356]
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #360]
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #364]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7287,24 +6824,24 @@ onStatus:
   bl owe
   b .Lp74_0
 .Lp74_9:
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #384]
+  ldr r1, [sp, #388]
   bl capCode
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #344]
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #348]
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #352]
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #356]
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #360]
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #364]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7323,14 +6860,14 @@ onStatus:
   bne .Lp74_M6
   b .Lp74_11
 .Lp74_M6:
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #384]
   str r7, [sp, #0]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #388]
   str r7, [sp, #4]
   ldr r0, [sp, #164]
   ldr r1, [sp, #168]
-  ldr r2, [sp, #184]
-  ldr r3, [sp, #188]
+  ldr r2, [sp, #336]
+  ldr r3, [sp, #340]
   bl headersDoneHe
   cmp r0, #0
   bne .Lp74_M7
@@ -7338,66 +6875,66 @@ onStatus:
 .Lp74_M7:
   movs r4, #0
   movs r5, #0
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #388]
   movs r1, #0
-  ldr r2, [sp, #360]
-  ldr r3, [sp, #364]
-  ldr r6, [sp, #368]
-  ldr r7, [sp, #372]
+  ldr r2, [sp, #264]
+  ldr r3, [sp, #268]
+  ldr r6, [sp, #272]
+  ldr r7, [sp, #276]
   mov r12, r7
-  ldr r7, [sp, #376]
+  ldr r7, [sp, #280]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #0]
-  ldr r7, [sp, #380]
+  ldr r7, [sp, #284]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #4]
-  ldr r7, [sp, #384]
+  ldr r7, [sp, #288]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #8]
-  ldr r7, [sp, #388]
+  ldr r7, [sp, #292]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #12]
-  ldr r7, [sp, #392]
+  ldr r7, [sp, #296]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #396]
+  ldr r7, [sp, #300]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #20]
-  ldr r7, [sp, #400]
+  ldr r7, [sp, #304]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #24]
-  ldr r7, [sp, #404]
+  ldr r7, [sp, #308]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #28]
-  ldr r7, [sp, #408]
+  ldr r7, [sp, #312]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #32]
-  ldr r7, [sp, #412]
+  ldr r7, [sp, #316]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #36]
-  ldr r7, [sp, #416]
+  ldr r7, [sp, #320]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #40]
-  ldr r7, [sp, #420]
+  ldr r7, [sp, #324]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #44]
-  ldr r7, [sp, #424]
+  ldr r7, [sp, #328]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #48]
-  ldr r7, [sp, #428]
+  ldr r7, [sp, #332]
   mov r8, r7
   mov r7, r8
   str r7, [sp, #52]
@@ -7410,141 +6947,141 @@ onStatus:
   bl packCur
   movs r6, r0
   mov r8, r1
-  ldr r0, [sp, #360]
-  ldr r1, [sp, #364]
-  ldr r2, [sp, #368]
-  ldr r3, [sp, #372]
-  ldr r7, [sp, #376]
+  ldr r0, [sp, #264]
+  ldr r1, [sp, #268]
+  ldr r2, [sp, #272]
+  ldr r3, [sp, #276]
+  ldr r7, [sp, #280]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #380]
+  ldr r7, [sp, #284]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #384]
+  ldr r7, [sp, #288]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #388]
+  ldr r7, [sp, #292]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #392]
+  ldr r7, [sp, #296]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #396]
+  ldr r7, [sp, #300]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #400]
+  ldr r7, [sp, #304]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #404]
+  ldr r7, [sp, #308]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #408]
+  ldr r7, [sp, #312]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #412]
+  ldr r7, [sp, #316]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #416]
+  ldr r7, [sp, #320]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #420]
+  ldr r7, [sp, #324]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #424]
+  ldr r7, [sp, #328]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #428]
+  ldr r7, [sp, #332]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
   bl packFl
   mov r9, r0
   mov r10, r1
-  ldr r0, [sp, #360]
-  ldr r1, [sp, #364]
-  ldr r2, [sp, #368]
-  ldr r3, [sp, #372]
-  ldr r7, [sp, #376]
+  ldr r0, [sp, #264]
+  ldr r1, [sp, #268]
+  ldr r2, [sp, #272]
+  ldr r3, [sp, #276]
+  ldr r7, [sp, #280]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #380]
+  ldr r7, [sp, #284]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #384]
+  ldr r7, [sp, #288]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #388]
+  ldr r7, [sp, #292]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #392]
+  ldr r7, [sp, #296]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #396]
+  ldr r7, [sp, #300]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #400]
+  ldr r7, [sp, #304]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #404]
+  ldr r7, [sp, #308]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #408]
+  ldr r7, [sp, #312]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #412]
+  ldr r7, [sp, #316]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #416]
+  ldr r7, [sp, #320]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #420]
+  ldr r7, [sp, #324]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #424]
+  ldr r7, [sp, #328]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #428]
+  ldr r7, [sp, #332]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
   bl scanCL
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #400]
   str r7, [sp, #0]
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #404]
   str r7, [sp, #4]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #408]
   str r7, [sp, #8]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #412]
   str r7, [sp, #12]
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #416]
   str r7, [sp, #16]
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #420]
   str r7, [sp, #20]
   str r4, [sp, #24]
   str r5, [sp, #28]
@@ -7558,136 +7095,136 @@ onStatus:
   str r0, [sp, #48]
   str r1, [sp, #52]
   ldr r0, [sp, #160]
-  ldr r2, [sp, #216]
-  ldr r3, [sp, #220]
+  ldr r2, [sp, #376]
+  ldr r3, [sp, #380]
   bl parkRead
   b .Lp74_0
 .Lp74_13:
-  ldr r0, [sp, #360]
+  ldr r0, [sp, #264]
   str r0, [sp, #0]
-  ldr r0, [sp, #364]
+  ldr r0, [sp, #268]
   str r0, [sp, #4]
-  ldr r0, [sp, #368]
+  ldr r0, [sp, #272]
   str r0, [sp, #8]
-  ldr r0, [sp, #372]
+  ldr r0, [sp, #276]
   str r0, [sp, #12]
-  ldr r0, [sp, #376]
+  ldr r0, [sp, #280]
   str r0, [sp, #16]
-  ldr r0, [sp, #380]
+  ldr r0, [sp, #284]
   str r0, [sp, #20]
-  ldr r0, [sp, #384]
+  ldr r0, [sp, #288]
   str r0, [sp, #24]
-  ldr r0, [sp, #388]
+  ldr r0, [sp, #292]
   str r0, [sp, #28]
-  ldr r0, [sp, #392]
+  ldr r0, [sp, #296]
   str r0, [sp, #32]
-  ldr r0, [sp, #396]
+  ldr r0, [sp, #300]
   str r0, [sp, #36]
-  ldr r0, [sp, #400]
+  ldr r0, [sp, #304]
   str r0, [sp, #40]
-  ldr r0, [sp, #404]
+  ldr r0, [sp, #308]
   str r0, [sp, #44]
-  ldr r0, [sp, #408]
+  ldr r0, [sp, #312]
   str r0, [sp, #48]
-  ldr r0, [sp, #412]
+  ldr r0, [sp, #316]
   str r0, [sp, #52]
-  ldr r0, [sp, #416]
+  ldr r0, [sp, #320]
   str r0, [sp, #56]
-  ldr r0, [sp, #420]
+  ldr r0, [sp, #324]
   str r0, [sp, #60]
-  ldr r0, [sp, #424]
+  ldr r0, [sp, #328]
   str r0, [sp, #64]
-  ldr r0, [sp, #428]
+  ldr r0, [sp, #332]
   str r0, [sp, #68]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #72]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #76]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #384]
   str r7, [sp, #80]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #388]
   str r7, [sp, #84]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #392]
   str r7, [sp, #88]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #396]
   str r7, [sp, #92]
-  ldr r0, [sp, #172]
-  ldr r1, [sp, #176]
-  ldr r2, [sp, #180]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
   bl policyHs
-  ldr r7, [sp, #180]
-  str r7, [sp, #0]
-  ldr r2, [sp, #360]
-  str r2, [sp, #8]
-  ldr r2, [sp, #364]
-  str r2, [sp, #12]
-  ldr r2, [sp, #368]
-  str r2, [sp, #16]
-  ldr r2, [sp, #372]
-  str r2, [sp, #20]
-  ldr r2, [sp, #376]
-  str r2, [sp, #24]
-  ldr r2, [sp, #380]
-  str r2, [sp, #28]
-  ldr r2, [sp, #384]
-  str r2, [sp, #32]
-  ldr r2, [sp, #388]
-  str r2, [sp, #36]
-  ldr r2, [sp, #392]
-  str r2, [sp, #40]
-  ldr r2, [sp, #396]
-  str r2, [sp, #44]
-  ldr r2, [sp, #400]
-  str r2, [sp, #48]
-  ldr r2, [sp, #404]
-  str r2, [sp, #52]
-  ldr r2, [sp, #408]
-  str r2, [sp, #56]
-  ldr r2, [sp, #412]
-  str r2, [sp, #60]
-  ldr r2, [sp, #416]
-  str r2, [sp, #64]
-  ldr r2, [sp, #420]
-  str r2, [sp, #68]
-  ldr r2, [sp, #424]
-  str r2, [sp, #72]
-  ldr r2, [sp, #428]
-  str r2, [sp, #76]
-  ldr r7, [sp, #184]
-  str r7, [sp, #80]
-  ldr r7, [sp, #188]
-  str r7, [sp, #84]
-  ldr r7, [sp, #192]
-  str r7, [sp, #88]
-  ldr r7, [sp, #196]
-  str r7, [sp, #92]
-  ldr r7, [sp, #200]
-  str r7, [sp, #96]
-  ldr r7, [sp, #204]
-  str r7, [sp, #100]
-  ldr r7, [sp, #208]
-  str r7, [sp, #104]
-  ldr r7, [sp, #212]
-  str r7, [sp, #108]
-  ldr r7, [sp, #216]
-  str r7, [sp, #112]
-  ldr r7, [sp, #220]
-  str r7, [sp, #116]
-  ldr r7, [sp, #224]
-  str r7, [sp, #120]
-  ldr r7, [sp, #228]
-  str r7, [sp, #124]
-  ldr r7, [sp, #240]
-  str r7, [sp, #128]
-  ldr r7, [sp, #244]
-  str r7, [sp, #132]
-  ldr r7, [sp, #248]
-  str r7, [sp, #136]
-  ldr r7, [sp, #252]
-  str r7, [sp, #140]
   ldr r7, [sp, #256]
+  str r7, [sp, #0]
+  ldr r2, [sp, #264]
+  str r2, [sp, #8]
+  ldr r2, [sp, #268]
+  str r2, [sp, #12]
+  ldr r2, [sp, #272]
+  str r2, [sp, #16]
+  ldr r2, [sp, #276]
+  str r2, [sp, #20]
+  ldr r2, [sp, #280]
+  str r2, [sp, #24]
+  ldr r2, [sp, #284]
+  str r2, [sp, #28]
+  ldr r2, [sp, #288]
+  str r2, [sp, #32]
+  ldr r2, [sp, #292]
+  str r2, [sp, #36]
+  ldr r2, [sp, #296]
+  str r2, [sp, #40]
+  ldr r2, [sp, #300]
+  str r2, [sp, #44]
+  ldr r2, [sp, #304]
+  str r2, [sp, #48]
+  ldr r2, [sp, #308]
+  str r2, [sp, #52]
+  ldr r2, [sp, #312]
+  str r2, [sp, #56]
+  ldr r2, [sp, #316]
+  str r2, [sp, #60]
+  ldr r2, [sp, #320]
+  str r2, [sp, #64]
+  ldr r2, [sp, #324]
+  str r2, [sp, #68]
+  ldr r2, [sp, #328]
+  str r2, [sp, #72]
+  ldr r2, [sp, #332]
+  str r2, [sp, #76]
+  ldr r7, [sp, #336]
+  str r7, [sp, #80]
+  ldr r7, [sp, #340]
+  str r7, [sp, #84]
+  ldr r7, [sp, #344]
+  str r7, [sp, #88]
+  ldr r7, [sp, #348]
+  str r7, [sp, #92]
+  ldr r7, [sp, #352]
+  str r7, [sp, #96]
+  ldr r7, [sp, #356]
+  str r7, [sp, #100]
+  ldr r7, [sp, #360]
+  str r7, [sp, #104]
+  ldr r7, [sp, #364]
+  str r7, [sp, #108]
+  ldr r7, [sp, #376]
+  str r7, [sp, #112]
+  ldr r7, [sp, #380]
+  str r7, [sp, #116]
+  ldr r7, [sp, #384]
+  str r7, [sp, #120]
+  ldr r7, [sp, #388]
+  str r7, [sp, #124]
+  ldr r7, [sp, #400]
+  str r7, [sp, #128]
+  ldr r7, [sp, #404]
+  str r7, [sp, #132]
+  ldr r7, [sp, #408]
+  str r7, [sp, #136]
+  ldr r7, [sp, #412]
+  str r7, [sp, #140]
+  ldr r7, [sp, #416]
   str r7, [sp, #144]
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #420]
   str r7, [sp, #148]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7699,21 +7236,21 @@ onStatus:
   lsls r0, r0, #8
   adds r0, #144
   movs r1, #0
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #336]
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #340]
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #344]
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #348]
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #352]
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #356]
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #360]
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #364]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #160]
@@ -7721,17 +7258,12 @@ onStatus:
   bl owe
 .Lp74_0:
   ldr r0, [sp, #160]
-  ldr r7, [sp, #264]
-  mov r8, r7
-  ldr r7, [sp, #268]
-  mov r9, r7
-  ldr r7, [sp, #272]
-  mov r10, r7
-  ldr r7, [sp, #276]
+  add sp, #212
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #280]
-  mov r12, r7
-  add sp, #324
   pop {r4, r5, r6, r7, pc}
 .size onStatus, .-onStatus
 
@@ -7742,143 +7274,112 @@ onStatus:
 .thumb_func
 onBufScan:
   push {r4, r5, r6, r7, lr}
-  sub sp, #316
-  mov r7, r8
-  str r7, [sp, #260]
-  mov r7, r9
-  str r7, [sp, #264]
-  mov r7, r10
-  str r7, [sp, #268]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #272]
+  push {r4, r5, r6, r7}
+  sub sp, #244
   str r0, [sp, #176]
   str r2, [sp, #180]
   str r3, [sp, #184]
-  ldr r7, [sp, #336]
+  ldr r7, [sp, #280]
   mov r8, r7
-  ldr r7, [sp, #340]
+  ldr r7, [sp, #284]
   mov r9, r7
-  ldr r7, [sp, #344]
+  ldr r7, [sp, #288]
   mov r10, r7
-  ldr r7, [sp, #348]
+  ldr r7, [sp, #292]
   mov r11, r7
-  ldr r4, [sp, #424]
-  ldr r6, [sp, #428]
-  ldr r7, [sp, #432]
-  str r7, [sp, #188]
-  ldr r7, [sp, #436]
-  str r7, [sp, #192]
-  ldr r7, [sp, #440]
-  str r7, [sp, #196]
-  ldr r7, [sp, #444]
-  str r7, [sp, #200]
-  ldr r7, [sp, #448]
-  str r7, [sp, #204]
-  ldr r7, [sp, #452]
-  str r7, [sp, #208]
-  ldr r7, [sp, #456]
-  str r7, [sp, #212]
-  ldr r7, [sp, #460]
-  str r7, [sp, #216]
-  ldr r7, [sp, #464]
-  str r7, [sp, #220]
-  ldr r7, [sp, #468]
-  str r7, [sp, #224]
-  ldr r7, [sp, #472]
-  str r7, [sp, #228]
-  ldr r7, [sp, #476]
-  str r7, [sp, #232]
-  ldr r7, [sp, #480]
-  str r7, [sp, #236]
-  ldr r7, [sp, #484]
-  str r7, [sp, #240]
+  ldr r4, [sp, #368]
+  ldr r6, [sp, #372]
   mov r7, r11
   str r7, [sp, #0]
   str r4, [sp, #8]
   str r6, [sp, #12]
-  ldr r0, [sp, #352]
+  ldr r0, [sp, #296]
   str r0, [sp, #16]
-  ldr r0, [sp, #356]
+  ldr r0, [sp, #300]
   str r0, [sp, #20]
-  ldr r0, [sp, #360]
+  ldr r0, [sp, #304]
   str r0, [sp, #24]
-  ldr r0, [sp, #364]
+  ldr r0, [sp, #308]
   str r0, [sp, #28]
-  ldr r0, [sp, #368]
+  ldr r0, [sp, #312]
   str r0, [sp, #32]
-  ldr r0, [sp, #372]
+  ldr r0, [sp, #316]
   str r0, [sp, #36]
-  ldr r0, [sp, #376]
+  ldr r0, [sp, #320]
   str r0, [sp, #40]
-  ldr r0, [sp, #380]
+  ldr r0, [sp, #324]
   str r0, [sp, #44]
-  ldr r0, [sp, #384]
+  ldr r0, [sp, #328]
   str r0, [sp, #48]
-  ldr r0, [sp, #388]
+  ldr r0, [sp, #332]
   str r0, [sp, #52]
-  ldr r0, [sp, #392]
+  ldr r0, [sp, #336]
   str r0, [sp, #56]
-  ldr r0, [sp, #396]
+  ldr r0, [sp, #340]
   str r0, [sp, #60]
-  ldr r0, [sp, #400]
+  ldr r0, [sp, #344]
   str r0, [sp, #64]
-  ldr r0, [sp, #404]
+  ldr r0, [sp, #348]
   str r0, [sp, #68]
-  ldr r0, [sp, #408]
+  ldr r0, [sp, #352]
   str r0, [sp, #72]
-  ldr r0, [sp, #412]
+  ldr r0, [sp, #356]
   str r0, [sp, #76]
-  ldr r0, [sp, #416]
+  ldr r0, [sp, #360]
   str r0, [sp, #80]
-  ldr r0, [sp, #420]
+  ldr r0, [sp, #364]
   str r0, [sp, #84]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #392]
   str r7, [sp, #88]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #396]
   str r7, [sp, #92]
   ldr r0, [sp, #180]
   ldr r1, [sp, #184]
   mov r2, r8
   mov r3, r9
   bl statusHe
-  str r0, [sp, #244]
-  ldr r0, [sp, #352]
-  ldr r1, [sp, #356]
-  ldr r2, [sp, #360]
+  str r0, [sp, #188]
+  ldr r0, [sp, #296]
+  ldr r1, [sp, #300]
+  ldr r2, [sp, #304]
   str r2, [sp, #0]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #308]
   str r2, [sp, #4]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #312]
   str r2, [sp, #8]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #316]
   str r2, [sp, #12]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #320]
   str r2, [sp, #16]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #324]
   str r2, [sp, #20]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #328]
   str r2, [sp, #24]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #332]
   str r2, [sp, #28]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #336]
   str r2, [sp, #32]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #340]
   str r2, [sp, #36]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #344]
   str r2, [sp, #40]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #348]
   str r2, [sp, #44]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #352]
   str r2, [sp, #48]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #356]
   str r2, [sp, #52]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #360]
   str r2, [sp, #56]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #364]
   str r2, [sp, #60]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #392]
   str r7, [sp, #64]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #396]
   str r7, [sp, #68]
   movs r2, r0
   movs r0, r4
@@ -7886,90 +7387,82 @@ onBufScan:
   movs r1, r6
   bl teWhen
   movs r5, r0
-  str r1, [sp, #248]
-  ldr r0, [sp, #352]
-  ldr r1, [sp, #356]
-  ldr r2, [sp, #360]
+  str r1, [sp, #192]
+  ldr r0, [sp, #296]
+  ldr r1, [sp, #300]
+  ldr r2, [sp, #304]
   str r2, [sp, #0]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #308]
   str r2, [sp, #4]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #312]
   str r2, [sp, #8]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #316]
   str r2, [sp, #12]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #320]
   str r2, [sp, #16]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #324]
   str r2, [sp, #20]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #328]
   str r2, [sp, #24]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #332]
   str r2, [sp, #28]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #336]
   str r2, [sp, #32]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #340]
   str r2, [sp, #36]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #344]
   str r2, [sp, #40]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #348]
   str r2, [sp, #44]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #352]
   str r2, [sp, #48]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #356]
   str r2, [sp, #52]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #360]
   str r2, [sp, #56]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #364]
   str r2, [sp, #60]
-  ldr r7, [sp, #204]
-  str r7, [sp, #64]
-  ldr r7, [sp, #208]
-  str r7, [sp, #68]
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r6
   bl sawCLWhen
-  str r0, [sp, #252]
-  str r1, [sp, #256]
-  ldr r0, [sp, #352]
-  ldr r1, [sp, #356]
-  ldr r2, [sp, #360]
+  str r0, [sp, #196]
+  str r1, [sp, #200]
+  ldr r0, [sp, #296]
+  ldr r1, [sp, #300]
+  ldr r2, [sp, #304]
   str r2, [sp, #0]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #308]
   str r2, [sp, #4]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #312]
   str r2, [sp, #8]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #316]
   str r2, [sp, #12]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #320]
   str r2, [sp, #16]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #324]
   str r2, [sp, #20]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #328]
   str r2, [sp, #24]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #332]
   str r2, [sp, #28]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #336]
   str r2, [sp, #32]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #340]
   str r2, [sp, #36]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #344]
   str r2, [sp, #40]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #348]
   str r2, [sp, #44]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #352]
   str r2, [sp, #48]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #356]
   str r2, [sp, #52]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #360]
   str r2, [sp, #56]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #364]
   str r2, [sp, #60]
-  ldr r7, [sp, #204]
-  str r7, [sp, #64]
-  ldr r7, [sp, #208]
-  str r7, [sp, #68]
   movs r2, r0
   movs r0, r4
   movs r3, r1
@@ -7983,96 +7476,93 @@ onBufScan:
   str r7, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #296]
   str r2, [sp, #16]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #300]
   str r2, [sp, #20]
-  ldr r2, [sp, #360]
+  ldr r2, [sp, #304]
   str r2, [sp, #24]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #308]
   str r2, [sp, #28]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #312]
   str r2, [sp, #32]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #316]
   str r2, [sp, #36]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #320]
   str r2, [sp, #40]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #324]
   str r2, [sp, #44]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #328]
   str r2, [sp, #48]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #332]
   str r2, [sp, #52]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #336]
   str r2, [sp, #56]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #340]
   str r2, [sp, #60]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #344]
   str r2, [sp, #64]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #348]
   str r2, [sp, #68]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #352]
   str r2, [sp, #72]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #356]
   str r2, [sp, #76]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #360]
   str r2, [sp, #80]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #364]
   str r2, [sp, #84]
   str r4, [sp, #88]
   str r6, [sp, #92]
   str r5, [sp, #96]
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #192]
   str r7, [sp, #100]
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #196]
   str r7, [sp, #104]
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #200]
   str r7, [sp, #108]
   str r0, [sp, #112]
   str r1, [sp, #116]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #376]
   str r7, [sp, #120]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #380]
   str r7, [sp, #124]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #384]
   str r7, [sp, #128]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #388]
   str r7, [sp, #132]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #392]
   str r7, [sp, #136]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #396]
   str r7, [sp, #140]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #400]
   str r7, [sp, #144]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #404]
   str r7, [sp, #148]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #408]
   str r7, [sp, #152]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #412]
   str r7, [sp, #156]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #416]
   str r7, [sp, #160]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #420]
   str r7, [sp, #164]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #424]
   str r7, [sp, #168]
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #428]
   str r7, [sp, #172]
   ldr r0, [sp, #176]
-  ldr r1, [sp, #244]
+  ldr r1, [sp, #188]
   ldr r2, [sp, #180]
   ldr r3, [sp, #184]
   bl onStatus
   ldr r0, [sp, #176]
-  ldr r7, [sp, #260]
-  mov r8, r7
-  ldr r7, [sp, #264]
-  mov r9, r7
-  ldr r7, [sp, #268]
-  mov r10, r7
-  ldr r7, [sp, #272]
+  add sp, #244
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #316
   pop {r4, r5, r6, r7, pc}
 .size onBufScan, .-onBufScan
 
@@ -8083,70 +7573,37 @@ onBufScan:
 .thumb_func
 onBufHe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #240]
-  mov r7, r9
-  str r7, [sp, #244]
-  mov r7, r10
-  str r7, [sp, #248]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #252]
+  push {r4, r5, r6, r7}
+  sub sp, #292
   str r0, [sp, #152]
   str r2, [sp, #156]
   str r3, [sp, #160]
-  ldr r7, [sp, #384]
-  str r7, [sp, #164]
-  ldr r7, [sp, #388]
-  str r7, [sp, #168]
-  ldr r7, [sp, #392]
-  str r7, [sp, #172]
+  ldr r5, [sp, #384]
+  ldr r4, [sp, #392]
   ldr r7, [sp, #396]
-  str r7, [sp, #176]
-  ldr r7, [sp, #400]
-  str r7, [sp, #180]
-  ldr r7, [sp, #404]
-  str r7, [sp, #184]
-  ldr r7, [sp, #408]
-  str r7, [sp, #188]
-  ldr r7, [sp, #412]
-  str r7, [sp, #192]
-  ldr r7, [sp, #416]
-  str r7, [sp, #196]
-  ldr r7, [sp, #420]
-  str r7, [sp, #200]
-  ldr r7, [sp, #424]
-  str r7, [sp, #204]
-  ldr r7, [sp, #428]
-  str r7, [sp, #208]
-  ldr r7, [sp, #432]
-  str r7, [sp, #212]
-  ldr r7, [sp, #436]
-  str r7, [sp, #216]
-  ldr r5, [sp, #440]
-  ldr r7, [sp, #444]
-  str r7, [sp, #220]
-  ldr r4, [sp, #448]
-  ldr r7, [sp, #452]
   mov r11, r7
-  ldr r7, [sp, #456]
+  ldr r7, [sp, #400]
   mov r10, r7
-  ldr r7, [sp, #460]
+  ldr r7, [sp, #404]
   mov r9, r7
-  ldr r7, [sp, #464]
+  ldr r7, [sp, #408]
   mov r8, r7
-  ldr r6, [sp, #468]
-  ldr r0, [sp, #180]
-  ldr r1, [sp, #184]
+  ldr r6, [sp, #412]
+  ldr r0, [sp, #344]
+  ldr r1, [sp, #348]
   bl methodCode
-  str r0, [sp, #224]
-  str r1, [sp, #228]
-  ldr r0, [sp, #180]
-  ldr r1, [sp, #184]
+  str r0, [sp, #164]
+  str r1, [sp, #168]
+  ldr r0, [sp, #344]
+  ldr r1, [sp, #348]
   bl ver11
-  str r0, [sp, #232]
-  ldr r0, [sp, #180]
-  ldr r1, [sp, #184]
+  str r0, [sp, #172]
+  ldr r0, [sp, #344]
+  ldr r1, [sp, #348]
   bl versionTok
   ldr r2, .Lp76_e0
   b .Lp76_e1
@@ -8156,7 +7613,7 @@ onBufHe:
 .Lp76_e1:
   movs r3, #8
   bl spanEq
-  str r0, [sp, #236]
+  str r0, [sp, #176]
   str r4, [sp, #0]
   mov r7, r11
   str r7, [sp, #4]
@@ -8167,114 +7624,108 @@ onBufHe:
   mov r7, r8
   str r7, [sp, #16]
   str r6, [sp, #20]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #344]
   str r7, [sp, #24]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #348]
   str r7, [sp, #28]
-  add r0, sp, #288
+  add r0, sp, #216
   movs r2, r5
-  ldr r3, [sp, #220]
+  ldr r3, [sp, #388]
   bl scanFor
-  str r4, [sp, #0]
-  mov r7, r11
-  str r7, [sp, #4]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #344]
   str r7, [sp, #8]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #348]
   str r7, [sp, #12]
   ldr r0, [sp, #156]
   ldr r1, [sp, #160]
   movs r2, r5
-  ldr r3, [sp, #220]
+  ldr r3, [sp, #388]
   bl rememberHe
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #164]
   str r7, [sp, #0]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #168]
   str r7, [sp, #4]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #172]
   str r7, [sp, #8]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #176]
   str r7, [sp, #12]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #216]
   str r2, [sp, #16]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #220]
   str r2, [sp, #20]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #224]
   str r2, [sp, #24]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #228]
   str r2, [sp, #28]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #232]
   str r2, [sp, #32]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #236]
   str r2, [sp, #36]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #240]
   str r2, [sp, #40]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #244]
   str r2, [sp, #44]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #248]
   str r2, [sp, #48]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #252]
   str r2, [sp, #52]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #256]
   str r2, [sp, #56]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #260]
   str r2, [sp, #60]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #264]
   str r2, [sp, #64]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #268]
   str r2, [sp, #68]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #272]
   str r2, [sp, #72]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #276]
   str r2, [sp, #76]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #280]
   str r2, [sp, #80]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #284]
   str r2, [sp, #84]
   str r0, [sp, #88]
   str r1, [sp, #92]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #328]
   str r7, [sp, #96]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #332]
   str r7, [sp, #100]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #336]
   str r7, [sp, #104]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #340]
   str r7, [sp, #108]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #344]
   str r7, [sp, #112]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #348]
   str r7, [sp, #116]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #352]
   str r7, [sp, #120]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #356]
   str r7, [sp, #124]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #360]
   str r7, [sp, #128]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #364]
   str r7, [sp, #132]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #368]
   str r7, [sp, #136]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #372]
   str r7, [sp, #140]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #376]
   str r7, [sp, #144]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #380]
   str r7, [sp, #148]
   ldr r0, [sp, #152]
   ldr r2, [sp, #156]
   ldr r3, [sp, #160]
   bl onBufScan
   ldr r0, [sp, #152]
-  ldr r7, [sp, #240]
-  mov r8, r7
-  ldr r7, [sp, #244]
-  mov r9, r7
-  ldr r7, [sp, #248]
-  mov r10, r7
-  ldr r7, [sp, #252]
+  add sp, #292
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size onBufHe, .-onBufHe
 
@@ -8285,21 +7736,19 @@ onBufHe:
 .thumb_func
 wakeAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #40
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #80]
-  ldr r7, [sp, #84]
+  ldr r6, [sp, #72]
+  ldr r7, [sp, #76]
   mov r8, r7
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #80]
   mov r9, r7
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #84]
   mov r10, r7
   movs r2, #0
   movs r3, #0
@@ -8324,13 +7773,11 @@ wakeAt:
   movs r0, r2
   movs r1, r3
 .Lp77_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  add sp, #60
+  add sp, #40
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size wakeAt, .-wakeAt
 
@@ -8341,58 +7788,56 @@ wakeAt:
 .thumb_func
 stamp:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r12
-  str r7, [sp, #20]
+  mov r4, r8
+  push {r4}
+  sub sp, #48
   movs r4, r0
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #192]
-  ldr r3, [sp, #196]
-  ldr r5, [sp, #200]
-  ldr r6, [sp, #204]
-  ldr r7, [sp, #208]
+  ldr r2, [sp, #184]
+  ldr r3, [sp, #188]
+  ldr r5, [sp, #192]
+  ldr r6, [sp, #196]
+  ldr r7, [sp, #200]
   mov r12, r7
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r8, r7
   str r0, [r4, #0]
   str r1, [r4, #4]
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   str r0, [r4, #16]
   str r1, [r4, #20]
-  ldr r0, [sp, #96]
-  ldr r1, [sp, #100]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
   str r0, [r4, #24]
   str r1, [r4, #28]
-  ldr r0, [sp, #104]
-  ldr r1, [sp, #108]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
   str r0, [r4, #32]
   str r1, [r4, #36]
-  ldr r0, [sp, #112]
-  ldr r1, [sp, #116]
+  ldr r0, [sp, #104]
+  ldr r1, [sp, #108]
   str r0, [r4, #40]
   str r1, [r4, #44]
-  ldr r0, [sp, #120]
-  ldr r1, [sp, #124]
+  ldr r0, [sp, #112]
+  ldr r1, [sp, #116]
   str r0, [r4, #48]
   str r1, [r4, #52]
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   str r0, [r4, #56]
   str r1, [r4, #60]
-  ldr r0, [sp, #136]
-  ldr r1, [sp, #140]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
   str r0, [r4, #64]
   str r1, [r4, #68]
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
   str r5, [sp, #0]
   str r6, [sp, #4]
   mov r7, r12
@@ -8402,32 +7847,30 @@ stamp:
   bl wakeAt
   str r0, [r4, #72]
   str r1, [r4, #76]
-  ldr r0, [sp, #152]
-  ldr r1, [sp, #156]
+  ldr r0, [sp, #144]
+  ldr r1, [sp, #148]
   str r0, [r4, #80]
   str r1, [r4, #84]
-  ldr r0, [sp, #160]
-  ldr r1, [sp, #164]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
   str r0, [r4, #88]
   str r1, [r4, #92]
-  ldr r0, [sp, #168]
-  ldr r1, [sp, #172]
+  ldr r0, [sp, #160]
+  ldr r1, [sp, #164]
   str r0, [r4, #96]
   str r1, [r4, #100]
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
+  ldr r0, [sp, #168]
+  ldr r1, [sp, #172]
   str r0, [r4, #104]
   str r1, [r4, #108]
-  ldr r0, [sp, #184]
-  ldr r1, [sp, #188]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
   str r0, [r4, #112]
   str r1, [r4, #116]
   movs r0, r4
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r12, r7
-  add sp, #60
+  add sp, #48
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size stamp, .-stamp
 
@@ -8438,62 +7881,39 @@ stamp:
 .thumb_func
 onBufV:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #140]
-  mov r7, r9
-  str r7, [sp, #144]
-  mov r7, r10
-  str r7, [sp, #148]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #152]
-  mov r7, r12
-  str r7, [sp, #156]
+  push {r4, r5, r6, r7}
+  sub sp, #140
   str r0, [sp, #88]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #176]
   mov r8, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #180]
   mov r9, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #184]
   mov r10, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #188]
   mov r11, r7
-  ldr r4, [sp, #232]
-  ldr r7, [sp, #236]
-  str r7, [sp, #92]
-  ldr r7, [sp, #240]
-  str r7, [sp, #96]
-  ldr r7, [sp, #244]
-  str r7, [sp, #100]
-  ldr r7, [sp, #248]
-  str r7, [sp, #104]
-  ldr r7, [sp, #252]
-  str r7, [sp, #108]
-  ldr r7, [sp, #256]
-  str r7, [sp, #112]
-  ldr r7, [sp, #260]
-  str r7, [sp, #116]
-  ldr r7, [sp, #264]
-  str r7, [sp, #120]
-  ldr r7, [sp, #268]
-  str r7, [sp, #124]
+  ldr r4, [sp, #192]
   mov r0, r10
   mov r1, r11
   bl headerEnd
-  str r0, [sp, #128]
-  str r1, [sp, #132]
+  str r0, [sp, #92]
+  str r1, [sp, #96]
   movs r2, #1
   movs r3, #0
   movs r0, #0
   mov r12, r0
   movs r1, #0
   movs r0, #0
-  str r0, [sp, #160]
+  str r0, [sp, #104]
   movs r0, #0
-  str r0, [sp, #136]
-  ldr r0, [sp, #160]
+  str r0, [sp, #100]
+  ldr r0, [sp, #104]
   str r5, [sp, #0]
   str r6, [sp, #4]
   mov r7, r8
@@ -8505,7 +7925,7 @@ onBufV:
   mov r7, r11
   str r7, [sp, #20]
   str r4, [sp, #24]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
   str r2, [sp, #32]
   str r3, [sp, #36]
@@ -8513,40 +7933,35 @@ onBufV:
   str r7, [sp, #40]
   str r1, [sp, #44]
   str r0, [sp, #48]
-  ldr r7, [sp, #136]
-  str r7, [sp, #52]
-  ldr r7, [sp, #96]
-  str r7, [sp, #56]
   ldr r7, [sp, #100]
+  str r7, [sp, #52]
+  ldr r7, [sp, #200]
+  str r7, [sp, #56]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #208]
   str r7, [sp, #64]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #212]
   str r7, [sp, #68]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #216]
   str r7, [sp, #72]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #220]
   str r7, [sp, #76]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #224]
   str r7, [sp, #80]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #228]
   str r7, [sp, #84]
   ldr r0, [sp, #88]
-  ldr r2, [sp, #128]
-  ldr r3, [sp, #132]
+  ldr r2, [sp, #92]
+  ldr r3, [sp, #96]
   bl onBufHe
   ldr r0, [sp, #88]
-  ldr r7, [sp, #140]
-  mov r8, r7
-  ldr r7, [sp, #144]
-  mov r9, r7
-  ldr r7, [sp, #148]
-  mov r10, r7
-  ldr r7, [sp, #152]
+  add sp, #140
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #156]
-  mov r12, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size onBufV, .-onBufV
 
@@ -8557,53 +7972,32 @@ onBufV:
 .thumb_func
 onBuf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #356
-  mov r7, r8
-  str r7, [sp, #180]
-  mov r7, r9
-  str r7, [sp, #184]
-  mov r7, r10
-  str r7, [sp, #188]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #192]
-  mov r7, r12
-  str r7, [sp, #196]
+  push {r4, r5, r6, r7}
+  sub sp, #308
   str r0, [sp, #136]
   str r2, [sp, #140]
   str r3, [sp, #144]
-  ldr r2, [sp, #376]
-  ldr r3, [sp, #380]
-  ldr r5, [sp, #384]
-  ldr r6, [sp, #388]
-  ldr r7, [sp, #392]
+  ldr r2, [sp, #344]
+  ldr r3, [sp, #348]
+  ldr r5, [sp, #352]
+  ldr r6, [sp, #356]
+  ldr r7, [sp, #360]
   mov r12, r7
-  ldr r7, [sp, #396]
+  ldr r7, [sp, #364]
   mov r8, r7
-  ldr r7, [sp, #400]
-  str r7, [sp, #148]
-  ldr r7, [sp, #404]
-  str r7, [sp, #152]
-  ldr r7, [sp, #408]
-  str r7, [sp, #156]
-  ldr r7, [sp, #412]
-  str r7, [sp, #160]
-  ldr r7, [sp, #416]
-  str r7, [sp, #164]
-  ldr r7, [sp, #420]
-  str r7, [sp, #168]
-  ldr r4, [sp, #424]
-  ldr r7, [sp, #428]
+  ldr r4, [sp, #392]
+  ldr r7, [sp, #396]
   mov r11, r7
-  ldr r7, [sp, #432]
+  ldr r7, [sp, #400]
   mov r10, r7
-  ldr r7, [sp, #436]
+  ldr r7, [sp, #404]
   mov r9, r7
-  ldr r1, [sp, #440]
-  ldr r0, [sp, #444]
-  ldr r7, [sp, #448]
-  str r7, [sp, #172]
-  ldr r7, [sp, #452]
-  str r7, [sp, #176]
+  ldr r1, [sp, #408]
+  ldr r0, [sp, #412]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r5, [sp, #8]
@@ -8621,100 +8015,95 @@ onBuf:
   str r7, [sp, #36]
   str r1, [sp, #40]
   str r0, [sp, #44]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #416]
   str r7, [sp, #48]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #420]
   str r7, [sp, #52]
-  add r0, sp, #232
+  add r0, sp, #184
   ldr r2, [sp, #140]
   ldr r3, [sp, #144]
   bl onBufV
-  ldr r0, [sp, #232]
-  ldr r1, [sp, #236]
-  ldr r2, [sp, #240]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
+  ldr r2, [sp, #192]
   str r2, [sp, #0]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #196]
   str r2, [sp, #4]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #200]
   str r2, [sp, #8]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #204]
   str r2, [sp, #12]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #208]
   str r2, [sp, #16]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #212]
   str r2, [sp, #20]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #216]
   str r2, [sp, #24]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #220]
   str r2, [sp, #28]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #224]
   str r2, [sp, #32]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #228]
   str r2, [sp, #36]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #232]
   str r2, [sp, #40]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #236]
   str r2, [sp, #44]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #240]
   str r2, [sp, #48]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #244]
   str r2, [sp, #52]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #248]
   str r2, [sp, #56]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #252]
   str r2, [sp, #60]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #256]
   str r2, [sp, #64]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #260]
   str r2, [sp, #68]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #264]
   str r2, [sp, #72]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #268]
   str r2, [sp, #76]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #272]
   str r2, [sp, #80]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #276]
   str r2, [sp, #84]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #280]
   str r2, [sp, #88]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #284]
   str r2, [sp, #92]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #288]
   str r2, [sp, #96]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #292]
   str r2, [sp, #100]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #296]
   str r2, [sp, #104]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #300]
   str r2, [sp, #108]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #368]
   str r7, [sp, #112]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #372]
   str r7, [sp, #116]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #376]
   str r7, [sp, #120]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #380]
   str r7, [sp, #124]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #384]
   str r7, [sp, #128]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #388]
   str r7, [sp, #132]
   movs r2, r0
   ldr r0, [sp, #136]
   movs r3, r1
   bl stamp
   ldr r0, [sp, #136]
-  ldr r7, [sp, #180]
-  mov r8, r7
-  ldr r7, [sp, #184]
-  mov r9, r7
-  ldr r7, [sp, #188]
-  mov r10, r7
-  ldr r7, [sp, #192]
+  add sp, #308
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #196]
-  mov r12, r7
-  add sp, #356
   pop {r4, r5, r6, r7, pc}
 .size onBuf, .-onBuf
 
@@ -8725,9 +8114,9 @@ onBuf:
 .thumb_func
 baseOf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -8750,9 +8139,9 @@ baseOf:
   movs r0, r6
   mov r1, r8
 .Lp81_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size baseOf, .-baseOf
 
@@ -8779,13 +8168,11 @@ pastEnd:
 .thumb_func
 tailOf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -8829,13 +8216,11 @@ tailOf:
 .Lp83_e3:
   movs r1, #0
 .Lp83_e1:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size tailOf, .-tailOf
 
@@ -8846,21 +8231,18 @@ tailOf:
 .thumb_func
 pastEndAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r12
-  str r7, [sp, #32]
-  ldr r4, [sp, #96]
-  ldr r5, [sp, #100]
-  ldr r6, [sp, #104]
-  ldr r7, [sp, #108]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #60
+  ldr r4, [sp, #88]
+  ldr r5, [sp, #92]
+  ldr r6, [sp, #96]
+  ldr r7, [sp, #100]
   mov r12, r7
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #104]
   mov r8, r7
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #108]
   mov r9, r7
   str r4, [sp, #0]
   str r5, [sp, #4]
@@ -8875,13 +8257,10 @@ pastEndAt:
   mov r2, r9
   movs r3, #0
   bl u64lt
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r12, r7
-  add sp, #76
+  add sp, #60
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size pastEndAt, .-pastEndAt
 
@@ -8892,31 +8271,24 @@ pastEndAt:
 .thumb_func
 tailOfAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  mov r7, r10
-  str r7, [sp, #60]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #64]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   movs r4, r0
   movs r5, r1
   movs r6, r2
   str r3, [sp, #24]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r9, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #124]
   mov r10, r7
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #128]
   mov r11, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #132]
   mov r8, r7
-  ldr r7, [sp, #144]
-  str r7, [sp, #28]
-  ldr r7, [sp, #148]
-  str r7, [sp, #32]
   mov r7, r9
   str r7, [sp, #0]
   mov r7, r10
@@ -8925,49 +8297,37 @@ tailOfAt:
   str r7, [sp, #8]
   mov r7, r8
   str r7, [sp, #12]
-  ldr r7, [sp, #28]
+  ldr r7, [sp, #136]
   str r7, [sp, #16]
-  ldr r7, [sp, #32]
+  ldr r7, [sp, #140]
   str r7, [sp, #20]
   movs r0, r4
   movs r1, r5
   movs r2, r6
   ldr r3, [sp, #24]
   bl framedEndAt
-  str r0, [sp, #36]
-  str r1, [sp, #40]
-  ldr r0, [sp, #32]
+  str r0, [sp, #28]
+  str r1, [sp, #32]
+  ldr r0, [sp, #140]
   movs r1, r0
-  str r1, [sp, #44]
+  str r1, [sp, #36]
   movs r0, #0
-  str r0, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #0]
-  mov r7, r10
-  str r7, [sp, #4]
-  mov r7, r11
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  ldr r7, [sp, #28]
-  str r7, [sp, #16]
-  ldr r7, [sp, #32]
-  str r7, [sp, #20]
+  str r0, [sp, #40]
   movs r0, r4
   movs r1, r5
   movs r2, r6
   ldr r3, [sp, #24]
   bl framedEndAt
   movs r2, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #36]
   movs r3, r1
-  ldr r1, [sp, #48]
+  ldr r1, [sp, #40]
   subs r0, r0, r2
   sbcs r1, r1, r3
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
-  ldr r4, [sp, #28]
-  ldr r5, [sp, #32]
+  ldr r2, [sp, #28]
+  ldr r3, [sp, #32]
+  ldr r4, [sp, #136]
+  ldr r5, [sp, #140]
   orrs r3, r1
   cmp r3, #0
   bne .Lp85_e0
@@ -8989,15 +8349,12 @@ tailOfAt:
 .Lp85_e3:
   movs r1, #0
 .Lp85_e1:
-  ldr r7, [sp, #52]
-  mov r8, r7
-  ldr r7, [sp, #56]
-  mov r9, r7
-  ldr r7, [sp, #60]
-  mov r10, r7
-  ldr r7, [sp, #64]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size tailOfAt, .-tailOfAt
 
@@ -9008,45 +8365,26 @@ tailOfAt:
 .thumb_func
 finishWriteAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #188
-  mov r7, r8
-  str r7, [sp, #132]
-  mov r7, r9
-  str r7, [sp, #136]
-  mov r7, r10
-  str r7, [sp, #140]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #144]
-  mov r7, r12
-  str r7, [sp, #148]
+  push {r4, r5, r6, r7}
+  sub sp, #140
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #208]
-  str r7, [sp, #84]
-  ldr r7, [sp, #212]
-  str r7, [sp, #88]
-  ldr r0, [sp, #216]
-  ldr r1, [sp, #220]
-  ldr r7, [sp, #224]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
+  ldr r7, [sp, #192]
   mov r10, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #196]
   mov r11, r7
-  ldr r4, [sp, #232]
-  ldr r7, [sp, #236]
+  ldr r4, [sp, #200]
+  ldr r7, [sp, #204]
   mov r9, r7
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #208]
   mov r8, r7
-  ldr r7, [sp, #244]
-  str r7, [sp, #92]
-  ldr r7, [sp, #248]
-  str r7, [sp, #96]
-  ldr r7, [sp, #252]
-  str r7, [sp, #100]
-  ldr r7, [sp, #256]
-  str r7, [sp, #104]
-  ldr r7, [sp, #260]
-  str r7, [sp, #108]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -9065,32 +8403,32 @@ finishWriteAt:
   bne .Lp86_M1
   b .Lp86_3
 .Lp86_M1:
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #216]
   str r7, [sp, #0]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #220]
   str r7, [sp, #4]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #224]
   str r7, [sp, #8]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #228]
   str r7, [sp, #12]
   ldr r0, [sp, #80]
   mov r2, r8
-  ldr r3, [sp, #92]
+  ldr r3, [sp, #212]
   bl idleAt
   b .Lp86_0
 .Lp86_3:
   movs r0, #0
-  str r0, [sp, #112]
+  str r0, [sp, #84]
   movs r0, #0
-  str r0, [sp, #116]
+  str r0, [sp, #88]
   movs r2, #0
   movs r3, #0
   mov r0, r11
   movs r1, r0
   mov r12, r1
   movs r1, #0
-  str r2, [sp, #152]
-  str r3, [sp, #156]
+  str r2, [sp, #104]
+  str r3, [sp, #108]
   mov r0, r12
   movs r2, r5
   movs r3, r6
@@ -9098,11 +8436,11 @@ finishWriteAt:
   sbcs r1, r1, r3
   mov r12, r1
   movs r1, r0
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  str r4, [sp, #152]
-  str r2, [sp, #156]
-  str r3, [sp, #160]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
+  str r4, [sp, #104]
+  str r2, [sp, #108]
+  str r3, [sp, #112]
   movs r0, r1
   mov r1, r12
   movs r2, r5
@@ -9132,9 +8470,9 @@ finishWriteAt:
 .Lp86_e1:
   movs r5, r1
   movs r1, r0
-  ldr r4, [sp, #152]
-  ldr r2, [sp, #156]
-  ldr r3, [sp, #160]
+  ldr r4, [sp, #104]
+  ldr r2, [sp, #108]
+  ldr r3, [sp, #112]
   movs r6, #0
   movs r0, #0
   mov r12, r0
@@ -9143,18 +8481,18 @@ finishWriteAt:
   movs r0, #0
   mov r11, r0
   movs r0, #0
-  str r0, [sp, #152]
+  str r0, [sp, #104]
   movs r0, #0
-  str r0, [sp, #120]
-  ldr r0, [sp, #152]
-  str r0, [sp, #152]
+  str r0, [sp, #92]
+  ldr r0, [sp, #104]
+  str r0, [sp, #104]
   movs r0, #0
-  str r0, [sp, #124]
-  ldr r0, [sp, #152]
-  str r0, [sp, #152]
+  str r0, [sp, #96]
+  ldr r0, [sp, #104]
+  str r0, [sp, #104]
   movs r0, #0
-  str r0, [sp, #128]
-  ldr r0, [sp, #152]
+  str r0, [sp, #100]
+  ldr r0, [sp, #104]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r1, [sp, #8]
@@ -9164,15 +8502,15 @@ finishWriteAt:
   str r7, [sp, #20]
   mov r7, r8
   str r7, [sp, #24]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #224]
   str r7, [sp, #40]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #228]
   str r7, [sp, #44]
   str r6, [sp, #48]
   mov r7, r12
@@ -9182,35 +8520,30 @@ finishWriteAt:
   mov r7, r11
   str r7, [sp, #60]
   str r0, [sp, #64]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #92]
   str r7, [sp, #68]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #96]
   str r7, [sp, #72]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #100]
   str r7, [sp, #76]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
+  ldr r2, [sp, #84]
+  ldr r3, [sp, #88]
   bl onBuf
   b .Lp86_0
 .Lp86_1:
   ldr r0, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl quiet
 .Lp86_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #132]
-  mov r8, r7
-  ldr r7, [sp, #136]
-  mov r9, r7
-  ldr r7, [sp, #140]
-  mov r10, r7
-  ldr r7, [sp, #144]
+  add sp, #140
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #148]
-  mov r12, r7
-  add sp, #188
   pop {r4, r5, r6, r7, pc}
 .size finishWriteAt, .-finishWriteAt
 
@@ -9221,54 +8554,29 @@ finishWriteAt:
 .thumb_func
 finishWrite:
   push {r4, r5, r6, r7, lr}
-  sub sp, #156
-  mov r7, r8
-  str r7, [sp, #100]
-  mov r7, r9
-  str r7, [sp, #104]
-  mov r7, r10
-  str r7, [sp, #108]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #112]
-  mov r7, r12
-  str r7, [sp, #116]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   str r0, [sp, #56]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #136]
   mov r8, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #140]
   mov r9, r7
-  ldr r7, [sp, #184]
-  str r7, [sp, #60]
-  ldr r7, [sp, #188]
-  str r7, [sp, #64]
-  ldr r7, [sp, #192]
-  str r7, [sp, #68]
-  ldr r7, [sp, #196]
-  str r7, [sp, #72]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
+  ldr r2, [sp, #192]
+  ldr r3, [sp, #196]
   ldr r7, [sp, #200]
-  str r7, [sp, #76]
-  ldr r7, [sp, #204]
-  str r7, [sp, #80]
-  ldr r7, [sp, #208]
-  str r7, [sp, #84]
-  ldr r7, [sp, #212]
-  str r7, [sp, #88]
-  ldr r7, [sp, #216]
-  str r7, [sp, #92]
-  ldr r7, [sp, #220]
-  str r7, [sp, #96]
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
-  ldr r2, [sp, #232]
-  ldr r3, [sp, #236]
-  ldr r7, [sp, #240]
   mov r12, r7
-  ldr r4, [sp, #244]
-  ldr r7, [sp, #248]
+  ldr r4, [sp, #204]
+  ldr r7, [sp, #208]
   mov r11, r7
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #212]
   mov r10, r7
   mov r7, r12
   str r7, [sp, #0]
@@ -9277,9 +8585,9 @@ finishWrite:
   str r7, [sp, #8]
   mov r7, r10
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
   bl framedEndAt
   str r5, [sp, #0]
@@ -9288,42 +8596,33 @@ finishWrite:
   str r7, [sp, #8]
   mov r7, r9
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
-  str r7, [sp, #16]
-  ldr r7, [sp, #64]
-  str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #160]
   str r7, [sp, #32]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #164]
   str r7, [sp, #36]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #168]
   str r7, [sp, #40]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #172]
   str r7, [sp, #44]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #176]
   str r7, [sp, #48]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #180]
   str r7, [sp, #52]
   movs r2, r0
   ldr r0, [sp, #56]
   movs r3, r1
   bl finishWriteAt
   ldr r0, [sp, #56]
-  ldr r7, [sp, #100]
-  mov r8, r7
-  ldr r7, [sp, #104]
-  mov r9, r7
-  ldr r7, [sp, #108]
-  mov r10, r7
-  ldr r7, [sp, #112]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #116]
-  mov r12, r7
-  add sp, #156
   pop {r4, r5, r6, r7, pc}
 .size finishWrite, .-finishWrite
 
@@ -9334,77 +8633,20 @@ finishWrite:
 .thumb_func
 writeFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #252
-  mov r7, r8
-  str r7, [sp, #196]
-  mov r7, r9
-  str r7, [sp, #200]
-  mov r7, r10
-  str r7, [sp, #204]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #208]
-  mov r7, r12
-  str r7, [sp, #212]
+  push {r4, r5, r6, r7}
+  sub sp, #132
   str r0, [sp, #80]
   str r2, [sp, #84]
   str r3, [sp, #88]
-  ldr r7, [sp, #272]
-  str r7, [sp, #92]
-  ldr r7, [sp, #276]
-  str r7, [sp, #96]
-  ldr r7, [sp, #280]
-  str r7, [sp, #100]
-  ldr r7, [sp, #284]
-  str r7, [sp, #104]
-  ldr r7, [sp, #288]
-  str r7, [sp, #108]
-  ldr r7, [sp, #292]
-  str r7, [sp, #112]
-  ldr r7, [sp, #296]
-  str r7, [sp, #116]
-  ldr r7, [sp, #300]
-  str r7, [sp, #120]
-  ldr r7, [sp, #304]
-  str r7, [sp, #124]
-  ldr r7, [sp, #308]
-  str r7, [sp, #128]
-  ldr r7, [sp, #312]
-  str r7, [sp, #132]
-  ldr r7, [sp, #316]
-  str r7, [sp, #136]
-  ldr r7, [sp, #320]
-  str r7, [sp, #140]
-  ldr r7, [sp, #324]
-  str r7, [sp, #144]
-  ldr r5, [sp, #328]
-  ldr r6, [sp, #332]
-  ldr r7, [sp, #336]
-  str r7, [sp, #148]
-  ldr r7, [sp, #340]
-  str r7, [sp, #152]
-  ldr r7, [sp, #344]
-  str r7, [sp, #156]
-  ldr r7, [sp, #348]
-  str r7, [sp, #160]
-  ldr r4, [sp, #352]
-  ldr r7, [sp, #356]
+  ldr r5, [sp, #224]
+  ldr r6, [sp, #228]
+  ldr r4, [sp, #248]
+  ldr r7, [sp, #252]
   mov r9, r7
-  ldr r7, [sp, #360]
-  str r7, [sp, #164]
-  ldr r7, [sp, #364]
-  str r7, [sp, #168]
-  ldr r7, [sp, #368]
-  str r7, [sp, #172]
-  ldr r7, [sp, #372]
-  str r7, [sp, #176]
-  ldr r7, [sp, #376]
-  str r7, [sp, #180]
-  ldr r7, [sp, #380]
-  str r7, [sp, #184]
-  ldr r7, [sp, #384]
-  str r7, [sp, #188]
-  ldr r7, [sp, #388]
-  str r7, [sp, #192]
   bl factWrote
   movs r2, r0
   movs r0, r5
@@ -9485,9 +8727,9 @@ writeFact:
   mov r8, r4
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #280]
   str r7, [sp, #8]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #284]
   str r7, [sp, #12]
   str r2, [sp, #16]
   str r3, [sp, #20]
@@ -9502,38 +8744,38 @@ writeFact:
   mov r7, r8
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #172]
-  ldr r3, [sp, #176]
+  ldr r2, [sp, #264]
+  ldr r3, [sp, #268]
   bl moreAt
   b .Lp88_0
 .Lp88_9:
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #208]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #212]
   str r7, [sp, #44]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #216]
   str r7, [sp, #48]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #220]
   str r7, [sp, #52]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -9541,33 +8783,33 @@ writeFact:
   bl still
   b .Lp88_0
 .Lp88_7:
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #208]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #212]
   str r7, [sp, #44]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #216]
   str r7, [sp, #48]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #220]
   str r7, [sp, #52]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -9577,31 +8819,31 @@ writeFact:
 .Lp88_5:
   movs r0, #1
   movs r1, #0
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #12]
   str r0, [sp, #16]
   str r1, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #208]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #212]
   str r7, [sp, #44]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #216]
   str r7, [sp, #48]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #220]
   str r7, [sp, #52]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -9610,104 +8852,104 @@ writeFact:
   b .Lp88_0
 .Lp88_3:
   ldr r0, [sp, #80]
-  ldr r2, [sp, #92]
-  ldr r3, [sp, #96]
+  ldr r2, [sp, #168]
+  ldr r3, [sp, #172]
   bl quiet
   b .Lp88_0
 .Lp88_1:
-  ldr r0, [sp, #100]
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #156]
-  ldr r3, [sp, #160]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #240]
+  ldr r3, [sp, #244]
   bl baseOf
   movs r2, r0
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #232]
   movs r3, r1
-  ldr r1, [sp, #152]
+  ldr r1, [sp, #236]
   bl u64lt
   cmp r0, #0
   bne .Lp88_M6
   b .Lp88_13
 .Lp88_M6:
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #0]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #4]
   str r4, [sp, #8]
   mov r7, r9
   str r7, [sp, #12]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #256]
   str r7, [sp, #16]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #260]
   str r7, [sp, #20]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #264]
   str r7, [sp, #24]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #28]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #272]
   str r7, [sp, #32]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #276]
   str r7, [sp, #36]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #280]
   str r7, [sp, #40]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #284]
   str r7, [sp, #44]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #48]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #52]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #56]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #208]
   str r7, [sp, #64]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #212]
   str r7, [sp, #68]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #216]
   str r7, [sp, #72]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #220]
   str r7, [sp, #76]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #92]
-  ldr r3, [sp, #96]
+  ldr r2, [sp, #168]
+  ldr r3, [sp, #172]
   bl finishWrite
   b .Lp88_0
 .Lp88_13:
-  ldr r0, [sp, #100]
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #156]
-  ldr r3, [sp, #160]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #240]
+  ldr r3, [sp, #244]
   bl baseOf
-  ldr r2, [sp, #148]
-  ldr r3, [sp, #152]
+  ldr r2, [sp, #232]
+  ldr r3, [sp, #236]
   subs r0, r0, r2
   sbcs r1, r1, r3
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
   str r0, [sp, #8]
   str r1, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #208]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #212]
   str r7, [sp, #44]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #216]
   str r7, [sp, #48]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #220]
   str r7, [sp, #52]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -9715,17 +8957,12 @@ writeFact:
   bl still
 .Lp88_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #196]
-  mov r8, r7
-  ldr r7, [sp, #200]
-  mov r9, r7
-  ldr r7, [sp, #204]
-  mov r10, r7
-  ldr r7, [sp, #208]
+  add sp, #132
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #212]
-  mov r12, r7
-  add sp, #252
   pop {r4, r5, r6, r7, pc}
 .size writeFact, .-writeFact
 
@@ -9736,54 +8973,23 @@ writeFact:
 .thumb_func
 readFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #140]
-  mov r7, r9
-  str r7, [sp, #144]
-  mov r7, r10
-  str r7, [sp, #148]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #152]
+  push {r4, r5, r6, r7}
+  sub sp, #124
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #160]
   mov r8, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #164]
   mov r9, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #168]
   mov r10, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #172]
   mov r11, r7
-  ldr r7, [sp, #232]
-  str r7, [sp, #84]
-  ldr r7, [sp, #236]
-  str r7, [sp, #88]
-  ldr r7, [sp, #240]
-  str r7, [sp, #92]
-  ldr r7, [sp, #244]
-  str r7, [sp, #96]
-  ldr r7, [sp, #248]
-  str r7, [sp, #100]
-  ldr r7, [sp, #252]
-  str r7, [sp, #104]
-  ldr r7, [sp, #256]
-  str r7, [sp, #108]
-  ldr r7, [sp, #260]
-  str r7, [sp, #112]
-  ldr r7, [sp, #264]
-  str r7, [sp, #116]
-  ldr r7, [sp, #268]
-  str r7, [sp, #120]
-  ldr r7, [sp, #272]
-  str r7, [sp, #124]
-  ldr r7, [sp, #276]
-  str r7, [sp, #128]
-  ldr r7, [sp, #280]
-  str r7, [sp, #132]
-  ldr r7, [sp, #284]
-  str r7, [sp, #136]
   bl factAccepted
   movs r2, r0
   movs r0, r5
@@ -9848,33 +9054,33 @@ readFact:
   bl outside
   b .Lp89_0
 .Lp89_9:
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl moreAt
   b .Lp89_0
 .Lp89_7:
@@ -9909,33 +9115,33 @@ readFact:
   str r7, [sp, #16]
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #60]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #64]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #68]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #72]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -9965,33 +9171,33 @@ readFact:
   str r7, [sp, #16]
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #60]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #64]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #68]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #72]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -10003,41 +9209,38 @@ readFact:
   movs r1, #0
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl moreAt
 .Lp89_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #140]
-  mov r8, r7
-  ldr r7, [sp, #144]
-  mov r9, r7
-  ldr r7, [sp, #148]
-  mov r10, r7
-  ldr r7, [sp, #152]
+  add sp, #124
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size readFact, .-readFact
 
@@ -10048,40 +9251,15 @@ readFact:
 .thumb_func
 idleFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #180
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
-  mov r7, r12
-  str r7, [sp, #140]
+  push {r4, r5, r6, r7}
+  sub sp, #124
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #200]
-  str r7, [sp, #84]
-  ldr r7, [sp, #204]
-  str r7, [sp, #88]
-  ldr r7, [sp, #208]
-  str r7, [sp, #92]
-  ldr r7, [sp, #212]
-  str r7, [sp, #96]
-  ldr r7, [sp, #216]
-  str r7, [sp, #100]
-  ldr r7, [sp, #220]
-  str r7, [sp, #104]
-  ldr r7, [sp, #224]
-  str r7, [sp, #108]
-  ldr r7, [sp, #228]
-  str r7, [sp, #112]
-  ldr r7, [sp, #232]
-  str r7, [sp, #116]
-  ldr r7, [sp, #236]
-  str r7, [sp, #120]
   bl factBytes
   movs r2, r0
   movs r0, r5
@@ -10153,23 +9331,23 @@ idleFact:
   movs r4, #0
   movs r5, #0
   movs r6, #0
-  str r0, [sp, #144]
+  str r0, [sp, #84]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #84]
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
   str r2, [sp, #16]
   str r3, [sp, #20]
@@ -10183,22 +9361,22 @@ idleFact:
   mov r7, r10
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #100]
-  ldr r3, [sp, #104]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl moreAt
   b .Lp90_0
 .Lp90_7:
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #0]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #4]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #100]
-  ldr r3, [sp, #104]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl idleAt
   b .Lp90_0
 .Lp90_5:
@@ -10210,7 +9388,7 @@ idleFact:
   bl quiet
   b .Lp90_0
 .Lp90_3:
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #164]
   movs r1, #0
   movs r2, #0
   movs r3, #0
@@ -10226,47 +9404,47 @@ idleFact:
   movs r4, #0
   movs r5, #0
   movs r6, #0
-  str r0, [sp, #144]
+  str r0, [sp, #84]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #84]
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #160]
   str r7, [sp, #8]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #164]
   str r7, [sp, #12]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #16]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #20]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
   str r4, [sp, #48]
   str r5, [sp, #52]
@@ -10302,47 +9480,47 @@ idleFact:
   movs r4, #0
   movs r5, #0
   movs r6, #0
-  str r0, [sp, #144]
+  str r0, [sp, #84]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #84]
+  str r0, [sp, #84]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #84]
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #160]
   str r7, [sp, #8]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #164]
   str r7, [sp, #12]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #16]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #20]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
   str r4, [sp, #48]
   str r5, [sp, #52]
@@ -10363,17 +9541,12 @@ idleFact:
   bl onBuf
 .Lp90_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
+  add sp, #124
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #140]
-  mov r12, r7
-  add sp, #180
   pop {r4, r5, r6, r7, pc}
 .size idleFact, .-idleFact
 
@@ -10384,69 +9557,20 @@ idleFact:
 .thumb_func
 contFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #236
-  mov r7, r8
-  str r7, [sp, #180]
-  mov r7, r9
-  str r7, [sp, #184]
-  mov r7, r10
-  str r7, [sp, #188]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #192]
-  mov r7, r12
-  str r7, [sp, #196]
+  push {r4, r5, r6, r7}
+  sub sp, #132
   str r0, [sp, #80]
   str r2, [sp, #84]
   str r3, [sp, #88]
-  ldr r7, [sp, #256]
-  str r7, [sp, #92]
-  ldr r7, [sp, #260]
-  str r7, [sp, #96]
-  ldr r7, [sp, #264]
-  str r7, [sp, #100]
-  ldr r7, [sp, #268]
-  str r7, [sp, #104]
-  ldr r7, [sp, #272]
-  str r7, [sp, #108]
-  ldr r7, [sp, #276]
-  str r7, [sp, #112]
-  ldr r7, [sp, #280]
-  str r7, [sp, #116]
-  ldr r7, [sp, #284]
-  str r7, [sp, #120]
-  ldr r7, [sp, #288]
-  str r7, [sp, #124]
-  ldr r7, [sp, #292]
-  str r7, [sp, #128]
-  ldr r5, [sp, #296]
-  ldr r6, [sp, #300]
-  ldr r7, [sp, #304]
-  str r7, [sp, #132]
-  ldr r7, [sp, #308]
-  str r7, [sp, #136]
-  ldr r7, [sp, #312]
-  str r7, [sp, #140]
-  ldr r7, [sp, #316]
-  str r7, [sp, #144]
-  ldr r4, [sp, #320]
-  ldr r7, [sp, #324]
+  ldr r5, [sp, #208]
+  ldr r6, [sp, #212]
+  ldr r4, [sp, #232]
+  ldr r7, [sp, #236]
   mov r11, r7
-  ldr r7, [sp, #328]
-  str r7, [sp, #148]
-  ldr r7, [sp, #332]
-  str r7, [sp, #152]
-  ldr r7, [sp, #336]
-  str r7, [sp, #156]
-  ldr r7, [sp, #340]
-  str r7, [sp, #160]
-  ldr r7, [sp, #344]
-  str r7, [sp, #164]
-  ldr r7, [sp, #348]
-  str r7, [sp, #168]
-  ldr r7, [sp, #352]
-  str r7, [sp, #172]
-  ldr r7, [sp, #356]
-  str r7, [sp, #176]
   bl factWrote
   movs r2, r0
   movs r0, r5
@@ -10527,9 +9651,9 @@ contFact:
   mov r10, r4
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #264]
   str r7, [sp, #8]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #12]
   str r2, [sp, #16]
   str r3, [sp, #20]
@@ -10544,42 +9668,42 @@ contFact:
   mov r7, r10
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #156]
-  ldr r3, [sp, #160]
+  ldr r2, [sp, #248]
+  ldr r3, [sp, #252]
   bl moreAt
   b .Lp91_0
 .Lp91_9:
-  ldr r7, [sp, #92]
-  str r7, [sp, #0]
-  ldr r7, [sp, #96]
-  str r7, [sp, #4]
-  ldr r7, [sp, #156]
-  str r7, [sp, #8]
-  ldr r7, [sp, #160]
-  str r7, [sp, #12]
-  ldr r7, [sp, #164]
-  str r7, [sp, #16]
   ldr r7, [sp, #168]
-  str r7, [sp, #20]
+  str r7, [sp, #0]
   ldr r7, [sp, #172]
+  str r7, [sp, #4]
+  ldr r7, [sp, #248]
+  str r7, [sp, #8]
+  ldr r7, [sp, #252]
+  str r7, [sp, #12]
+  ldr r7, [sp, #256]
+  str r7, [sp, #16]
+  ldr r7, [sp, #260]
+  str r7, [sp, #20]
+  ldr r7, [sp, #264]
   str r7, [sp, #24]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #28]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #32]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #36]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #40]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #44]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #48]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #52]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #56]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -10597,9 +9721,9 @@ contFact:
   mov r12, r4
   movs r4, #0
   mov r8, r4
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
   str r2, [sp, #8]
   str r3, [sp, #12]
@@ -10609,21 +9733,21 @@ contFact:
   str r7, [sp, #24]
   mov r7, r8
   str r7, [sp, #28]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #32]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #36]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #40]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #44]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #48]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #52]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #56]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -10650,37 +9774,37 @@ contFact:
   bne .Lp91_M6
   b .Lp91_13
 .Lp91_M6:
-  ldr r7, [sp, #92]
-  str r7, [sp, #0]
-  ldr r7, [sp, #96]
-  str r7, [sp, #4]
-  ldr r7, [sp, #156]
-  str r7, [sp, #8]
-  ldr r7, [sp, #160]
-  str r7, [sp, #12]
-  ldr r7, [sp, #164]
-  str r7, [sp, #16]
   ldr r7, [sp, #168]
-  str r7, [sp, #20]
+  str r7, [sp, #0]
   ldr r7, [sp, #172]
+  str r7, [sp, #4]
+  ldr r7, [sp, #248]
+  str r7, [sp, #8]
+  ldr r7, [sp, #252]
+  str r7, [sp, #12]
+  ldr r7, [sp, #256]
+  str r7, [sp, #16]
+  ldr r7, [sp, #260]
+  str r7, [sp, #20]
+  ldr r7, [sp, #264]
   str r7, [sp, #24]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #28]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #32]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #36]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #40]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #44]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #48]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #52]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #56]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -10696,15 +9820,15 @@ contFact:
   bl quiet
   b .Lp91_0
 .Lp91_1:
-  ldr r0, [sp, #92]
-  ldr r1, [sp, #96]
-  ldr r2, [sp, #140]
-  ldr r3, [sp, #144]
+  ldr r0, [sp, #168]
+  ldr r1, [sp, #172]
+  ldr r2, [sp, #224]
+  ldr r3, [sp, #228]
   bl baseOf
   movs r2, r0
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #216]
   movs r3, r1
-  ldr r1, [sp, #136]
+  ldr r1, [sp, #220]
   bl u64lt
   cmp r0, #0
   bne .Lp91_M7
@@ -10730,37 +9854,37 @@ contFact:
   str r4, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #240]
   str r7, [sp, #16]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #244]
   str r7, [sp, #20]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #248]
   str r7, [sp, #24]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #252]
   str r7, [sp, #28]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #256]
   str r7, [sp, #32]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #260]
   str r7, [sp, #36]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #264]
   str r7, [sp, #40]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #44]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #48]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #52]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #56]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #60]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #64]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #68]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #72]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -10777,37 +9901,37 @@ contFact:
   str r4, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #240]
   str r7, [sp, #16]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #244]
   str r7, [sp, #20]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #248]
   str r7, [sp, #24]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #252]
   str r7, [sp, #28]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #256]
   str r7, [sp, #32]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #260]
   str r7, [sp, #36]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #264]
   str r7, [sp, #40]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #44]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #48]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #52]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #56]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #60]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #64]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #68]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #72]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -10815,44 +9939,44 @@ contFact:
   bl onBuf
   b .Lp91_0
 .Lp91_15:
-  ldr r0, [sp, #92]
-  ldr r1, [sp, #96]
-  ldr r2, [sp, #140]
-  ldr r3, [sp, #144]
+  ldr r0, [sp, #168]
+  ldr r1, [sp, #172]
+  ldr r2, [sp, #224]
+  ldr r3, [sp, #228]
   bl baseOf
-  ldr r2, [sp, #132]
-  ldr r3, [sp, #136]
+  ldr r2, [sp, #216]
+  ldr r3, [sp, #220]
   subs r0, r0, r2
   sbcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #248]
   str r7, [sp, #8]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #252]
   str r7, [sp, #12]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #256]
   str r7, [sp, #16]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #260]
   str r7, [sp, #20]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #264]
   str r7, [sp, #24]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #268]
   str r7, [sp, #28]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #176]
   str r7, [sp, #32]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #180]
   str r7, [sp, #36]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #184]
   str r7, [sp, #40]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #188]
   str r7, [sp, #44]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #192]
   str r7, [sp, #48]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #196]
   str r7, [sp, #52]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #200]
   str r7, [sp, #56]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #204]
   str r7, [sp, #60]
   ldr r0, [sp, #80]
   ldr r2, [sp, #84]
@@ -10860,17 +9984,12 @@ contFact:
   bl contHold
 .Lp91_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #180]
-  mov r8, r7
-  ldr r7, [sp, #184]
-  mov r9, r7
-  ldr r7, [sp, #188]
-  mov r10, r7
-  ldr r7, [sp, #192]
+  add sp, #132
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #196]
-  mov r12, r7
-  add sp, #236
   pop {r4, r5, r6, r7, pc}
 .size contFact, .-contFact
 
@@ -10881,54 +10000,23 @@ contFact:
 .thumb_func
 sentFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #140]
-  mov r7, r9
-  str r7, [sp, #144]
-  mov r7, r10
-  str r7, [sp, #148]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #152]
+  push {r4, r5, r6, r7}
+  sub sp, #124
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #160]
   mov r8, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #164]
   mov r9, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #168]
   mov r10, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #172]
   mov r11, r7
-  ldr r7, [sp, #232]
-  str r7, [sp, #84]
-  ldr r7, [sp, #236]
-  str r7, [sp, #88]
-  ldr r7, [sp, #240]
-  str r7, [sp, #92]
-  ldr r7, [sp, #244]
-  str r7, [sp, #96]
-  ldr r7, [sp, #248]
-  str r7, [sp, #100]
-  ldr r7, [sp, #252]
-  str r7, [sp, #104]
-  ldr r7, [sp, #256]
-  str r7, [sp, #108]
-  ldr r7, [sp, #260]
-  str r7, [sp, #112]
-  ldr r7, [sp, #264]
-  str r7, [sp, #116]
-  ldr r7, [sp, #268]
-  str r7, [sp, #120]
-  ldr r7, [sp, #272]
-  str r7, [sp, #124]
-  ldr r7, [sp, #276]
-  str r7, [sp, #128]
-  ldr r7, [sp, #280]
-  str r7, [sp, #132]
-  ldr r7, [sp, #284]
-  str r7, [sp, #136]
   bl factAccepted
   movs r2, r0
   movs r0, r5
@@ -10993,33 +10081,33 @@ sentFact:
   bl outside
   b .Lp92_0
 .Lp92_9:
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #0]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl moreSent
   b .Lp92_0
 .Lp92_7:
@@ -11054,33 +10142,33 @@ sentFact:
   str r7, [sp, #16]
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #60]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #64]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #68]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #72]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -11110,33 +10198,33 @@ sentFact:
   str r7, [sp, #16]
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #60]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #64]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #68]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #72]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #76]
   movs r2, r0
   ldr r0, [sp, #80]
@@ -11148,41 +10236,38 @@ sentFact:
   movs r1, #0
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #224]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #228]
   str r7, [sp, #44]
   ldr r0, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl moreAt
 .Lp92_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #140]
-  mov r8, r7
-  ldr r7, [sp, #144]
-  mov r9, r7
-  ldr r7, [sp, #148]
-  mov r10, r7
-  ldr r7, [sp, #152]
+  add sp, #124
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size sentFact, .-sentFact
 
@@ -11193,52 +10278,15 @@ sentFact:
 .thumb_func
 stepFact:
   push {r4, r5, r6, r7, lr}
-  sub sp, #260
-  mov r7, r8
-  str r7, [sp, #204]
-  mov r7, r9
-  str r7, [sp, #208]
-  mov r7, r10
-  str r7, [sp, #212]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #216]
-  mov r7, r12
-  str r7, [sp, #220]
+  push {r4, r5, r6, r7}
+  sub sp, #172
   str r0, [sp, #120]
   str r2, [sp, #124]
   str r3, [sp, #128]
-  ldr r7, [sp, #336]
-  str r7, [sp, #132]
-  ldr r7, [sp, #340]
-  str r7, [sp, #136]
-  ldr r7, [sp, #344]
-  str r7, [sp, #140]
-  ldr r7, [sp, #348]
-  str r7, [sp, #144]
-  ldr r7, [sp, #352]
-  str r7, [sp, #148]
-  ldr r7, [sp, #356]
-  str r7, [sp, #152]
-  ldr r7, [sp, #360]
-  str r7, [sp, #156]
-  ldr r7, [sp, #364]
-  str r7, [sp, #160]
-  ldr r7, [sp, #368]
-  str r7, [sp, #164]
-  ldr r7, [sp, #372]
-  str r7, [sp, #168]
-  ldr r7, [sp, #376]
-  str r7, [sp, #172]
-  ldr r7, [sp, #380]
-  str r7, [sp, #176]
-  ldr r7, [sp, #384]
-  str r7, [sp, #180]
-  ldr r7, [sp, #388]
-  str r7, [sp, #184]
-  ldr r7, [sp, #392]
-  str r7, [sp, #188]
-  ldr r7, [sp, #396]
-  str r7, [sp, #192]
   movs r0, #2
   movs r1, #0
   movs r2, r0
@@ -11327,36 +10375,36 @@ stepFact:
   bne .Lp93_M4
   b .Lp93_9
 .Lp93_M4:
-  ldr r0, [sp, #304]
-  ldr r1, [sp, #308]
-  ldr r2, [sp, #312]
-  ldr r3, [sp, #316]
-  ldr r7, [sp, #320]
+  ldr r0, [sp, #232]
+  ldr r1, [sp, #236]
+  ldr r2, [sp, #240]
+  ldr r3, [sp, #244]
+  ldr r7, [sp, #248]
   mov r12, r7
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #252]
   mov r10, r7
-  ldr r7, [sp, #328]
+  ldr r7, [sp, #256]
   mov r11, r7
-  ldr r4, [sp, #332]
-  ldr r7, [sp, #140]
+  ldr r4, [sp, #260]
+  ldr r7, [sp, #272]
   str r7, [sp, #0]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #276]
   str r7, [sp, #4]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #280]
   str r7, [sp, #8]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #284]
   str r7, [sp, #12]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #304]
   str r7, [sp, #16]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #308]
   str r7, [sp, #20]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #312]
   str r7, [sp, #24]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #316]
   str r7, [sp, #28]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #320]
   str r7, [sp, #32]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #324]
   str r7, [sp, #36]
   str r0, [sp, #40]
   str r1, [sp, #44]
@@ -11370,67 +10418,67 @@ stepFact:
   str r7, [sp, #64]
   str r4, [sp, #68]
   ldr r0, [sp, #120]
-  ldr r2, [sp, #132]
-  ldr r3, [sp, #136]
+  ldr r2, [sp, #264]
+  ldr r3, [sp, #268]
   bl readFact
   b .Lp93_0
 .Lp93_9:
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #272]
   str r7, [sp, #0]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #276]
   str r7, [sp, #4]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #280]
   str r7, [sp, #8]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #284]
   str r7, [sp, #12]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #304]
   str r7, [sp, #16]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #308]
   str r7, [sp, #20]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #312]
   str r7, [sp, #24]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #316]
   str r7, [sp, #28]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #320]
   str r7, [sp, #32]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #324]
   str r7, [sp, #36]
   ldr r0, [sp, #120]
-  ldr r2, [sp, #132]
-  ldr r3, [sp, #136]
+  ldr r2, [sp, #264]
+  ldr r3, [sp, #268]
   bl idleFact
   b .Lp93_0
 .Lp93_7:
-  ldr r0, [sp, #304]
-  ldr r1, [sp, #308]
-  ldr r2, [sp, #312]
-  ldr r3, [sp, #316]
-  ldr r4, [sp, #320]
-  ldr r7, [sp, #324]
+  ldr r0, [sp, #232]
+  ldr r1, [sp, #236]
+  ldr r2, [sp, #240]
+  ldr r3, [sp, #244]
+  ldr r4, [sp, #248]
+  ldr r7, [sp, #252]
   mov r12, r7
-  ldr r7, [sp, #328]
+  ldr r7, [sp, #256]
   mov r10, r7
-  ldr r7, [sp, #332]
+  ldr r7, [sp, #260]
   mov r11, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #272]
   str r7, [sp, #0]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #276]
   str r7, [sp, #4]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #280]
   str r7, [sp, #8]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #284]
   str r7, [sp, #12]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #304]
   str r7, [sp, #16]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #308]
   str r7, [sp, #20]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #312]
   str r7, [sp, #24]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #316]
   str r7, [sp, #28]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #320]
   str r7, [sp, #32]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #324]
   str r7, [sp, #36]
   str r0, [sp, #40]
   str r1, [sp, #44]
@@ -11444,24 +10492,24 @@ stepFact:
   mov r7, r11
   str r7, [sp, #68]
   ldr r0, [sp, #120]
-  ldr r2, [sp, #132]
-  ldr r3, [sp, #136]
+  ldr r2, [sp, #264]
+  ldr r3, [sp, #268]
   bl sentFact
   b .Lp93_0
 .Lp93_5:
-  ldr r0, [sp, #288]
-  ldr r1, [sp, #292]
-  ldr r2, [sp, #304]
-  ldr r3, [sp, #308]
-  ldr r4, [sp, #312]
-  ldr r7, [sp, #316]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #232]
+  ldr r3, [sp, #236]
+  ldr r4, [sp, #240]
+  ldr r7, [sp, #244]
   mov r12, r7
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #248]
   mov r10, r7
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #252]
   mov r11, r7
-  ldr r6, [sp, #328]
-  ldr r5, [sp, #332]
+  ldr r6, [sp, #256]
+  ldr r5, [sp, #260]
   str r0, [sp, #0]
   str r1, [sp, #4]
   str r2, [sp, #8]
@@ -11475,37 +10523,37 @@ stepFact:
   str r7, [sp, #28]
   str r6, [sp, #32]
   str r5, [sp, #36]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #264]
   str r7, [sp, #40]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #268]
   str r7, [sp, #44]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #288]
   str r7, [sp, #48]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #292]
   str r7, [sp, #52]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #296]
   str r7, [sp, #56]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #300]
   str r7, [sp, #60]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #272]
   str r7, [sp, #64]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #276]
   str r7, [sp, #68]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #280]
   str r7, [sp, #72]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #284]
   str r7, [sp, #76]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #304]
   str r7, [sp, #80]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #308]
   str r7, [sp, #84]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #312]
   str r7, [sp, #88]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #316]
   str r7, [sp, #92]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #320]
   str r7, [sp, #96]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #324]
   str r7, [sp, #100]
   ldr r0, [sp, #120]
   ldr r2, [sp, #124]
@@ -11513,27 +10561,23 @@ stepFact:
   bl contFact
   b .Lp93_0
 .Lp93_3:
-  ldr r0, [sp, #280]
-  ldr r1, [sp, #284]
-  ldr r2, [sp, #288]
-  ldr r3, [sp, #292]
-  ldr r4, [sp, #296]
-  ldr r5, [sp, #300]
-  ldr r6, [sp, #304]
-  ldr r7, [sp, #308]
+  ldr r0, [sp, #208]
+  ldr r1, [sp, #212]
+  ldr r2, [sp, #216]
+  ldr r3, [sp, #220]
+  ldr r4, [sp, #224]
+  ldr r5, [sp, #228]
+  ldr r6, [sp, #232]
+  ldr r7, [sp, #236]
   mov r12, r7
-  ldr r7, [sp, #312]
+  ldr r7, [sp, #240]
   mov r10, r7
-  ldr r7, [sp, #316]
+  ldr r7, [sp, #244]
   mov r11, r7
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #248]
   mov r9, r7
-  ldr r7, [sp, #324]
+  ldr r7, [sp, #252]
   mov r8, r7
-  ldr r7, [sp, #328]
-  str r7, [sp, #196]
-  ldr r7, [sp, #332]
-  str r7, [sp, #200]
   str r0, [sp, #0]
   str r1, [sp, #4]
   str r2, [sp, #8]
@@ -11551,41 +10595,41 @@ stepFact:
   str r7, [sp, #40]
   mov r7, r8
   str r7, [sp, #44]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #256]
   str r7, [sp, #48]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #260]
   str r7, [sp, #52]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #264]
   str r7, [sp, #56]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #268]
   str r7, [sp, #60]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #288]
   str r7, [sp, #64]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #292]
   str r7, [sp, #68]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #296]
   str r7, [sp, #72]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #300]
   str r7, [sp, #76]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #272]
   str r7, [sp, #80]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #276]
   str r7, [sp, #84]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #280]
   str r7, [sp, #88]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #284]
   str r7, [sp, #92]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #304]
   str r7, [sp, #96]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #308]
   str r7, [sp, #100]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #312]
   str r7, [sp, #104]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #316]
   str r7, [sp, #108]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #320]
   str r7, [sp, #112]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #324]
   str r7, [sp, #116]
   ldr r0, [sp, #120]
   ldr r2, [sp, #124]
@@ -11593,25 +10637,20 @@ stepFact:
   bl writeFact
   b .Lp93_0
 .Lp93_1:
-  ldr r0, [sp, #280]
-  ldr r1, [sp, #284]
+  ldr r0, [sp, #208]
+  ldr r1, [sp, #212]
   movs r2, r0
   ldr r0, [sp, #120]
   movs r3, r1
   bl quiet
 .Lp93_0:
   ldr r0, [sp, #120]
-  ldr r7, [sp, #204]
-  mov r8, r7
-  ldr r7, [sp, #208]
-  mov r9, r7
-  ldr r7, [sp, #212]
-  mov r10, r7
-  ldr r7, [sp, #216]
+  add sp, #172
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #220]
-  mov r12, r7
-  add sp, #260
   pop {r4, r5, r6, r7, pc}
 .size stepFact, .-stepFact
 
@@ -11622,35 +10661,30 @@ stepFact:
 .thumb_func
 step0:
   push {r4, r5, r6, r7, lr}
-  sub sp, #212
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #188
   str r0, [sp, #120]
   str r2, [sp, #124]
   str r3, [sp, #128]
-  ldr r2, [sp, #288]
-  ldr r3, [sp, #292]
-  ldr r5, [sp, #296]
-  ldr r6, [sp, #300]
-  ldr r7, [sp, #304]
+  ldr r2, [sp, #280]
+  ldr r3, [sp, #284]
+  ldr r5, [sp, #288]
+  ldr r6, [sp, #292]
+  ldr r7, [sp, #296]
   mov r12, r7
-  ldr r7, [sp, #308]
+  ldr r7, [sp, #300]
   mov r8, r7
-  ldr r7, [sp, #312]
+  ldr r7, [sp, #304]
   mov r9, r7
-  ldr r7, [sp, #316]
+  ldr r7, [sp, #308]
   mov r10, r7
-  ldr r7, [sp, #320]
+  ldr r7, [sp, #312]
   mov r11, r7
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #316]
   movs r1, #0
   movs r0, #0
   str r0, [sp, #132]
@@ -11662,33 +10696,33 @@ step0:
   str r0, [sp, #144]
   movs r0, #0
   str r0, [sp, #148]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #0]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #4]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #8]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #12]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #240]
   str r0, [sp, #16]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #244]
   str r0, [sp, #20]
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #248]
   str r0, [sp, #24]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #252]
   str r0, [sp, #28]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #256]
   str r0, [sp, #32]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #260]
   str r0, [sp, #36]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #264]
   str r0, [sp, #40]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #268]
   str r0, [sp, #44]
-  ldr r0, [sp, #280]
+  ldr r0, [sp, #272]
   str r0, [sp, #48]
-  ldr r0, [sp, #284]
+  ldr r0, [sp, #276]
   str r0, [sp, #52]
   str r2, [sp, #56]
   str r3, [sp, #60]
@@ -11721,17 +10755,12 @@ step0:
   ldr r3, [sp, #128]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #188
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #212
   pop {r4, r5, r6, r7, pc}
 .size step0, .-step0
 
@@ -11815,15 +10844,15 @@ shutHandle:
 .thumb_func
 keepHand:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #64]
-  ldr r1, [sp, #68]
+  ldr r0, [sp, #56]
+  ldr r1, [sp, #60]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -11858,9 +10887,9 @@ keepHand:
   movs r0, r2
   movs r1, r3
 .Lp96_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size keepHand, .-keepHand
 
@@ -11871,120 +10900,111 @@ keepHand:
 .thumb_func
 spanPull:
   push {r4, r5, r6, r7}
-  sub sp, #64
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
-  mov r7, r12
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #40
   str r0, [sp, #0]
   movs r1, r2
   movs r2, r3
-  ldr r3, [sp, #80]
-  ldr r4, [sp, #84]
-  ldr r5, [sp, #88]
-  ldr r6, [sp, #92]
-  ldr r7, [sp, #96]
+  ldr r3, [sp, #72]
+  ldr r4, [sp, #76]
+  ldr r5, [sp, #80]
+  ldr r6, [sp, #84]
+  ldr r7, [sp, #88]
   mov r12, r7
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #92]
   mov r8, r7
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #96]
   mov r9, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r10, r7
-  ldr r7, [sp, #112]
-  str r7, [sp, #4]
-  ldr r7, [sp, #116]
-  str r7, [sp, #8]
   movs r0, #3
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #0]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #4]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   movs r0, #0
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #8]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #12]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   movs r0, #0
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #16]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #20]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   movs r0, #0
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #24]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #28]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   movs r0, #0
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #32]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #36]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   movs r0, #1
-  str r0, [sp, #32]
+  str r0, [sp, #4]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #32]
-  str r1, [sp, #32]
+  ldr r0, [sp, #4]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #40]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   mov r0, r11
-  str r1, [sp, #32]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #44]
-  ldr r1, [sp, #32]
+  ldr r1, [sp, #4]
   ldr r0, [sp, #0]
   str r3, [r0, #48]
   ldr r0, [sp, #0]
@@ -12027,24 +11047,19 @@ spanPull:
   mov r0, r10
   ldr r1, [sp, #0]
   str r0, [r1, #108]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #104]
   ldr r1, [sp, #0]
   str r0, [r1, #112]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #108]
   ldr r1, [sp, #0]
   str r0, [r1, #116]
   ldr r0, [sp, #0]
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #40
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #28]
-  mov r12, r7
-  add sp, #64
   pop {r4, r5, r6, r7}
   bx lr
 .size spanPull, .-spanPull
@@ -12056,53 +11071,44 @@ spanPull:
 .thumb_func
 oweFit:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
-  mov r7, r12
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   str r0, [sp, #56]
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r5, [sp, #160]
-  ldr r6, [sp, #164]
-  ldr r7, [sp, #168]
-  str r7, [sp, #60]
-  ldr r7, [sp, #172]
-  str r7, [sp, #64]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r5, [sp, #152]
+  ldr r6, [sp, #156]
   movs r4, #3
-  str r4, [sp, #68]
+  str r4, [sp, #60]
   movs r4, #0
-  str r4, [sp, #72]
+  str r4, [sp, #64]
   movs r4, #1
   lsls r4, r4, #8
   adds r4, #244
   mov r11, r4
   movs r4, #0
-  str r0, [sp, #96]
+  str r0, [sp, #68]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #1
   mov r8, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #68]
+  str r0, [sp, #68]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #68]
   mov r7, r11
   str r7, [sp, #0]
   str r4, [sp, #4]
@@ -12120,26 +11126,21 @@ oweFit:
   str r3, [sp, #36]
   str r5, [sp, #40]
   str r6, [sp, #44]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #160]
   str r7, [sp, #48]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #164]
   str r7, [sp, #52]
   ldr r0, [sp, #56]
-  ldr r2, [sp, #68]
-  ldr r3, [sp, #72]
+  ldr r2, [sp, #60]
+  ldr r3, [sp, #64]
   bl still
   ldr r0, [sp, #56]
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #92]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size oweFit, .-oweFit
 
@@ -12150,61 +11151,28 @@ oweFit:
 .thumb_func
 hand:
   push {r4, r5, r6, r7, lr}
-  sub sp, #164
-  mov r7, r8
-  str r7, [sp, #112]
-  mov r7, r9
-  str r7, [sp, #116]
-  mov r7, r10
-  str r7, [sp, #120]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #124]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   str r0, [sp, #40]
   str r2, [sp, #44]
   str r3, [sp, #48]
-  ldr r7, [sp, #184]
-  str r7, [sp, #52]
-  ldr r7, [sp, #188]
-  str r7, [sp, #56]
-  ldr r7, [sp, #192]
-  str r7, [sp, #60]
-  ldr r7, [sp, #196]
-  str r7, [sp, #64]
-  ldr r7, [sp, #200]
-  str r7, [sp, #68]
-  ldr r7, [sp, #204]
-  str r7, [sp, #72]
-  ldr r0, [sp, #208]
-  ldr r1, [sp, #212]
-  ldr r4, [sp, #216]
-  ldr r7, [sp, #220]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r4, [sp, #160]
+  ldr r7, [sp, #164]
   mov r9, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #168]
   mov r8, r7
-  ldr r7, [sp, #228]
-  str r7, [sp, #76]
-  ldr r5, [sp, #232]
-  ldr r7, [sp, #236]
+  ldr r5, [sp, #176]
+  ldr r7, [sp, #180]
   mov r11, r7
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #184]
   mov r10, r7
-  ldr r6, [sp, #244]
-  ldr r7, [sp, #248]
-  str r7, [sp, #80]
-  ldr r7, [sp, #252]
-  str r7, [sp, #84]
-  ldr r7, [sp, #256]
-  str r7, [sp, #88]
-  ldr r7, [sp, #260]
-  str r7, [sp, #92]
-  ldr r7, [sp, #264]
-  str r7, [sp, #96]
-  ldr r7, [sp, #268]
-  str r7, [sp, #100]
-  ldr r7, [sp, #272]
-  str r7, [sp, #104]
-  ldr r7, [sp, #276]
-  str r7, [sp, #108]
+  ldr r6, [sp, #188]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -12245,30 +11213,30 @@ hand:
   bne .Lp99_M3
   b .Lp99_7
 .Lp99_M3:
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #136]
   str r7, [sp, #0]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #140]
   str r7, [sp, #4]
   ldr r0, [sp, #44]
   ldr r1, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl keepHand
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #192]
   str r7, [sp, #0]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #196]
   str r7, [sp, #4]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #200]
   str r7, [sp, #8]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #204]
   str r7, [sp, #12]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #208]
   str r7, [sp, #16]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #212]
   str r7, [sp, #20]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #216]
   str r7, [sp, #24]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #220]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #40]
@@ -12279,9 +11247,9 @@ hand:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #148]
   bl u64eq
   cmp r0, #0
   bne .Lp99_M4
@@ -12295,21 +11263,21 @@ hand:
   bl shutHandle
   b .Lp99_0
 .Lp99_9:
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #200]
   str r7, [sp, #0]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #204]
   str r7, [sp, #4]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #208]
   str r7, [sp, #8]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #212]
   str r7, [sp, #12]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #216]
   str r7, [sp, #16]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #220]
   str r7, [sp, #20]
   ldr r0, [sp, #40]
-  ldr r2, [sp, #80]
-  ldr r3, [sp, #84]
+  ldr r2, [sp, #192]
+  ldr r3, [sp, #196]
   bl oweFit
   b .Lp99_0
 .Lp99_5:
@@ -12326,7 +11294,7 @@ hand:
   movs r2, r0
   mov r0, r8
   movs r3, r1
-  ldr r1, [sp, #76]
+  ldr r1, [sp, #172]
   bl u64eq
   movs r1, r0
   movs r0, r4
@@ -12335,34 +11303,34 @@ hand:
   bne .Lp99_M5
   b .Lp99_11
 .Lp99_M5:
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #136]
   str r7, [sp, #0]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #140]
   str r7, [sp, #4]
   ldr r0, [sp, #44]
   ldr r1, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl keepHand
   movs r2, #4
   movs r3, #0
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
   movs r2, r0
   ldr r0, [sp, #40]
@@ -12376,21 +11344,21 @@ hand:
   movs r3, #0
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
   movs r2, r0
   ldr r0, [sp, #40]
@@ -12398,34 +11366,34 @@ hand:
   bl spanPull
   b .Lp99_0
 .Lp99_3:
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #136]
   str r7, [sp, #0]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #140]
   str r7, [sp, #4]
   ldr r0, [sp, #44]
   ldr r1, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl keepHand
   movs r2, #3
   movs r3, #0
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #192]
   str r7, [sp, #8]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #196]
   str r7, [sp, #12]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #200]
   str r7, [sp, #16]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #216]
   str r7, [sp, #32]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #220]
   str r7, [sp, #36]
   movs r2, r0
   ldr r0, [sp, #40]
@@ -12436,9 +11404,9 @@ hand:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #148]
   bl u64eq
   cmp r0, #0
   bne .Lp99_M6
@@ -12462,15 +11430,12 @@ hand:
   bl shutHandle
 .Lp99_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #112]
-  mov r8, r7
-  ldr r7, [sp, #116]
-  mov r9, r7
-  ldr r7, [sp, #120]
-  mov r10, r7
-  ldr r7, [sp, #124]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #164
   pop {r4, r5, r6, r7, pc}
 .size hand, .-hand
 
@@ -12481,32 +11446,25 @@ hand:
 .thumb_func
 overStatus:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  mov r7, r10
-  str r7, [sp, #60]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #64]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #32]
   str r2, [sp, #36]
   str r3, [sp, #40]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r8, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #124]
   mov r9, r7
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #128]
   mov r10, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #132]
   mov r11, r7
-  ldr r4, [sp, #144]
-  ldr r6, [sp, #148]
-  ldr r7, [sp, #152]
-  str r7, [sp, #44]
-  ldr r7, [sp, #156]
-  str r7, [sp, #48]
+  ldr r4, [sp, #136]
+  ldr r6, [sp, #140]
   movs r0, #1
   lsls r0, r0, #8
   adds r0, #144
@@ -12547,9 +11505,9 @@ overStatus:
   str r7, [sp, #12]
   str r4, [sp, #16]
   str r6, [sp, #20]
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #144]
   str r7, [sp, #24]
-  ldr r7, [sp, #48]
+  ldr r7, [sp, #148]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
   ldr r2, [sp, #36]
@@ -12557,15 +11515,12 @@ overStatus:
   bl owe
 .Lp100_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #52]
-  mov r8, r7
-  ldr r7, [sp, #56]
-  mov r9, r7
-  ldr r7, [sp, #60]
-  mov r10, r7
-  ldr r7, [sp, #64]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size overStatus, .-overStatus
 
@@ -13304,19 +12259,14 @@ maxBig:
 .thumb_func
 sawLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13331,37 +12281,37 @@ sawLine:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13382,17 +12332,12 @@ sawLine:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawLine, .-sawLine
 
@@ -13403,19 +12348,14 @@ sawLine:
 .thumb_func
 sawHdr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13430,37 +12370,37 @@ sawHdr:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13481,17 +12421,12 @@ sawHdr:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawHdr, .-sawHdr
 
@@ -13502,19 +12437,14 @@ sawHdr:
 .thumb_func
 sawGet:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13529,37 +12459,37 @@ sawGet:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13580,17 +12510,12 @@ sawGet:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawGet, .-sawGet
 
@@ -13601,19 +12526,14 @@ sawGet:
 .thumb_func
 sawShort:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13628,37 +12548,37 @@ sawShort:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13679,17 +12599,12 @@ sawShort:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawShort, .-sawShort
 
@@ -13700,19 +12615,14 @@ sawShort:
 .thumb_func
 sawBody:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13727,37 +12637,37 @@ sawBody:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13778,17 +12688,12 @@ sawBody:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawBody, .-sawBody
 
@@ -13799,19 +12704,14 @@ sawBody:
 .thumb_func
 saw413:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13826,37 +12726,37 @@ saw413:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13877,17 +12777,12 @@ saw413:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw413, .-saw413
 
@@ -13898,19 +12793,14 @@ saw413:
 .thumb_func
 saw413Body:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -13926,37 +12816,37 @@ saw413Body:
   mov r9, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -13977,17 +12867,12 @@ saw413Body:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw413Body, .-saw413Body
 
@@ -13998,19 +12883,14 @@ saw413Body:
 .thumb_func
 saw417:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14025,37 +12905,37 @@ saw417:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14076,17 +12956,12 @@ saw417:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw417, .-saw417
 
@@ -14097,19 +12972,14 @@ saw417:
 .thumb_func
 saw417Done:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14124,37 +12994,37 @@ saw417Done:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14175,17 +13045,12 @@ saw417Done:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw417Done, .-saw417Done
 
@@ -14196,19 +13061,14 @@ saw417Done:
 .thumb_func
 saw501:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14223,37 +13083,37 @@ saw501:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14274,17 +13134,12 @@ saw501:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw501, .-saw501
 
@@ -14295,19 +13150,14 @@ saw501:
 .thumb_func
 saw501Done:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14322,37 +13172,37 @@ saw501Done:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14373,17 +13223,12 @@ saw501Done:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size saw501Done, .-saw501Done
 
@@ -14394,19 +13239,14 @@ saw501Done:
 .thumb_func
 sawGzip:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14421,37 +13261,37 @@ sawGzip:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14472,17 +13312,12 @@ sawGzip:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawGzip, .-sawGzip
 
@@ -14493,19 +13328,14 @@ sawGzip:
 .thumb_func
 sawBad:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14520,37 +13350,37 @@ sawBad:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14571,17 +13401,12 @@ sawBad:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawBad, .-sawBad
 
@@ -14592,19 +13417,14 @@ sawBad:
 .thumb_func
 sawNoHost:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -14619,37 +13439,37 @@ sawNoHost:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14670,17 +13490,12 @@ sawNoHost:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawNoHost, .-sawNoHost
 
@@ -14691,19 +13506,14 @@ sawNoHost:
 .thumb_func
 sawAccept:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factAccepted
   movs r5, r0
@@ -14724,37 +13534,37 @@ sawAccept:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14775,17 +13585,12 @@ sawAccept:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawAccept, .-sawAccept
 
@@ -14796,19 +13601,14 @@ sawAccept:
 .thumb_func
 sawFinEmpty:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -14829,37 +13629,37 @@ sawFinEmpty:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14880,17 +13680,12 @@ sawFinEmpty:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawFinEmpty, .-sawFinEmpty
 
@@ -14901,19 +13696,14 @@ sawFinEmpty:
 .thumb_func
 sawFinPartial:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -14928,37 +13718,37 @@ sawFinPartial:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -14979,17 +13769,12 @@ sawFinPartial:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawFinPartial, .-sawFinPartial
 
@@ -15000,19 +13785,14 @@ sawFinPartial:
 .thumb_func
 sawFinOver:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -15027,37 +13807,37 @@ sawFinOver:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15078,17 +13858,12 @@ sawFinOver:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawFinOver, .-sawFinOver
 
@@ -15099,19 +13874,14 @@ sawFinOver:
 .thumb_func
 sawChunk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15126,37 +13896,37 @@ sawChunk:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15177,17 +13947,12 @@ sawChunk:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunk, .-sawChunk
 
@@ -15198,19 +13963,14 @@ sawChunk:
 .thumb_func
 sawChunkOne:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15225,37 +13985,37 @@ sawChunkOne:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15276,17 +14036,12 @@ sawChunkOne:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkOne, .-sawChunkOne
 
@@ -15297,19 +14052,14 @@ sawChunkOne:
 .thumb_func
 sawChunkExt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15324,37 +14074,37 @@ sawChunkExt:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15375,17 +14125,12 @@ sawChunkExt:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkExt, .-sawChunkExt
 
@@ -15396,19 +14141,14 @@ sawChunkExt:
 .thumb_func
 sawChunkTrailer:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15423,37 +14163,37 @@ sawChunkTrailer:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15474,17 +14214,12 @@ sawChunkTrailer:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkTrailer, .-sawChunkTrailer
 
@@ -15495,19 +14230,14 @@ sawChunkTrailer:
 .thumb_func
 sawChunkBare:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15522,37 +14252,37 @@ sawChunkBare:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15573,17 +14303,12 @@ sawChunkBare:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkBare, .-sawChunkBare
 
@@ -15594,19 +14319,14 @@ sawChunkBare:
 .thumb_func
 sawChunkBad:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15621,37 +14341,37 @@ sawChunkBad:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15672,17 +14392,12 @@ sawChunkBad:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkBad, .-sawChunkBad
 
@@ -15693,19 +14408,14 @@ sawChunkBad:
 .thumb_func
 sawChunkSpace:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15720,37 +14430,37 @@ sawChunkSpace:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15771,17 +14481,12 @@ sawChunkSpace:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkSpace, .-sawChunkSpace
 
@@ -15792,19 +14497,14 @@ sawChunkSpace:
 .thumb_func
 sawChunkExtLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15819,37 +14519,37 @@ sawChunkExtLf:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15870,17 +14570,12 @@ sawChunkExtLf:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkExtLf, .-sawChunkExtLf
 
@@ -15891,19 +14586,14 @@ sawChunkExtLf:
 .thumb_func
 sawChunkOverHex:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -15918,37 +14608,37 @@ sawChunkOverHex:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -15969,17 +14659,12 @@ sawChunkOverHex:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkOverHex, .-sawChunkOverHex
 
@@ -15990,19 +14675,14 @@ sawChunkOverHex:
 .thumb_func
 sawChunkToo:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16017,37 +14697,37 @@ sawChunkToo:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16068,17 +14748,12 @@ sawChunkToo:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkToo, .-sawChunkToo
 
@@ -16089,19 +14764,14 @@ sawChunkToo:
 .thumb_func
 sawChunkPrem:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -16116,37 +14786,37 @@ sawChunkPrem:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16167,17 +14837,12 @@ sawChunkPrem:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkPrem, .-sawChunkPrem
 
@@ -16188,19 +14853,14 @@ sawChunkPrem:
 .thumb_func
 sawChunkClose:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16215,37 +14875,37 @@ sawChunkClose:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16266,17 +14926,12 @@ sawChunkClose:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkClose, .-sawChunkClose
 
@@ -16287,19 +14942,14 @@ sawChunkClose:
 .thumb_func
 sawChunkPipe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16314,37 +14964,37 @@ sawChunkPipe:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16365,17 +15015,12 @@ sawChunkPipe:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkPipe, .-sawChunkPipe
 
@@ -16386,19 +15031,14 @@ sawChunkPipe:
 .thumb_func
 sawChunkMulti:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16413,37 +15053,37 @@ sawChunkMulti:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16464,17 +15104,12 @@ sawChunkMulti:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkMulti, .-sawChunkMulti
 
@@ -16485,19 +15120,14 @@ sawChunkMulti:
 .thumb_func
 sawChunkOverDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16513,37 +15143,37 @@ sawChunkOverDone:
   mov r9, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16564,17 +15194,12 @@ sawChunkOverDone:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkOverDone, .-sawChunkOverDone
 
@@ -16585,19 +15210,14 @@ sawChunkOverDone:
 .thumb_func
 sawChunkExpect:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16612,37 +15232,37 @@ sawChunkExpect:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16663,17 +15283,12 @@ sawChunkExpect:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkExpect, .-sawChunkExpect
 
@@ -16684,19 +15299,14 @@ sawChunkExpect:
 .thumb_func
 sawChunkExpectDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16711,37 +15321,37 @@ sawChunkExpectDone:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16762,17 +15372,12 @@ sawChunkExpectDone:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkExpectDone, .-sawChunkExpectDone
 
@@ -16783,19 +15388,14 @@ sawChunkExpectDone:
 .thumb_func
 sawChunkTrace:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16810,37 +15410,37 @@ sawChunkTrace:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16861,17 +15461,12 @@ sawChunkTrace:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkTrace, .-sawChunkTrace
 
@@ -16882,19 +15477,14 @@ sawChunkTrace:
 .thumb_func
 sawChunkTraceDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -16909,37 +15499,37 @@ sawChunkTraceDone:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -16960,17 +15550,12 @@ sawChunkTraceDone:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawChunkTraceDone, .-sawChunkTraceDone
 
@@ -16981,19 +15566,14 @@ sawChunkTraceDone:
 .thumb_func
 sawCont:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17008,37 +15588,37 @@ sawCont:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17059,17 +15639,12 @@ sawCont:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawCont, .-sawCont
 
@@ -17080,19 +15655,14 @@ sawCont:
 .thumb_func
 sawContFull:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17107,37 +15677,37 @@ sawContFull:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17158,17 +15728,12 @@ sawContFull:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawContFull, .-sawContFull
 
@@ -17179,19 +15744,14 @@ sawContFull:
 .thumb_func
 sawCont10:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17206,37 +15766,37 @@ sawCont10:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17257,17 +15817,12 @@ sawCont10:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawCont10, .-sawCont10
 
@@ -17278,19 +15833,14 @@ sawCont10:
 .thumb_func
 sawContHead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17305,37 +15855,37 @@ sawContHead:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17356,17 +15906,12 @@ sawContHead:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawContHead, .-sawContHead
 
@@ -17377,19 +15922,14 @@ sawContHead:
 .thumb_func
 sawContBig:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17404,37 +15944,37 @@ sawContBig:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17455,17 +15995,12 @@ sawContBig:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawContBig, .-sawContBig
 
@@ -17476,19 +16011,14 @@ sawContBig:
 .thumb_func
 sawContChunk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17503,37 +16033,37 @@ sawContChunk:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17554,17 +16084,12 @@ sawContChunk:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawContChunk, .-sawContChunk
 
@@ -17575,19 +16100,14 @@ sawContChunk:
 .thumb_func
 sawContChunkDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -17602,37 +16122,37 @@ sawContChunkDone:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17653,17 +16173,12 @@ sawContChunkDone:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawContChunkDone, .-sawContChunkDone
 
@@ -17674,17 +16189,12 @@ sawContChunkDone:
 .thumb_func
 contSent:
   push {r4, r5, r6, r7, lr}
-  sub sp, #300
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
-  mov r7, r12
-  str r7, [sp, #140]
+  push {r4, r5, r6, r7}
+  sub sp, #284
   str r0, [sp, #112]
   movs r0, #0
   str r0, [sp, #116]
@@ -17724,84 +16234,79 @@ contSent:
   str r4, [sp, #36]
   str r6, [sp, #40]
   str r5, [sp, #44]
-  add r0, sp, #176
+  add r0, sp, #160
   ldr r2, [sp, #116]
   ldr r3, [sp, #120]
   bl moreSent
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
-  ldr r2, [sp, #184]
+  ldr r0, [sp, #160]
+  ldr r1, [sp, #164]
+  ldr r2, [sp, #168]
   str r2, [sp, #0]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #172]
   str r2, [sp, #4]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #176]
   str r2, [sp, #8]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #180]
   str r2, [sp, #12]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #184]
   str r2, [sp, #16]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #188]
   str r2, [sp, #20]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #192]
   str r2, [sp, #24]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #196]
   str r2, [sp, #28]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #200]
   str r2, [sp, #32]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #204]
   str r2, [sp, #36]
-  ldr r2, [sp, #224]
+  ldr r2, [sp, #208]
   str r2, [sp, #40]
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #212]
   str r2, [sp, #44]
-  ldr r2, [sp, #232]
+  ldr r2, [sp, #216]
   str r2, [sp, #48]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #220]
   str r2, [sp, #52]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #224]
   str r2, [sp, #56]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #228]
   str r2, [sp, #60]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #232]
   str r2, [sp, #64]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #236]
   str r2, [sp, #68]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #240]
   str r2, [sp, #72]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #244]
   str r2, [sp, #76]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #248]
   str r2, [sp, #80]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #252]
   str r2, [sp, #84]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #256]
   str r2, [sp, #88]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #260]
   str r2, [sp, #92]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #264]
   str r2, [sp, #96]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #268]
   str r2, [sp, #100]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #272]
   str r2, [sp, #104]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #276]
   str r2, [sp, #108]
   movs r2, r0
   ldr r0, [sp, #112]
   movs r3, r1
   bl take
   ldr r0, [sp, #112]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
+  add sp, #284
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #140]
-  mov r12, r7
-  add sp, #300
   pop {r4, r5, r6, r7, pc}
 .size contSent, .-contSent
 
@@ -17812,19 +16317,14 @@ contSent:
 .thumb_func
 sawNow:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factNow
   movs r5, r0
@@ -17839,37 +16339,37 @@ sawNow:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17890,17 +16390,12 @@ sawNow:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawNow, .-sawNow
 
@@ -17911,19 +16406,14 @@ sawNow:
 .thumb_func
 sawWroteRead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factWrote
   movs r5, r0
@@ -17938,37 +16428,37 @@ sawWroteRead:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -17989,17 +16479,12 @@ sawWroteRead:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawWroteRead, .-sawWroteRead
 
@@ -18010,19 +16495,14 @@ sawWroteRead:
 .thumb_func
 sawHead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18037,37 +16517,37 @@ sawHead:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18088,17 +16568,12 @@ sawHead:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawHead, .-sawHead
 
@@ -18109,19 +16584,14 @@ sawHead:
 .thumb_func
 sawClose:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18136,37 +16606,37 @@ sawClose:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18187,17 +16657,12 @@ sawClose:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawClose, .-sawClose
 
@@ -18208,19 +16673,14 @@ sawClose:
 .thumb_func
 sawHttp10:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18235,37 +16695,37 @@ sawHttp10:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18286,17 +16746,12 @@ sawHttp10:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawHttp10, .-sawHttp10
 
@@ -18307,19 +16762,14 @@ sawHttp10:
 .thumb_func
 sawTwo:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18334,37 +16784,37 @@ sawTwo:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18385,17 +16835,12 @@ sawTwo:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawTwo, .-sawTwo
 
@@ -18406,19 +16851,14 @@ sawTwo:
 .thumb_func
 sawPipe:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18433,37 +16873,37 @@ sawPipe:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18484,17 +16924,12 @@ sawPipe:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawPipe, .-sawPipe
 
@@ -18505,19 +16940,14 @@ sawPipe:
 .thumb_func
 sawStream:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18532,37 +16962,37 @@ sawStream:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18583,17 +17013,12 @@ sawStream:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawStream, .-sawStream
 
@@ -18604,19 +17029,14 @@ sawStream:
 .thumb_func
 sawStream413:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -18631,37 +17051,37 @@ sawStream413:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18682,17 +17102,12 @@ sawStream413:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawStream413, .-sawStream413
 
@@ -18703,19 +17118,14 @@ sawStream413:
 .thumb_func
 sawStreamPeer:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -18730,37 +17140,37 @@ sawStreamPeer:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -18781,17 +17191,12 @@ sawStreamPeer:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawStreamPeer, .-sawStreamPeer
 
@@ -19036,79 +17441,74 @@ closed501:
 .thumb_func
 closed400:
   push {r4, r5, r6, r7, lr}
-  sub sp, #484
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #460
   str r0, [sp, #112]
-  add r0, sp, #360
+  add r0, sp, #336
   bl sawBad
-  ldr r0, [sp, #360]
-  ldr r1, [sp, #364]
-  ldr r2, [sp, #368]
+  ldr r0, [sp, #336]
+  ldr r1, [sp, #340]
+  ldr r2, [sp, #344]
   str r2, [sp, #0]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #348]
   str r2, [sp, #4]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #352]
   str r2, [sp, #8]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #356]
   str r2, [sp, #12]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #360]
   str r2, [sp, #16]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #364]
   str r2, [sp, #20]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #368]
   str r2, [sp, #24]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #372]
   str r2, [sp, #28]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #376]
   str r2, [sp, #32]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #380]
   str r2, [sp, #36]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #384]
   str r2, [sp, #40]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #388]
   str r2, [sp, #44]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #392]
   str r2, [sp, #48]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #396]
   str r2, [sp, #52]
-  ldr r2, [sp, #424]
+  ldr r2, [sp, #400]
   str r2, [sp, #56]
-  ldr r2, [sp, #428]
+  ldr r2, [sp, #404]
   str r2, [sp, #60]
-  ldr r2, [sp, #432]
+  ldr r2, [sp, #408]
   str r2, [sp, #64]
-  ldr r2, [sp, #436]
+  ldr r2, [sp, #412]
   str r2, [sp, #68]
-  ldr r2, [sp, #440]
+  ldr r2, [sp, #416]
   str r2, [sp, #72]
-  ldr r2, [sp, #444]
+  ldr r2, [sp, #420]
   str r2, [sp, #76]
-  ldr r2, [sp, #448]
+  ldr r2, [sp, #424]
   str r2, [sp, #80]
-  ldr r2, [sp, #452]
+  ldr r2, [sp, #428]
   str r2, [sp, #84]
-  ldr r2, [sp, #456]
+  ldr r2, [sp, #432]
   str r2, [sp, #88]
-  ldr r2, [sp, #460]
+  ldr r2, [sp, #436]
   str r2, [sp, #92]
-  ldr r2, [sp, #464]
+  ldr r2, [sp, #440]
   str r2, [sp, #96]
-  ldr r2, [sp, #468]
+  ldr r2, [sp, #444]
   str r2, [sp, #100]
-  ldr r2, [sp, #472]
+  ldr r2, [sp, #448]
   str r2, [sp, #104]
-  ldr r2, [sp, #476]
+  ldr r2, [sp, #452]
   str r2, [sp, #108]
-  add r2, sp, #296
+  add r2, sp, #272
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -19127,37 +17527,37 @@ closed400:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #272]
   mov r11, r7
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #276]
   str r7, [sp, #116]
-  ldr r4, [sp, #304]
+  ldr r4, [sp, #280]
   str r4, [sp, #0]
-  ldr r4, [sp, #308]
+  ldr r4, [sp, #284]
   str r4, [sp, #4]
-  ldr r4, [sp, #312]
+  ldr r4, [sp, #288]
   str r4, [sp, #8]
-  ldr r4, [sp, #316]
+  ldr r4, [sp, #292]
   str r4, [sp, #12]
-  ldr r4, [sp, #320]
+  ldr r4, [sp, #296]
   str r4, [sp, #16]
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #300]
   str r4, [sp, #20]
-  ldr r4, [sp, #328]
+  ldr r4, [sp, #304]
   str r4, [sp, #24]
-  ldr r4, [sp, #332]
+  ldr r4, [sp, #308]
   str r4, [sp, #28]
-  ldr r4, [sp, #336]
+  ldr r4, [sp, #312]
   str r4, [sp, #32]
-  ldr r4, [sp, #340]
+  ldr r4, [sp, #316]
   str r4, [sp, #36]
-  ldr r4, [sp, #344]
+  ldr r4, [sp, #320]
   str r4, [sp, #40]
-  ldr r4, [sp, #348]
+  ldr r4, [sp, #324]
   str r4, [sp, #44]
-  ldr r4, [sp, #352]
+  ldr r4, [sp, #328]
   str r4, [sp, #48]
-  ldr r4, [sp, #356]
+  ldr r4, [sp, #332]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19173,84 +17573,79 @@ closed400:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #176
+  add r0, sp, #152
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
-  ldr r2, [sp, #184]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
   str r2, [sp, #0]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #164]
   str r2, [sp, #4]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #168]
   str r2, [sp, #8]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #172]
   str r2, [sp, #12]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #176]
   str r2, [sp, #16]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #180]
   str r2, [sp, #20]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #184]
   str r2, [sp, #24]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #188]
   str r2, [sp, #28]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #192]
   str r2, [sp, #32]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #196]
   str r2, [sp, #36]
-  ldr r2, [sp, #224]
+  ldr r2, [sp, #200]
   str r2, [sp, #40]
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #204]
   str r2, [sp, #44]
-  ldr r2, [sp, #232]
+  ldr r2, [sp, #208]
   str r2, [sp, #48]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #212]
   str r2, [sp, #52]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #216]
   str r2, [sp, #56]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #220]
   str r2, [sp, #60]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #224]
   str r2, [sp, #64]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #68]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #72]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #76]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #80]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #84]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #88]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #92]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #96]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #100]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #104]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #108]
   movs r2, r0
   ldr r0, [sp, #112]
   movs r3, r1
   bl take
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #460
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #484
   pop {r4, r5, r6, r7, pc}
 .size closed400, .-closed400
 
@@ -19417,19 +17812,14 @@ repGet:
 .thumb_func
 sawNameSpace:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19444,37 +17834,37 @@ sawNameSpace:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19495,17 +17885,12 @@ sawNameSpace:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawNameSpace, .-sawNameSpace
 
@@ -19516,19 +17901,14 @@ sawNameSpace:
 .thumb_func
 sawNameAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19543,37 +17923,37 @@ sawNameAt:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19594,17 +17974,12 @@ sawNameAt:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawNameAt, .-sawNameAt
 
@@ -19615,19 +17990,14 @@ sawNameAt:
 .thumb_func
 sawNameEmpty:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19642,37 +18012,37 @@ sawNameEmpty:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19693,17 +18063,12 @@ sawNameEmpty:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawNameEmpty, .-sawNameEmpty
 
@@ -19714,19 +18079,14 @@ sawNameEmpty:
 .thumb_func
 sawValNul:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19741,37 +18101,37 @@ sawValNul:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19792,17 +18152,12 @@ sawValNul:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawValNul, .-sawValNul
 
@@ -19813,19 +18168,14 @@ sawValNul:
 .thumb_func
 sawValCtl:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19840,37 +18190,37 @@ sawValCtl:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19891,17 +18241,12 @@ sawValCtl:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawValCtl, .-sawValCtl
 
@@ -19912,19 +18257,14 @@ sawValCtl:
 .thumb_func
 sawValCr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -19939,37 +18279,37 @@ sawValCr:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -19990,17 +18330,12 @@ sawValCr:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawValCr, .-sawValCr
 
@@ -20011,19 +18346,14 @@ sawValCr:
 .thumb_func
 sawTargetNul:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -20038,37 +18368,37 @@ sawTargetNul:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20089,17 +18419,12 @@ sawTargetNul:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawTargetNul, .-sawTargetNul
 
@@ -20110,19 +18435,14 @@ sawTargetNul:
 .thumb_func
 sawFinGet:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -20137,37 +18457,37 @@ sawFinGet:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20188,17 +18508,12 @@ sawFinGet:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawFinGet, .-sawFinGet
 
@@ -20209,19 +18524,14 @@ sawFinGet:
 .thumb_func
 sawFinBody:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factPeer
   movs r5, r0
@@ -20236,37 +18546,37 @@ sawFinBody:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20287,17 +18597,12 @@ sawFinBody:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawFinBody, .-sawFinBody
 
@@ -20308,19 +18613,14 @@ sawFinBody:
 .thumb_func
 oweShort:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl owe400
   bl factWrote
   movs r5, r0
@@ -20335,37 +18635,37 @@ oweShort:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20386,17 +18686,12 @@ oweShort:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size oweShort, .-oweShort
 
@@ -20407,19 +18702,14 @@ oweShort:
 .thumb_func
 oweZero:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl owe400
   bl factWrote
   movs r5, r0
@@ -20434,37 +18724,37 @@ oweZero:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20485,17 +18775,12 @@ oweZero:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size oweZero, .-oweZero
 
@@ -20506,79 +18791,74 @@ oweZero:
 .thumb_func
 owe413Short:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl saw413Body
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -20598,37 +18878,37 @@ owe413Short:
   mov r9, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20649,17 +18929,12 @@ owe413Short:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size owe413Short, .-owe413Short
 
@@ -20670,19 +18945,14 @@ owe413Short:
 .thumb_func
 replyLeft:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl repGet
   bl factWrote
   movs r5, r0
@@ -20697,37 +18967,37 @@ replyLeft:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20748,17 +19018,12 @@ replyLeft:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size replyLeft, .-replyLeft
 
@@ -20769,79 +19034,74 @@ replyLeft:
 .thumb_func
 replyTwo:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl replyLeft
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -20860,37 +19120,37 @@ replyTwo:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -20911,17 +19171,12 @@ replyTwo:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size replyTwo, .-replyTwo
 
@@ -20932,19 +19187,14 @@ replyTwo:
 .thumb_func
 replyZero:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl repGet
   bl factWrote
   movs r5, r0
@@ -20959,37 +19209,37 @@ replyZero:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -21010,17 +19260,12 @@ replyZero:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size replyZero, .-replyZero
 
@@ -21031,79 +19276,74 @@ replyZero:
 .thumb_func
 replyPeer:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl sawTwo
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -21122,37 +19362,37 @@ replyPeer:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -21173,17 +19413,12 @@ replyPeer:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size replyPeer, .-replyPeer
 
@@ -21194,80 +19429,75 @@ replyPeer:
 .thumb_func
 pipeTail:
   push {r4, r5, r6, r7, lr}
-  sub sp, #508
-  sub sp, #40
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
-  mov r7, r12
-  str r7, [sp, #140]
+  push {r4, r5, r6, r7}
+  sub sp, #508
+  sub sp, #24
   str r0, [sp, #112]
-  add r0, sp, #424
+  add r0, sp, #408
   bl sawTwo
-  ldr r0, [sp, #424]
-  ldr r1, [sp, #428]
-  ldr r2, [sp, #432]
+  ldr r0, [sp, #408]
+  ldr r1, [sp, #412]
+  ldr r2, [sp, #416]
   str r2, [sp, #0]
-  ldr r2, [sp, #436]
+  ldr r2, [sp, #420]
   str r2, [sp, #4]
-  ldr r2, [sp, #440]
+  ldr r2, [sp, #424]
   str r2, [sp, #8]
-  ldr r2, [sp, #444]
+  ldr r2, [sp, #428]
   str r2, [sp, #12]
-  ldr r2, [sp, #448]
+  ldr r2, [sp, #432]
   str r2, [sp, #16]
-  ldr r2, [sp, #452]
+  ldr r2, [sp, #436]
   str r2, [sp, #20]
-  ldr r2, [sp, #456]
+  ldr r2, [sp, #440]
   str r2, [sp, #24]
-  ldr r2, [sp, #460]
+  ldr r2, [sp, #444]
   str r2, [sp, #28]
-  ldr r2, [sp, #464]
+  ldr r2, [sp, #448]
   str r2, [sp, #32]
-  ldr r2, [sp, #468]
+  ldr r2, [sp, #452]
   str r2, [sp, #36]
-  ldr r2, [sp, #472]
+  ldr r2, [sp, #456]
   str r2, [sp, #40]
-  ldr r2, [sp, #476]
+  ldr r2, [sp, #460]
   str r2, [sp, #44]
-  ldr r2, [sp, #480]
+  ldr r2, [sp, #464]
   str r2, [sp, #48]
-  ldr r2, [sp, #484]
+  ldr r2, [sp, #468]
   str r2, [sp, #52]
-  ldr r2, [sp, #488]
+  ldr r2, [sp, #472]
   str r2, [sp, #56]
-  ldr r2, [sp, #492]
+  ldr r2, [sp, #476]
   str r2, [sp, #60]
-  ldr r2, [sp, #496]
+  ldr r2, [sp, #480]
   str r2, [sp, #64]
-  ldr r2, [sp, #500]
+  ldr r2, [sp, #484]
   str r2, [sp, #68]
-  ldr r2, [sp, #504]
+  ldr r2, [sp, #488]
   str r2, [sp, #72]
-  ldr r2, [sp, #508]
+  ldr r2, [sp, #492]
   str r2, [sp, #76]
-  ldr r2, [sp, #512]
+  ldr r2, [sp, #496]
   str r2, [sp, #80]
-  ldr r2, [sp, #516]
+  ldr r2, [sp, #500]
   str r2, [sp, #84]
-  ldr r2, [sp, #520]
+  ldr r2, [sp, #504]
   str r2, [sp, #88]
-  ldr r2, [sp, #524]
+  ldr r2, [sp, #508]
   str r2, [sp, #92]
-  ldr r2, [sp, #528]
+  ldr r2, [sp, #512]
   str r2, [sp, #96]
-  ldr r2, [sp, #532]
+  ldr r2, [sp, #516]
   str r2, [sp, #100]
-  ldr r2, [sp, #536]
+  ldr r2, [sp, #520]
   str r2, [sp, #104]
-  ldr r2, [sp, #540]
+  ldr r2, [sp, #524]
   str r2, [sp, #108]
-  add r2, sp, #360
+  add r2, sp, #344
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -21286,37 +19516,37 @@ pipeTail:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #360]
+  ldr r7, [sp, #344]
   mov r11, r7
-  ldr r7, [sp, #364]
+  ldr r7, [sp, #348]
   str r7, [sp, #116]
-  ldr r4, [sp, #368]
+  ldr r4, [sp, #352]
   str r4, [sp, #0]
-  ldr r4, [sp, #372]
+  ldr r4, [sp, #356]
   str r4, [sp, #4]
-  ldr r4, [sp, #376]
+  ldr r4, [sp, #360]
   str r4, [sp, #8]
-  ldr r4, [sp, #380]
+  ldr r4, [sp, #364]
   str r4, [sp, #12]
-  ldr r4, [sp, #384]
+  ldr r4, [sp, #368]
   str r4, [sp, #16]
-  ldr r4, [sp, #388]
+  ldr r4, [sp, #372]
   str r4, [sp, #20]
-  ldr r4, [sp, #392]
+  ldr r4, [sp, #376]
   str r4, [sp, #24]
-  ldr r4, [sp, #396]
+  ldr r4, [sp, #380]
   str r4, [sp, #28]
-  ldr r4, [sp, #400]
+  ldr r4, [sp, #384]
   str r4, [sp, #32]
-  ldr r4, [sp, #404]
+  ldr r4, [sp, #388]
   str r4, [sp, #36]
-  ldr r4, [sp, #408]
+  ldr r4, [sp, #392]
   str r4, [sp, #40]
-  ldr r4, [sp, #412]
+  ldr r4, [sp, #396]
   str r4, [sp, #44]
-  ldr r4, [sp, #416]
+  ldr r4, [sp, #400]
   str r4, [sp, #48]
-  ldr r4, [sp, #420]
+  ldr r4, [sp, #404]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -21332,69 +19562,69 @@ pipeTail:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #240
+  add r0, sp, #224
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #224]
+  ldr r1, [sp, #228]
+  ldr r2, [sp, #232]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #236]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #240]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #244]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #248]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #252]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #256]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #260]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #264]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #268]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #272]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #276]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #280]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #284]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #288]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #292]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #296]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #300]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #304]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #308]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #312]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #316]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #320]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #324]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #328]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #332]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #336]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #340]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #160
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -21409,71 +19639,71 @@ pipeTail:
   bl max10
   movs r2, #4
   movs r3, #0
-  str r0, [sp, #144]
+  str r0, [sp, #124]
   movs r0, #4
   mov r12, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #124]
+  str r0, [sp, #124]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #144]
-  ldr r7, [sp, #176]
+  ldr r0, [sp, #124]
+  ldr r7, [sp, #160]
   mov r10, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #164]
   str r7, [sp, #120]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #168]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #172]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #176]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #180]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #184]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #188]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #192]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #196]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #200]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #204]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #208]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #212]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #216]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #220]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -21495,18 +19725,13 @@ pipeTail:
   ldr r3, [sp, #120]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
-  mov r11, r7
-  ldr r7, [sp, #140]
-  mov r12, r7
   add sp, #508
-  add sp, #40
+  add sp, #24
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
+  mov r11, r7
   pop {r4, r5, r6, r7, pc}
 .size pipeTail, .-pipeTail
 
@@ -21517,80 +19742,75 @@ pipeTail:
 .thumb_func
 pipeAgain:
   push {r4, r5, r6, r7, lr}
-  sub sp, #508
-  sub sp, #40
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
-  mov r7, r12
-  str r7, [sp, #140]
+  push {r4, r5, r6, r7}
+  sub sp, #508
+  sub sp, #24
   str r0, [sp, #112]
-  add r0, sp, #424
+  add r0, sp, #408
   bl sawTwo
-  ldr r0, [sp, #424]
-  ldr r1, [sp, #428]
-  ldr r2, [sp, #432]
+  ldr r0, [sp, #408]
+  ldr r1, [sp, #412]
+  ldr r2, [sp, #416]
   str r2, [sp, #0]
-  ldr r2, [sp, #436]
+  ldr r2, [sp, #420]
   str r2, [sp, #4]
-  ldr r2, [sp, #440]
+  ldr r2, [sp, #424]
   str r2, [sp, #8]
-  ldr r2, [sp, #444]
+  ldr r2, [sp, #428]
   str r2, [sp, #12]
-  ldr r2, [sp, #448]
+  ldr r2, [sp, #432]
   str r2, [sp, #16]
-  ldr r2, [sp, #452]
+  ldr r2, [sp, #436]
   str r2, [sp, #20]
-  ldr r2, [sp, #456]
+  ldr r2, [sp, #440]
   str r2, [sp, #24]
-  ldr r2, [sp, #460]
+  ldr r2, [sp, #444]
   str r2, [sp, #28]
-  ldr r2, [sp, #464]
+  ldr r2, [sp, #448]
   str r2, [sp, #32]
-  ldr r2, [sp, #468]
+  ldr r2, [sp, #452]
   str r2, [sp, #36]
-  ldr r2, [sp, #472]
+  ldr r2, [sp, #456]
   str r2, [sp, #40]
-  ldr r2, [sp, #476]
+  ldr r2, [sp, #460]
   str r2, [sp, #44]
-  ldr r2, [sp, #480]
+  ldr r2, [sp, #464]
   str r2, [sp, #48]
-  ldr r2, [sp, #484]
+  ldr r2, [sp, #468]
   str r2, [sp, #52]
-  ldr r2, [sp, #488]
+  ldr r2, [sp, #472]
   str r2, [sp, #56]
-  ldr r2, [sp, #492]
+  ldr r2, [sp, #476]
   str r2, [sp, #60]
-  ldr r2, [sp, #496]
+  ldr r2, [sp, #480]
   str r2, [sp, #64]
-  ldr r2, [sp, #500]
+  ldr r2, [sp, #484]
   str r2, [sp, #68]
-  ldr r2, [sp, #504]
+  ldr r2, [sp, #488]
   str r2, [sp, #72]
-  ldr r2, [sp, #508]
+  ldr r2, [sp, #492]
   str r2, [sp, #76]
-  ldr r2, [sp, #512]
+  ldr r2, [sp, #496]
   str r2, [sp, #80]
-  ldr r2, [sp, #516]
+  ldr r2, [sp, #500]
   str r2, [sp, #84]
-  ldr r2, [sp, #520]
+  ldr r2, [sp, #504]
   str r2, [sp, #88]
-  ldr r2, [sp, #524]
+  ldr r2, [sp, #508]
   str r2, [sp, #92]
-  ldr r2, [sp, #528]
+  ldr r2, [sp, #512]
   str r2, [sp, #96]
-  ldr r2, [sp, #532]
+  ldr r2, [sp, #516]
   str r2, [sp, #100]
-  ldr r2, [sp, #536]
+  ldr r2, [sp, #520]
   str r2, [sp, #104]
-  ldr r2, [sp, #540]
+  ldr r2, [sp, #524]
   str r2, [sp, #108]
-  add r2, sp, #360
+  add r2, sp, #344
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -21609,37 +19829,37 @@ pipeAgain:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #360]
+  ldr r7, [sp, #344]
   mov r11, r7
-  ldr r7, [sp, #364]
+  ldr r7, [sp, #348]
   str r7, [sp, #116]
-  ldr r4, [sp, #368]
+  ldr r4, [sp, #352]
   str r4, [sp, #0]
-  ldr r4, [sp, #372]
+  ldr r4, [sp, #356]
   str r4, [sp, #4]
-  ldr r4, [sp, #376]
+  ldr r4, [sp, #360]
   str r4, [sp, #8]
-  ldr r4, [sp, #380]
+  ldr r4, [sp, #364]
   str r4, [sp, #12]
-  ldr r4, [sp, #384]
+  ldr r4, [sp, #368]
   str r4, [sp, #16]
-  ldr r4, [sp, #388]
+  ldr r4, [sp, #372]
   str r4, [sp, #20]
-  ldr r4, [sp, #392]
+  ldr r4, [sp, #376]
   str r4, [sp, #24]
-  ldr r4, [sp, #396]
+  ldr r4, [sp, #380]
   str r4, [sp, #28]
-  ldr r4, [sp, #400]
+  ldr r4, [sp, #384]
   str r4, [sp, #32]
-  ldr r4, [sp, #404]
+  ldr r4, [sp, #388]
   str r4, [sp, #36]
-  ldr r4, [sp, #408]
+  ldr r4, [sp, #392]
   str r4, [sp, #40]
-  ldr r4, [sp, #412]
+  ldr r4, [sp, #396]
   str r4, [sp, #44]
-  ldr r4, [sp, #416]
+  ldr r4, [sp, #400]
   str r4, [sp, #48]
-  ldr r4, [sp, #420]
+  ldr r4, [sp, #404]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -21655,69 +19875,69 @@ pipeAgain:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #240
+  add r0, sp, #224
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #224]
+  ldr r1, [sp, #228]
+  ldr r2, [sp, #232]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #236]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #240]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #244]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #248]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #252]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #256]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #260]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #264]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #268]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #272]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #276]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #280]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #284]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #288]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #292]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #296]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #300]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #304]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #308]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #312]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #316]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #320]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #324]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #328]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #332]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #336]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #340]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #160
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -21732,71 +19952,71 @@ pipeAgain:
   bl max10
   movs r2, #4
   movs r3, #0
-  str r0, [sp, #144]
+  str r0, [sp, #124]
   movs r0, #4
   mov r12, r0
-  ldr r0, [sp, #144]
-  str r0, [sp, #144]
+  ldr r0, [sp, #124]
+  str r0, [sp, #124]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #144]
-  ldr r7, [sp, #176]
+  ldr r0, [sp, #124]
+  ldr r7, [sp, #160]
   mov r10, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #164]
   str r7, [sp, #120]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #168]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #172]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #176]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #180]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #184]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #188]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #192]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #196]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #200]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #204]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #208]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #212]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #216]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #220]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -21818,18 +20038,13 @@ pipeAgain:
   ldr r3, [sp, #120]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
-  mov r11, r7
-  ldr r7, [sp, #140]
-  mov r12, r7
   add sp, #508
-  add sp, #40
+  add sp, #24
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
+  mov r11, r7
   pop {r4, r5, r6, r7, pc}
 .size pipeAgain, .-pipeAgain
 
@@ -21840,19 +20055,14 @@ pipeAgain:
 .thumb_func
 idleSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #296
+  add r0, sp, #272
   bl repGet
   bl factWrote
   movs r5, r0
@@ -21867,37 +20077,37 @@ idleSt:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #272]
   mov r11, r7
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #276]
   str r7, [sp, #116]
-  ldr r4, [sp, #304]
+  ldr r4, [sp, #280]
   str r4, [sp, #0]
-  ldr r4, [sp, #308]
+  ldr r4, [sp, #284]
   str r4, [sp, #4]
-  ldr r4, [sp, #312]
+  ldr r4, [sp, #288]
   str r4, [sp, #8]
-  ldr r4, [sp, #316]
+  ldr r4, [sp, #292]
   str r4, [sp, #12]
-  ldr r4, [sp, #320]
+  ldr r4, [sp, #296]
   str r4, [sp, #16]
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #300]
   str r4, [sp, #20]
-  ldr r4, [sp, #328]
+  ldr r4, [sp, #304]
   str r4, [sp, #24]
-  ldr r4, [sp, #332]
+  ldr r4, [sp, #308]
   str r4, [sp, #28]
-  ldr r4, [sp, #336]
+  ldr r4, [sp, #312]
   str r4, [sp, #32]
-  ldr r4, [sp, #340]
+  ldr r4, [sp, #316]
   str r4, [sp, #36]
-  ldr r4, [sp, #344]
+  ldr r4, [sp, #320]
   str r4, [sp, #40]
-  ldr r4, [sp, #348]
+  ldr r4, [sp, #324]
   str r4, [sp, #44]
-  ldr r4, [sp, #352]
+  ldr r4, [sp, #328]
   str r4, [sp, #48]
-  ldr r4, [sp, #356]
+  ldr r4, [sp, #332]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -21913,84 +20123,79 @@ idleSt:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #176
+  add r0, sp, #152
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
-  ldr r2, [sp, #184]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
   str r2, [sp, #0]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #164]
   str r2, [sp, #4]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #168]
   str r2, [sp, #8]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #172]
   str r2, [sp, #12]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #176]
   str r2, [sp, #16]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #180]
   str r2, [sp, #20]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #184]
   str r2, [sp, #24]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #188]
   str r2, [sp, #28]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #192]
   str r2, [sp, #32]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #196]
   str r2, [sp, #36]
-  ldr r2, [sp, #224]
+  ldr r2, [sp, #200]
   str r2, [sp, #40]
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #204]
   str r2, [sp, #44]
-  ldr r2, [sp, #232]
+  ldr r2, [sp, #208]
   str r2, [sp, #48]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #212]
   str r2, [sp, #52]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #216]
   str r2, [sp, #56]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #220]
   str r2, [sp, #60]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #224]
   str r2, [sp, #64]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #68]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #72]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #76]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #80]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #84]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #88]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #92]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #96]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #100]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #104]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #108]
   movs r2, r0
   ldr r0, [sp, #112]
   movs r3, r1
   bl take
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size idleSt, .-idleSt
 
@@ -22001,19 +20206,14 @@ idleSt:
 .thumb_func
 nowBefore:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factNow
   movs r5, r0
@@ -22046,37 +20246,37 @@ nowBefore:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22109,17 +20309,12 @@ nowBefore:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size nowBefore, .-nowBefore
 
@@ -22130,19 +20325,14 @@ nowBefore:
 .thumb_func
 nowAfter:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factNow
   movs r5, r0
@@ -22177,37 +20367,37 @@ nowAfter:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22240,17 +20430,12 @@ nowAfter:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size nowAfter, .-nowAfter
 
@@ -22261,19 +20446,14 @@ nowAfter:
 .thumb_func
 idleBefore:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl idleSt
   bl factNow
   movs r5, r0
@@ -22312,37 +20492,37 @@ idleBefore:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22375,17 +20555,12 @@ idleBefore:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size idleBefore, .-idleBefore
 
@@ -22396,19 +20571,14 @@ idleBefore:
 .thumb_func
 idleAfter:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl idleSt
   bl factNow
   movs r5, r0
@@ -22449,37 +20619,37 @@ idleAfter:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22512,17 +20682,12 @@ idleAfter:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size idleAfter, .-idleAfter
 
@@ -22533,19 +20698,14 @@ idleAfter:
 .thumb_func
 sawAcceptWake:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factAccepted
   movs r5, r0
@@ -22586,37 +20746,37 @@ sawAcceptWake:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22649,17 +20809,12 @@ sawAcceptWake:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size sawAcceptWake, .-sawAcceptWake
 
@@ -22670,19 +20825,14 @@ sawAcceptWake:
 .thumb_func
 sawLineKeep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factBytes
   movs r5, r0
@@ -22717,37 +20867,37 @@ sawLineKeep:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22780,17 +20930,12 @@ sawLineKeep:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size sawLineKeep, .-sawLineKeep
 
@@ -22801,19 +20946,14 @@ sawLineKeep:
 .thumb_func
 sawLineArm:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factBytes
   movs r5, r0
@@ -22844,37 +20984,37 @@ sawLineArm:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -22907,17 +21047,12 @@ sawLineArm:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size sawLineArm, .-sawLineArm
 
@@ -22928,19 +21063,14 @@ sawLineArm:
 .thumb_func
 replyWake:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl readSt
   bl factBytes
   movs r5, r0
@@ -22975,37 +21105,37 @@ replyWake:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23038,17 +21168,12 @@ replyWake:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size replyWake, .-replyWake
 
@@ -23059,19 +21184,14 @@ replyWake:
 .thumb_func
 backArm:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl repGet
   bl factWrote
   movs r5, r0
@@ -23102,37 +21222,37 @@ backArm:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23165,17 +21285,12 @@ backArm:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size backArm, .-backArm
 
@@ -23186,19 +21301,14 @@ backArm:
 .thumb_func
 backKeep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #276
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #252
   str r0, [sp, #120]
-  add r0, sp, #208
+  add r0, sp, #184
   bl repGet
   bl factWrote
   movs r5, r0
@@ -23233,37 +21343,37 @@ backKeep:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23296,17 +21406,12 @@ backKeep:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #252
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #276
   pop {r4, r5, r6, r7, pc}
 .size backKeep, .-backKeep
 
@@ -23353,19 +21458,14 @@ capHdr:
 .thumb_func
 sawCapLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -23380,37 +21480,37 @@ sawCapLine:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23431,17 +21531,12 @@ sawCapLine:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawCapLine, .-sawCapLine
 
@@ -23452,19 +21547,14 @@ sawCapLine:
 .thumb_func
 sawCapHdr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -23479,37 +21569,37 @@ sawCapHdr:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23530,17 +21620,12 @@ sawCapHdr:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawCapHdr, .-sawCapHdr
 
@@ -23551,79 +21636,74 @@ sawCapHdr:
 .thumb_func
 capLineShort:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl sawCapLine
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -23642,37 +21722,37 @@ capLineShort:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23693,17 +21773,12 @@ capLineShort:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size capLineShort, .-capLineShort
 
@@ -23714,79 +21789,74 @@ capLineShort:
 .thumb_func
 shortTwo:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl sawTwo
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -23805,37 +21875,37 @@ shortTwo:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -23856,17 +21926,12 @@ shortTwo:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size shortTwo, .-shortTwo
 
@@ -23877,79 +21942,74 @@ shortTwo:
 .thumb_func
 leftoverSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #484
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #460
   str r0, [sp, #112]
-  add r0, sp, #360
+  add r0, sp, #336
   bl sawPipe
-  ldr r0, [sp, #360]
-  ldr r1, [sp, #364]
-  ldr r2, [sp, #368]
+  ldr r0, [sp, #336]
+  ldr r1, [sp, #340]
+  ldr r2, [sp, #344]
   str r2, [sp, #0]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #348]
   str r2, [sp, #4]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #352]
   str r2, [sp, #8]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #356]
   str r2, [sp, #12]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #360]
   str r2, [sp, #16]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #364]
   str r2, [sp, #20]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #368]
   str r2, [sp, #24]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #372]
   str r2, [sp, #28]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #376]
   str r2, [sp, #32]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #380]
   str r2, [sp, #36]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #384]
   str r2, [sp, #40]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #388]
   str r2, [sp, #44]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #392]
   str r2, [sp, #48]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #396]
   str r2, [sp, #52]
-  ldr r2, [sp, #424]
+  ldr r2, [sp, #400]
   str r2, [sp, #56]
-  ldr r2, [sp, #428]
+  ldr r2, [sp, #404]
   str r2, [sp, #60]
-  ldr r2, [sp, #432]
+  ldr r2, [sp, #408]
   str r2, [sp, #64]
-  ldr r2, [sp, #436]
+  ldr r2, [sp, #412]
   str r2, [sp, #68]
-  ldr r2, [sp, #440]
+  ldr r2, [sp, #416]
   str r2, [sp, #72]
-  ldr r2, [sp, #444]
+  ldr r2, [sp, #420]
   str r2, [sp, #76]
-  ldr r2, [sp, #448]
+  ldr r2, [sp, #424]
   str r2, [sp, #80]
-  ldr r2, [sp, #452]
+  ldr r2, [sp, #428]
   str r2, [sp, #84]
-  ldr r2, [sp, #456]
+  ldr r2, [sp, #432]
   str r2, [sp, #88]
-  ldr r2, [sp, #460]
+  ldr r2, [sp, #436]
   str r2, [sp, #92]
-  ldr r2, [sp, #464]
+  ldr r2, [sp, #440]
   str r2, [sp, #96]
-  ldr r2, [sp, #468]
+  ldr r2, [sp, #444]
   str r2, [sp, #100]
-  ldr r2, [sp, #472]
+  ldr r2, [sp, #448]
   str r2, [sp, #104]
-  ldr r2, [sp, #476]
+  ldr r2, [sp, #452]
   str r2, [sp, #108]
-  add r2, sp, #296
+  add r2, sp, #272
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -23968,37 +22028,37 @@ leftoverSt:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #272]
   mov r11, r7
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #276]
   str r7, [sp, #116]
-  ldr r4, [sp, #304]
+  ldr r4, [sp, #280]
   str r4, [sp, #0]
-  ldr r4, [sp, #308]
+  ldr r4, [sp, #284]
   str r4, [sp, #4]
-  ldr r4, [sp, #312]
+  ldr r4, [sp, #288]
   str r4, [sp, #8]
-  ldr r4, [sp, #316]
+  ldr r4, [sp, #292]
   str r4, [sp, #12]
-  ldr r4, [sp, #320]
+  ldr r4, [sp, #296]
   str r4, [sp, #16]
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #300]
   str r4, [sp, #20]
-  ldr r4, [sp, #328]
+  ldr r4, [sp, #304]
   str r4, [sp, #24]
-  ldr r4, [sp, #332]
+  ldr r4, [sp, #308]
   str r4, [sp, #28]
-  ldr r4, [sp, #336]
+  ldr r4, [sp, #312]
   str r4, [sp, #32]
-  ldr r4, [sp, #340]
+  ldr r4, [sp, #316]
   str r4, [sp, #36]
-  ldr r4, [sp, #344]
+  ldr r4, [sp, #320]
   str r4, [sp, #40]
-  ldr r4, [sp, #348]
+  ldr r4, [sp, #324]
   str r4, [sp, #44]
-  ldr r4, [sp, #352]
+  ldr r4, [sp, #328]
   str r4, [sp, #48]
-  ldr r4, [sp, #356]
+  ldr r4, [sp, #332]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24014,84 +22074,79 @@ leftoverSt:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #176
+  add r0, sp, #152
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
-  ldr r2, [sp, #184]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
   str r2, [sp, #0]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #164]
   str r2, [sp, #4]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #168]
   str r2, [sp, #8]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #172]
   str r2, [sp, #12]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #176]
   str r2, [sp, #16]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #180]
   str r2, [sp, #20]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #184]
   str r2, [sp, #24]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #188]
   str r2, [sp, #28]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #192]
   str r2, [sp, #32]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #196]
   str r2, [sp, #36]
-  ldr r2, [sp, #224]
+  ldr r2, [sp, #200]
   str r2, [sp, #40]
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #204]
   str r2, [sp, #44]
-  ldr r2, [sp, #232]
+  ldr r2, [sp, #208]
   str r2, [sp, #48]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #212]
   str r2, [sp, #52]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #216]
   str r2, [sp, #56]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #220]
   str r2, [sp, #60]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #224]
   str r2, [sp, #64]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #68]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #72]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #76]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #80]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #84]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #88]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #92]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #96]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #100]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #104]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #108]
   movs r2, r0
   ldr r0, [sp, #112]
   movs r3, r1
   bl take
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #460
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #484
   pop {r4, r5, r6, r7, pc}
 .size leftoverSt, .-leftoverSt
 
@@ -24102,79 +22157,74 @@ leftoverSt:
 .thumb_func
 leftoverWake:
   push {r4, r5, r6, r7, lr}
-  sub sp, #396
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #372
   str r0, [sp, #120]
-  add r0, sp, #272
+  add r0, sp, #248
   bl sawPipe
-  ldr r0, [sp, #272]
-  ldr r1, [sp, #276]
-  ldr r2, [sp, #280]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
   str r2, [sp, #0]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #4]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #8]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #12]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #16]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #20]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #24]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #28]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #32]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #36]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #40]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #44]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #48]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #52]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #56]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #60]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #64]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #68]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #72]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #76]
-  ldr r2, [sp, #360]
+  ldr r2, [sp, #336]
   str r2, [sp, #80]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #340]
   str r2, [sp, #84]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #344]
   str r2, [sp, #88]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #348]
   str r2, [sp, #92]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #352]
   str r2, [sp, #96]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #356]
   str r2, [sp, #100]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #360]
   str r2, [sp, #104]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #364]
   str r2, [sp, #108]
-  add r2, sp, #208
+  add r2, sp, #184
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -24209,37 +22259,37 @@ leftoverWake:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24272,17 +22322,12 @@ leftoverWake:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #372
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #396
   pop {r4, r5, r6, r7, pc}
 .size leftoverWake, .-leftoverWake
 
@@ -24293,79 +22338,74 @@ leftoverWake:
 .thumb_func
 leftoverKeep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #396
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
-  mov r7, r12
-  str r7, [sp, #168]
+  push {r4, r5, r6, r7}
+  sub sp, #372
   str r0, [sp, #120]
-  add r0, sp, #272
+  add r0, sp, #248
   bl sawPipe
-  ldr r0, [sp, #272]
-  ldr r1, [sp, #276]
-  ldr r2, [sp, #280]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
+  ldr r2, [sp, #256]
   str r2, [sp, #0]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #4]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #8]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #12]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #16]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #20]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #24]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #28]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #32]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #36]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #40]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #44]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #48]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #52]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #56]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #60]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #64]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #68]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #72]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #76]
-  ldr r2, [sp, #360]
+  ldr r2, [sp, #336]
   str r2, [sp, #80]
-  ldr r2, [sp, #364]
+  ldr r2, [sp, #340]
   str r2, [sp, #84]
-  ldr r2, [sp, #368]
+  ldr r2, [sp, #344]
   str r2, [sp, #88]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #348]
   str r2, [sp, #92]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #352]
   str r2, [sp, #96]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #356]
   str r2, [sp, #100]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #360]
   str r2, [sp, #104]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #364]
   str r2, [sp, #108]
-  add r2, sp, #208
+  add r2, sp, #184
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -24404,37 +22444,37 @@ leftoverKeep:
   str r4, [sp, #136]
   movs r4, #0
   str r4, [sp, #140]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #184]
   str r7, [sp, #144]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #188]
   str r7, [sp, #148]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #0]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #4]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #8]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #12]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #16]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #20]
-  ldr r4, [sp, #240]
+  ldr r4, [sp, #216]
   str r4, [sp, #24]
-  ldr r4, [sp, #244]
+  ldr r4, [sp, #220]
   str r4, [sp, #28]
-  ldr r4, [sp, #248]
+  ldr r4, [sp, #224]
   str r4, [sp, #32]
-  ldr r4, [sp, #252]
+  ldr r4, [sp, #228]
   str r4, [sp, #36]
-  ldr r4, [sp, #256]
+  ldr r4, [sp, #232]
   str r4, [sp, #40]
-  ldr r4, [sp, #260]
+  ldr r4, [sp, #236]
   str r4, [sp, #44]
-  ldr r4, [sp, #264]
+  ldr r4, [sp, #240]
   str r4, [sp, #48]
-  ldr r4, [sp, #268]
+  ldr r4, [sp, #244]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24467,17 +22507,12 @@ leftoverKeep:
   ldr r3, [sp, #148]
   bl stepFact
   ldr r0, [sp, #120]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #372
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #168]
-  mov r12, r7
-  add sp, #396
   pop {r4, r5, r6, r7, pc}
 .size leftoverKeep, .-leftoverKeep
 
@@ -24488,79 +22523,74 @@ leftoverKeep:
 .thumb_func
 closedClose:
   push {r4, r5, r6, r7, lr}
-  sub sp, #484
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #460
   str r0, [sp, #112]
-  add r0, sp, #360
+  add r0, sp, #336
   bl sawClose
-  ldr r0, [sp, #360]
-  ldr r1, [sp, #364]
-  ldr r2, [sp, #368]
+  ldr r0, [sp, #336]
+  ldr r1, [sp, #340]
+  ldr r2, [sp, #344]
   str r2, [sp, #0]
-  ldr r2, [sp, #372]
+  ldr r2, [sp, #348]
   str r2, [sp, #4]
-  ldr r2, [sp, #376]
+  ldr r2, [sp, #352]
   str r2, [sp, #8]
-  ldr r2, [sp, #380]
+  ldr r2, [sp, #356]
   str r2, [sp, #12]
-  ldr r2, [sp, #384]
+  ldr r2, [sp, #360]
   str r2, [sp, #16]
-  ldr r2, [sp, #388]
+  ldr r2, [sp, #364]
   str r2, [sp, #20]
-  ldr r2, [sp, #392]
+  ldr r2, [sp, #368]
   str r2, [sp, #24]
-  ldr r2, [sp, #396]
+  ldr r2, [sp, #372]
   str r2, [sp, #28]
-  ldr r2, [sp, #400]
+  ldr r2, [sp, #376]
   str r2, [sp, #32]
-  ldr r2, [sp, #404]
+  ldr r2, [sp, #380]
   str r2, [sp, #36]
-  ldr r2, [sp, #408]
+  ldr r2, [sp, #384]
   str r2, [sp, #40]
-  ldr r2, [sp, #412]
+  ldr r2, [sp, #388]
   str r2, [sp, #44]
-  ldr r2, [sp, #416]
+  ldr r2, [sp, #392]
   str r2, [sp, #48]
-  ldr r2, [sp, #420]
+  ldr r2, [sp, #396]
   str r2, [sp, #52]
-  ldr r2, [sp, #424]
+  ldr r2, [sp, #400]
   str r2, [sp, #56]
-  ldr r2, [sp, #428]
+  ldr r2, [sp, #404]
   str r2, [sp, #60]
-  ldr r2, [sp, #432]
+  ldr r2, [sp, #408]
   str r2, [sp, #64]
-  ldr r2, [sp, #436]
+  ldr r2, [sp, #412]
   str r2, [sp, #68]
-  ldr r2, [sp, #440]
+  ldr r2, [sp, #416]
   str r2, [sp, #72]
-  ldr r2, [sp, #444]
+  ldr r2, [sp, #420]
   str r2, [sp, #76]
-  ldr r2, [sp, #448]
+  ldr r2, [sp, #424]
   str r2, [sp, #80]
-  ldr r2, [sp, #452]
+  ldr r2, [sp, #428]
   str r2, [sp, #84]
-  ldr r2, [sp, #456]
+  ldr r2, [sp, #432]
   str r2, [sp, #88]
-  ldr r2, [sp, #460]
+  ldr r2, [sp, #436]
   str r2, [sp, #92]
-  ldr r2, [sp, #464]
+  ldr r2, [sp, #440]
   str r2, [sp, #96]
-  ldr r2, [sp, #468]
+  ldr r2, [sp, #444]
   str r2, [sp, #100]
-  ldr r2, [sp, #472]
+  ldr r2, [sp, #448]
   str r2, [sp, #104]
-  ldr r2, [sp, #476]
+  ldr r2, [sp, #452]
   str r2, [sp, #108]
-  add r2, sp, #296
+  add r2, sp, #272
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -24579,37 +22609,37 @@ closedClose:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #296]
+  ldr r7, [sp, #272]
   mov r11, r7
-  ldr r7, [sp, #300]
+  ldr r7, [sp, #276]
   str r7, [sp, #116]
-  ldr r4, [sp, #304]
+  ldr r4, [sp, #280]
   str r4, [sp, #0]
-  ldr r4, [sp, #308]
+  ldr r4, [sp, #284]
   str r4, [sp, #4]
-  ldr r4, [sp, #312]
+  ldr r4, [sp, #288]
   str r4, [sp, #8]
-  ldr r4, [sp, #316]
+  ldr r4, [sp, #292]
   str r4, [sp, #12]
-  ldr r4, [sp, #320]
+  ldr r4, [sp, #296]
   str r4, [sp, #16]
-  ldr r4, [sp, #324]
+  ldr r4, [sp, #300]
   str r4, [sp, #20]
-  ldr r4, [sp, #328]
+  ldr r4, [sp, #304]
   str r4, [sp, #24]
-  ldr r4, [sp, #332]
+  ldr r4, [sp, #308]
   str r4, [sp, #28]
-  ldr r4, [sp, #336]
+  ldr r4, [sp, #312]
   str r4, [sp, #32]
-  ldr r4, [sp, #340]
+  ldr r4, [sp, #316]
   str r4, [sp, #36]
-  ldr r4, [sp, #344]
+  ldr r4, [sp, #320]
   str r4, [sp, #40]
-  ldr r4, [sp, #348]
+  ldr r4, [sp, #324]
   str r4, [sp, #44]
-  ldr r4, [sp, #352]
+  ldr r4, [sp, #328]
   str r4, [sp, #48]
-  ldr r4, [sp, #356]
+  ldr r4, [sp, #332]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24625,84 +22655,79 @@ closedClose:
   str r7, [sp, #88]
   mov r7, r10
   str r7, [sp, #92]
-  add r0, sp, #176
+  add r0, sp, #152
   mov r2, r11
   ldr r3, [sp, #116]
   bl step0
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
-  ldr r2, [sp, #184]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
   str r2, [sp, #0]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #164]
   str r2, [sp, #4]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #168]
   str r2, [sp, #8]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #172]
   str r2, [sp, #12]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #176]
   str r2, [sp, #16]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #180]
   str r2, [sp, #20]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #184]
   str r2, [sp, #24]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #188]
   str r2, [sp, #28]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #192]
   str r2, [sp, #32]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #196]
   str r2, [sp, #36]
-  ldr r2, [sp, #224]
+  ldr r2, [sp, #200]
   str r2, [sp, #40]
-  ldr r2, [sp, #228]
+  ldr r2, [sp, #204]
   str r2, [sp, #44]
-  ldr r2, [sp, #232]
+  ldr r2, [sp, #208]
   str r2, [sp, #48]
-  ldr r2, [sp, #236]
+  ldr r2, [sp, #212]
   str r2, [sp, #52]
-  ldr r2, [sp, #240]
+  ldr r2, [sp, #216]
   str r2, [sp, #56]
-  ldr r2, [sp, #244]
+  ldr r2, [sp, #220]
   str r2, [sp, #60]
-  ldr r2, [sp, #248]
+  ldr r2, [sp, #224]
   str r2, [sp, #64]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #68]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #72]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #76]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #80]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #84]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #88]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #92]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #96]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #100]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #104]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #108]
   movs r2, r0
   ldr r0, [sp, #112]
   movs r3, r1
   bl take
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #460
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #484
   pop {r4, r5, r6, r7, pc}
 .size closedClose, .-closedClose
 
@@ -24731,19 +22756,14 @@ capHdrDone:
 .thumb_func
 sawHdrDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -24758,37 +22778,37 @@ sawHdrDone:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24809,17 +22829,12 @@ sawHdrDone:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size sawHdrDone, .-sawHdrDone
 
@@ -24830,19 +22845,14 @@ sawHdrDone:
 .thumb_func
 drip1:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -24857,37 +22867,37 @@ drip1:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -24908,17 +22918,12 @@ drip1:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size drip1, .-drip1
 
@@ -24929,79 +22934,74 @@ drip1:
 .thumb_func
 drip2:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl drip1
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -25020,37 +23020,37 @@ drip2:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -25071,17 +23071,12 @@ drip2:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size drip2, .-drip2
 
@@ -25092,19 +23087,14 @@ drip2:
 .thumb_func
 dripOnce:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -25119,37 +23109,37 @@ dripOnce:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -25170,17 +23160,12 @@ dripOnce:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size dripOnce, .-dripOnce
 
@@ -25191,19 +23176,14 @@ dripOnce:
 .thumb_func
 dripCr1:
   push {r4, r5, r6, r7, lr}
-  sub sp, #228
-  mov r7, r8
-  str r7, [sp, #104]
-  mov r7, r9
-  str r7, [sp, #108]
-  mov r7, r10
-  str r7, [sp, #112]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #116]
-  mov r7, r12
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #204
   str r0, [sp, #96]
-  add r0, sp, #160
+  add r0, sp, #136
   bl readSt
   bl factBytes
   movs r5, r0
@@ -25218,37 +23198,37 @@ dripCr1:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #136]
   mov r11, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #140]
   str r7, [sp, #100]
-  ldr r4, [sp, #168]
+  ldr r4, [sp, #144]
   str r4, [sp, #0]
-  ldr r4, [sp, #172]
+  ldr r4, [sp, #148]
   str r4, [sp, #4]
-  ldr r4, [sp, #176]
+  ldr r4, [sp, #152]
   str r4, [sp, #8]
-  ldr r4, [sp, #180]
+  ldr r4, [sp, #156]
   str r4, [sp, #12]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #16]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #20]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #24]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #28]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #32]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #36]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #40]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #44]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #48]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -25269,17 +23249,12 @@ dripCr1:
   ldr r3, [sp, #100]
   bl step0
   ldr r0, [sp, #96]
-  ldr r7, [sp, #104]
-  mov r8, r7
-  ldr r7, [sp, #108]
-  mov r9, r7
-  ldr r7, [sp, #112]
-  mov r10, r7
-  ldr r7, [sp, #116]
+  add sp, #204
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #120]
-  mov r12, r7
-  add sp, #228
   pop {r4, r5, r6, r7, pc}
 .size dripCr1, .-dripCr1
 
@@ -25290,79 +23265,74 @@ dripCr1:
 .thumb_func
 dripCr2:
   push {r4, r5, r6, r7, lr}
-  sub sp, #364
-  mov r7, r8
-  str r7, [sp, #120]
-  mov r7, r9
-  str r7, [sp, #124]
-  mov r7, r10
-  str r7, [sp, #128]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #132]
-  mov r7, r12
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #340
   str r0, [sp, #112]
-  add r0, sp, #240
+  add r0, sp, #216
   bl dripCr1
-  ldr r0, [sp, #240]
-  ldr r1, [sp, #244]
-  ldr r2, [sp, #248]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
   str r2, [sp, #0]
-  ldr r2, [sp, #252]
+  ldr r2, [sp, #228]
   str r2, [sp, #4]
-  ldr r2, [sp, #256]
+  ldr r2, [sp, #232]
   str r2, [sp, #8]
-  ldr r2, [sp, #260]
+  ldr r2, [sp, #236]
   str r2, [sp, #12]
-  ldr r2, [sp, #264]
+  ldr r2, [sp, #240]
   str r2, [sp, #16]
-  ldr r2, [sp, #268]
+  ldr r2, [sp, #244]
   str r2, [sp, #20]
-  ldr r2, [sp, #272]
+  ldr r2, [sp, #248]
   str r2, [sp, #24]
-  ldr r2, [sp, #276]
+  ldr r2, [sp, #252]
   str r2, [sp, #28]
-  ldr r2, [sp, #280]
+  ldr r2, [sp, #256]
   str r2, [sp, #32]
-  ldr r2, [sp, #284]
+  ldr r2, [sp, #260]
   str r2, [sp, #36]
-  ldr r2, [sp, #288]
+  ldr r2, [sp, #264]
   str r2, [sp, #40]
-  ldr r2, [sp, #292]
+  ldr r2, [sp, #268]
   str r2, [sp, #44]
-  ldr r2, [sp, #296]
+  ldr r2, [sp, #272]
   str r2, [sp, #48]
-  ldr r2, [sp, #300]
+  ldr r2, [sp, #276]
   str r2, [sp, #52]
-  ldr r2, [sp, #304]
+  ldr r2, [sp, #280]
   str r2, [sp, #56]
-  ldr r2, [sp, #308]
+  ldr r2, [sp, #284]
   str r2, [sp, #60]
-  ldr r2, [sp, #312]
+  ldr r2, [sp, #288]
   str r2, [sp, #64]
-  ldr r2, [sp, #316]
+  ldr r2, [sp, #292]
   str r2, [sp, #68]
-  ldr r2, [sp, #320]
+  ldr r2, [sp, #296]
   str r2, [sp, #72]
-  ldr r2, [sp, #324]
+  ldr r2, [sp, #300]
   str r2, [sp, #76]
-  ldr r2, [sp, #328]
+  ldr r2, [sp, #304]
   str r2, [sp, #80]
-  ldr r2, [sp, #332]
+  ldr r2, [sp, #308]
   str r2, [sp, #84]
-  ldr r2, [sp, #336]
+  ldr r2, [sp, #312]
   str r2, [sp, #88]
-  ldr r2, [sp, #340]
+  ldr r2, [sp, #316]
   str r2, [sp, #92]
-  ldr r2, [sp, #344]
+  ldr r2, [sp, #320]
   str r2, [sp, #96]
-  ldr r2, [sp, #348]
+  ldr r2, [sp, #324]
   str r2, [sp, #100]
-  ldr r2, [sp, #352]
+  ldr r2, [sp, #328]
   str r2, [sp, #104]
-  ldr r2, [sp, #356]
+  ldr r2, [sp, #332]
   str r2, [sp, #108]
-  add r2, sp, #176
+  add r2, sp, #152
   movs r3, r1
   movs r7, r2
   movs r2, r0
@@ -25381,37 +23351,37 @@ dripCr2:
   mov r12, r4
   movs r4, #0
   mov r10, r4
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #156]
   str r7, [sp, #116]
-  ldr r4, [sp, #184]
+  ldr r4, [sp, #160]
   str r4, [sp, #0]
-  ldr r4, [sp, #188]
+  ldr r4, [sp, #164]
   str r4, [sp, #4]
-  ldr r4, [sp, #192]
+  ldr r4, [sp, #168]
   str r4, [sp, #8]
-  ldr r4, [sp, #196]
+  ldr r4, [sp, #172]
   str r4, [sp, #12]
-  ldr r4, [sp, #200]
+  ldr r4, [sp, #176]
   str r4, [sp, #16]
-  ldr r4, [sp, #204]
+  ldr r4, [sp, #180]
   str r4, [sp, #20]
-  ldr r4, [sp, #208]
+  ldr r4, [sp, #184]
   str r4, [sp, #24]
-  ldr r4, [sp, #212]
+  ldr r4, [sp, #188]
   str r4, [sp, #28]
-  ldr r4, [sp, #216]
+  ldr r4, [sp, #192]
   str r4, [sp, #32]
-  ldr r4, [sp, #220]
+  ldr r4, [sp, #196]
   str r4, [sp, #36]
-  ldr r4, [sp, #224]
+  ldr r4, [sp, #200]
   str r4, [sp, #40]
-  ldr r4, [sp, #228]
+  ldr r4, [sp, #204]
   str r4, [sp, #44]
-  ldr r4, [sp, #232]
+  ldr r4, [sp, #208]
   str r4, [sp, #48]
-  ldr r4, [sp, #236]
+  ldr r4, [sp, #212]
   str r4, [sp, #52]
   str r5, [sp, #56]
   str r6, [sp, #60]
@@ -25432,17 +23402,12 @@ dripCr2:
   ldr r3, [sp, #116]
   bl step0
   ldr r0, [sp, #112]
-  ldr r7, [sp, #120]
-  mov r8, r7
-  ldr r7, [sp, #124]
-  mov r9, r7
-  ldr r7, [sp, #128]
-  mov r10, r7
-  ldr r7, [sp, #132]
+  add sp, #340
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #136]
-  mov r12, r7
-  add sp, #364
   pop {r4, r5, r6, r7, pc}
 .size dripCr2, .-dripCr2
 
@@ -25453,17 +23418,12 @@ dripCr2:
 .thumb_func
 markRead:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
-  mov r7, r12
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #116
   str r0, [sp, #56]
   movs r5, r1
   movs r6, r2
@@ -25481,22 +23441,22 @@ markRead:
   movs r4, #0
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #96]
+  str r0, [sp, #76]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   str r0, [sp, #68]
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   str r0, [sp, #72]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #76]
   mov r7, r10
   str r7, [sp, #0]
   mov r7, r11
@@ -25523,17 +23483,12 @@ markRead:
   ldr r3, [sp, #64]
   bl onBufV
   ldr r0, [sp, #56]
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #116
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #92]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size markRead, .-markRead
 
@@ -25544,17 +23499,12 @@ markRead:
 .thumb_func
 markFin:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
-  mov r7, r12
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #116
   str r0, [sp, #56]
   movs r5, r1
   movs r6, r2
@@ -25572,22 +23522,22 @@ markFin:
   movs r4, #0
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #96]
+  str r0, [sp, #76]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   str r0, [sp, #68]
-  ldr r0, [sp, #96]
-  str r0, [sp, #96]
+  ldr r0, [sp, #76]
+  str r0, [sp, #76]
   movs r0, #0
   str r0, [sp, #72]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #76]
   mov r7, r10
   str r7, [sp, #0]
   mov r7, r11
@@ -25614,17 +23564,12 @@ markFin:
   ldr r3, [sp, #64]
   bl onBufV
   ldr r0, [sp, #56]
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #116
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #92]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size markFin, .-markFin
 
@@ -26130,23 +24075,18 @@ crFlag:
 .thumb_func
 dropCR:
   push {r4, r5, r6, r7}
-  sub sp, #56
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #32
   movs r2, r1
   movs r3, #0
   movs r4, #1
   movs r5, #0
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   movs r0, r2
   movs r1, r3
   movs r2, r4
@@ -26155,10 +24095,10 @@ dropCR:
   sbcs r1, r1, r3
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   movs r7, r2
   movs r2, r0
   movs r0, r7
@@ -26178,8 +24118,8 @@ dropCR:
 .Lp275_e1:
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
   cmp r2, #1
   bne .Lp275_M0
   b .Lp275_1
@@ -26189,8 +24129,8 @@ dropCR:
   b .Lp275_0
 .Lp275_1:
   movs r5, #13
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   movs r0, r3
   movs r2, r5
   subs r0, r0, r2
@@ -26198,8 +24138,8 @@ dropCR:
   movs r0, #0
   adcs r0, r0
   movs r3, r0
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
   cmp r3, #1
   bne .Lp275_M1
   b .Lp275_3
@@ -26219,8 +24159,8 @@ dropCR:
   mov r10, r2
   movs r2, #0
   mov r11, r2
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   mov r0, r8
   mov r1, r9
   mov r2, r10
@@ -26229,8 +24169,8 @@ dropCR:
   sbcs r1, r1, r3
   mov r8, r0
   mov r9, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
   movs r2, r6
   mov r3, r12
   movs r4, r0
@@ -26266,17 +24206,12 @@ dropCR:
 .Lp275_0:
   movs r0, r2
   movs r1, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #32
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #16]
-  mov r12, r7
-  add sp, #56
   pop {r4, r5, r6, r7}
   bx lr
 .size dropCR, .-dropCR
@@ -26420,15 +24355,12 @@ byteIndex:
 .thumb_func
 nameStep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   str r2, [sp, #0]
@@ -26490,15 +24422,12 @@ nameStep:
   movs r0, r2
   movs r1, r3
 .Lp281_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size nameStep, .-nameStep
 
@@ -26509,13 +24438,11 @@ nameStep:
 .thumb_func
 nameFold:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r10
-  str r7, [sp, #32]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #56
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -26532,8 +24459,8 @@ nameFold:
   bne .Lp282_M0
   b .Lp282_1
 .Lp282_M0:
-  str r0, [sp, #36]
-  str r1, [sp, #40]
+  str r0, [sp, #24]
+  str r1, [sp, #28]
   mov r0, r9
   mov r1, r10
   ldrb r2, [r0]
@@ -26541,8 +24468,8 @@ nameFold:
   subs r1, #1
   mov r9, r0
   mov r10, r1
-  ldr r0, [sp, #36]
-  ldr r1, [sp, #40]
+  ldr r0, [sp, #24]
+  ldr r1, [sp, #28]
   str r2, [sp, #0]
   mov r7, r9
   str r7, [sp, #4]
@@ -26557,13 +24484,11 @@ nameFold:
   bl step1
   b .Lp282_0
 .Lp282_1:
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r10, r7
-  add sp, #76
+  add sp, #56
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size nameFold, .-nameFold
 
@@ -26573,17 +24498,15 @@ nameFold:
 .thumb_func
 step1:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r12
-  str r7, [sp, #28]
-  ldr r4, [sp, #88]
-  ldr r5, [sp, #92]
-  ldr r6, [sp, #96]
-  ldr r7, [sp, #104]
+  mov r4, r8
+  push {r4}
+  sub sp, #56
+  ldr r4, [sp, #80]
+  ldr r5, [sp, #84]
+  ldr r6, [sp, #88]
+  ldr r7, [sp, #96]
   mov r12, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r8, r7
   str r4, [sp, #0]
   str r5, [sp, #4]
@@ -26593,11 +24516,9 @@ step1:
   mov r7, r8
   str r7, [sp, #20]
   bl nameStep
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r12, r7
-  add sp, #68
+  add sp, #56
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size step1, .-step1
 
@@ -26608,9 +24529,9 @@ step1:
 .thumb_func
 nameEq:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -26640,9 +24561,9 @@ nameEq:
   movs r1, r0
   movs r0, r1
 .Lp284_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size nameEq, .-nameEq
 
@@ -26703,11 +24624,10 @@ tokSep:
 .thumb_func
 tokAdvance:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -26790,11 +24710,10 @@ tokAdvance:
   movs r0, r6
   mov r1, r8
 .Lp287_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size tokAdvance, .-tokAdvance
 
@@ -26854,16 +24773,16 @@ tokMark:
 .thumb_func
 tokByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #8]
+  mov r4, r8
+  push {r4}
+  sub sp, #40
   movs r4, r0
   movs r5, r1
   movs r6, r2
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #88]
   mov r8, r7
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -26877,8 +24796,8 @@ tokByte:
   bne .Lp289_M1
   b .Lp289_3
 .Lp289_M1:
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
+  ldr r0, [sp, #64]
+  ldr r1, [sp, #68]
   movs r2, #0
   movs r3, #0
   bl u64eq
@@ -26890,8 +24809,8 @@ tokByte:
   movs r1, #0
   str r0, [r4, #0]
   str r1, [r4, #4]
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -26901,8 +24820,8 @@ tokByte:
   bl tokAdvance
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   str r0, [r4, #16]
   str r1, [r4, #20]
   b .Lp289_0
@@ -26922,14 +24841,14 @@ tokByte:
   bl tokAdvance
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   str r0, [r4, #16]
   str r1, [r4, #20]
   b .Lp289_0
 .Lp289_3:
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
+  ldr r0, [sp, #64]
+  ldr r1, [sp, #68]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -26945,8 +24864,8 @@ tokByte:
   movs r1, #0
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   str r0, [r4, #16]
   str r1, [r4, #20]
   b .Lp289_0
@@ -26959,10 +24878,10 @@ tokByte:
   movs r1, #0
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
-  ldr r3, [sp, #92]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
+  ldr r2, [sp, #80]
+  ldr r3, [sp, #84]
   str r2, [sp, #0]
   str r3, [sp, #4]
   movs r2, r0
@@ -26974,23 +24893,23 @@ tokByte:
   str r1, [r4, #20]
   b .Lp289_0
 .Lp289_1:
-  ldr r0, [sp, #72]
+  ldr r0, [sp, #64]
   str r0, [r4, #0]
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #68]
   str r0, [r4, #4]
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #72]
   str r0, [r4, #8]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #76]
   str r0, [r4, #12]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #80]
   str r0, [r4, #16]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #84]
   str r0, [r4, #20]
 .Lp289_0:
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  add sp, #52
+  add sp, #40
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size tokByte, .-tokByte
 
@@ -27001,9 +24920,7 @@ tokByte:
 .thumb_func
 tokFinish:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -27015,14 +24932,14 @@ tokFinish:
   bne .Lp290_M0
   b .Lp290_1
 .Lp290_M0:
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
   b .Lp290_0
 .Lp290_1:
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
-  ldr r6, [sp, #80]
-  ldr r7, [sp, #84]
+  ldr r2, [sp, #64]
+  ldr r3, [sp, #68]
+  ldr r6, [sp, #72]
+  ldr r7, [sp, #76]
   mov r12, r7
   str r6, [sp, #0]
   mov r7, r12
@@ -27035,9 +24952,7 @@ tokFinish:
   movs r0, r2
   movs r1, r3
 .Lp290_0:
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
+  add sp, #44
   pop {r4, r5, r6, r7, pc}
 .size tokFinish, .-tokFinish
 
@@ -27048,9 +24963,9 @@ tokFinish:
 .thumb_func
 hasToken:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #32]
+  mov r4, r8
+  push {r4}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -27073,16 +24988,16 @@ hasToken:
 .Lp291_M1:
   movs r0, #0
   movs r1, #0
+  str r0, [sp, #64]
+  str r1, [sp, #68]
+  movs r0, #0
+  movs r1, #0
   str r0, [sp, #72]
   str r1, [sp, #76]
   movs r0, #0
   movs r1, #0
   str r0, [sp, #80]
   str r1, [sp, #84]
-  movs r0, #0
-  movs r1, #0
-  str r0, [sp, #88]
-  str r1, [sp, #92]
 .Lp291_4:
   cmp r5, #0
   bne .Lp291_M2
@@ -27098,19 +25013,19 @@ hasToken:
   movs r5, r1
   str r4, [sp, #0]
   str r5, [sp, #4]
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #64]
   str r1, [sp, #8]
-  ldr r1, [sp, #76]
+  ldr r1, [sp, #68]
   str r1, [sp, #12]
-  ldr r1, [sp, #80]
+  ldr r1, [sp, #72]
   str r1, [sp, #16]
-  ldr r1, [sp, #84]
+  ldr r1, [sp, #76]
   str r1, [sp, #20]
-  ldr r1, [sp, #88]
+  ldr r1, [sp, #80]
   str r1, [sp, #24]
-  ldr r1, [sp, #92]
+  ldr r1, [sp, #84]
   str r1, [sp, #28]
-  add r1, sp, #72
+  add r1, sp, #64
   mov r2, r8
   movs r3, r0
   movs r0, r1
@@ -27118,15 +25033,15 @@ hasToken:
   bl step2
   b .Lp291_4
 .Lp291_5:
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
-  ldr r2, [sp, #80]
+  ldr r0, [sp, #64]
+  ldr r1, [sp, #68]
+  ldr r2, [sp, #72]
   str r2, [sp, #0]
-  ldr r2, [sp, #84]
+  ldr r2, [sp, #76]
   str r2, [sp, #4]
-  ldr r2, [sp, #88]
+  ldr r2, [sp, #80]
   str r2, [sp, #8]
-  ldr r2, [sp, #92]
+  ldr r2, [sp, #84]
   str r2, [sp, #12]
   movs r2, r0
   movs r0, r6
@@ -27145,9 +25060,9 @@ hasToken:
   movs r1, #1
   movs r0, r1
 .Lp291_0:
-  ldr r7, [sp, #32]
-  mov r8, r7
-  add sp, #100
+  add sp, #88
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hasToken, .-hasToken
 
@@ -27258,15 +25173,12 @@ isAlpha:
 .thumb_func
 isMark:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #32]
-  mov r7, r9
-  str r7, [sp, #36]
-  mov r7, r10
-  str r7, [sp, #40]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #68
   movs r4, r0
   movs r0, #33
   movs r1, r0
@@ -27384,15 +25296,12 @@ isMark:
   movs r1, r0
   ldr r0, [sp, #0]
   bl or
-  ldr r7, [sp, #32]
-  mov r8, r7
-  ldr r7, [sp, #36]
-  mov r9, r7
-  ldr r7, [sp, #40]
-  mov r10, r7
-  ldr r7, [sp, #44]
+  add sp, #68
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size isMark, .-isMark
 
@@ -27491,10 +25400,8 @@ leadStop:
 .type leadStep, %function
 .thumb_func
 leadStep:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r12
-  str r7, [sp, #0]
+  push {r4, r5, r6, lr}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -27549,10 +25456,8 @@ leadStep:
   movs r0, r2
   movs r1, r3
 .Lp300_0:
-  ldr r7, [sp, #0]
-  mov r12, r7
-  add sp, #44
-  pop {r4, r5, r6, r7, pc}
+  add sp, #32
+  pop {r4, r5, r6, pc}
 .size leadStep, .-leadStep
 
 .text
@@ -27562,9 +25467,9 @@ leadStep:
 .thumb_func
 leadCount:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #8]
+  mov r4, r8
+  push {r4}
+  sub sp, #40
   movs r2, #0
   movs r3, #0
   movs r4, r2
@@ -27604,9 +25509,9 @@ leadCount:
   movs r1, r5
   ands r0, r2
   ands r1, r3
-  ldr r7, [sp, #8]
-  mov r8, r7
-  add sp, #52
+  add sp, #40
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size leadCount, .-leadCount
 
@@ -27633,9 +25538,9 @@ step3:
 .thumb_func
 trailEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #16]
+  mov r4, r8
+  push {r4}
+  sub sp, #48
   movs r4, r0
   movs r5, r1
   movs r0, #0
@@ -27649,8 +25554,8 @@ trailEnd:
   bne .Lp303_M0
   b .Lp303_1
 .Lp303_M0:
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  str r0, [sp, #16]
+  str r1, [sp, #20]
   movs r0, r6
   mov r1, r8
   ldrb r2, [r0]
@@ -27658,8 +25563,8 @@ trailEnd:
   subs r1, #1
   movs r6, r0
   mov r8, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #16]
+  ldr r1, [sp, #20]
   mov r7, r8
   str r7, [sp, #0]
   str r0, [sp, #8]
@@ -27670,9 +25575,9 @@ trailEnd:
   bl step4
   b .Lp303_0
 .Lp303_1:
-  ldr r7, [sp, #16]
-  mov r8, r7
-  add sp, #60
+  add sp, #48
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size trailEnd, .-trailEnd
 
@@ -27682,22 +25587,20 @@ trailEnd:
 .thumb_func
 step4:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r2
   movs r6, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r8, r7
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #72]
   mov r9, r7
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #76]
   mov r10, r7
   bl trailWS
   cmp r0, #0
@@ -27718,13 +25621,11 @@ step4:
   mov r0, r9
   mov r1, r10
 .Lp304_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size step4, .-step4
 
@@ -27735,15 +25636,12 @@ step4:
 .thumb_func
 trimmed:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -27764,8 +25662,8 @@ trimmed:
   mov r1, r10
   subs r0, r0, r2
   sbcs r1, r1, r3
-  str r4, [sp, #28]
-  str r5, [sp, #32]
+  str r4, [sp, #12]
+  str r5, [sp, #16]
   movs r2, r6
   mov r3, r8
   orrs r3, r1
@@ -27791,8 +25689,8 @@ trimmed:
 .Lp305_e1:
   movs r6, r0
   str r1, [sp, #0]
-  ldr r4, [sp, #28]
-  ldr r5, [sp, #32]
+  ldr r4, [sp, #12]
+  ldr r5, [sp, #16]
   movs r0, #0
   str r0, [sp, #4]
   movs r0, #0
@@ -27864,15 +25762,12 @@ trimmed:
 .Lp305_e11:
   movs r1, #0
 .Lp305_e9:
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size trimmed, .-trimmed
 
@@ -27971,17 +25866,12 @@ endIx:
 .thumb_func
 crlfByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -28244,17 +26134,12 @@ crlfByte:
   movs r0, r5
   movs r1, r6
 .Lp309_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #16]
-  mov r12, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size crlfByte, .-crlfByte
 
@@ -28265,17 +26150,12 @@ crlfByte:
 .thumb_func
 lfByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -28398,17 +26278,12 @@ lfByte:
   movs r0, r5
   movs r1, r6
 .Lp310_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #16]
-  mov r12, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size lfByte, .-lfByte
 
@@ -28537,20 +26412,18 @@ step6:
 .thumb_func
 takeEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r9, r7
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r10, r7
   movs r0, r4
   movs r1, r5
@@ -28574,13 +26447,11 @@ takeEnd:
   movs r0, r2
   movs r1, r3
 .Lp315_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size takeEnd, .-takeEnd
 
@@ -28590,10 +26461,8 @@ takeEnd:
 .type crlfEnd, %function
 .thumb_func
 crlfEnd:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  push {r4, r5, r6, lr}
+  sub sp, #40
   movs r4, r1
   movs r1, r4
   bl crlfFold
@@ -28601,14 +26470,14 @@ crlfEnd:
   movs r3, #0
   movs r5, #0
   movs r6, #1
-  str r0, [sp, #12]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #12]
-  str r0, [sp, #12]
-  str r1, [sp, #16]
-  str r2, [sp, #20]
-  str r3, [sp, #24]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
+  str r1, [sp, #12]
+  str r2, [sp, #16]
+  str r3, [sp, #20]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -28617,17 +26486,15 @@ crlfEnd:
   adcs r1, r1, r3
   movs r4, r0
   movs r5, r1
-  ldr r0, [sp, #12]
-  ldr r1, [sp, #16]
-  ldr r2, [sp, #20]
-  ldr r3, [sp, #24]
+  ldr r0, [sp, #8]
+  ldr r1, [sp, #12]
+  ldr r2, [sp, #16]
+  ldr r3, [sp, #20]
   str r4, [sp, #0]
   str r5, [sp, #4]
   bl takeEnd
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
-  pop {r4, r5, r6, r7, pc}
+  add sp, #40
+  pop {r4, r5, r6, pc}
 .size crlfEnd, .-crlfEnd
 
 .text
@@ -28636,10 +26503,8 @@ crlfEnd:
 .type lfEnd, %function
 .thumb_func
 lfEnd:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  push {r4, r5, r6, lr}
+  sub sp, #40
   movs r4, r1
   movs r1, r4
   bl lfFold
@@ -28647,14 +26512,14 @@ lfEnd:
   movs r3, #0
   movs r5, #0
   movs r6, #1
-  str r0, [sp, #12]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #12]
-  str r0, [sp, #12]
-  str r1, [sp, #16]
-  str r2, [sp, #20]
-  str r3, [sp, #24]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
+  str r1, [sp, #12]
+  str r2, [sp, #16]
+  str r3, [sp, #20]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -28663,17 +26528,15 @@ lfEnd:
   adcs r1, r1, r3
   movs r4, r0
   movs r5, r1
-  ldr r0, [sp, #12]
-  ldr r1, [sp, #16]
-  ldr r2, [sp, #20]
-  ldr r3, [sp, #24]
+  ldr r0, [sp, #8]
+  ldr r1, [sp, #12]
+  ldr r2, [sp, #16]
+  ldr r3, [sp, #20]
   str r4, [sp, #0]
   str r5, [sp, #4]
   bl takeEnd
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
-  pop {r4, r5, r6, r7, pc}
+  add sp, #40
+  pop {r4, r5, r6, pc}
 .size lfEnd, .-lfEnd
 
 .text
@@ -28683,11 +26546,10 @@ lfEnd:
 .thumb_func
 pickEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r1
   movs r5, r2
   movs r6, r3
@@ -28741,11 +26603,10 @@ pickEnd:
   movs r0, r5
   movs r1, r6
 .Lp318_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size pickEnd, .-pickEnd
 
@@ -28755,10 +26616,8 @@ pickEnd:
 .type headerEnd, %function
 .thumb_func
 headerEnd:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  push {r4, r5, r6, lr}
+  sub sp, #40
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -28767,12 +26626,12 @@ headerEnd:
   movs r2, r5
   movs r3, #0
   movs r6, #1
-  str r0, [sp, #12]
+  str r0, [sp, #8]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #12]
-  str r0, [sp, #12]
-  str r1, [sp, #16]
+  ldr r0, [sp, #8]
+  str r0, [sp, #8]
+  str r1, [sp, #12]
   movs r0, r2
   movs r1, r3
   movs r2, r6
@@ -28781,8 +26640,8 @@ headerEnd:
   adcs r1, r1, r3
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #12]
-  ldr r1, [sp, #16]
+  ldr r0, [sp, #8]
+  ldr r1, [sp, #12]
   str r2, [sp, #0]
   str r3, [sp, #4]
   movs r2, r0
@@ -28790,10 +26649,8 @@ headerEnd:
   movs r3, r1
   movs r1, r5
   bl pickEnd
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
-  pop {r4, r5, r6, r7, pc}
+  add sp, #40
+  pop {r4, r5, r6, pc}
 .size headerEnd, .-headerEnd
 
 .text
@@ -28920,9 +26777,9 @@ clRejected:
 .thumb_func
 clPush:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -28966,14 +26823,14 @@ clPush:
   movs r1, r5
   bl muro_umul64
   movs r2, #48
-  str r0, [sp, #4]
-  str r1, [sp, #8]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   movs r0, r6
   subs r0, r0, r2
   uxtb r0, r0
   movs r2, r0
-  ldr r0, [sp, #4]
-  ldr r1, [sp, #8]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
   movs r3, #0
   adds r0, r0, r2
   adcs r1, r1, r3
@@ -28998,9 +26855,9 @@ clPush:
   movs r0, r4
   movs r1, r5
 .Lp326_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size clPush, .-clPush
 
@@ -29212,11 +27069,10 @@ parseCL:
 .thumb_func
 missingSpace:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -29264,11 +27120,10 @@ missingSpace:
   movs r1, r0
   movs r0, r6
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size missingSpace, .-missingSpace
 
@@ -29317,9 +27172,9 @@ versionOk:
 .thumb_func
 lineOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -29342,9 +27197,9 @@ lineOk:
   movs r1, r0
   movs r0, r6
   bl and
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size lineOk, .-lineOk
 
@@ -29431,51 +27286,34 @@ blank:
 .thumb_func
 stick:
   push {r4, r5, r6, r7}
-  sub sp, #80
-  mov r7, r8
-  str r7, [sp, #28]
-  mov r7, r9
-  str r7, [sp, #32]
-  mov r7, r10
-  str r7, [sp, #36]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #40
   str r0, [sp, #0]
   movs r1, r2
   movs r2, r3
-  ldr r3, [sp, #96]
-  ldr r4, [sp, #100]
-  ldr r5, [sp, #104]
-  ldr r6, [sp, #108]
-  ldr r7, [sp, #112]
+  ldr r3, [sp, #72]
+  ldr r4, [sp, #76]
+  ldr r5, [sp, #80]
+  ldr r6, [sp, #84]
+  ldr r7, [sp, #88]
   mov r12, r7
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #92]
   mov r8, r7
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #96]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #100]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #104]
   mov r11, r7
-  ldr r0, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #4]
-  ldr r7, [sp, #140]
-  str r7, [sp, #8]
-  ldr r7, [sp, #144]
-  str r7, [sp, #12]
-  ldr r7, [sp, #148]
-  str r7, [sp, #16]
-  ldr r7, [sp, #152]
-  str r7, [sp, #20]
-  ldr r7, [sp, #156]
-  str r7, [sp, #24]
-  str r0, [sp, #48]
+  ldr r0, [sp, #108]
+  str r0, [sp, #4]
   ldr r0, [sp, #0]
   str r1, [r0, #0]
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #4]
   ldr r1, [sp, #0]
   str r2, [r1, #4]
   ldr r1, [sp, #0]
@@ -29503,36 +27341,31 @@ stick:
   str r1, [r2, #40]
   ldr r1, [sp, #0]
   str r0, [r1, #44]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #112]
   ldr r1, [sp, #0]
   str r0, [r1, #48]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #116]
   ldr r1, [sp, #0]
   str r0, [r1, #52]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #0]
   str r0, [r1, #56]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #0]
   str r0, [r1, #60]
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #0]
   str r0, [r1, #64]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #0]
   str r0, [r1, #68]
   ldr r0, [sp, #0]
-  ldr r7, [sp, #28]
-  mov r8, r7
-  ldr r7, [sp, #32]
-  mov r9, r7
-  ldr r7, [sp, #36]
-  mov r10, r7
-  ldr r7, [sp, #40]
+  add sp, #40
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #80
   pop {r4, r5, r6, r7}
   bx lr
 .size stick, .-stick
@@ -29731,11 +27564,9 @@ valueSlice:
 .thumb_func
 clFlags:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r12
-  str r7, [sp, #4]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -29823,11 +27654,9 @@ clFlags:
   movs r0, r2
   movs r1, r3
 .Lp340_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r12, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size clFlags, .-clFlags
 
@@ -29838,13 +27667,13 @@ clFlags:
 .thumb_func
 clValue:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #64]
-  ldr r7, [sp, #68]
+  ldr r6, [sp, #56]
+  ldr r7, [sp, #60]
   mov r8, r7
   movs r2, #2
   movs r3, #0
@@ -29874,9 +27703,9 @@ clValue:
   movs r0, r4
   movs r1, r5
 .Lp341_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size clValue, .-clValue
 
@@ -29887,9 +27716,9 @@ clValue:
 .thumb_func
 finishConn:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -30003,9 +27832,9 @@ finishConn:
   movs r0, r2
   movs r1, r3
 .Lp342_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size finishConn, .-finishConn
 
@@ -30044,15 +27873,15 @@ hostBump:
 .thumb_func
 contentEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #64]
-  ldr r1, [sp, #68]
+  ldr r0, [sp, #56]
+  ldr r1, [sp, #60]
   movs r2, r0
   movs r0, r6
   movs r3, r1
@@ -30101,9 +27930,9 @@ contentEnd:
   movs r0, r6
   mov r1, r8
 .Lp344_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size contentEnd, .-contentEnd
 
@@ -30114,17 +27943,12 @@ contentEnd:
 .thumb_func
 nextLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
-  mov r7, r12
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r0, r2
   movs r1, r3
@@ -30143,42 +27967,42 @@ nextLine:
   movs r4, #1
   mov r12, r4
   movs r4, #0
-  str r0, [sp, #24]
-  str r1, [sp, #28]
-  str r2, [sp, #32]
-  str r3, [sp, #36]
+  str r0, [sp, #4]
+  str r1, [sp, #8]
+  str r2, [sp, #12]
+  str r3, [sp, #16]
   mov r2, r12
   movs r3, r4
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r4, r0
   mov r12, r1
-  ldr r0, [sp, #24]
-  ldr r1, [sp, #28]
-  ldr r2, [sp, #32]
-  ldr r3, [sp, #36]
-  str r0, [sp, #24]
+  ldr r0, [sp, #4]
+  ldr r1, [sp, #8]
+  ldr r2, [sp, #12]
+  ldr r3, [sp, #16]
+  str r0, [sp, #4]
   ldr r0, [sp, #0]
   str r4, [r0, #0]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #4]
   mov r4, r12
-  str r0, [sp, #24]
+  str r0, [sp, #4]
   ldr r0, [sp, #0]
   str r4, [r0, #4]
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #4]
   movs r4, #1
-  str r0, [sp, #24]
+  str r0, [sp, #4]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #24]
-  str r2, [sp, #24]
-  str r3, [sp, #28]
+  ldr r0, [sp, #4]
+  str r2, [sp, #4]
+  str r3, [sp, #8]
   movs r2, r4
   mov r3, r12
   adds r0, r0, r2
   adcs r1, r1, r3
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r2, [sp, #4]
+  ldr r3, [sp, #8]
   ldr r4, [sp, #0]
   str r0, [r4, #8]
   ldr r0, [sp, #0]
@@ -30231,17 +28055,12 @@ nextLine:
   ldr r0, [sp, #0]
   str r1, [r0, #68]
   ldr r0, [sp, #0]
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #20]
-  mov r12, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size nextLine, .-nextLine
 
@@ -30252,53 +28071,22 @@ nextLine:
 .thumb_func
 finishLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #180
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   str r0, [sp, #64]
   movs r5, r1
   movs r6, r2
-  ldr r7, [sp, #200]
-  str r7, [sp, #68]
-  ldr r7, [sp, #204]
-  str r7, [sp, #72]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #152]
   mov r10, r7
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #156]
   mov r11, r7
-  ldr r4, [sp, #216]
-  ldr r7, [sp, #220]
+  ldr r4, [sp, #160]
+  ldr r7, [sp, #164]
   mov r9, r7
-  ldr r7, [sp, #224]
-  str r7, [sp, #76]
-  ldr r7, [sp, #228]
-  str r7, [sp, #80]
-  ldr r7, [sp, #232]
-  str r7, [sp, #84]
-  ldr r7, [sp, #236]
-  str r7, [sp, #88]
-  ldr r7, [sp, #240]
-  str r7, [sp, #92]
-  ldr r7, [sp, #244]
-  str r7, [sp, #96]
-  ldr r7, [sp, #248]
-  str r7, [sp, #100]
-  ldr r7, [sp, #252]
-  str r7, [sp, #104]
-  ldr r7, [sp, #256]
-  str r7, [sp, #108]
-  ldr r7, [sp, #260]
-  str r7, [sp, #112]
-  ldr r7, [sp, #264]
-  str r7, [sp, #116]
-  ldr r7, [sp, #268]
-  str r7, [sp, #120]
   movs r0, #4
   movs r1, #0
   movs r2, r0
@@ -30338,8 +28126,8 @@ finishLine:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #68]
-  ldr r3, [sp, #72]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
   bl contentEnd
   mov r2, r10
   mov r3, r11
@@ -30351,18 +28139,18 @@ finishLine:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   movs r3, r1
-  ldr r1, [sp, #80]
+  ldr r1, [sp, #172]
   bl has
   cmp r0, #0
   bne .Lp346_M3
   b .Lp346_7
 .Lp346_M3:
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   ldr r1, [sp, #64]
   str r0, [r1, #0]
-  ldr r0, [sp, #72]
+  ldr r0, [sp, #148]
   ldr r1, [sp, #64]
   str r0, [r1, #4]
   mov r0, r10
@@ -30380,77 +28168,77 @@ finishLine:
   movs r0, #32
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   movs r3, r1
-  ldr r1, [sp, #80]
+  ldr r1, [sp, #172]
   bl withBit
   ldr r2, [sp, #64]
   str r0, [r2, #24]
   ldr r0, [sp, #64]
   str r1, [r0, #28]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #64]
   str r0, [r1, #32]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #64]
   str r0, [r1, #36]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #64]
   str r0, [r1, #40]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #64]
   str r0, [r1, #44]
-  ldr r0, [sp, #100]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #64]
   str r0, [r1, #48]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #64]
   str r0, [r1, #52]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #200]
   ldr r1, [sp, #64]
   str r0, [r1, #56]
-  ldr r0, [sp, #112]
+  ldr r0, [sp, #204]
   ldr r1, [sp, #64]
   str r0, [r1, #60]
-  ldr r0, [sp, #116]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #64]
   str r0, [r1, #64]
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #64]
   str r0, [r1, #68]
   b .Lp346_0
 .Lp346_7:
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #144]
   str r7, [sp, #0]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #148]
   str r7, [sp, #4]
   mov r7, r10
   str r7, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #168]
   str r7, [sp, #16]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #172]
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #32]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #36]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #40]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #44]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #200]
   str r7, [sp, #48]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #204]
   str r7, [sp, #52]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #208]
   str r7, [sp, #56]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #212]
   str r7, [sp, #60]
   ldr r0, [sp, #64]
   movs r1, r5
@@ -30461,9 +28249,9 @@ finishLine:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #148]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #64]
@@ -30473,9 +28261,9 @@ finishLine:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #148]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #64]
@@ -30488,28 +28276,28 @@ finishLine:
   str r0, [r2, #16]
   ldr r0, [sp, #64]
   str r1, [r0, #20]
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   ldr r1, [sp, #64]
   str r0, [r1, #24]
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #172]
   ldr r1, [sp, #64]
   str r0, [r1, #28]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #64]
   str r0, [r1, #32]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #64]
   str r0, [r1, #36]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #64]
   str r0, [r1, #40]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #64]
   str r0, [r1, #44]
-  ldr r0, [sp, #100]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #64]
   str r0, [r1, #48]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #64]
   str r0, [r1, #52]
   movs r0, #0
@@ -30526,10 +28314,10 @@ finishLine:
   str r1, [r0, #68]
   b .Lp346_0
 .Lp346_3:
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #144]
   ldr r1, [sp, #64]
   str r0, [r1, #0]
-  ldr r0, [sp, #72]
+  ldr r0, [sp, #148]
   ldr r1, [sp, #64]
   str r0, [r1, #4]
   mov r0, r10
@@ -30543,75 +28331,72 @@ finishLine:
   mov r0, r9
   ldr r1, [sp, #64]
   str r0, [r1, #20]
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   ldr r1, [sp, #64]
   str r0, [r1, #24]
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #172]
   ldr r1, [sp, #64]
   str r0, [r1, #28]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #64]
   str r0, [r1, #32]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #64]
   str r0, [r1, #36]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #64]
   str r0, [r1, #40]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #64]
   str r0, [r1, #44]
-  ldr r0, [sp, #100]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #64]
   str r0, [r1, #48]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #64]
   str r0, [r1, #52]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #200]
   ldr r1, [sp, #64]
   str r0, [r1, #56]
-  ldr r0, [sp, #112]
+  ldr r0, [sp, #204]
   ldr r1, [sp, #64]
   str r0, [r1, #60]
-  ldr r0, [sp, #116]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #64]
   str r0, [r1, #64]
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #64]
   str r0, [r1, #68]
   b .Lp346_0
 .Lp346_1:
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #168]
   str r7, [sp, #0]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #172]
   str r7, [sp, #4]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #8]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #12]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #184]
   str r7, [sp, #16]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #188]
   str r7, [sp, #20]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
   ldr r0, [sp, #64]
-  ldr r2, [sp, #68]
-  ldr r3, [sp, #72]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
   bl nextLine
 .Lp346_0:
   ldr r0, [sp, #64]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #180
   pop {r4, r5, r6, r7, pc}
 .size finishLine, .-finishLine
 
@@ -31029,13 +28814,13 @@ teComma:
 .thumb_func
 teBefore:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #56]
   mov r8, r7
   mov r0, r8
   bl leadWS
@@ -31103,9 +28888,9 @@ teBefore:
   str r6, [r4, #20]
 .Lp352_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size teBefore, .-teBefore
 
@@ -31116,21 +28901,19 @@ teBefore:
 .thumb_func
 teInside:
   push {r4, r5, r6, r7, lr}
-  sub sp, #140
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #120
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r8, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r10, r7
   mov r0, r10
   bl leadWS
@@ -31187,39 +28970,39 @@ teInside:
 .Lp353_3:
   movs r0, #1
   movs r1, #0
-  str r0, [sp, #88]
-  str r1, [sp, #92]
-  str r5, [sp, #96]
-  str r6, [sp, #100]
+  str r0, [sp, #72]
+  str r1, [sp, #76]
+  str r5, [sp, #80]
+  str r6, [sp, #84]
   mov r7, r8
-  str r7, [sp, #104]
+  str r7, [sp, #88]
   mov r7, r9
-  str r7, [sp, #108]
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
+  str r7, [sp, #92]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
+  ldr r2, [sp, #80]
   str r2, [sp, #0]
-  ldr r2, [sp, #100]
+  ldr r2, [sp, #84]
   str r2, [sp, #4]
-  ldr r2, [sp, #104]
+  ldr r2, [sp, #88]
   str r2, [sp, #8]
-  ldr r2, [sp, #108]
+  ldr r2, [sp, #92]
   str r2, [sp, #12]
-  add r2, sp, #64
+  add r2, sp, #48
   movs r3, r1
   movs r7, r2
   movs r2, r0
   movs r0, r7
   bl teClose
-  ldr r0, [sp, #64]
-  ldr r1, [sp, #68]
-  ldr r2, [sp, #72]
+  ldr r0, [sp, #48]
+  ldr r1, [sp, #52]
+  ldr r2, [sp, #56]
   str r2, [sp, #0]
-  ldr r2, [sp, #76]
+  ldr r2, [sp, #60]
   str r2, [sp, #4]
-  ldr r2, [sp, #80]
+  ldr r2, [sp, #64]
   str r2, [sp, #8]
-  ldr r2, [sp, #84]
+  ldr r2, [sp, #68]
   str r2, [sp, #12]
   movs r2, r0
   movs r0, r4
@@ -31229,23 +29012,23 @@ teInside:
 .Lp353_1:
   movs r0, #1
   movs r1, #0
-  str r0, [sp, #112]
-  str r1, [sp, #116]
-  str r5, [sp, #120]
-  str r6, [sp, #124]
+  str r0, [sp, #96]
+  str r1, [sp, #100]
+  str r5, [sp, #104]
+  str r6, [sp, #108]
   mov r7, r8
-  str r7, [sp, #128]
+  str r7, [sp, #112]
   mov r7, r9
-  str r7, [sp, #132]
-  ldr r0, [sp, #112]
-  ldr r1, [sp, #116]
-  ldr r2, [sp, #120]
+  str r7, [sp, #116]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
+  ldr r2, [sp, #104]
   str r2, [sp, #0]
-  ldr r2, [sp, #124]
+  ldr r2, [sp, #108]
   str r2, [sp, #4]
-  ldr r2, [sp, #128]
+  ldr r2, [sp, #112]
   str r2, [sp, #8]
-  ldr r2, [sp, #132]
+  ldr r2, [sp, #116]
   str r2, [sp, #12]
   movs r2, r0
   movs r0, r4
@@ -31253,13 +29036,11 @@ teInside:
   bl teClose
 .Lp353_0:
   movs r0, r4
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  add sp, #140
+  add sp, #120
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size teInside, .-teInside
 
@@ -31270,13 +29051,13 @@ teInside:
 .thumb_func
 teAfter:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #56]
   mov r8, r7
   mov r0, r8
   bl leadWS
@@ -31342,9 +29123,9 @@ teAfter:
   str r6, [r4, #20]
 .Lp354_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size teAfter, .-teAfter
 
@@ -31355,16 +29136,16 @@ teAfter:
 .thumb_func
 teByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #16]
+  mov r4, r8
+  push {r4}
+  sub sp, #48
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #88]
   mov r8, r7
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   movs r2, #1
   movs r3, #0
   bl has
@@ -31394,8 +29175,8 @@ teByte:
   bne .Lp355_M2
   b .Lp355_5
 .Lp355_M2:
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -31404,10 +29185,10 @@ teByte:
   bl teAfter
   b .Lp355_0
 .Lp355_5:
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
-  ldr r3, [sp, #92]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
+  ldr r2, [sp, #80]
+  ldr r3, [sp, #84]
   str r2, [sp, #0]
   str r3, [sp, #4]
   mov r7, r8
@@ -31418,8 +29199,8 @@ teByte:
   bl teInside
   b .Lp355_0
 .Lp355_3:
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -31430,19 +29211,19 @@ teByte:
 .Lp355_1:
   str r5, [r4, #0]
   str r6, [r4, #4]
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #72]
   str r0, [r4, #8]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #76]
   str r0, [r4, #12]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #80]
   str r0, [r4, #16]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #84]
   str r0, [r4, #20]
 .Lp355_0:
   movs r0, r4
-  ldr r7, [sp, #16]
-  mov r8, r7
-  add sp, #60
+  add sp, #48
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size teByte, .-teByte
 
@@ -31554,9 +29335,9 @@ teFl:
 .thumb_func
 teClass:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, #1
@@ -31676,9 +29457,9 @@ teClass:
   movs r0, r2
   movs r1, r3
 .Lp358_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size teClass, .-teClass
 
@@ -31808,15 +29589,12 @@ step8:
 .thumb_func
 teApply:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -31895,15 +29673,12 @@ teApply:
   movs r0, r2
   movs r1, r3
 .Lp361_0:
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size teApply, .-teApply
 
@@ -31914,11 +29689,9 @@ teApply:
 .thumb_func
 expApply:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r12
-  str r7, [sp, #4]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -31999,11 +29772,9 @@ expApply:
   movs r0, r2
   movs r1, r3
 .Lp362_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r12, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size expApply, .-expApply
 
@@ -32047,11 +29818,10 @@ hoBad:
 .thumb_func
 hoUnres:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r0, r4
   bl isAlpha
@@ -32093,11 +29863,10 @@ hoUnres:
   movs r1, r0
   movs r0, r5
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size hoUnres, .-hoUnres
 
@@ -32108,15 +29877,12 @@ hoUnres:
 .thumb_func
 hoSubNc:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r0, #33
   movs r1, r0
@@ -32194,15 +29960,12 @@ hoSubNc:
   movs r1, r0
   ldr r0, [sp, #0]
   bl or
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size hoSubNc, .-hoSubNc
 
@@ -32345,15 +30108,12 @@ hoV4Fl:
 .thumb_func
 hoDec:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -32422,15 +30182,12 @@ hoDec:
   movs r1, r0
   ldr r0, [sp, #0]
   bl and
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size hoDec, .-hoDec
 
@@ -32530,36 +30287,23 @@ hoFit:
 .thumb_func
 hoV6Hex:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r10
-  str r7, [sp, #32]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #36]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #80]
   mov r8, r7
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #84]
   mov r9, r7
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #88]
   mov r10, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #92]
   mov r11, r7
-  ldr r7, [sp, #112]
-  str r7, [sp, #4]
-  ldr r7, [sp, #116]
-  str r7, [sp, #8]
-  ldr r7, [sp, #120]
-  str r7, [sp, #12]
-  ldr r7, [sp, #124]
-  str r7, [sp, #16]
-  ldr r7, [sp, #128]
-  str r7, [sp, #20]
   movs r0, #3
   movs r1, #0
   movs r2, r5
@@ -32569,7 +30313,7 @@ hoV6Hex:
   bne .Lp375_M0
   b .Lp375_1
 .Lp375_M0:
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #112]
   bl isDigit
   cmp r0, #0
   bne .Lp375_M1
@@ -32605,18 +30349,18 @@ hoV6Hex:
   mov r0, r11
   ldr r1, [sp, #0]
   str r0, [r1, #28]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #96]
   ldr r1, [sp, #0]
   str r0, [r1, #32]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #100]
   ldr r1, [sp, #0]
   str r0, [r1, #36]
   movs r0, #2
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #104]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #108]
   bl noBit
   movs r2, #64
   movs r3, #0
@@ -32636,7 +30380,7 @@ hoV6Hex:
   movs r4, r0
   movs r0, #48
   movs r1, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #112]
   bl u8eq
   movs r1, r0
   movs r0, r4
@@ -32677,14 +30421,14 @@ hoV6Hex:
   mov r1, r11
   bl muro_umul64
   movs r2, #48
-  str r0, [sp, #40]
-  str r1, [sp, #44]
-  ldr r0, [sp, #20]
+  str r0, [sp, #4]
+  str r1, [sp, #8]
+  ldr r0, [sp, #112]
   subs r0, r0, r2
   uxtb r0, r0
   movs r2, r0
-  ldr r0, [sp, #40]
-  ldr r1, [sp, #44]
+  ldr r0, [sp, #4]
+  ldr r1, [sp, #8]
   movs r3, #0
   adds r0, r0, r2
   adcs r1, r1, r3
@@ -32692,18 +30436,18 @@ hoV6Hex:
   str r0, [r2, #24]
   ldr r0, [sp, #0]
   str r1, [r0, #28]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #96]
   ldr r1, [sp, #0]
   str r0, [r1, #32]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #100]
   ldr r1, [sp, #0]
   str r0, [r1, #36]
   movs r0, #2
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #104]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #108]
   bl noBit
   movs r2, #64
   movs r3, #0
@@ -32746,14 +30490,14 @@ hoV6Hex:
   mov r1, r11
   bl muro_umul64
   movs r2, #48
-  str r0, [sp, #40]
-  str r1, [sp, #44]
-  ldr r0, [sp, #20]
+  str r0, [sp, #4]
+  str r1, [sp, #8]
+  ldr r0, [sp, #112]
   subs r0, r0, r2
   uxtb r0, r0
   movs r2, r0
-  ldr r0, [sp, #40]
-  ldr r1, [sp, #44]
+  ldr r0, [sp, #4]
+  ldr r1, [sp, #8]
   movs r3, #0
   adds r0, r0, r2
   adcs r1, r1, r3
@@ -32761,18 +30505,18 @@ hoV6Hex:
   str r0, [r2, #24]
   ldr r0, [sp, #0]
   str r1, [r0, #28]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #96]
   ldr r1, [sp, #0]
   str r0, [r1, #32]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #100]
   ldr r1, [sp, #0]
   str r0, [r1, #36]
   movs r0, #2
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #104]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #108]
   bl noBit
   movs r2, #64
   movs r3, #0
@@ -32790,15 +30534,12 @@ hoV6Hex:
   bl hoBad
 .Lp375_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r10, r7
-  ldr r7, [sp, #36]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size hoV6Hex, .-hoV6Hex
 
@@ -32809,15 +30550,12 @@ hoV6Hex:
 .thumb_func
 hoV6Colon:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r5, r2
   movs r6, r3
@@ -32830,14 +30568,12 @@ hoV6Colon:
   ldr r7, [sp, #92]
   mov r11, r7
   ldr r4, [sp, #96]
-  ldr r7, [sp, #100]
-  str r7, [sp, #4]
   movs r0, #8
   movs r1, #0
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl has
   cmp r0, #0
   bne .Lp376_M0
@@ -32859,7 +30595,7 @@ hoV6Colon:
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r2, r4
-  ldr r3, [sp, #4]
+  ldr r3, [sp, #100]
   bl hoGroupsOk
   cmp r0, #0
   bne .Lp376_M2
@@ -32906,7 +30642,7 @@ hoV6Colon:
   ldr r1, [sp, #0]
   str r0, [r1, #36]
   movs r0, r4
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl hoCommitFl
   ldr r2, [sp, #0]
   str r0, [r2, #40]
@@ -32919,7 +30655,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl has
   cmp r0, #0
   bne .Lp376_M3
@@ -32934,7 +30670,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl has
   bl not
   movs r6, r0
@@ -32943,7 +30679,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl has
   bl not
   movs r1, r0
@@ -32995,7 +30731,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl withBit
   movs r2, #16
   movs r3, #0
@@ -33011,7 +30747,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl has
   cmp r0, #0
   bne .Lp376_M5
@@ -33052,7 +30788,7 @@ hoV6Colon:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   bl withBit
   movs r2, #64
   movs r3, #0
@@ -33077,15 +30813,12 @@ hoV6Colon:
   bl hoBad
 .Lp376_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size hoV6Colon, .-hoV6Colon
 
@@ -33096,15 +30829,12 @@ hoV6Colon:
 .thumb_func
 hoV6Dot:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r0, r2
   movs r1, r3
@@ -33173,16 +30903,16 @@ hoV6Dot:
   movs r1, #0
   movs r2, #1
   movs r3, #0
-  str r0, [sp, #24]
-  str r1, [sp, #28]
+  str r0, [sp, #8]
+  str r1, [sp, #12]
   mov r0, r8
   mov r1, r9
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #24]
-  ldr r1, [sp, #28]
+  ldr r0, [sp, #8]
+  ldr r1, [sp, #12]
   bl u64lt
   cmp r0, #0
   bne .Lp377_M2
@@ -33223,15 +30953,12 @@ hoV6Dot:
   bl hoBad
 .Lp377_0:
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size hoV6Dot, .-hoV6Dot
 
@@ -33242,39 +30969,26 @@ hoV6Dot:
 .thumb_func
 hoV6Close:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #32]
-  mov r7, r9
-  str r7, [sp, #36]
-  mov r7, r10
-  str r7, [sp, #40]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #104]
-  str r7, [sp, #12]
-  ldr r7, [sp, #108]
-  str r7, [sp, #16]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #96]
   mov r10, r7
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #100]
   mov r11, r7
-  ldr r4, [sp, #120]
-  ldr r7, [sp, #124]
-  str r7, [sp, #20]
-  ldr r7, [sp, #128]
-  str r7, [sp, #24]
-  ldr r7, [sp, #132]
-  str r7, [sp, #28]
+  ldr r4, [sp, #104]
   movs r0, #8
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #112]
   movs r3, r1
-  ldr r1, [sp, #28]
+  ldr r1, [sp, #116]
   bl has
   cmp r0, #0
   bne .Lp378_M0
@@ -33290,13 +31004,13 @@ hoV6Close:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl hoGroupsOk
   cmp r0, #0
   bne .Lp378_M2
@@ -33309,21 +31023,21 @@ hoV6Close:
   movs r0, #16
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #112]
   movs r3, r1
-  ldr r1, [sp, #28]
+  ldr r1, [sp, #116]
   bl has
   mov r8, r0
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl hoFit
   movs r1, r0
   mov r0, r8
@@ -33377,23 +31091,23 @@ hoV6Close:
   movs r0, #64
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #112]
   movs r3, r1
-  ldr r1, [sp, #28]
+  ldr r1, [sp, #116]
   bl has
   mov r8, r0
   movs r0, #16
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #112]
   movs r3, r1
-  ldr r1, [sp, #28]
+  ldr r1, [sp, #116]
   bl has
   mov r9, r0
-  ldr r0, [sp, #12]
-  ldr r1, [sp, #16]
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl hoFit
   movs r1, r0
   mov r0, r9
@@ -33447,9 +31161,9 @@ hoV6Close:
   str r1, [r0, #44]
   b .Lp378_0
 .Lp378_1:
-  ldr r7, [sp, #24]
+  ldr r7, [sp, #112]
   str r7, [sp, #0]
-  ldr r7, [sp, #28]
+  ldr r7, [sp, #116]
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
@@ -33462,7 +31176,7 @@ hoV6Close:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r2, #4
@@ -33482,21 +31196,21 @@ hoV6Close:
   movs r0, #16
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #112]
   movs r3, r1
-  ldr r1, [sp, #28]
+  ldr r1, [sp, #116]
   bl has
   movs r4, r0
   movs r0, #2
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   movs r3, r1
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl hoFit
   movs r1, r0
   movs r0, r4
@@ -33547,15 +31261,12 @@ hoV6Close:
   str r1, [r0, #44]
 .Lp378_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #32]
-  mov r8, r7
-  ldr r7, [sp, #36]
-  mov r9, r7
-  ldr r7, [sp, #40]
-  mov r10, r7
-  ldr r7, [sp, #44]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size hoV6Close, .-hoV6Close
 
@@ -33566,34 +31277,27 @@ hoV6Close:
 .thumb_func
 hoV6Byte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  mov r7, r10
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #72]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   str r0, [sp, #40]
   str r2, [sp, #44]
   str r3, [sp, #48]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #128]
   mov r8, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #132]
   mov r9, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #136]
   mov r10, r7
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #140]
   mov r11, r7
-  ldr r4, [sp, #152]
-  ldr r6, [sp, #156]
-  ldr r5, [sp, #160]
-  ldr r7, [sp, #164]
-  str r7, [sp, #52]
-  ldr r7, [sp, #168]
-  str r7, [sp, #56]
-  ldr r0, [sp, #56]
+  ldr r4, [sp, #144]
+  ldr r6, [sp, #148]
+  ldr r5, [sp, #152]
+  ldr r0, [sp, #160]
   bl isHex
   cmp r0, #0
   bne .Lp379_M0
@@ -33601,7 +31305,7 @@ hoV6Byte:
 .Lp379_M0:
   movs r0, #58
   movs r1, r0
-  ldr r0, [sp, #56]
+  ldr r0, [sp, #160]
   bl u8eq
   cmp r0, #0
   bne .Lp379_M1
@@ -33609,7 +31313,7 @@ hoV6Byte:
 .Lp379_M1:
   movs r0, #46
   movs r1, r0
-  ldr r0, [sp, #56]
+  ldr r0, [sp, #160]
   bl u8eq
   cmp r0, #0
   bne .Lp379_M2
@@ -33617,7 +31321,7 @@ hoV6Byte:
 .Lp379_M2:
   movs r0, #93
   movs r1, r0
-  ldr r0, [sp, #56]
+  ldr r0, [sp, #160]
   bl u8eq
   cmp r0, #0
   bne .Lp379_M3
@@ -33638,7 +31342,7 @@ hoV6Byte:
   str r4, [sp, #16]
   str r6, [sp, #20]
   str r5, [sp, #24]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #40]
   ldr r2, [sp, #44]
@@ -33657,7 +31361,7 @@ hoV6Byte:
   str r4, [sp, #16]
   str r6, [sp, #20]
   str r5, [sp, #24]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #40]
   ldr r2, [sp, #44]
@@ -33672,7 +31376,7 @@ hoV6Byte:
   str r4, [sp, #8]
   str r6, [sp, #12]
   str r5, [sp, #16]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #156]
   str r7, [sp, #20]
   ldr r0, [sp, #40]
   ldr r2, [sp, #44]
@@ -33691,9 +31395,9 @@ hoV6Byte:
   str r4, [sp, #16]
   str r6, [sp, #20]
   str r5, [sp, #24]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #160]
   str r7, [sp, #32]
   ldr r0, [sp, #40]
   ldr r2, [sp, #44]
@@ -33701,15 +31405,12 @@ hoV6Byte:
   bl hoV6Hex
 .Lp379_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #60]
-  mov r8, r7
-  ldr r7, [sp, #64]
-  mov r9, r7
-  ldr r7, [sp, #68]
-  mov r10, r7
-  ldr r7, [sp, #72]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size hoV6Byte, .-hoV6Byte
 
@@ -33720,17 +31421,12 @@ hoV6Byte:
 .thumb_func
 hoOpen:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #44]
-  mov r7, r10
-  str r7, [sp, #48]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #52]
-  mov r7, r12
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   movs r4, r0
   movs r5, r1
   movs r0, #118
@@ -33764,26 +31460,26 @@ hoOpen:
   movs r2, #0
   movs r3, #0
   movs r6, #0
-  str r0, [sp, #60]
+  str r0, [sp, #40]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #60]
-  str r0, [sp, #60]
+  ldr r0, [sp, #40]
+  str r0, [sp, #40]
   movs r0, #0
   mov r8, r0
-  ldr r0, [sp, #60]
-  str r0, [sp, #60]
+  ldr r0, [sp, #40]
+  str r0, [sp, #40]
   movs r0, #0
   mov r9, r0
-  ldr r0, [sp, #60]
-  str r0, [sp, #60]
+  ldr r0, [sp, #40]
+  str r0, [sp, #40]
   movs r0, #0
   mov r10, r0
-  ldr r0, [sp, #60]
-  str r0, [sp, #60]
+  ldr r0, [sp, #40]
+  str r0, [sp, #40]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #60]
+  ldr r0, [sp, #40]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r6, [sp, #8]
@@ -33830,17 +31526,12 @@ hoOpen:
   str r1, [r4, #44]
 .Lp380_0:
   movs r0, r4
-  ldr r7, [sp, #40]
-  mov r8, r7
-  ldr r7, [sp, #44]
-  mov r9, r7
-  ldr r7, [sp, #48]
-  mov r10, r7
-  ldr r7, [sp, #52]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #56]
-  mov r12, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size hoOpen, .-hoOpen
 
@@ -33851,13 +31542,13 @@ hoOpen:
 .thumb_func
 hoRegByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #56]
   mov r8, r7
   mov r0, r8
   bl hoRegC
@@ -34017,9 +31708,9 @@ hoRegByte:
   str r1, [r4, #44]
 .Lp381_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hoRegByte, .-hoRegByte
 
@@ -34181,13 +31872,13 @@ hoPortB:
 .thumb_func
 hoVFut:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #56]
   mov r8, r7
   mov r0, r8
   bl isHex
@@ -34273,9 +31964,9 @@ hoVFut:
   str r1, [r4, #44]
 .Lp385_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hoVFut, .-hoVFut
 
@@ -34286,13 +31977,13 @@ hoVFut:
 .thumb_func
 hoVTailB:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #56]
   mov r8, r7
   movs r0, #93
   movs r1, r0
@@ -34381,9 +32072,9 @@ hoVTailB:
   bl hoBad
 .Lp386_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hoVTailB, .-hoVTailB
 
@@ -34442,21 +32133,16 @@ hoAfterB:
 .thumb_func
 hoByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
-  mov r7, r10
-  str r7, [sp, #56]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #60]
-  mov r7, r12
-  str r7, [sp, #64]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #40]
   movs r5, r2
   str r3, [sp, #44]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r8, r7
   movs r0, #9
   movs r1, #0
@@ -34573,8 +32259,8 @@ hoByte:
   bl hoAfterB
   b .Lp388_0
 .Lp388_17:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -34583,8 +32269,8 @@ hoByte:
   bl hoVTailB
   b .Lp388_0
 .Lp388_15:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -34593,20 +32279,20 @@ hoByte:
   bl hoVFut
   b .Lp388_0
 .Lp388_13:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
-  ldr r2, [sp, #136]
-  ldr r3, [sp, #140]
-  ldr r7, [sp, #144]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
+  ldr r7, [sp, #136]
   mov r12, r7
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #140]
   mov r9, r7
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #144]
   mov r10, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r11, r7
-  ldr r4, [sp, #160]
-  ldr r6, [sp, #164]
+  ldr r4, [sp, #152]
+  ldr r6, [sp, #156]
   str r2, [sp, #0]
   str r3, [sp, #4]
   mov r7, r12
@@ -34640,8 +32326,8 @@ hoByte:
   bl hoPortB
   b .Lp388_0
 .Lp388_7:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -34650,8 +32336,8 @@ hoByte:
   bl hoPct2
   b .Lp388_0
 .Lp388_5:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -34660,8 +32346,8 @@ hoByte:
   bl hoPct1
   b .Lp388_0
 .Lp388_3:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   mov r7, r8
   str r7, [sp, #0]
   movs r2, r0
@@ -34675,49 +32361,44 @@ hoByte:
   ldr r0, [sp, #44]
   ldr r1, [sp, #40]
   str r0, [r1, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #40]
   str r0, [r1, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #40]
   str r0, [r1, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #40]
   str r0, [r1, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #40]
   str r0, [r1, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   ldr r1, [sp, #40]
   str r0, [r1, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   ldr r1, [sp, #40]
   str r0, [r1, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   ldr r1, [sp, #40]
   str r0, [r1, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   ldr r1, [sp, #40]
   str r0, [r1, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   ldr r1, [sp, #40]
   str r0, [r1, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   ldr r1, [sp, #40]
   str r0, [r1, #44]
 .Lp388_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  ldr r7, [sp, #56]
-  mov r10, r7
-  ldr r7, [sp, #60]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #64]
-  mov r12, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size hoByte, .-hoByte
 
@@ -34761,11 +32442,10 @@ hoStart:
 .thumb_func
 hoFinish:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -34887,11 +32567,10 @@ hoFinish:
   movs r0, r2
   movs r1, r3
 .Lp390_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size hoFinish, .-hoFinish
 
@@ -35086,22 +32765,18 @@ originForm:
 .thumb_func
 hostFlagsOf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
-  mov r7, r12
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r9, r7
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r10, r7
   movs r0, #2
   movs r1, #0
@@ -35196,15 +32871,11 @@ hostFlagsOf:
   movs r0, r2
   movs r1, r3
 .Lp394_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
-  mov r12, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size hostFlagsOf, .-hostFlagsOf
 
@@ -35215,15 +32886,15 @@ hostFlagsOf:
 .thumb_func
 hostFlags:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #8]
+  mov r4, r8
+  push {r4}
+  sub sp, #40
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #72]
-  ldr r1, [sp, #76]
+  ldr r0, [sp, #64]
+  ldr r1, [sp, #68]
   bl hostClass
   str r0, [sp, #0]
   str r1, [sp, #4]
@@ -35232,9 +32903,9 @@ hostFlags:
   movs r2, r6
   mov r3, r8
   bl hostFlagsOf
-  ldr r7, [sp, #8]
-  mov r8, r7
-  add sp, #52
+  add sp, #40
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hostFlags, .-hostFlags
 
@@ -35245,49 +32916,24 @@ hostFlags:
 .thumb_func
 finishKnown:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
-  mov r7, r10
-  str r7, [sp, #88]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #92]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
-  ldr r7, [sp, #152]
-  str r7, [sp, #36]
-  ldr r7, [sp, #156]
-  str r7, [sp, #40]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #120]
   mov r10, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #124]
   mov r11, r7
-  ldr r7, [sp, #168]
-  str r7, [sp, #44]
-  ldr r7, [sp, #172]
-  str r7, [sp, #48]
-  ldr r7, [sp, #176]
-  str r7, [sp, #52]
-  ldr r7, [sp, #180]
-  str r7, [sp, #56]
-  ldr r7, [sp, #184]
-  str r7, [sp, #60]
-  ldr r7, [sp, #188]
-  str r7, [sp, #64]
-  ldr r7, [sp, #192]
-  str r7, [sp, #68]
-  ldr r7, [sp, #196]
-  str r7, [sp, #72]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #160]
   mov r8, r7
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #164]
   mov r9, r7
-  ldr r4, [sp, #208]
-  ldr r7, [sp, #212]
-  str r7, [sp, #76]
+  ldr r4, [sp, #168]
   movs r0, #1
   movs r1, #0
   movs r2, r0
@@ -35343,25 +32989,25 @@ finishKnown:
   bne .Lp396_M4
   b .Lp396_9
 .Lp396_M4:
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #128]
   str r7, [sp, #0]
-  ldr r7, [sp, #48]
+  ldr r7, [sp, #132]
   str r7, [sp, #4]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #136]
   str r7, [sp, #8]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #140]
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
   b .Lp396_0
 .Lp396_9:
@@ -35371,38 +33017,38 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   bl valueSlice
   movs r2, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #48]
+  ldr r1, [sp, #132]
   bl expApply
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #136]
   str r7, [sp, #8]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #140]
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
   b .Lp396_0
 .Lp396_7:
@@ -35412,40 +33058,40 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   bl valueSlice
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #44]
-  ldr r3, [sp, #48]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl teApply
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #136]
   str r7, [sp, #8]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #140]
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
   b .Lp396_0
 .Lp396_5:
@@ -35455,15 +33101,15 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   subs r0, r0, r2
   sbcs r1, r1, r3
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   movs r4, r5
   movs r5, r6
   orrs r3, r1
@@ -35487,26 +33133,26 @@ finishKnown:
 .Lp396_e3:
   movs r1, #0
 .Lp396_e1:
-  ldr r2, [sp, #44]
-  ldr r3, [sp, #48]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl finishConn
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #136]
   str r7, [sp, #8]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #140]
   str r7, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
   b .Lp396_0
 .Lp396_3:
@@ -35516,27 +33162,27 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   bl valueSlice
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #44]
-  ldr r3, [sp, #48]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl hostFlags
   mov r8, r0
   mov r9, r1
-  ldr r0, [sp, #60]
-  ldr r1, [sp, #64]
+  ldr r0, [sp, #144]
+  ldr r1, [sp, #148]
   bl hostBump
   movs r2, #0
   movs r3, #0
@@ -35544,17 +33190,17 @@ finishKnown:
   str r7, [sp, #0]
   mov r7, r9
   str r7, [sp, #4]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #136]
   str r7, [sp, #8]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #140]
   str r7, [sp, #12]
   str r0, [sp, #16]
   str r1, [sp, #20]
   str r2, [sp, #24]
   str r3, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
   b .Lp396_0
 .Lp396_1:
@@ -35564,20 +33210,20 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   bl valueSlice
   movs r2, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #48]
+  ldr r1, [sp, #132]
   bl clFlags
   mov r8, r0
   mov r9, r1
@@ -35587,22 +33233,22 @@ finishKnown:
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl contentEnd
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r0, r5
   movs r1, r6
   movs r2, r4
-  ldr r3, [sp, #76]
+  ldr r3, [sp, #172]
   bl valueSlice
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r0, [sp, #44]
-  ldr r1, [sp, #48]
-  ldr r2, [sp, #52]
-  ldr r3, [sp, #56]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
+  ldr r2, [sp, #136]
+  ldr r3, [sp, #140]
   bl clValue
   mov r7, r8
   str r7, [sp, #0]
@@ -35610,29 +33256,26 @@ finishKnown:
   str r7, [sp, #4]
   str r0, [sp, #8]
   str r1, [sp, #12]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
   ldr r0, [sp, #32]
-  ldr r2, [sp, #36]
-  ldr r3, [sp, #40]
+  ldr r2, [sp, #112]
+  ldr r3, [sp, #116]
   bl nextLine
 .Lp396_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  ldr r7, [sp, #88]
-  mov r10, r7
-  ldr r7, [sp, #92]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size finishKnown, .-finishKnown
 
@@ -35643,20 +33286,18 @@ finishKnown:
 .thumb_func
 nameBare:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r9, r7
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r10, r7
   mov r0, r9
   mov r1, r10
@@ -35700,13 +33341,11 @@ nameBare:
   movs r1, #1
   movs r0, r1
 .Lp397_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size nameBare, .-nameBare
 
@@ -35717,47 +33356,34 @@ nameBare:
 .thumb_func
 onColon:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #44]
-  mov r7, r10
-  str r7, [sp, #48]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #52]
+  push {r4, r5, r6, r7}
+  sub sp, #60
   str r0, [sp, #8]
   str r1, [sp, #12]
   str r2, [sp, #16]
-  ldr r7, [sp, #112]
-  str r7, [sp, #20]
+  ldr r4, [sp, #112]
   ldr r7, [sp, #116]
-  str r7, [sp, #24]
-  ldr r7, [sp, #120]
-  str r7, [sp, #28]
-  ldr r7, [sp, #124]
-  str r7, [sp, #32]
-  ldr r4, [sp, #128]
-  ldr r7, [sp, #132]
   mov r9, r7
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #120]
   mov r8, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #124]
   mov r11, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #128]
   mov r10, r7
-  ldr r6, [sp, #148]
-  ldr r5, [sp, #152]
-  ldr r7, [sp, #156]
-  str r7, [sp, #36]
-  ldr r7, [sp, #20]
+  ldr r6, [sp, #132]
+  ldr r5, [sp, #136]
+  ldr r7, [sp, #96]
   str r7, [sp, #0]
-  ldr r7, [sp, #24]
+  ldr r7, [sp, #100]
   str r7, [sp, #4]
   ldr r0, [sp, #12]
   ldr r1, [sp, #16]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl nameBare
   cmp r0, #0
   bne .Lp398_M0
@@ -35766,19 +33392,19 @@ onColon:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #96]
   movs r3, r1
-  ldr r1, [sp, #24]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
   str r0, [r2, #0]
   ldr r0, [sp, #8]
   str r1, [r0, #4]
-  ldr r0, [sp, #28]
+  ldr r0, [sp, #104]
   ldr r1, [sp, #8]
   str r0, [r1, #8]
-  ldr r0, [sp, #32]
+  ldr r0, [sp, #108]
   ldr r1, [sp, #8]
   str r0, [r1, #12]
   movs r0, #1
@@ -35814,7 +33440,7 @@ onColon:
   str r6, [r0, #44]
   ldr r0, [sp, #8]
   str r5, [r0, #48]
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #140]
   ldr r1, [sp, #8]
   str r0, [r1, #52]
   movs r0, #5
@@ -35826,9 +33452,9 @@ onColon:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #96]
   movs r3, r1
-  ldr r1, [sp, #24]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -35840,19 +33466,19 @@ onColon:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #96]
   movs r3, r1
-  ldr r1, [sp, #24]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
   str r0, [r2, #0]
   ldr r0, [sp, #8]
   str r1, [r0, #4]
-  ldr r0, [sp, #28]
+  ldr r0, [sp, #104]
   ldr r1, [sp, #8]
   str r0, [r1, #8]
-  ldr r0, [sp, #32]
+  ldr r0, [sp, #108]
   ldr r1, [sp, #8]
   str r0, [r1, #12]
   movs r0, #1
@@ -35885,17 +33511,17 @@ onColon:
   str r6, [r0, #44]
   ldr r0, [sp, #8]
   str r5, [r0, #48]
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #140]
   ldr r1, [sp, #8]
   str r0, [r1, #52]
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   subs r0, r0, r2
   sbcs r1, r1, r3
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   ldr r4, [sp, #12]
   ldr r5, [sp, #16]
   orrs r3, r1
@@ -35927,9 +33553,9 @@ onColon:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #96]
   movs r3, r1
-  ldr r1, [sp, #24]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -35938,15 +33564,12 @@ onColon:
   str r1, [r0, #68]
 .Lp398_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #40]
-  mov r8, r7
-  ldr r7, [sp, #44]
-  mov r9, r7
-  ldr r7, [sp, #48]
-  mov r10, r7
-  ldr r7, [sp, #52]
+  add sp, #60
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size onColon, .-onColon
 
@@ -35957,9 +33580,9 @@ onColon:
 .thumb_func
 crBefore:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -35991,9 +33614,9 @@ crBefore:
   movs r1, #1
   movs r0, r1
 .Lp399_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size crBefore, .-crBefore
 
@@ -36004,33 +33627,24 @@ crBefore:
 .thumb_func
 stepB:
   push {r4, r5, r6, r7, lr}
-  sub sp, #180
-  mov r7, r8
-  str r7, [sp, #124]
-  mov r7, r9
-  str r7, [sp, #128]
-  mov r7, r10
-  str r7, [sp, #132]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #136]
-  mov r7, r12
-  str r7, [sp, #140]
+  push {r4, r5, r6, r7}
+  sub sp, #124
   str r0, [sp, #72]
   str r1, [sp, #76]
   str r2, [sp, #80]
   mov r8, r3
-  ldr r7, [sp, #200]
-  str r7, [sp, #84]
-  ldr r7, [sp, #204]
-  str r7, [sp, #88]
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
   movs r2, #2
   movs r3, #0
   bl u64eq
   mov r11, r0
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
   movs r2, #3
   movs r3, #0
   bl u64eq
@@ -36049,8 +33663,8 @@ stepB:
   bne .Lp400_M1
   b .Lp400_3
 .Lp400_M1:
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
   movs r2, #4
   movs r3, #0
   bl u64eq
@@ -36058,8 +33672,8 @@ stepB:
   bne .Lp400_M2
   b .Lp400_5
 .Lp400_M2:
-  ldr r0, [sp, #224]
-  ldr r1, [sp, #228]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
   movs r2, #0
   movs r3, #0
   bl u64eq
@@ -36075,78 +33689,78 @@ stepB:
   bne .Lp400_M3
   b .Lp400_7
 .Lp400_M3:
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #168]
   ldr r1, [sp, #72]
   str r0, [r1, #0]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #172]
   ldr r1, [sp, #72]
   str r0, [r1, #4]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #72]
   str r0, [r1, #8]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #72]
   str r0, [r1, #12]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #72]
   str r0, [r1, #16]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #72]
   str r0, [r1, #20]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #72]
   str r0, [r1, #24]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #72]
   str r0, [r1, #28]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #200]
   ldr r1, [sp, #72]
   str r0, [r1, #32]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #204]
   ldr r1, [sp, #72]
   str r0, [r1, #36]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #72]
   str r0, [r1, #40]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #72]
   str r0, [r1, #44]
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #72]
   str r0, [r1, #48]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #72]
   str r0, [r1, #52]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #72]
   str r0, [r1, #56]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #72]
   str r0, [r1, #60]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #72]
   str r0, [r1, #64]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #72]
   str r0, [r1, #68]
   b .Lp400_0
 .Lp400_7:
-  ldr r0, [sp, #216]
-  ldr r1, [sp, #220]
-  ldr r2, [sp, #232]
-  ldr r3, [sp, #236]
-  ldr r7, [sp, #240]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #192]
+  ldr r3, [sp, #196]
+  ldr r7, [sp, #200]
   mov r12, r7
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #204]
   mov r8, r7
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #208]
   mov r11, r7
-  ldr r4, [sp, #252]
-  ldr r6, [sp, #256]
-  ldr r5, [sp, #260]
-  ldr r7, [sp, #84]
+  ldr r4, [sp, #212]
+  ldr r6, [sp, #216]
+  ldr r5, [sp, #220]
+  ldr r7, [sp, #160]
   str r7, [sp, #0]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #164]
   str r7, [sp, #4]
   str r0, [sp, #8]
   str r1, [sp, #12]
@@ -36167,103 +33781,95 @@ stepB:
   bl onColon
   b .Lp400_0
 .Lp400_5:
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #168]
   ldr r1, [sp, #72]
   str r0, [r1, #0]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #172]
   ldr r1, [sp, #72]
   str r0, [r1, #4]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #72]
   str r0, [r1, #8]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #72]
   str r0, [r1, #12]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #72]
   str r0, [r1, #16]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #72]
   str r0, [r1, #20]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #72]
   str r0, [r1, #24]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #72]
   str r0, [r1, #28]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #200]
   ldr r1, [sp, #72]
   str r0, [r1, #32]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #204]
   ldr r1, [sp, #72]
   str r0, [r1, #36]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #72]
   str r0, [r1, #40]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #72]
   str r0, [r1, #44]
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #72]
   str r0, [r1, #48]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #72]
   str r0, [r1, #52]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #72]
   str r0, [r1, #56]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #72]
   str r0, [r1, #60]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #72]
   str r0, [r1, #64]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #72]
   str r0, [r1, #68]
   b .Lp400_0
 .Lp400_3:
   ldr r0, [sp, #76]
   ldr r1, [sp, #80]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r2, [sp, #160]
+  ldr r3, [sp, #164]
   bl crBefore
   cmp r0, #0
   bne .Lp400_M4
   b .Lp400_9
 .Lp400_M4:
-  ldr r4, [sp, #216]
-  ldr r5, [sp, #220]
-  ldr r6, [sp, #224]
-  ldr r7, [sp, #228]
+  ldr r4, [sp, #176]
+  ldr r5, [sp, #180]
+  ldr r6, [sp, #184]
+  ldr r7, [sp, #188]
   mov r8, r7
-  ldr r0, [sp, #232]
-  ldr r1, [sp, #236]
+  ldr r0, [sp, #192]
+  ldr r1, [sp, #196]
   movs r2, #32
   lsls r2, r2, #8
   movs r3, #0
   bl withBit
-  ldr r2, [sp, #240]
-  ldr r3, [sp, #244]
-  ldr r7, [sp, #248]
+  ldr r2, [sp, #200]
+  ldr r3, [sp, #204]
+  ldr r7, [sp, #208]
   mov r12, r7
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #212]
   mov r11, r7
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #216]
   mov r10, r7
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #220]
   mov r9, r7
-  ldr r7, [sp, #264]
-  str r7, [sp, #92]
-  ldr r7, [sp, #268]
-  str r7, [sp, #96]
-  ldr r7, [sp, #272]
-  str r7, [sp, #100]
-  ldr r7, [sp, #276]
-  str r7, [sp, #104]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #160]
   str r7, [sp, #0]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #164]
   str r7, [sp, #4]
   str r4, [sp, #8]
   str r5, [sp, #12]
@@ -36282,13 +33888,13 @@ stepB:
   str r7, [sp, #48]
   mov r7, r9
   str r7, [sp, #52]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #224]
   str r7, [sp, #56]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #228]
   str r7, [sp, #60]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #232]
   str r7, [sp, #64]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #236]
   str r7, [sp, #68]
   ldr r0, [sp, #72]
   ldr r1, [sp, #76]
@@ -36296,34 +33902,26 @@ stepB:
   bl finishLine
   b .Lp400_0
 .Lp400_9:
-  ldr r0, [sp, #216]
-  ldr r1, [sp, #220]
-  ldr r2, [sp, #224]
-  ldr r3, [sp, #228]
-  ldr r4, [sp, #232]
-  ldr r5, [sp, #236]
-  ldr r6, [sp, #240]
-  ldr r7, [sp, #244]
+  ldr r0, [sp, #176]
+  ldr r1, [sp, #180]
+  ldr r2, [sp, #184]
+  ldr r3, [sp, #188]
+  ldr r4, [sp, #192]
+  ldr r5, [sp, #196]
+  ldr r6, [sp, #200]
+  ldr r7, [sp, #204]
   mov r12, r7
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #208]
   mov r8, r7
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #212]
   mov r9, r7
-  ldr r7, [sp, #256]
+  ldr r7, [sp, #216]
   mov r10, r7
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #220]
   mov r11, r7
-  ldr r7, [sp, #264]
-  str r7, [sp, #108]
-  ldr r7, [sp, #268]
-  str r7, [sp, #112]
-  ldr r7, [sp, #272]
-  str r7, [sp, #116]
-  ldr r7, [sp, #276]
-  str r7, [sp, #120]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #160]
   str r7, [sp, #0]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #164]
   str r7, [sp, #4]
   str r0, [sp, #8]
   str r1, [sp, #12]
@@ -36342,13 +33940,13 @@ stepB:
   str r7, [sp, #48]
   mov r7, r11
   str r7, [sp, #52]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #224]
   str r7, [sp, #56]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #228]
   str r7, [sp, #60]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #232]
   str r7, [sp, #64]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #236]
   str r7, [sp, #68]
   ldr r0, [sp, #72]
   ldr r1, [sp, #76]
@@ -36356,73 +33954,68 @@ stepB:
   bl finishLine
   b .Lp400_0
 .Lp400_1:
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #168]
   ldr r1, [sp, #72]
   str r0, [r1, #0]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #172]
   ldr r1, [sp, #72]
   str r0, [r1, #4]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #176]
   ldr r1, [sp, #72]
   str r0, [r1, #8]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #180]
   ldr r1, [sp, #72]
   str r0, [r1, #12]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #184]
   ldr r1, [sp, #72]
   str r0, [r1, #16]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #188]
   ldr r1, [sp, #72]
   str r0, [r1, #20]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #192]
   ldr r1, [sp, #72]
   str r0, [r1, #24]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #196]
   ldr r1, [sp, #72]
   str r0, [r1, #28]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #200]
   ldr r1, [sp, #72]
   str r0, [r1, #32]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #204]
   ldr r1, [sp, #72]
   str r0, [r1, #36]
-  ldr r0, [sp, #248]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #72]
   str r0, [r1, #40]
-  ldr r0, [sp, #252]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #72]
   str r0, [r1, #44]
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #72]
   str r0, [r1, #48]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #72]
   str r0, [r1, #52]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #72]
   str r0, [r1, #56]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #72]
   str r0, [r1, #60]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #72]
   str r0, [r1, #64]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #72]
   str r0, [r1, #68]
 .Lp400_0:
   ldr r0, [sp, #72]
-  ldr r7, [sp, #124]
-  mov r8, r7
-  ldr r7, [sp, #128]
-  mov r9, r7
-  ldr r7, [sp, #132]
-  mov r10, r7
-  ldr r7, [sp, #136]
+  add sp, #124
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #140]
-  mov r12, r7
-  add sp, #180
   pop {r4, r5, r6, r7, pc}
 .size stepB, .-stepB
 
@@ -36433,11 +34026,10 @@ stepB:
 .thumb_func
 scan:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #116
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -36509,11 +34101,10 @@ scan:
   b .Lp401_0
 .Lp401_1:
   movs r0, r4
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  add sp, #124
+  add sp, #116
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size scan, .-scan
 
@@ -36523,15 +34114,15 @@ scan:
 .thumb_func
 step10:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #80]
+  mov r4, r8
+  push {r4}
+  sub sp, #112
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
   movs r2, r0
   movs r0, r5
   movs r3, r1
@@ -36539,41 +34130,41 @@ step10:
   bl byteIndex
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #8]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #12]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #16]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #20]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #24]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #28]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #32]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #36]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #40]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #44]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #48]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #52]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #56]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #60]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #64]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #68]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #72]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #76]
   movs r0, r4
   movs r1, r5
@@ -36581,9 +34172,9 @@ step10:
   mov r3, r8
   bl stepB
   movs r0, r4
-  ldr r7, [sp, #80]
-  mov r8, r7
-  add sp, #124
+  add sp, #112
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size step10, .-step10
 
@@ -36828,15 +34419,12 @@ cursorDone:
 .thumb_func
 packOkCur:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #68]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -36978,15 +34566,12 @@ packOkCur:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  ldr r7, [sp, #68]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size packOkCur, .-packOkCur
 
@@ -36997,52 +34582,47 @@ packOkCur:
 .thumb_func
 packCur:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
-  mov r7, r12
-  str r7, [sp, #80]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r9, r7
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r10, r7
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #0]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #4]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #8]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #12]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #16]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #20]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #24]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #28]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #32]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #36]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #40]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #44]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #48]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
@@ -37069,33 +34649,33 @@ packCur:
   adcs r1, r1, r3
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37123,33 +34703,33 @@ packCur:
   orrs r1, r3
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37175,33 +34755,33 @@ packCur:
   orrs r1, r3
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37239,17 +34819,12 @@ packCur:
   movs r0, r2
   movs r1, r3
 .Lp418_0:
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #80]
-  mov r12, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size packCur, .-packCur
 
@@ -37260,15 +34835,12 @@ packCur:
 .thumb_func
 packOkFl:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #68]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -37431,15 +35003,12 @@ packOkFl:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  ldr r7, [sp, #68]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size packOkFl, .-packOkFl
 
@@ -37450,48 +35019,43 @@ packOkFl:
 .thumb_func
 packFl:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #68]
-  mov r7, r12
-  str r7, [sp, #72]
+  push {r4, r5, r6, r7}
+  sub sp, #92
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #0]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #4]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #8]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #12]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #16]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #20]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #24]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #28]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #32]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #36]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #40]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #44]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #48]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37506,33 +35070,33 @@ packFl:
   movs r1, #0
   b .Lp420_0
 .Lp420_1:
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #0]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #4]
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #8]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #12]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #16]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #20]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #24]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #28]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #32]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #36]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #40]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #44]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #48]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37541,33 +35105,33 @@ packFl:
   bl scanFl
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #0]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #4]
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #8]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #12]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #16]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #20]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #24]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #28]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #32]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #36]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #40]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #44]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #48]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37595,33 +35159,33 @@ packFl:
   orrs r1, r3
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #0]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #4]
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #8]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #12]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #16]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #20]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #24]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #28]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #32]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #36]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #40]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #44]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #48]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37649,33 +35213,33 @@ packFl:
   orrs r1, r3
   mov r9, r0
   mov r10, r1
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #0]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #4]
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #8]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #12]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #16]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #20]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #24]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #28]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #32]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #36]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #40]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #44]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #48]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -37713,17 +35277,12 @@ packFl:
   movs r0, r2
   movs r1, r3
 .Lp420_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  ldr r7, [sp, #68]
+  add sp, #92
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #72]
-  mov r12, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size packFl, .-packFl
 
@@ -37734,15 +35293,12 @@ packFl:
 .thumb_func
 unpackSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -37869,15 +35425,12 @@ unpackSt:
   str r0, [r4, #64]
   str r1, [r4, #68]
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #52
   pop {r4, r5, r6, r7, pc}
 .size unpackSt, .-unpackSt
 
@@ -37888,22 +35441,17 @@ unpackSt:
 .thumb_func
 cursorLive:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #76]
   mov r9, r7
   movs r0, r4
   movs r1, r5
@@ -38171,17 +35719,12 @@ cursorLive:
 .Lp422_2:
   movs r0, r1
 .Lp422_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #16]
-  mov r12, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size cursorLive, .-cursorLive
 
@@ -38192,15 +35735,12 @@ cursorLive:
 .thumb_func
 scanTail:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r8
-  str r7, [sp, #96]
-  mov r7, r9
-  str r7, [sp, #100]
-  mov r7, r10
-  str r7, [sp, #104]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #108]
+  push {r4, r5, r6, r7}
+  sub sp, #132
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -38250,8 +35790,8 @@ scanTail:
   mov r3, r9
   subs r0, r0, r2
   sbcs r1, r1, r3
-  str r4, [sp, #112]
-  str r5, [sp, #116]
+  str r4, [sp, #96]
+  str r5, [sp, #100]
   mov r2, r8
   mov r3, r9
   movs r4, r5
@@ -38277,8 +35817,8 @@ scanTail:
 .Lp423_e3:
   movs r1, #0
 .Lp423_e1:
-  ldr r4, [sp, #112]
-  ldr r5, [sp, #116]
+  ldr r4, [sp, #96]
+  ldr r5, [sp, #100]
   movs r2, r0
   mov r10, r2
   movs r0, r1
@@ -38349,15 +35889,12 @@ scanTail:
   b .Lp423_0
 .Lp423_1:
   movs r0, r4
-  ldr r7, [sp, #96]
-  mov r8, r7
-  ldr r7, [sp, #100]
-  mov r9, r7
-  ldr r7, [sp, #104]
-  mov r10, r7
-  ldr r7, [sp, #108]
+  add sp, #132
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #148
   pop {r4, r5, r6, r7, pc}
 .size scanTail, .-scanTail
 
@@ -38367,28 +35904,26 @@ scanTail:
 .thumb_func
 step11:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
-  mov r7, r10
-  str r7, [sp, #88]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #112
   movs r4, r0
   movs r5, r1
   movs r6, r2
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #144]
   mov r8, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r9, r7
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r10, r7
-  ldr r0, [sp, #164]
-  ldr r1, [sp, #168]
+  ldr r0, [sp, #156]
+  ldr r1, [sp, #160]
   movs r2, r6
   movs r3, #0
-  str r0, [sp, #92]
-  str r1, [sp, #96]
+  str r0, [sp, #80]
+  str r1, [sp, #84]
   movs r0, r2
   movs r1, r3
   mov r2, r8
@@ -38397,12 +35932,12 @@ step11:
   sbcs r1, r1, r3
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #92]
-  ldr r1, [sp, #96]
-  str r4, [sp, #92]
-  str r5, [sp, #96]
-  str r0, [sp, #100]
-  str r1, [sp, #104]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
+  str r4, [sp, #80]
+  str r5, [sp, #84]
+  str r0, [sp, #88]
+  str r1, [sp, #92]
   movs r0, r2
   movs r1, r3
   mov r2, r8
@@ -38432,10 +35967,10 @@ step11:
 .Lp424_e1:
   movs r2, r0
   movs r3, r1
-  ldr r4, [sp, #92]
-  ldr r5, [sp, #96]
-  ldr r0, [sp, #100]
-  ldr r1, [sp, #104]
+  ldr r4, [sp, #80]
+  ldr r5, [sp, #84]
+  ldr r0, [sp, #88]
+  ldr r1, [sp, #92]
   movs r7, r2
   movs r2, r0
   movs r0, r7
@@ -38451,41 +35986,41 @@ step11:
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #8]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #12]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #16]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #20]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #24]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #28]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #32]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #36]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #40]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #44]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #48]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #52]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #56]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #60]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #64]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #68]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #72]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #76]
   movs r0, r4
   movs r1, r5
@@ -38493,13 +36028,11 @@ step11:
   mov r3, r10
   bl stepB
   movs r0, r4
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  ldr r7, [sp, #88]
-  mov r10, r7
-  add sp, #132
+  add sp, #112
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size step11, .-step11
 
@@ -38510,33 +36043,26 @@ step11:
 .thumb_func
 scanAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #220
-  mov r7, r8
-  str r7, [sp, #96]
-  mov r7, r9
-  str r7, [sp, #100]
-  mov r7, r10
-  str r7, [sp, #104]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #108]
+  push {r4, r5, r6, r7}
+  sub sp, #196
   str r0, [sp, #80]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #240]
+  ldr r7, [sp, #232]
   mov r8, r7
-  ldr r7, [sp, #244]
+  ldr r7, [sp, #236]
   mov r9, r7
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #240]
   mov r10, r7
-  ldr r7, [sp, #252]
+  ldr r7, [sp, #244]
   mov r11, r7
-  ldr r7, [sp, #256]
-  str r7, [sp, #84]
-  ldr r7, [sp, #260]
-  str r7, [sp, #88]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #248]
   str r7, [sp, #0]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #252]
   str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
@@ -38548,8 +36074,8 @@ scanAt:
   b .Lp425_1
 .Lp425_M0:
   ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
+  ldr r1, [sp, #248]
+  ldr r2, [sp, #252]
   bl scan
   b .Lp425_0
 .Lp425_1:
@@ -38557,7 +36083,7 @@ scanAt:
   movs r1, r6
   bl cursorDone
   movs r4, r0
-  str r1, [sp, #92]
+  str r1, [sp, #84]
   mov r7, r8
   str r7, [sp, #0]
   mov r7, r9
@@ -38566,64 +36092,61 @@ scanAt:
   str r7, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  add r0, sp, #144
+  add r0, sp, #120
   movs r2, r5
   movs r3, r6
   bl unpackSt
   str r4, [sp, #0]
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #84]
   str r7, [sp, #4]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #168]
   str r0, [sp, #56]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #172]
   str r0, [sp, #60]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #176]
   str r0, [sp, #64]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #180]
   str r0, [sp, #68]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #184]
   str r0, [sp, #72]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #188]
   str r0, [sp, #76]
   ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
+  ldr r1, [sp, #248]
+  ldr r2, [sp, #252]
   bl scanTail
 .Lp425_0:
   ldr r0, [sp, #80]
-  ldr r7, [sp, #96]
-  mov r8, r7
-  ldr r7, [sp, #100]
-  mov r9, r7
-  ldr r7, [sp, #104]
-  mov r10, r7
-  ldr r7, [sp, #108]
+  add sp, #196
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #220
   pop {r4, r5, r6, r7, pc}
 .size scanAt, .-scanAt
 
@@ -38634,15 +36157,12 @@ scanAt:
 .thumb_func
 scanFor:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #32]
-  mov r7, r9
-  str r7, [sp, #36]
-  mov r7, r10
-  str r7, [sp, #40]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #68
   str r0, [sp, #24]
   movs r0, r2
   movs r1, r3
@@ -38657,10 +36177,8 @@ scanFor:
   ldr r7, [sp, #124]
   mov r11, r7
   ldr r4, [sp, #128]
-  ldr r7, [sp, #132]
-  str r7, [sp, #28]
   movs r2, r4
-  ldr r3, [sp, #28]
+  ldr r3, [sp, #132]
   bl endKnown
   cmp r0, #0
   bne .Lp426_M0
@@ -38675,7 +36193,7 @@ scanFor:
   mov r7, r11
   str r7, [sp, #12]
   str r4, [sp, #16]
-  ldr r7, [sp, #28]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
   movs r2, r5
@@ -38685,19 +36203,16 @@ scanFor:
 .Lp426_1:
   ldr r0, [sp, #24]
   movs r1, r4
-  ldr r2, [sp, #28]
+  ldr r2, [sp, #132]
   bl scan
 .Lp426_0:
   ldr r0, [sp, #24]
-  ldr r7, [sp, #32]
-  mov r8, r7
-  ldr r7, [sp, #36]
-  mov r9, r7
-  ldr r7, [sp, #40]
-  mov r10, r7
-  ldr r7, [sp, #44]
+  add sp, #68
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #84
   pop {r4, r5, r6, r7, pc}
 .size scanFor, .-scanFor
 
@@ -38748,40 +36263,35 @@ back3:
 .thumb_func
 headerEndRel:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
-  mov r7, r12
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #72]
   mov r9, r7
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #76]
   mov r10, r7
   movs r0, r4
   movs r1, r5
   bl crlfEnd
   movs r2, r5
   movs r3, #0
-  str r0, [sp, #20]
+  str r0, [sp, #0]
   movs r0, #1
   mov r12, r0
-  ldr r0, [sp, #20]
-  str r0, [sp, #20]
+  ldr r0, [sp, #0]
+  str r0, [sp, #0]
   movs r0, #0
   mov r11, r0
-  ldr r0, [sp, #20]
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  ldr r0, [sp, #0]
+  str r0, [sp, #0]
+  str r1, [sp, #4]
   movs r0, r2
   movs r1, r3
   mov r2, r12
@@ -38790,8 +36300,8 @@ headerEndRel:
   adcs r1, r1, r3
   movs r2, r0
   movs r3, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #0]
+  ldr r1, [sp, #4]
   bl u64eq
   cmp r0, #0
   bne .Lp428_M0
@@ -38819,17 +36329,12 @@ headerEndRel:
   movs r0, r2
   movs r1, r3
 .Lp428_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #16]
-  mov r12, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size headerEndRel, .-headerEndRel
 
@@ -38840,17 +36345,12 @@ headerEndRel:
 .thumb_func
 headerEndFrom:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
-  mov r7, r12
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   str r1, [sp, #8]
   movs r6, r2
@@ -38968,17 +36468,12 @@ headerEndFrom:
   movs r0, r2
   movs r1, r3
 .Lp429_0:
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #28]
-  mov r12, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size headerEndFrom, .-headerEndFrom
 
@@ -38989,20 +36484,18 @@ headerEndFrom:
 .thumb_func
 rememberFrom:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #64]
   mov r9, r7
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r10, r7
   movs r0, r4
   movs r1, r5
@@ -39026,13 +36519,11 @@ rememberFrom:
   movs r0, r4
   movs r1, r5
 .Lp430_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size rememberFrom, .-rememberFrom
 
@@ -39043,11 +36534,10 @@ rememberFrom:
 .thumb_func
 headersOkSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #92
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -39129,11 +36619,10 @@ headersOkSt:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  add sp, #100
+  add sp, #92
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size headersOkSt, .-headersOkSt
 
@@ -39232,40 +36721,40 @@ sawCLSt:
 .thumb_func
 contentLengthSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
+  mov r4, r8
+  push {r4}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -39280,33 +36769,33 @@ contentLengthSt:
   movs r1, #0
   b .Lp434_0
 .Lp434_1:
-  ldr r2, [sp, #120]
+  ldr r2, [sp, #112]
   str r2, [sp, #0]
-  ldr r2, [sp, #124]
+  ldr r2, [sp, #116]
   str r2, [sp, #4]
-  ldr r2, [sp, #128]
+  ldr r2, [sp, #120]
   str r2, [sp, #8]
-  ldr r2, [sp, #132]
+  ldr r2, [sp, #124]
   str r2, [sp, #12]
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #16]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #20]
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #24]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #28]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #32]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #36]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #40]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #44]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #48]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -39318,9 +36807,9 @@ contentLengthSt:
   movs r0, r2
   movs r1, r3
 .Lp434_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  add sp, #100
+  add sp, #88
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size contentLengthSt, .-contentLengthSt
 
@@ -39372,15 +36861,15 @@ hostCountSt:
 .thumb_func
 hostBadSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
+  mov r4, r8
+  push {r4}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #176]
-  ldr r1, [sp, #180]
+  ldr r0, [sp, #168]
+  ldr r1, [sp, #172]
   bl versionTok
   ldr r2, .Lp436_e0
   b .Lp436_e1
@@ -39394,6 +36883,116 @@ hostBadSt:
   bne .Lp436_M0
   b .Lp436_1
 .Lp436_M0:
+  ldr r0, [sp, #112]
+  str r0, [sp, #0]
+  ldr r0, [sp, #116]
+  str r0, [sp, #4]
+  ldr r0, [sp, #120]
+  str r0, [sp, #8]
+  ldr r0, [sp, #124]
+  str r0, [sp, #12]
+  ldr r0, [sp, #128]
+  str r0, [sp, #16]
+  ldr r0, [sp, #132]
+  str r0, [sp, #20]
+  ldr r0, [sp, #136]
+  str r0, [sp, #24]
+  ldr r0, [sp, #140]
+  str r0, [sp, #28]
+  ldr r0, [sp, #144]
+  str r0, [sp, #32]
+  ldr r0, [sp, #148]
+  str r0, [sp, #36]
+  ldr r0, [sp, #152]
+  str r0, [sp, #40]
+  ldr r0, [sp, #156]
+  str r0, [sp, #44]
+  ldr r0, [sp, #160]
+  str r0, [sp, #48]
+  ldr r0, [sp, #164]
+  str r0, [sp, #52]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  mov r3, r8
+  bl hostCountSt
+  movs r2, #1
+  movs r3, #0
+  bl u64eq
+  bl not
+  b .Lp436_0
+.Lp436_1:
+  ldr r1, [sp, #112]
+  str r1, [sp, #0]
+  ldr r1, [sp, #116]
+  str r1, [sp, #4]
+  ldr r1, [sp, #120]
+  str r1, [sp, #8]
+  ldr r1, [sp, #124]
+  str r1, [sp, #12]
+  ldr r1, [sp, #128]
+  str r1, [sp, #16]
+  ldr r1, [sp, #132]
+  str r1, [sp, #20]
+  ldr r1, [sp, #136]
+  str r1, [sp, #24]
+  ldr r1, [sp, #140]
+  str r1, [sp, #28]
+  ldr r1, [sp, #144]
+  str r1, [sp, #32]
+  ldr r1, [sp, #148]
+  str r1, [sp, #36]
+  ldr r1, [sp, #152]
+  str r1, [sp, #40]
+  ldr r1, [sp, #156]
+  str r1, [sp, #44]
+  ldr r1, [sp, #160]
+  str r1, [sp, #48]
+  ldr r1, [sp, #164]
+  str r1, [sp, #52]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  mov r3, r8
+  bl hostCountSt
+  movs r2, r1
+  movs r1, r0
+  movs r3, #2
+  movs r4, #0
+  movs r0, r1
+  movs r1, r2
+  movs r2, r3
+  movs r3, r4
+  bl u64eq
+  movs r1, r0
+  movs r0, r1
+.Lp436_0:
+  add sp, #88
+  pop {r4}
+  mov r8, r4
+  pop {r4, r5, r6, r7, pc}
+.size hostBadSt, .-hostBadSt
+
+.text
+.align 1
+.global keepOfSt
+.type keepOfSt, %function
+.thumb_func
+keepOfSt:
+  push {r4, r5, r6, r7, lr}
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #88
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  mov r8, r3
+  ldr r7, [sp, #176]
+  mov r9, r7
+  ldr r7, [sp, #180]
+  mov r10, r7
   ldr r0, [sp, #120]
   str r0, [sp, #0]
   ldr r0, [sp, #124]
@@ -39426,13 +37025,19 @@ hostBadSt:
   movs r1, r5
   movs r2, r6
   mov r3, r8
-  bl hostCountSt
-  movs r2, #1
+  bl scanFl
+  movs r2, #64
   movs r3, #0
-  bl u64eq
-  bl not
-  b .Lp436_0
-.Lp436_1:
+  bl has
+  cmp r0, #0
+  bne .Lp437_M0
+  b .Lp437_1
+.Lp437_M0:
+  mov r0, r9
+  mov r1, r10
+  bl keepDefault
+  b .Lp437_0
+.Lp437_1:
   ldr r1, [sp, #120]
   str r1, [sp, #0]
   ldr r1, [sp, #124]
@@ -39465,124 +37070,6 @@ hostBadSt:
   movs r1, r5
   movs r2, r6
   mov r3, r8
-  bl hostCountSt
-  movs r2, r1
-  movs r1, r0
-  movs r3, #2
-  movs r4, #0
-  movs r0, r1
-  movs r1, r2
-  movs r2, r3
-  movs r3, r4
-  bl u64eq
-  movs r1, r0
-  movs r0, r1
-.Lp436_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  add sp, #100
-  pop {r4, r5, r6, r7, pc}
-.size hostBadSt, .-hostBadSt
-
-.text
-.align 1
-.global keepOfSt
-.type keepOfSt, %function
-.thumb_func
-keepOfSt:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
-  movs r4, r0
-  movs r5, r1
-  movs r6, r2
-  mov r8, r3
-  ldr r7, [sp, #184]
-  mov r9, r7
-  ldr r7, [sp, #188]
-  mov r10, r7
-  ldr r0, [sp, #128]
-  str r0, [sp, #0]
-  ldr r0, [sp, #132]
-  str r0, [sp, #4]
-  ldr r0, [sp, #136]
-  str r0, [sp, #8]
-  ldr r0, [sp, #140]
-  str r0, [sp, #12]
-  ldr r0, [sp, #144]
-  str r0, [sp, #16]
-  ldr r0, [sp, #148]
-  str r0, [sp, #20]
-  ldr r0, [sp, #152]
-  str r0, [sp, #24]
-  ldr r0, [sp, #156]
-  str r0, [sp, #28]
-  ldr r0, [sp, #160]
-  str r0, [sp, #32]
-  ldr r0, [sp, #164]
-  str r0, [sp, #36]
-  ldr r0, [sp, #168]
-  str r0, [sp, #40]
-  ldr r0, [sp, #172]
-  str r0, [sp, #44]
-  ldr r0, [sp, #176]
-  str r0, [sp, #48]
-  ldr r0, [sp, #180]
-  str r0, [sp, #52]
-  movs r0, r4
-  movs r1, r5
-  movs r2, r6
-  mov r3, r8
-  bl scanFl
-  movs r2, #64
-  movs r3, #0
-  bl has
-  cmp r0, #0
-  bne .Lp437_M0
-  b .Lp437_1
-.Lp437_M0:
-  mov r0, r9
-  mov r1, r10
-  bl keepDefault
-  b .Lp437_0
-.Lp437_1:
-  ldr r1, [sp, #128]
-  str r1, [sp, #0]
-  ldr r1, [sp, #132]
-  str r1, [sp, #4]
-  ldr r1, [sp, #136]
-  str r1, [sp, #8]
-  ldr r1, [sp, #140]
-  str r1, [sp, #12]
-  ldr r1, [sp, #144]
-  str r1, [sp, #16]
-  ldr r1, [sp, #148]
-  str r1, [sp, #20]
-  ldr r1, [sp, #152]
-  str r1, [sp, #24]
-  ldr r1, [sp, #156]
-  str r1, [sp, #28]
-  ldr r1, [sp, #160]
-  str r1, [sp, #32]
-  ldr r1, [sp, #164]
-  str r1, [sp, #36]
-  ldr r1, [sp, #168]
-  str r1, [sp, #40]
-  ldr r1, [sp, #172]
-  str r1, [sp, #44]
-  ldr r1, [sp, #176]
-  str r1, [sp, #48]
-  ldr r1, [sp, #180]
-  str r1, [sp, #52]
-  movs r0, r4
-  movs r1, r5
-  movs r2, r6
-  mov r3, r8
   bl scanFl
   movs r2, r1
   movs r1, r0
@@ -39606,13 +37093,11 @@ keepOfSt:
 .Lp437_2:
   movs r0, r1
 .Lp437_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  add sp, #108
+  add sp, #88
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size keepOfSt, .-keepOfSt
 
@@ -39623,15 +37108,12 @@ keepOfSt:
 .thumb_func
 bodyShortSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -39731,15 +37213,12 @@ bodyShortSt:
   movs r1, r0
   ldr r0, [sp, #56]
   bl and
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size bodyShortSt, .-bodyShortSt
 
@@ -40097,24 +37576,19 @@ bodyAt:
 .thumb_func
 bodyLenSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
-  mov r7, r12
-  str r7, [sp, #80]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r9, r7
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r10, r7
   mov r0, r9
   mov r1, r10
@@ -40127,33 +37601,33 @@ bodyLenSt:
   movs r1, #0
   b .Lp446_0
 .Lp446_1:
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -40161,33 +37635,33 @@ bodyLenSt:
   mov r3, r8
   bl sawCLSt
   mov r11, r0
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
@@ -40214,59 +37688,59 @@ bodyLenSt:
   movs r3, #0
   b .Lp446_2
 .Lp446_3:
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #136]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #140]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #144]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -40283,17 +37757,12 @@ bodyLenSt:
   movs r0, r2
   movs r1, r3
 .Lp446_0:
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #80]
-  mov r12, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size bodyLenSt, .-bodyLenSt
 
@@ -40357,17 +37826,12 @@ bodyLen:
 .thumb_func
 bodyViewSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #68]
-  mov r7, r9
-  str r7, [sp, #72]
-  mov r7, r10
-  str r7, [sp, #76]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #80]
-  mov r7, r12
-  str r7, [sp, #84]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -40646,17 +38110,12 @@ bodyViewSt:
   movs r0, r2
   movs r1, r3
 .Lp448_0:
-  ldr r7, [sp, #68]
-  mov r8, r7
-  ldr r7, [sp, #72]
-  mov r9, r7
-  ldr r7, [sp, #76]
-  mov r10, r7
-  ldr r7, [sp, #80]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #84]
-  mov r12, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size bodyViewSt, .-bodyViewSt
 
@@ -40834,15 +38293,12 @@ step12:
 .thumb_func
 knownMethod:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   ldr r0, .Lp453_e0
@@ -40953,15 +38409,12 @@ knownMethod:
   movs r1, r0
   ldr r0, [sp, #0]
   bl or
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size knownMethod, .-knownMethod
 
@@ -41117,11 +38570,10 @@ teBadSt:
 .thumb_func
 teUnkSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #92
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -41204,11 +38656,10 @@ teUnkSt:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  add sp, #100
+  add sp, #92
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size teUnkSt, .-teUnkSt
 
@@ -41219,44 +38670,42 @@ teUnkSt:
 .thumb_func
 teChunkSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
-  mov r7, r10
-  str r7, [sp, #64]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #0]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #4]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #8]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #12]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #16]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #20]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #24]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #28]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #32]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #36]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #40]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #44]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #48]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41268,33 +38717,33 @@ teChunkSt:
   movs r3, #0
   bl has
   mov r9, r0
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #0]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #4]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #8]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #12]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #16]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #20]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #24]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #28]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #32]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #36]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #40]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #44]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #48]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41306,33 +38755,33 @@ teChunkSt:
   bl has
   bl not
   mov r10, r0
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #0]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #4]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #8]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #12]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #16]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #20]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #24]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #28]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #32]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #36]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #40]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #44]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #48]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41350,13 +38799,11 @@ teChunkSt:
   movs r1, r0
   mov r0, r9
   bl and
-  ldr r7, [sp, #56]
-  mov r8, r7
-  ldr r7, [sp, #60]
-  mov r9, r7
-  ldr r7, [sp, #64]
-  mov r10, r7
-  add sp, #108
+  add sp, #88
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size teChunkSt, .-teChunkSt
 
@@ -41367,40 +38814,40 @@ teChunkSt:
 .thumb_func
 teCodeSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
+  mov r4, r8
+  push {r4}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41411,33 +38858,33 @@ teCodeSt:
   bne .Lp459_M0
   b .Lp459_1
 .Lp459_M0:
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41448,33 +38895,33 @@ teCodeSt:
   bne .Lp459_M1
   b .Lp459_3
 .Lp459_M1:
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41508,9 +38955,9 @@ teCodeSt:
   movs r0, r2
   movs r1, r3
 .Lp459_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  add sp, #100
+  add sp, #88
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size teCodeSt, .-teCodeSt
 
@@ -41572,40 +39019,40 @@ teCode:
 .thumb_func
 expectCodeSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #56]
+  mov r4, r8
+  push {r4}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41620,33 +39067,33 @@ expectCodeSt:
   bne .Lp461_M0
   b .Lp461_1
 .Lp461_M0:
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #112]
   str r0, [sp, #0]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #116]
   str r0, [sp, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   str r0, [sp, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   str r0, [sp, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #44]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #48]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -41677,9 +39124,9 @@ expectCodeSt:
   movs r0, r2
   movs r1, r3
 .Lp461_0:
-  ldr r7, [sp, #56]
-  mov r8, r7
-  add sp, #100
+  add sp, #88
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size expectCodeSt, .-expectCodeSt
 
@@ -41741,15 +39188,12 @@ expectCode:
 .thumb_func
 streamLenSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -41840,15 +39284,12 @@ streamLenSt:
   movs r1, r0
   mov r0, r11
   bl and
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size streamLenSt, .-streamLenSt
 
@@ -42012,30 +39453,21 @@ ckFail:
 .thumb_func
 ckSize:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r10
-  str r7, [sp, #32]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #36]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r5, r2
   movs r6, r3
   ldr r7, [sp, #96]
-  str r7, [sp, #12]
-  ldr r7, [sp, #100]
-  str r7, [sp, #16]
-  ldr r7, [sp, #104]
   mov r10, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r11, r7
-  ldr r4, [sp, #112]
-  ldr r7, [sp, #116]
-  str r7, [sp, #20]
-  ldr r7, [sp, #120]
+  ldr r4, [sp, #104]
+  ldr r7, [sp, #112]
   mov r8, r7
   mov r0, r8
   bl isHex
@@ -42081,14 +39513,14 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #8]
-  ldr r2, [sp, #12]
-  ldr r3, [sp, #16]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
   bl ckFail
   b .Lp468_0
 .Lp468_7:
@@ -42108,10 +39540,10 @@ ckSize:
   str r5, [r0, #16]
   ldr r0, [sp, #8]
   str r6, [r0, #20]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #8]
   str r0, [r1, #28]
   movs r0, #8
@@ -42130,7 +39562,7 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -42155,14 +39587,14 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #8]
-  ldr r2, [sp, #12]
-  ldr r3, [sp, #16]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
   bl ckFail
   b .Lp468_0
 .Lp468_9:
@@ -42189,10 +39621,10 @@ ckSize:
   str r5, [r0, #16]
   ldr r0, [sp, #8]
   str r6, [r0, #20]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #8]
   str r0, [r1, #28]
   movs r0, #8
@@ -42211,7 +39643,7 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -42236,10 +39668,10 @@ ckSize:
   str r5, [r0, #16]
   ldr r0, [sp, #8]
   str r6, [r0, #20]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #8]
   str r0, [r1, #28]
   movs r0, #8
@@ -42261,7 +39693,7 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -42286,14 +39718,14 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #8]
-  ldr r2, [sp, #12]
-  ldr r3, [sp, #16]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
   bl ckFail
   b .Lp468_0
 .Lp468_13:
@@ -42313,10 +39745,10 @@ ckSize:
   str r5, [r0, #16]
   ldr r0, [sp, #8]
   str r6, [r0, #20]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #8]
   str r0, [r1, #28]
   movs r0, #8
@@ -42335,7 +39767,7 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -42385,10 +39817,10 @@ ckSize:
   str r0, [r2, #16]
   ldr r0, [sp, #8]
   str r1, [r0, #20]
-  ldr r0, [sp, #12]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #8]
   str r0, [r1, #24]
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #8]
   str r0, [r1, #28]
   movs r0, #8
@@ -42407,7 +39839,7 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -42421,26 +39853,23 @@ ckSize:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #20]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #8]
-  ldr r2, [sp, #12]
-  ldr r3, [sp, #16]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
   bl ckFail
 .Lp468_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r10, r7
-  ldr r7, [sp, #36]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size ckSize, .-ckSize
 
@@ -42451,17 +39880,12 @@ ckSize:
 .thumb_func
 ckExtGo:
   push {r4, r5, r6, r7}
-  sub sp, #56
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
-  mov r7, r12
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #40
   str r0, [sp, #0]
   movs r1, r2
   movs r2, r3
@@ -42480,17 +39904,17 @@ ckExtGo:
   movs r0, #1
   mov r11, r0
   movs r0, #0
-  str r0, [sp, #24]
+  str r0, [sp, #4]
   mov r0, r11
-  str r1, [sp, #28]
+  str r1, [sp, #8]
   ldr r1, [sp, #0]
   str r0, [r1, #0]
-  ldr r0, [sp, #24]
-  ldr r1, [sp, #28]
-  str r1, [sp, #24]
+  ldr r0, [sp, #4]
+  ldr r1, [sp, #8]
+  str r1, [sp, #4]
   ldr r1, [sp, #0]
   str r0, [r1, #4]
-  ldr r1, [sp, #24]
+  ldr r1, [sp, #4]
   ldr r0, [sp, #0]
   str r1, [r0, #8]
   ldr r0, [sp, #0]
@@ -42522,17 +39946,12 @@ ckExtGo:
   ldr r0, [sp, #0]
   str r1, [r0, #44]
   ldr r0, [sp, #0]
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #40
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #20]
-  mov r12, r7
-  add sp, #56
   pop {r4, r5, r6, r7}
   bx lr
 .size ckExtGo, .-ckExtGo
@@ -42544,15 +39963,12 @@ ckExtGo:
 .thumb_func
 ckExtEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r5, r2
   movs r6, r3
@@ -42565,8 +39981,6 @@ ckExtEnd:
   ldr r7, [sp, #92]
   mov r11, r7
   ldr r4, [sp, #96]
-  ldr r7, [sp, #100]
-  str r7, [sp, #4]
   movs r0, r5
   movs r1, r6
   bl u64nil
@@ -42607,7 +40021,7 @@ ckExtEnd:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #0]
@@ -42654,7 +40068,7 @@ ckExtEnd:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #4]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #0]
@@ -42663,15 +40077,12 @@ ckExtEnd:
   str r1, [r0, #44]
 .Lp470_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size ckExtEnd, .-ckExtEnd
 
@@ -42682,13 +40093,11 @@ ckExtEnd:
 .thumb_func
 qdOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r0, #9
   movs r1, r0
@@ -42753,13 +40162,11 @@ qdOk:
   movs r1, r0
   movs r0, r5
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size qdOk, .-qdOk
 
@@ -42770,9 +40177,9 @@ qdOk:
 .thumb_func
 qpOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r0, #9
   movs r1, r0
@@ -42812,9 +40219,9 @@ qpOk:
   movs r1, r0
   movs r0, r5
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size qpOk, .-qpOk
 
@@ -42825,30 +40232,23 @@ qpOk:
 .thumb_func
 ckX0:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl leadWS
   cmp r0, #0
@@ -42864,9 +40264,9 @@ ckX0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -42889,9 +40289,9 @@ ckX0:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -42911,9 +40311,9 @@ ckX0:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -42921,15 +40321,12 @@ ckX0:
   bl ckExtGo
 .Lp473_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX0, .-ckX0
 
@@ -42940,30 +40337,23 @@ ckX0:
 .thumb_func
 ckX1:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl isTchar
   cmp r0, #0
@@ -42995,9 +40385,9 @@ ckX1:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43020,9 +40410,9 @@ ckX1:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43042,9 +40432,9 @@ ckX1:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43064,9 +40454,9 @@ ckX1:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43086,9 +40476,9 @@ ckX1:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43096,15 +40486,12 @@ ckX1:
   bl ckExtGo
 .Lp474_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX1, .-ckX1
 
@@ -43115,30 +40502,23 @@ ckX1:
 .thumb_func
 ckX2:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl leadWS
   cmp r0, #0
@@ -43164,9 +40544,9 @@ ckX2:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43189,9 +40569,9 @@ ckX2:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43211,9 +40591,9 @@ ckX2:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43233,9 +40613,9 @@ ckX2:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43243,15 +40623,12 @@ ckX2:
   bl ckExtGo
 .Lp475_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX2, .-ckX2
 
@@ -43262,30 +40639,23 @@ ckX2:
 .thumb_func
 ckX3:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl leadWS
   cmp r0, #0
@@ -43309,9 +40679,9 @@ ckX3:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43334,9 +40704,9 @@ ckX3:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43356,9 +40726,9 @@ ckX3:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43378,9 +40748,9 @@ ckX3:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43388,15 +40758,12 @@ ckX3:
   bl ckExtGo
 .Lp476_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX3, .-ckX3
 
@@ -43407,30 +40774,23 @@ ckX3:
 .thumb_func
 ckX4:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl isTchar
   cmp r0, #0
@@ -43454,9 +40814,9 @@ ckX4:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43479,9 +40839,9 @@ ckX4:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43501,9 +40861,9 @@ ckX4:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43523,9 +40883,9 @@ ckX4:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43533,15 +40893,12 @@ ckX4:
   bl ckExtGo
 .Lp477_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX4, .-ckX4
 
@@ -43552,30 +40909,23 @@ ckX4:
 .thumb_func
 ckX5:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, #34
   movs r1, r0
   movs r0, r5
@@ -43601,9 +40951,9 @@ ckX5:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43626,9 +40976,9 @@ ckX5:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43648,9 +40998,9 @@ ckX5:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43670,9 +41020,9 @@ ckX5:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43680,15 +41030,12 @@ ckX5:
   bl ckExtGo
 .Lp478_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX5, .-ckX5
 
@@ -43699,30 +41046,23 @@ ckX5:
 .thumb_func
 ckX6:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl leadWS
   cmp r0, #0
@@ -43740,9 +41080,9 @@ ckX6:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43765,9 +41105,9 @@ ckX6:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43787,9 +41127,9 @@ ckX6:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43797,15 +41137,12 @@ ckX6:
   bl ckExtGo
 .Lp479_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX6, .-ckX6
 
@@ -43816,15 +41153,12 @@ ckX6:
 .thumb_func
 ckX7:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #44]
-  mov r7, r10
-  str r7, [sp, #48]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #52]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r0, r1
   movs r5, r2
@@ -43838,8 +41172,6 @@ ckX7:
   ldr r7, [sp, #124]
   mov r11, r7
   ldr r4, [sp, #128]
-  ldr r7, [sp, #132]
-  str r7, [sp, #36]
   bl qpOk
   cmp r0, #0
   bne .Lp480_M0
@@ -43850,7 +41182,7 @@ ckX7:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #36]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43874,7 +41206,7 @@ ckX7:
   mov r7, r11
   str r7, [sp, #20]
   str r4, [sp, #24]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43882,15 +41214,12 @@ ckX7:
   bl ckExtGo
 .Lp480_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #40]
-  mov r8, r7
-  ldr r7, [sp, #44]
-  mov r9, r7
-  ldr r7, [sp, #48]
-  mov r10, r7
-  ldr r7, [sp, #52]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size ckX7, .-ckX7
 
@@ -43901,30 +41230,23 @@ ckX7:
 .thumb_func
 ckX8:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   str r0, [sp, #32]
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r11, r7
-  ldr r4, [sp, #132]
-  ldr r7, [sp, #136]
-  str r7, [sp, #36]
-  ldr r7, [sp, #140]
-  str r7, [sp, #40]
+  ldr r4, [sp, #124]
   movs r0, r5
   bl leadWS
   cmp r0, #0
@@ -43942,9 +41264,9 @@ ckX8:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #36]
+  ldr r0, [sp, #128]
   movs r3, r1
-  ldr r1, [sp, #40]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -43967,9 +41289,9 @@ ckX8:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43989,9 +41311,9 @@ ckX8:
   mov r7, r11
   str r7, [sp, #16]
   str r4, [sp, #20]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #128]
   str r7, [sp, #24]
-  ldr r7, [sp, #40]
+  ldr r7, [sp, #132]
   str r7, [sp, #28]
   movs r2, r0
   ldr r0, [sp, #32]
@@ -43999,15 +41321,12 @@ ckX8:
   bl ckExtGo
 .Lp481_0:
   ldr r0, [sp, #32]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckX8, .-ckX8
 
@@ -44018,9 +41337,9 @@ ckX8:
 .thumb_func
 ckExtCrOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, #1
@@ -44052,9 +41371,9 @@ ckExtCrOk:
   movs r1, r0
   movs r0, r6
   bl or
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size ckExtCrOk, .-ckExtCrOk
 
@@ -44065,35 +41384,24 @@ ckExtCrOk:
 .thumb_func
 ckExtOn:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
+  push {r4, r5, r6, r7}
+  sub sp, #68
   str r0, [sp, #24]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #120]
-  str r7, [sp, #28]
-  ldr r7, [sp, #124]
-  str r7, [sp, #32]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #112]
   mov r10, r7
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #116]
   mov r11, r7
-  ldr r4, [sp, #136]
-  ldr r7, [sp, #140]
+  ldr r4, [sp, #120]
+  ldr r7, [sp, #124]
   mov r9, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #128]
   mov r8, r7
-  ldr r7, [sp, #148]
-  str r7, [sp, #36]
-  ldr r7, [sp, #152]
-  str r7, [sp, #40]
   movs r0, #0
   movs r1, #0
   movs r2, r0
@@ -44198,7 +41506,7 @@ ckExtOn:
   movs r2, r0
   mov r0, r8
   movs r3, r1
-  ldr r1, [sp, #36]
+  ldr r1, [sp, #132]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -44218,12 +41526,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX8
   b .Lp483_0
 .Lp483_15:
@@ -44236,12 +41544,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX7
   b .Lp483_0
 .Lp483_13:
@@ -44254,12 +41562,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX6
   b .Lp483_0
 .Lp483_11:
@@ -44272,12 +41580,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX5
   b .Lp483_0
 .Lp483_9:
@@ -44290,12 +41598,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX4
   b .Lp483_0
 .Lp483_7:
@@ -44308,12 +41616,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX3
   b .Lp483_0
 .Lp483_5:
@@ -44326,12 +41634,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX2
   b .Lp483_0
 .Lp483_3:
@@ -44344,12 +41652,12 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX1
   b .Lp483_0
 .Lp483_1:
@@ -44362,24 +41670,21 @@ ckExtOn:
   str r7, [sp, #12]
   mov r7, r8
   str r7, [sp, #16]
-  ldr r7, [sp, #36]
+  ldr r7, [sp, #132]
   str r7, [sp, #20]
   ldr r0, [sp, #24]
-  ldr r1, [sp, #40]
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r1, [sp, #136]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ckX0
 .Lp483_0:
   ldr r0, [sp, #24]
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
+  add sp, #68
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #100
   pop {r4, r5, r6, r7, pc}
 .size ckExtOn, .-ckExtOn
 
@@ -44390,34 +41695,23 @@ ckExtOn:
 .thumb_func
 ckExt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  mov r7, r10
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #72]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #40]
   movs r5, r2
   movs r6, r3
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #120]
   mov r8, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #124]
   mov r9, r7
-  ldr r7, [sp, #144]
-  str r7, [sp, #44]
-  ldr r7, [sp, #148]
-  str r7, [sp, #48]
-  ldr r4, [sp, #152]
-  ldr r7, [sp, #156]
+  ldr r4, [sp, #136]
+  ldr r7, [sp, #140]
   mov r11, r7
-  ldr r7, [sp, #160]
-  str r7, [sp, #52]
-  ldr r7, [sp, #164]
-  str r7, [sp, #56]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #152]
   mov r10, r7
   movs r0, #10
   movs r1, r0
@@ -44439,16 +41733,16 @@ ckExt:
   str r7, [sp, #0]
   mov r7, r9
   str r7, [sp, #4]
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #128]
   str r7, [sp, #8]
-  ldr r7, [sp, #48]
+  ldr r7, [sp, #132]
   str r7, [sp, #12]
   str r4, [sp, #16]
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #144]
   str r7, [sp, #24]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #148]
   str r7, [sp, #28]
   mov r7, r10
   str r7, [sp, #32]
@@ -44468,29 +41762,29 @@ ckExt:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #52]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #148]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #40]
-  ldr r2, [sp, #44]
-  ldr r3, [sp, #48]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl ckFail
   b .Lp484_0
 .Lp484_5:
-  ldr r7, [sp, #44]
+  ldr r7, [sp, #128]
   str r7, [sp, #0]
-  ldr r7, [sp, #48]
+  ldr r7, [sp, #132]
   str r7, [sp, #4]
   str r4, [sp, #8]
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #52]
+  ldr r7, [sp, #144]
   str r7, [sp, #16]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
   ldr r0, [sp, #40]
   mov r2, r8
@@ -44501,28 +41795,25 @@ ckExt:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #52]
+  ldr r0, [sp, #144]
   movs r3, r1
-  ldr r1, [sp, #56]
+  ldr r1, [sp, #148]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
   str r1, [sp, #4]
   ldr r0, [sp, #40]
-  ldr r2, [sp, #44]
-  ldr r3, [sp, #48]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
   bl ckFail
 .Lp484_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #60]
-  mov r8, r7
-  ldr r7, [sp, #64]
-  mov r9, r7
-  ldr r7, [sp, #68]
-  mov r10, r7
-  ldr r7, [sp, #72]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size ckExt, .-ckExt
 
@@ -44533,15 +41824,12 @@ ckExt:
 .thumb_func
 ckSizeLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r5, r2
   movs r6, r3
@@ -44554,8 +41842,6 @@ ckSizeLf:
   ldr r7, [sp, #100]
   mov r11, r7
   ldr r4, [sp, #104]
-  ldr r7, [sp, #108]
-  str r7, [sp, #12]
   ldr r0, [sp, #112]
   movs r1, #10
   bl u8eq
@@ -44568,7 +41854,7 @@ ckSizeLf:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -44623,7 +41909,7 @@ ckSizeLf:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -44665,7 +41951,7 @@ ckSizeLf:
   movs r2, r0
   movs r0, r4
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #108]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -44674,15 +41960,12 @@ ckSizeLf:
   str r1, [r0, #44]
 .Lp485_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size ckSizeLf, .-ckSizeLf
 
@@ -44693,22 +41976,17 @@ ckSizeLf:
 .thumb_func
 ckData:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r5, r2
   movs r6, r3
   ldr r7, [sp, #88]
   mov r8, r7
-  ldr r7, [sp, #92]
-  str r7, [sp, #12]
   ldr r7, [sp, #96]
   mov r10, r7
   ldr r7, [sp, #100]
@@ -44765,7 +42043,7 @@ ckData:
   movs r2, r0
   mov r0, r8
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -44815,7 +42093,7 @@ ckData:
   movs r2, r0
   mov r0, r8
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -44847,19 +42125,16 @@ ckData:
   str r7, [sp, #4]
   ldr r0, [sp, #8]
   mov r2, r8
-  ldr r3, [sp, #12]
+  ldr r3, [sp, #92]
   bl ckFail
 .Lp486_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size ckData, .-ckData
 
@@ -44870,15 +42145,12 @@ ckData:
 .thumb_func
 ckDataCr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -44943,15 +42215,12 @@ ckDataCr:
   str r1, [r4, #44]
 .Lp487_0:
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size ckDataCr, .-ckDataCr
 
@@ -44962,15 +42231,12 @@ ckDataCr:
 .thumb_func
 ckDataLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -45043,15 +42309,12 @@ ckDataLf:
   str r1, [r4, #44]
 .Lp488_0:
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size ckDataLf, .-ckDataLf
 
@@ -45062,15 +42325,12 @@ ckDataLf:
 .thumb_func
 ckTr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   str r0, [sp, #8]
   movs r5, r2
   movs r6, r3
@@ -45080,8 +42340,6 @@ ckTr:
   mov r9, r7
   ldr r7, [sp, #96]
   mov r10, r7
-  ldr r7, [sp, #100]
-  str r7, [sp, #12]
   ldr r4, [sp, #104]
   movs r0, #13
   movs r1, r0
@@ -45129,7 +42387,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -45178,7 +42436,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -45203,7 +42461,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -45255,7 +42513,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -45284,7 +42542,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -45333,7 +42591,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -45347,7 +42605,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -45407,7 +42665,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -45432,7 +42690,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   str r0, [sp, #0]
@@ -45481,7 +42739,7 @@ ckTr:
   movs r2, r0
   mov r0, r10
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #100]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #8]
@@ -45490,15 +42748,12 @@ ckTr:
   str r1, [r0, #44]
 .Lp489_0:
   ldr r0, [sp, #8]
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size ckTr, .-ckTr
 
@@ -45509,15 +42764,12 @@ ckTr:
 .thumb_func
 ckTrLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -45634,15 +42886,12 @@ ckTrLf:
   str r1, [r4, #44]
 .Lp490_0:
   movs r0, r4
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size ckTrLf, .-ckTrLf
 
@@ -45653,21 +42902,16 @@ ckTrLf:
 .thumb_func
 ckByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
-  mov r7, r10
-  str r7, [sp, #56]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #60]
-  mov r7, r12
-  str r7, [sp, #64]
+  push {r4, r5, r6, r7}
+  sub sp, #84
   str r0, [sp, #40]
   movs r5, r2
   str r3, [sp, #44]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r8, r7
   movs r0, #8
   movs r1, #0
@@ -45768,13 +43012,13 @@ ckByte:
   bne .Lp491_M7
   b .Lp491_15
 .Lp491_M7:
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45790,13 +43034,13 @@ ckByte:
   bl ckTrLf
   b .Lp491_0
 .Lp491_15:
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45812,13 +43056,13 @@ ckByte:
   bl ckTr
   b .Lp491_0
 .Lp491_13:
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45834,13 +43078,13 @@ ckByte:
   bl ckDataLf
   b .Lp491_0
 .Lp491_11:
-  ldr r0, [sp, #144]
-  ldr r1, [sp, #148]
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45856,17 +43100,17 @@ ckByte:
   bl ckDataCr
   b .Lp491_0
 .Lp491_9:
-  ldr r0, [sp, #136]
-  ldr r1, [sp, #140]
-  ldr r2, [sp, #144]
-  ldr r3, [sp, #148]
-  ldr r7, [sp, #152]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
+  ldr r2, [sp, #136]
+  ldr r3, [sp, #140]
+  ldr r7, [sp, #144]
   mov r12, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r9, r7
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r10, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r11, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45884,17 +43128,17 @@ ckByte:
   bl ckData
   b .Lp491_0
 .Lp491_7:
-  ldr r0, [sp, #136]
-  ldr r1, [sp, #140]
-  ldr r2, [sp, #144]
-  ldr r3, [sp, #148]
-  ldr r7, [sp, #152]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
+  ldr r2, [sp, #136]
+  ldr r3, [sp, #140]
+  ldr r7, [sp, #144]
   mov r12, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r9, r7
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r10, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r11, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45914,20 +43158,20 @@ ckByte:
   bl ckSizeLf
   b .Lp491_0
 .Lp491_5:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
-  ldr r2, [sp, #136]
-  ldr r3, [sp, #140]
-  ldr r7, [sp, #144]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
+  ldr r7, [sp, #136]
   mov r12, r7
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #140]
   mov r9, r7
-  ldr r7, [sp, #152]
+  ldr r7, [sp, #144]
   mov r10, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #148]
   mov r11, r7
-  ldr r4, [sp, #160]
-  ldr r6, [sp, #164]
+  ldr r4, [sp, #152]
+  ldr r6, [sp, #156]
   str r2, [sp, #0]
   str r3, [sp, #4]
   mov r7, r12
@@ -45948,15 +43192,15 @@ ckByte:
   bl ckExt
   b .Lp491_0
 .Lp491_3:
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
-  ldr r2, [sp, #144]
-  ldr r3, [sp, #148]
-  ldr r4, [sp, #152]
-  ldr r6, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
+  ldr r2, [sp, #136]
+  ldr r3, [sp, #140]
+  ldr r4, [sp, #144]
+  ldr r6, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r9, r7
   str r2, [sp, #0]
   str r3, [sp, #4]
@@ -45979,49 +43223,44 @@ ckByte:
   ldr r0, [sp, #44]
   ldr r1, [sp, #40]
   str r0, [r1, #4]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #120]
   ldr r1, [sp, #40]
   str r0, [r1, #8]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #124]
   ldr r1, [sp, #40]
   str r0, [r1, #12]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   ldr r1, [sp, #40]
   str r0, [r1, #16]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   ldr r1, [sp, #40]
   str r0, [r1, #20]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   ldr r1, [sp, #40]
   str r0, [r1, #24]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   ldr r1, [sp, #40]
   str r0, [r1, #28]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   ldr r1, [sp, #40]
   str r0, [r1, #32]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   ldr r1, [sp, #40]
   str r0, [r1, #36]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   ldr r1, [sp, #40]
   str r0, [r1, #40]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   ldr r1, [sp, #40]
   str r0, [r1, #44]
 .Lp491_0:
   ldr r0, [sp, #40]
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  ldr r7, [sp, #56]
-  mov r10, r7
-  ldr r7, [sp, #60]
+  add sp, #84
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #64]
-  mov r12, r7
-  add sp, #108
   pop {r4, r5, r6, r7, pc}
 .size ckByte, .-ckByte
 
@@ -46138,13 +43377,11 @@ ckBad:
 .thumb_func
 bodyTail:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -46213,13 +43450,11 @@ bodyTail:
   movs r0, r2
   movs r1, r3
 .Lp498_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size bodyTail, .-bodyTail
 
@@ -46230,9 +43465,9 @@ bodyTail:
 .thumb_func
 tailLen:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -46263,9 +43498,9 @@ tailLen:
   movs r0, r2
   movs r1, r3
 .Lp499_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size tailLen, .-tailLen
 
@@ -46276,9 +43511,9 @@ tailLen:
 .thumb_func
 endKnown:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r3
@@ -46300,9 +43535,9 @@ endKnown:
   movs r1, r0
   mov r0, r8
   bl and
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size endKnown, .-endKnown
 
@@ -46313,9 +43548,9 @@ endKnown:
 .thumb_func
 headerEndAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46337,9 +43572,9 @@ headerEndAt:
   movs r0, r4
   movs r1, r5
 .Lp501_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size headerEndAt, .-headerEndAt
 
@@ -46417,9 +43652,9 @@ storedEnd:
 .thumb_func
 rememberEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46444,9 +43679,9 @@ rememberEnd:
   movs r0, r4
   movs r1, r5
 .Lp504_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size rememberEnd, .-rememberEnd
 
@@ -46457,15 +43692,12 @@ rememberEnd:
 .thumb_func
 bodyTailAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46545,15 +43777,12 @@ bodyTailAt:
   movs r0, r2
   movs r1, r3
 .Lp505_0:
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size bodyTailAt, .-bodyTailAt
 
@@ -46564,11 +43793,10 @@ bodyTailAt:
 .thumb_func
 chunkScanAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #48]
-  mov r7, r9
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #84
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -46630,11 +43858,10 @@ chunkScanAt:
   b .Lp506_0
 .Lp506_1:
   movs r0, r4
-  ldr r7, [sp, #48]
-  mov r8, r7
-  ldr r7, [sp, #52]
-  mov r9, r7
-  add sp, #92
+  add sp, #84
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size chunkScanAt, .-chunkScanAt
 
@@ -46686,13 +43913,11 @@ step13:
 .thumb_func
 tailLenAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46731,13 +43956,11 @@ tailLenAt:
   movs r0, r2
   movs r1, r3
 .Lp508_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size tailLenAt, .-tailLenAt
 
@@ -46748,9 +43971,9 @@ tailLenAt:
 .thumb_func
 bodyAtAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46782,9 +44005,9 @@ bodyAtAt:
   movs r0, r2
   movs r1, r3
 .Lp509_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size bodyAtAt, .-bodyAtAt
 
@@ -46795,15 +44018,12 @@ bodyAtAt:
 .thumb_func
 bodyShortAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -46909,15 +44129,12 @@ bodyShortAt:
   movs r1, r0
   ldr r0, [sp, #56]
   bl and
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #116
   pop {r4, r5, r6, r7, pc}
 .size bodyShortAt, .-bodyShortAt
 
@@ -46928,15 +44145,12 @@ bodyShortAt:
 .thumb_func
 streamLenAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #72]
-  mov r7, r9
-  str r7, [sp, #76]
-  mov r7, r10
-  str r7, [sp, #80]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #84]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -47035,15 +44249,12 @@ streamLenAt:
   movs r1, r0
   mov r0, r11
   bl and
-  ldr r7, [sp, #72]
-  mov r8, r7
-  ldr r7, [sp, #76]
-  mov r9, r7
-  ldr r7, [sp, #80]
-  mov r10, r7
-  ldr r7, [sp, #84]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size streamLenAt, .-streamLenAt
 
@@ -47054,24 +44265,19 @@ streamLenAt:
 .thumb_func
 bodyLenAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #72]
-  mov r7, r9
-  str r7, [sp, #76]
-  mov r7, r10
-  str r7, [sp, #80]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #84]
-  mov r7, r12
-  str r7, [sp, #88]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #208]
   mov r9, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #212]
   mov r10, r7
   movs r0, r4
   movs r1, r5
@@ -47086,61 +44292,61 @@ bodyLenAt:
   movs r1, #0
   b .Lp512_0
 .Lp512_1:
-  ldr r2, [sp, #152]
-  ldr r3, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r2, [sp, #144]
+  ldr r3, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -47148,37 +44354,37 @@ bodyLenAt:
   mov r1, r8
   bl sawCLSt
   mov r11, r0
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #0]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #4]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #8]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #12]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #16]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #20]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #24]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #28]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #32]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #36]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #40]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #44]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #192]
   str r2, [sp, #48]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #196]
   str r2, [sp, #52]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #200]
   str r2, [sp, #56]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #204]
   str r2, [sp, #60]
   mov r7, r9
   str r7, [sp, #64]
@@ -47205,61 +44411,61 @@ bodyLenAt:
   movs r3, #0
   b .Lp512_2
 .Lp512_3:
-  ldr r4, [sp, #152]
-  ldr r5, [sp, #156]
-  ldr r7, [sp, #160]
+  ldr r4, [sp, #144]
+  ldr r5, [sp, #148]
+  ldr r7, [sp, #152]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -47276,17 +44482,12 @@ bodyLenAt:
   movs r0, r2
   movs r1, r3
 .Lp512_0:
-  ldr r7, [sp, #72]
-  mov r8, r7
-  ldr r7, [sp, #76]
-  mov r9, r7
-  ldr r7, [sp, #80]
-  mov r10, r7
-  ldr r7, [sp, #84]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #88]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size bodyLenAt, .-bodyLenAt
 
@@ -47297,13 +44498,11 @@ bodyLenAt:
 .thumb_func
 chunkStatusAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #88
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -47311,12 +44510,12 @@ chunkStatusAt:
   str r6, [sp, #0]
   mov r7, r8
   str r7, [sp, #4]
-  add r0, sp, #56
+  add r0, sp, #40
   movs r2, r4
   movs r3, r5
   bl chunkScanAt
-  ldr r0, [sp, #56]
-  ldr r1, [sp, #60]
+  ldr r0, [sp, #40]
+  ldr r1, [sp, #44]
   movs r2, #9
   movs r3, #0
   bl u64eq
@@ -47324,8 +44523,8 @@ chunkStatusAt:
   bne .Lp513_M0
   b .Lp513_1
 .Lp513_M0:
-  ldr r0, [sp, #56]
-  ldr r1, [sp, #60]
+  ldr r0, [sp, #40]
+  ldr r1, [sp, #44]
   movs r2, #8
   movs r3, #0
   bl u64eq
@@ -47368,13 +44567,11 @@ chunkStatusAt:
   movs r1, #1
   movs r0, r1
 .Lp513_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  add sp, #108
+  add sp, #88
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size chunkStatusAt, .-chunkStatusAt
 
@@ -47559,13 +44756,10 @@ hdSetN:
 .thumb_func
 hdEndLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -47740,13 +44934,10 @@ hdEndLine:
   movs r0, r2
   movs r1, r3
 .Lp520_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size hdEndLine, .-hdEndLine
 
@@ -47757,13 +44948,10 @@ hdEndLine:
 .thumb_func
 hdSee:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r12
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -48007,13 +45195,10 @@ hdSee:
   movs r0, r5
   movs r1, r6
 .Lp521_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size hdSee, .-hdSee
 
@@ -48024,11 +45209,9 @@ hdSee:
 .thumb_func
 hdByte:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r12
-  str r7, [sp, #4]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -48130,11 +45313,9 @@ hdByte:
   movs r0, r5
   movs r1, r6
 .Lp522_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r12, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hdByte, .-hdByte
 
@@ -48241,10 +45422,8 @@ hdFinish:
 .type clsStep, %function
 .thumb_func
 clsStep:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r12
-  str r7, [sp, #0]
+  push {r4, r5, r6, lr}
+  sub sp, #32
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -48296,10 +45475,8 @@ clsStep:
   movs r0, r2
   movs r1, r3
 .Lp526_0:
-  ldr r7, [sp, #0]
-  mov r12, r7
-  add sp, #44
-  pop {r4, r5, r6, r7, pc}
+  add sp, #32
+  pop {r4, r5, r6, pc}
 .size clsStep, .-clsStep
 
 .text
@@ -48637,35 +45814,26 @@ hdSpan:
 .thumb_func
 hdOnColon:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
-  mov r7, r10
-  str r7, [sp, #24]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #28]
-  mov r7, r12
-  str r7, [sp, #32]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #96]
-  str r7, [sp, #8]
-  ldr r7, [sp, #100]
-  str r7, [sp, #12]
   movs r0, #8
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #80]
   movs r3, r1
-  ldr r1, [sp, #12]
+  ldr r1, [sp, #84]
   bl has
   mov r11, r0
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl hdPh
   movs r2, #3
   movs r3, #0
@@ -48677,8 +45845,8 @@ hdOnColon:
   bne .Lp538_M0
   b .Lp538_1
 .Lp538_M0:
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl hdPh
   movs r2, #1
   movs r3, #0
@@ -48687,12 +45855,12 @@ hdOnColon:
   bne .Lp538_M1
   b .Lp538_3
 .Lp538_M1:
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   b .Lp538_2
 .Lp538_3:
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl hdMark
   movs r2, r0
   movs r3, r1
@@ -48711,14 +45879,11 @@ hdOnColon:
   movs r0, r2
   bl not
   mov r11, r0
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl hdMark
   movs r2, r0
   movs r3, r1
-  str r6, [sp, #0]
-  mov r7, r8
-  str r7, [sp, #4]
   movs r0, r4
   movs r1, r5
   bl hdSpan
@@ -48729,14 +45894,11 @@ hdOnColon:
   bl skipName
   mov r10, r0
   mov r9, r1
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl hdMark
   movs r2, r0
   movs r3, r1
-  str r6, [sp, #0]
-  mov r7, r8
-  str r7, [sp, #4]
   movs r0, r4
   movs r1, r5
   bl hdSpan
@@ -48756,8 +45918,8 @@ hdOnColon:
 .Lp538_M2:
   movs r2, #8
   movs r3, #0
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   bl withBit
   movs r2, r0
   movs r3, r1
@@ -48792,20 +45954,15 @@ hdOnColon:
 .Lp538_2:
   b .Lp538_0
 .Lp538_1:
-  ldr r0, [sp, #8]
-  ldr r1, [sp, #12]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
 .Lp538_0:
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  ldr r7, [sp, #24]
-  mov r10, r7
-  ldr r7, [sp, #28]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #32]
-  mov r12, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size hdOnColon, .-hdOnColon
 
@@ -48816,24 +45973,19 @@ hdOnColon:
 .thumb_func
 hdLine:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
-  mov r7, r12
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   str r1, [sp, #4]
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #80]
   mov r9, r7
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #84]
   mov r10, r7
   movs r0, r6
   mov r1, r8
@@ -49026,17 +46178,12 @@ hdLine:
   movs r0, r2
   movs r1, r3
 .Lp539_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #24]
-  mov r12, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size hdLine, .-hdLine
 
@@ -49047,24 +46194,19 @@ hdLine:
 .thumb_func
 hdOnLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
-  mov r7, r12
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #80]
   mov r9, r7
-  ldr r7, [sp, #92]
+  ldr r7, [sp, #84]
   mov r10, r7
   movs r0, #8
   movs r1, #0
@@ -49114,8 +46256,8 @@ hdOnLf:
   mov r12, r0
   movs r0, #0
   mov r11, r0
-  str r2, [sp, #28]
-  str r3, [sp, #32]
+  str r2, [sp, #8]
+  str r3, [sp, #12]
   movs r0, r6
   mov r1, r8
   mov r2, r12
@@ -49124,8 +46266,8 @@ hdOnLf:
   sbcs r1, r1, r3
   mov r12, r0
   mov r11, r1
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
+  ldr r2, [sp, #8]
+  ldr r3, [sp, #12]
   mov r7, r12
   str r7, [sp, #0]
   mov r7, r11
@@ -49152,17 +46294,12 @@ hdOnLf:
   mov r0, r9
   mov r1, r10
 .Lp540_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #24]
-  mov r12, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size hdOnLf, .-hdOnLf
 
@@ -49173,15 +46310,12 @@ hdOnLf:
 .thumb_func
 hdStep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -49243,15 +46377,12 @@ hdStep:
   movs r0, r2
   movs r1, r3
 .Lp541_0:
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size hdStep, .-hdStep
 
@@ -49262,9 +46393,9 @@ hdStep:
 .thumb_func
 hdScan:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #16]
+  mov r4, r8
+  push {r4}
+  sub sp, #48
   movs r4, r0
   movs r5, r1
   movs r0, #0
@@ -49278,8 +46409,8 @@ hdScan:
   bne .Lp542_M0
   b .Lp542_1
 .Lp542_M0:
-  str r0, [sp, #20]
-  str r1, [sp, #24]
+  str r0, [sp, #16]
+  str r1, [sp, #20]
   movs r0, r6
   mov r1, r8
   ldrb r2, [r0]
@@ -49287,8 +46418,8 @@ hdScan:
   subs r1, #1
   movs r6, r0
   mov r8, r1
-  ldr r0, [sp, #20]
-  ldr r1, [sp, #24]
+  ldr r0, [sp, #16]
+  ldr r1, [sp, #20]
   mov r7, r8
   str r7, [sp, #0]
   str r0, [sp, #8]
@@ -49299,9 +46430,9 @@ hdScan:
   bl step18
   b .Lp542_0
 .Lp542_1:
-  ldr r7, [sp, #16]
-  mov r8, r7
-  add sp, #60
+  add sp, #48
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size hdScan, .-hdScan
 
@@ -49311,11 +46442,10 @@ hdScan:
 .thumb_func
 step18:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #16]
-  mov r7, r9
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -49340,11 +46470,10 @@ step18:
   movs r1, r5
   movs r2, r6
   bl hdStep
-  ldr r7, [sp, #16]
-  mov r8, r7
-  ldr r7, [sp, #20]
-  mov r9, r7
-  add sp, #60
+  add sp, #52
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size step18, .-step18
 
@@ -49355,9 +46484,9 @@ step18:
 .thumb_func
 headSlow:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, #0
@@ -49395,9 +46524,9 @@ headSlow:
   movs r3, #0
   bl has
   bl not
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size headSlow, .-headSlow
 
@@ -49408,9 +46537,9 @@ headSlow:
 .thumb_func
 headOk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r0, r4
@@ -49481,9 +46610,9 @@ headOk:
   movs r1, r0
   movs r0, r1
 .Lp545_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size headOk, .-headOk
 
@@ -49494,54 +46623,47 @@ headOk:
 .thumb_func
 statusOfAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #140
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
-  mov r7, r10
-  str r7, [sp, #88]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #92]
-  mov r7, r12
-  str r7, [sp, #96]
+  push {r4, r5, r6, r7}
+  sub sp, #116
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #216]
   mov r9, r7
-  ldr r7, [sp, #228]
-  str r7, [sp, #72]
-  ldr r0, [sp, #160]
-  ldr r1, [sp, #164]
-  ldr r2, [sp, #168]
+  ldr r0, [sp, #152]
+  ldr r1, [sp, #156]
+  ldr r2, [sp, #160]
   str r2, [sp, #0]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #4]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #8]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #12]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #16]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #20]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #24]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #28]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #192]
   str r2, [sp, #32]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #196]
   str r2, [sp, #36]
-  ldr r2, [sp, #208]
+  ldr r2, [sp, #200]
   str r2, [sp, #40]
-  ldr r2, [sp, #212]
+  ldr r2, [sp, #204]
   str r2, [sp, #44]
-  ldr r2, [sp, #216]
+  ldr r2, [sp, #208]
   str r2, [sp, #48]
-  ldr r2, [sp, #220]
+  ldr r2, [sp, #212]
   str r2, [sp, #52]
   movs r2, r0
   movs r0, r6
@@ -49559,7 +46681,7 @@ statusOfAt:
   movs r0, r4
   movs r1, r5
   mov r2, r9
-  ldr r3, [sp, #72]
+  ldr r3, [sp, #220]
   bl headersDoneAt
   cmp r0, #0
   bne .Lp546_M1
@@ -49568,7 +46690,7 @@ statusOfAt:
   movs r0, #16
   lsls r0, r0, #8
   movs r1, #0
-  ldr r2, [sp, #72]
+  ldr r2, [sp, #220]
   movs r3, #0
   bl u64lt
   cmp r0, #0
@@ -49582,7 +46704,7 @@ statusOfAt:
   movs r0, r1
 .Lp546_4:
   movs r1, r0
-  str r1, [sp, #76]
+  str r1, [sp, #72]
   b .Lp546_2
 .Lp546_3:
   movs r0, #16
@@ -49593,7 +46715,7 @@ statusOfAt:
   movs r0, r4
   movs r1, r5
   mov r2, r9
-  ldr r3, [sp, #72]
+  ldr r3, [sp, #220]
   bl headerEndAt
   movs r2, r1
   movs r1, r0
@@ -49608,7 +46730,7 @@ statusOfAt:
   b .Lp546_7
 .Lp546_M3:
   mov r0, r9
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #220]
   bl lineOk
   movs r1, r0
   cmp r1, #0
@@ -49618,61 +46740,61 @@ statusOfAt:
   movs r1, #1
   b .Lp546_8
 .Lp546_9:
-  ldr r2, [sp, #160]
-  ldr r3, [sp, #164]
-  ldr r7, [sp, #168]
+  ldr r2, [sp, #152]
+  ldr r3, [sp, #156]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -49681,7 +46803,7 @@ statusOfAt:
   bl headersOkSt
   mov r10, r0
   mov r0, r9
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #220]
   bl headOk
   movs r2, r0
   mov r0, r10
@@ -49696,65 +46818,65 @@ statusOfAt:
   b .Lp546_10
 .Lp546_11:
   mov r0, r9
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #220]
   bl methodBad
   mov r10, r0
-  ldr r3, [sp, #160]
-  ldr r7, [sp, #164]
+  ldr r3, [sp, #152]
+  ldr r7, [sp, #156]
   mov r12, r7
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #160]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #0]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #4]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #8]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #12]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #16]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #20]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #24]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #28]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #32]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #36]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #40]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #44]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #208]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #48]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #212]
   mov r11, r7
   mov r7, r11
   str r7, [sp, #52]
@@ -49764,40 +46886,40 @@ statusOfAt:
   mov r3, r12
   bl teBadSt
   mov r11, r0
-  ldr r3, [sp, #160]
-  ldr r7, [sp, #164]
+  ldr r3, [sp, #152]
+  ldr r7, [sp, #156]
   mov r12, r7
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #0]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #4]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #8]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #12]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #16]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #20]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #24]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #28]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #32]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #36]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #40]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #44]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #48]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #220]
   str r7, [sp, #60]
   movs r0, r6
   mov r1, r8
@@ -49814,61 +46936,61 @@ statusOfAt:
   bne .Lp546_M6
   b .Lp546_13
 .Lp546_M6:
-  ldr r0, [sp, #160]
-  ldr r3, [sp, #164]
-  ldr r7, [sp, #168]
+  ldr r0, [sp, #152]
+  ldr r3, [sp, #156]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -49880,61 +47002,61 @@ statusOfAt:
   bne .Lp546_M7
   b .Lp546_15
 .Lp546_M7:
-  ldr r0, [sp, #160]
-  ldr r3, [sp, #164]
-  ldr r7, [sp, #168]
+  ldr r0, [sp, #152]
+  ldr r3, [sp, #156]
+  ldr r7, [sp, #160]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #0]
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #164]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #4]
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #8]
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #12]
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #16]
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #20]
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #24]
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #28]
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #32]
-  ldr r7, [sp, #204]
+  ldr r7, [sp, #196]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #36]
-  ldr r7, [sp, #208]
+  ldr r7, [sp, #200]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #40]
-  ldr r7, [sp, #212]
+  ldr r7, [sp, #204]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #44]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #208]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #48]
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #212]
   mov r12, r7
   mov r7, r12
   str r7, [sp, #52]
@@ -49946,41 +47068,41 @@ statusOfAt:
   bne .Lp546_M8
   b .Lp546_17
 .Lp546_M8:
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #0]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #4]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #8]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #12]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #16]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #20]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #24]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #28]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #32]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #36]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #40]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #44]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #48]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #52]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #56]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #60]
   mov r7, r9
   str r7, [sp, #64]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #220]
   str r7, [sp, #68]
   movs r0, r4
   movs r1, r5
@@ -49991,42 +47113,38 @@ statusOfAt:
   bne .Lp546_M9
   b .Lp546_19
 .Lp546_M9:
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #0]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #4]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #8]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #12]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #16]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #20]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #24]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #28]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #32]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #36]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #40]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #44]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #48]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #52]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #56]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #60]
-  mov r7, r9
-  str r7, [sp, #64]
-  ldr r7, [sp, #72]
-  str r7, [sp, #68]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -50052,7 +47170,7 @@ statusOfAt:
   movs r0, r4
   movs r1, r5
   mov r2, r9
-  ldr r3, [sp, #72]
+  ldr r3, [sp, #220]
   bl chunkStatusAt
   movs r3, r0
   movs r0, r3
@@ -50078,25 +47196,20 @@ statusOfAt:
   movs r0, r1
 .Lp546_6:
   movs r1, r0
-  str r1, [sp, #76]
+  str r1, [sp, #72]
 .Lp546_2:
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #72]
   b .Lp546_0
 .Lp546_1:
   movs r1, #1
   movs r0, r1
 .Lp546_0:
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  ldr r7, [sp, #88]
-  mov r10, r7
-  ldr r7, [sp, #92]
+  add sp, #116
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #96]
-  mov r12, r7
-  add sp, #140
   pop {r4, r5, r6, r7, pc}
 .size statusOfAt, .-statusOfAt
 
@@ -50404,15 +47517,12 @@ clWhen:
 .thumb_func
 bodyShortFacts:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #12]
-  mov r7, r10
-  str r7, [sp, #16]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #20]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -50450,15 +47560,12 @@ bodyShortFacts:
   movs r1, r0
   ldr r0, [sp, #0]
   bl and
-  ldr r7, [sp, #8]
-  mov r8, r7
-  ldr r7, [sp, #12]
-  mov r9, r7
-  ldr r7, [sp, #16]
-  mov r10, r7
-  ldr r7, [sp, #20]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size bodyShortFacts, .-bodyShortFacts
 
@@ -50469,23 +47576,18 @@ bodyShortFacts:
 .thumb_func
 streamLenFacts:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r10
-  str r7, [sp, #32]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #36]
+  push {r4, r5, r6, r7}
+  sub sp, #60
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
   ldr r7, [sp, #96]
   mov r9, r7
-  ldr r7, [sp, #100]
-  str r7, [sp, #16]
   ldr r7, [sp, #104]
   mov r11, r7
   ldr r7, [sp, #108]
@@ -50495,10 +47597,10 @@ streamLenFacts:
   mov r2, r11
   mov r3, r10
   bl headersDoneAt
-  str r0, [sp, #20]
+  str r0, [sp, #16]
   mov r7, r9
   str r7, [sp, #0]
-  ldr r7, [sp, #16]
+  ldr r7, [sp, #100]
   str r7, [sp, #4]
   mov r7, r11
   str r7, [sp, #8]
@@ -50511,23 +47613,20 @@ streamLenFacts:
   bl bodyShortFacts
   movs r4, r0
   mov r0, r9
-  ldr r1, [sp, #16]
+  ldr r1, [sp, #100]
   bl gt16384
   movs r1, r0
   movs r0, r4
   bl and
   movs r1, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #16]
   bl and
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r10, r7
-  ldr r7, [sp, #36]
+  add sp, #60
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size streamLenFacts, .-streamLenFacts
 
@@ -50538,26 +47637,19 @@ streamLenFacts:
 .thumb_func
 bodyLenFacts:
   push {r4, r5, r6, r7, lr}
-  sub sp, #76
-  mov r7, r8
-  str r7, [sp, #24]
-  mov r7, r9
-  str r7, [sp, #28]
-  mov r7, r10
-  str r7, [sp, #32]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #36]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
   ldr r7, [sp, #96]
-  str r7, [sp, #16]
-  ldr r7, [sp, #100]
-  str r7, [sp, #20]
-  ldr r7, [sp, #104]
   mov r11, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r10, r7
   movs r0, r4
   movs r1, r5
@@ -50578,9 +47670,9 @@ bodyLenFacts:
   mov r1, r8
   bl u64eq
   mov r9, r0
-  ldr r7, [sp, #16]
+  ldr r7, [sp, #88]
   str r7, [sp, #0]
-  ldr r7, [sp, #20]
+  ldr r7, [sp, #92]
   str r7, [sp, #4]
   mov r7, r11
   str r7, [sp, #8]
@@ -50607,23 +47699,20 @@ bodyLenFacts:
   movs r3, #0
   b .Lp554_2
 .Lp554_3:
-  ldr r0, [sp, #16]
+  ldr r0, [sp, #88]
   movs r2, r0
-  ldr r0, [sp, #20]
+  ldr r0, [sp, #92]
   movs r3, r0
 .Lp554_2:
   movs r0, r2
   movs r1, r3
 .Lp554_0:
-  ldr r7, [sp, #24]
-  mov r8, r7
-  ldr r7, [sp, #28]
-  mov r9, r7
-  ldr r7, [sp, #32]
-  mov r10, r7
-  ldr r7, [sp, #36]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #76
   pop {r4, r5, r6, r7, pc}
 .size bodyLenFacts, .-bodyLenFacts
 
@@ -50634,32 +47723,23 @@ bodyLenFacts:
 .thumb_func
 framedEndHs:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #28]
-  mov r7, r9
-  str r7, [sp, #32]
-  mov r7, r10
-  str r7, [sp, #36]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   str r1, [sp, #16]
   movs r0, r2
   movs r1, r3
-  ldr r6, [sp, #152]
-  ldr r7, [sp, #156]
+  ldr r6, [sp, #144]
+  ldr r7, [sp, #148]
   mov r8, r7
-  ldr r7, [sp, #160]
+  ldr r7, [sp, #152]
   mov r9, r7
-  ldr r7, [sp, #164]
+  ldr r7, [sp, #156]
   mov r10, r7
-  ldr r7, [sp, #168]
-  str r7, [sp, #20]
-  ldr r7, [sp, #172]
-  str r7, [sp, #24]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -50671,9 +47751,9 @@ framedEndHs:
   str r7, [sp, #0]
   mov r7, r10
   str r7, [sp, #4]
-  ldr r7, [sp, #20]
+  ldr r7, [sp, #160]
   str r7, [sp, #8]
-  ldr r7, [sp, #24]
+  ldr r7, [sp, #164]
   str r7, [sp, #12]
   movs r0, r4
   ldr r1, [sp, #16]
@@ -50686,19 +47766,11 @@ framedEndHs:
 .Lp555_M1:
   movs r0, r4
   ldr r1, [sp, #16]
-  ldr r2, [sp, #20]
-  ldr r3, [sp, #24]
+  ldr r2, [sp, #160]
+  ldr r3, [sp, #164]
   bl bodyAtAt
   mov r11, r0
   movs r5, r1
-  mov r7, r9
-  str r7, [sp, #0]
-  mov r7, r10
-  str r7, [sp, #4]
-  ldr r7, [sp, #20]
-  str r7, [sp, #8]
-  ldr r7, [sp, #24]
-  str r7, [sp, #12]
   movs r0, r4
   ldr r1, [sp, #16]
   movs r2, r6
@@ -50712,7 +47784,7 @@ framedEndHs:
   adcs r1, r1, r3
   b .Lp555_2
 .Lp555_3:
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #164]
   movs r2, r0
   movs r3, #0
   movs r0, r2
@@ -50720,17 +47792,17 @@ framedEndHs:
 .Lp555_2:
   b .Lp555_0
 .Lp555_1:
-  ldr r7, [sp, #20]
+  ldr r7, [sp, #160]
   str r7, [sp, #0]
-  ldr r7, [sp, #24]
+  ldr r7, [sp, #164]
   str r7, [sp, #4]
-  add r2, sp, #80
+  add r2, sp, #56
   movs r0, r2
   movs r2, r4
   ldr r3, [sp, #16]
   bl chunkScanAt
-  ldr r2, [sp, #80]
-  ldr r3, [sp, #84]
+  ldr r2, [sp, #56]
+  ldr r3, [sp, #60]
   movs r5, #8
   movs r6, #0
   movs r0, r2
@@ -50743,20 +47815,20 @@ framedEndHs:
   bne .Lp555_M2
   b .Lp555_5
 .Lp555_M2:
-  ldr r0, [sp, #24]
+  ldr r0, [sp, #164]
   movs r2, r0
   movs r3, #0
   b .Lp555_4
 .Lp555_5:
   movs r0, r4
   ldr r1, [sp, #16]
-  ldr r2, [sp, #20]
-  ldr r3, [sp, #24]
+  ldr r2, [sp, #160]
+  ldr r3, [sp, #164]
   bl headerEndAt
   movs r4, r0
   movs r5, r1
-  ldr r6, [sp, #120]
-  ldr r7, [sp, #124]
+  ldr r6, [sp, #96]
+  ldr r7, [sp, #100]
   mov r12, r7
   movs r0, r4
   movs r1, r5
@@ -50772,17 +47844,12 @@ framedEndHs:
   movs r0, r2
   movs r1, r3
 .Lp555_0:
-  ldr r7, [sp, #28]
-  mov r8, r7
-  ldr r7, [sp, #32]
-  mov r9, r7
-  ldr r7, [sp, #36]
-  mov r10, r7
-  ldr r7, [sp, #40]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size framedEndHs, .-framedEndHs
 
@@ -50793,15 +47860,12 @@ framedEndHs:
 .thumb_func
 framedEndStAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #68]
-  mov r7, r9
-  str r7, [sp, #72]
-  mov r7, r10
-  str r7, [sp, #76]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #80]
+  push {r4, r5, r6, r7}
+  sub sp, #108
   movs r4, r0
   str r1, [sp, #56]
   movs r6, r2
@@ -50933,15 +47997,12 @@ framedEndStAt:
   ldr r2, [sp, #60]
   ldr r3, [sp, #64]
   bl framedEndHs
-  ldr r7, [sp, #68]
-  mov r8, r7
-  ldr r7, [sp, #72]
-  mov r9, r7
-  ldr r7, [sp, #76]
-  mov r10, r7
-  ldr r7, [sp, #80]
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size framedEndStAt, .-framedEndStAt
 
@@ -50952,15 +48013,12 @@ framedEndStAt:
 .thumb_func
 framedEndAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #212
-  mov r7, r8
-  str r7, [sp, #84]
-  mov r7, r9
-  str r7, [sp, #88]
-  mov r7, r10
-  str r7, [sp, #92]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #96]
+  push {r4, r5, r6, r7}
+  sub sp, #196
   movs r4, r0
   str r1, [sp, #72]
   str r2, [sp, #76]
@@ -50984,43 +48042,43 @@ framedEndAt:
   bne .Lp557_M0
   b .Lp557_1
 .Lp557_M0:
-  add r0, sp, #136
+  add r0, sp, #120
   movs r1, r6
   movs r2, r5
   bl scan
-  ldr r0, [sp, #136]
-  ldr r1, [sp, #140]
-  ldr r2, [sp, #144]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
+  ldr r2, [sp, #128]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #132]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #136]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #140]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #144]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #148]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #152]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #156]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #160]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #164]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #168]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #172]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #176]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #180]
   str r2, [sp, #52]
-  ldr r2, [sp, #200]
+  ldr r2, [sp, #184]
   str r2, [sp, #56]
-  ldr r2, [sp, #204]
+  ldr r2, [sp, #188]
   str r2, [sp, #60]
   str r6, [sp, #64]
   str r5, [sp, #68]
@@ -51051,15 +48109,12 @@ framedEndAt:
   movs r0, r2
   movs r1, r3
 .Lp557_0:
-  ldr r7, [sp, #84]
-  mov r8, r7
-  ldr r7, [sp, #88]
-  mov r9, r7
-  ldr r7, [sp, #92]
-  mov r10, r7
-  ldr r7, [sp, #96]
+  add sp, #196
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #212
   pop {r4, r5, r6, r7, pc}
 .size framedEndAt, .-framedEndAt
 
@@ -51178,17 +48233,17 @@ step19:
 .thumb_func
 chunkStatus:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #80
   movs r4, r0
   movs r5, r1
-  add r0, sp, #40
+  add r0, sp, #32
   movs r1, r4
   movs r2, r5
   bl chunkScan
-  ldr r0, [sp, #40]
-  ldr r1, [sp, #44]
+  ldr r0, [sp, #32]
+  ldr r1, [sp, #36]
   movs r2, #9
   movs r3, #0
   bl u64eq
@@ -51196,8 +48251,8 @@ chunkStatus:
   bne .Lp560_M0
   b .Lp560_1
 .Lp560_M0:
-  ldr r0, [sp, #40]
-  ldr r1, [sp, #44]
+  ldr r0, [sp, #32]
+  ldr r1, [sp, #36]
   movs r2, #8
   movs r3, #0
   bl u64eq
@@ -51237,9 +48292,9 @@ chunkStatus:
   movs r1, #1
   movs r0, r1
 .Lp560_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #92
+  add sp, #80
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size chunkStatus, .-chunkStatus
 
@@ -51250,50 +48305,45 @@ chunkStatus:
 .thumb_func
 statusOfSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #124
-  mov r7, r8
-  str r7, [sp, #68]
-  mov r7, r9
-  str r7, [sp, #72]
-  mov r7, r10
-  str r7, [sp, #76]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #80]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #200]
+  ldr r7, [sp, #192]
   mov r9, r7
-  ldr r7, [sp, #204]
-  str r7, [sp, #64]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #0]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #4]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #8]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #12]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #16]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #20]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #24]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #28]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #32]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #36]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #40]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #44]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #48]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -51309,7 +48359,7 @@ statusOfSt:
   b .Lp561_1
 .Lp561_M0:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl headersDone
   cmp r0, #0
   bne .Lp561_M1
@@ -51318,7 +48368,7 @@ statusOfSt:
   movs r0, #16
   lsls r0, r0, #8
   movs r1, #0
-  ldr r2, [sp, #64]
+  ldr r2, [sp, #196]
   movs r3, #0
   bl u64lt
   cmp r0, #0
@@ -51339,7 +48389,7 @@ statusOfSt:
   movs r0, #0
   mov r10, r0
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl headerEnd
   movs r2, r1
   movs r1, r0
@@ -51354,7 +48404,7 @@ statusOfSt:
   b .Lp561_7
 .Lp561_M3:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl lineOk
   movs r1, r0
   cmp r1, #0
@@ -51364,33 +48414,33 @@ statusOfSt:
   movs r1, #1
   b .Lp561_8
 .Lp561_9:
-  ldr r2, [sp, #144]
+  ldr r2, [sp, #136]
   str r2, [sp, #0]
-  ldr r2, [sp, #148]
+  ldr r2, [sp, #140]
   str r2, [sp, #4]
-  ldr r2, [sp, #152]
+  ldr r2, [sp, #144]
   str r2, [sp, #8]
-  ldr r2, [sp, #156]
+  ldr r2, [sp, #148]
   str r2, [sp, #12]
-  ldr r2, [sp, #160]
+  ldr r2, [sp, #152]
   str r2, [sp, #16]
-  ldr r2, [sp, #164]
+  ldr r2, [sp, #156]
   str r2, [sp, #20]
-  ldr r2, [sp, #168]
+  ldr r2, [sp, #160]
   str r2, [sp, #24]
-  ldr r2, [sp, #172]
+  ldr r2, [sp, #164]
   str r2, [sp, #28]
-  ldr r2, [sp, #176]
+  ldr r2, [sp, #168]
   str r2, [sp, #32]
-  ldr r2, [sp, #180]
+  ldr r2, [sp, #172]
   str r2, [sp, #36]
-  ldr r2, [sp, #184]
+  ldr r2, [sp, #176]
   str r2, [sp, #40]
-  ldr r2, [sp, #188]
+  ldr r2, [sp, #180]
   str r2, [sp, #44]
-  ldr r2, [sp, #192]
+  ldr r2, [sp, #184]
   str r2, [sp, #48]
-  ldr r2, [sp, #196]
+  ldr r2, [sp, #188]
   str r2, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -51399,7 +48449,7 @@ statusOfSt:
   bl headersOkSt
   mov r10, r0
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl headOk
   movs r2, r0
   mov r0, r10
@@ -51414,36 +48464,36 @@ statusOfSt:
   b .Lp561_10
 .Lp561_11:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl methodBad
   mov r10, r0
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -51451,37 +48501,37 @@ statusOfSt:
   mov r3, r8
   bl teBadSt
   mov r11, r0
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #196]
   str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
@@ -51501,33 +48551,33 @@ statusOfSt:
   bne .Lp561_M6
   b .Lp561_13
 .Lp561_M6:
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -51539,33 +48589,33 @@ statusOfSt:
   bne .Lp561_M7
   b .Lp561_15
 .Lp561_M7:
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -51577,38 +48627,34 @@ statusOfSt:
   bne .Lp561_M8
   b .Lp561_17
 .Lp561_M8:
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  ldr r7, [sp, #64]
-  str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -51619,38 +48665,34 @@ statusOfSt:
   bne .Lp561_M9
   b .Lp561_19
 .Lp561_M9:
-  ldr r3, [sp, #144]
+  ldr r3, [sp, #136]
   str r3, [sp, #0]
-  ldr r3, [sp, #148]
+  ldr r3, [sp, #140]
   str r3, [sp, #4]
-  ldr r3, [sp, #152]
+  ldr r3, [sp, #144]
   str r3, [sp, #8]
-  ldr r3, [sp, #156]
+  ldr r3, [sp, #148]
   str r3, [sp, #12]
-  ldr r3, [sp, #160]
+  ldr r3, [sp, #152]
   str r3, [sp, #16]
-  ldr r3, [sp, #164]
+  ldr r3, [sp, #156]
   str r3, [sp, #20]
-  ldr r3, [sp, #168]
+  ldr r3, [sp, #160]
   str r3, [sp, #24]
-  ldr r3, [sp, #172]
+  ldr r3, [sp, #164]
   str r3, [sp, #28]
-  ldr r3, [sp, #176]
+  ldr r3, [sp, #168]
   str r3, [sp, #32]
-  ldr r3, [sp, #180]
+  ldr r3, [sp, #172]
   str r3, [sp, #36]
-  ldr r3, [sp, #184]
+  ldr r3, [sp, #176]
   str r3, [sp, #40]
-  ldr r3, [sp, #188]
+  ldr r3, [sp, #180]
   str r3, [sp, #44]
-  ldr r3, [sp, #192]
+  ldr r3, [sp, #184]
   str r3, [sp, #48]
-  ldr r3, [sp, #196]
+  ldr r3, [sp, #188]
   str r3, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  ldr r7, [sp, #64]
-  str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -51675,7 +48717,7 @@ statusOfSt:
   b .Lp561_16
 .Lp561_17:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #196]
   bl chunkStatus
   movs r4, r0
   movs r3, r4
@@ -51706,15 +48748,12 @@ statusOfSt:
   movs r1, #1
   movs r0, r1
 .Lp561_0:
-  ldr r7, [sp, #68]
-  mov r8, r7
-  ldr r7, [sp, #72]
-  mov r9, r7
-  ldr r7, [sp, #76]
-  mov r10, r7
-  ldr r7, [sp, #80]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #124
   pop {r4, r5, r6, r7, pc}
 .size statusOfSt, .-statusOfSt
 
@@ -51778,11 +48817,10 @@ statusOf:
 .thumb_func
 classifySt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #100
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -51860,10 +48898,6 @@ classifySt:
   str r2, [sp, #48]
   ldr r2, [sp, #188]
   str r2, [sp, #52]
-  mov r7, r8
-  str r7, [sp, #56]
-  mov r7, r9
-  str r7, [sp, #60]
   movs r2, r0
   movs r0, r5
   movs r3, r1
@@ -51871,11 +48905,10 @@ classifySt:
   bl keepOfSt
   str r0, [r4, #4]
   movs r0, r4
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  add sp, #108
+  add sp, #100
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size classifySt, .-classifySt
 
@@ -51946,52 +48979,45 @@ classify:
 .thumb_func
 framedEndSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #172
-  mov r7, r8
-  str r7, [sp, #68]
-  mov r7, r9
-  str r7, [sp, #72]
-  mov r7, r10
-  str r7, [sp, #76]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #80]
-  mov r7, r12
-  str r7, [sp, #84]
+  push {r4, r5, r6, r7}
+  sub sp, #148
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #248]
+  ldr r7, [sp, #240]
   mov r9, r7
-  ldr r7, [sp, #252]
-  str r7, [sp, #64]
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #0]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #4]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #8]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #12]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #16]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #20]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #24]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #28]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #32]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #36]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #40]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #44]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #48]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #52]
   movs r0, r4
   movs r1, r5
@@ -52002,37 +49028,37 @@ framedEndSt:
   bne .Lp565_M0
   b .Lp565_1
 .Lp565_M0:
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #0]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #4]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #8]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #12]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #16]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #20]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #24]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #28]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #32]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #36]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #40]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #44]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #48]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #244]
   str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
@@ -52044,42 +49070,38 @@ framedEndSt:
   b .Lp565_3
 .Lp565_M1:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #244]
   bl bodyAt
   mov r11, r0
   mov r10, r1
-  ldr r0, [sp, #192]
+  ldr r0, [sp, #184]
   str r0, [sp, #0]
-  ldr r0, [sp, #196]
+  ldr r0, [sp, #188]
   str r0, [sp, #4]
-  ldr r0, [sp, #200]
+  ldr r0, [sp, #192]
   str r0, [sp, #8]
-  ldr r0, [sp, #204]
+  ldr r0, [sp, #196]
   str r0, [sp, #12]
-  ldr r0, [sp, #208]
+  ldr r0, [sp, #200]
   str r0, [sp, #16]
-  ldr r0, [sp, #212]
+  ldr r0, [sp, #204]
   str r0, [sp, #20]
-  ldr r0, [sp, #216]
+  ldr r0, [sp, #208]
   str r0, [sp, #24]
-  ldr r0, [sp, #220]
+  ldr r0, [sp, #212]
   str r0, [sp, #28]
-  ldr r0, [sp, #224]
+  ldr r0, [sp, #216]
   str r0, [sp, #32]
-  ldr r0, [sp, #228]
+  ldr r0, [sp, #220]
   str r0, [sp, #36]
-  ldr r0, [sp, #232]
+  ldr r0, [sp, #224]
   str r0, [sp, #40]
-  ldr r0, [sp, #236]
+  ldr r0, [sp, #228]
   str r0, [sp, #44]
-  ldr r0, [sp, #240]
+  ldr r0, [sp, #232]
   str r0, [sp, #48]
-  ldr r0, [sp, #244]
+  ldr r0, [sp, #236]
   str r0, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  ldr r7, [sp, #64]
-  str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -52093,7 +49115,7 @@ framedEndSt:
   adcs r1, r1, r3
   b .Lp565_2
 .Lp565_3:
-  ldr r0, [sp, #64]
+  ldr r0, [sp, #244]
   movs r2, r0
   movs r3, #0
   movs r0, r2
@@ -52101,13 +49123,13 @@ framedEndSt:
 .Lp565_2:
   b .Lp565_0
 .Lp565_1:
-  add r2, sp, #120
+  add r2, sp, #96
   movs r0, r2
   mov r1, r9
-  ldr r2, [sp, #64]
+  ldr r2, [sp, #244]
   bl chunkScan
-  ldr r2, [sp, #120]
-  ldr r3, [sp, #124]
+  ldr r2, [sp, #96]
+  ldr r3, [sp, #100]
   movs r4, #8
   movs r5, #0
   movs r0, r2
@@ -52120,18 +49142,18 @@ framedEndSt:
   bne .Lp565_M2
   b .Lp565_5
 .Lp565_M2:
-  ldr r0, [sp, #64]
+  ldr r0, [sp, #244]
   movs r2, r0
   movs r3, #0
   b .Lp565_4
 .Lp565_5:
   mov r0, r9
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #244]
   bl headerEnd
   movs r4, r0
   movs r5, r1
-  ldr r6, [sp, #160]
-  ldr r7, [sp, #164]
+  ldr r6, [sp, #136]
+  ldr r7, [sp, #140]
   mov r12, r7
   movs r0, r4
   movs r1, r5
@@ -52147,17 +49169,12 @@ framedEndSt:
   movs r0, r2
   movs r1, r3
 .Lp565_0:
-  ldr r7, [sp, #68]
-  mov r8, r7
-  ldr r7, [sp, #72]
-  mov r9, r7
-  ldr r7, [sp, #76]
-  mov r10, r7
-  ldr r7, [sp, #80]
+  add sp, #148
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #84]
-  mov r12, r7
-  add sp, #172
   pop {r4, r5, r6, r7, pc}
 .size framedEndSt, .-framedEndSt
 
@@ -52221,15 +49238,12 @@ framedEnd:
 .thumb_func
 streamTakeSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #164
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #76]
+  push {r4, r5, r6, r7}
+  sub sp, #148
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -52327,13 +49341,13 @@ streamTakeSt:
   movs r1, #0
   b .Lp567_2
 .Lp567_3:
-  add r2, sp, #112
+  add r2, sp, #96
   movs r0, r2
   mov r1, r9
   mov r2, r10
   bl chunkScan
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
+  ldr r2, [sp, #96]
+  ldr r3, [sp, #100]
   movs r4, #8
   movs r5, #0
   movs r0, r2
@@ -52342,8 +49356,8 @@ streamTakeSt:
   movs r3, r5
   bl u64eq
   movs r4, r0
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
+  ldr r2, [sp, #96]
+  ldr r3, [sp, #100]
   movs r5, #9
   movs r6, #0
   movs r0, r2
@@ -52402,15 +49416,12 @@ streamTakeSt:
   movs r0, r2
   movs r1, r3
 .Lp567_0:
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  ldr r7, [sp, #76]
+  add sp, #148
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #164
   pop {r4, r5, r6, r7, pc}
 .size streamTakeSt, .-streamTakeSt
 
@@ -52540,48 +49551,46 @@ frameCut:
 .thumb_func
 frameEndSt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #116
-  mov r7, r8
-  str r7, [sp, #64]
-  mov r7, r9
-  str r7, [sp, #68]
-  mov r7, r10
-  str r7, [sp, #72]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #96
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #192]
+  ldr r7, [sp, #184]
   mov r9, r7
-  ldr r7, [sp, #196]
+  ldr r7, [sp, #188]
   mov r10, r7
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #0]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #4]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #8]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #12]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #16]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #20]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #24]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #28]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #32]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #36]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #40]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #44]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #48]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #52]
   mov r7, r9
   str r7, [sp, #56]
@@ -52597,38 +49606,34 @@ frameEndSt:
   bne .Lp571_M0
   b .Lp571_1
 .Lp571_M0:
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #128]
   str r0, [sp, #0]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #132]
   str r0, [sp, #4]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #136]
   str r0, [sp, #8]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #140]
   str r0, [sp, #12]
-  ldr r0, [sp, #152]
+  ldr r0, [sp, #144]
   str r0, [sp, #16]
-  ldr r0, [sp, #156]
+  ldr r0, [sp, #148]
   str r0, [sp, #20]
-  ldr r0, [sp, #160]
+  ldr r0, [sp, #152]
   str r0, [sp, #24]
-  ldr r0, [sp, #164]
+  ldr r0, [sp, #156]
   str r0, [sp, #28]
-  ldr r0, [sp, #168]
+  ldr r0, [sp, #160]
   str r0, [sp, #32]
-  ldr r0, [sp, #172]
+  ldr r0, [sp, #164]
   str r0, [sp, #36]
-  ldr r0, [sp, #176]
+  ldr r0, [sp, #168]
   str r0, [sp, #40]
-  ldr r0, [sp, #180]
+  ldr r0, [sp, #172]
   str r0, [sp, #44]
-  ldr r0, [sp, #184]
+  ldr r0, [sp, #176]
   str r0, [sp, #48]
-  ldr r0, [sp, #188]
+  ldr r0, [sp, #180]
   str r0, [sp, #52]
-  mov r7, r9
-  str r7, [sp, #56]
-  mov r7, r10
-  str r7, [sp, #60]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -52645,13 +49650,11 @@ frameEndSt:
   movs r0, r2
   movs r1, r3
 .Lp571_0:
-  ldr r7, [sp, #64]
-  mov r8, r7
-  ldr r7, [sp, #68]
-  mov r9, r7
-  ldr r7, [sp, #72]
-  mov r10, r7
-  add sp, #116
+  add sp, #96
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size frameEndSt, .-frameEndSt
 
@@ -52731,9 +49734,9 @@ frameStable:
 .thumb_func
 readSlice:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, #0
@@ -52765,9 +49768,9 @@ readSlice:
 .Lp574_e3:
   movs r1, #0
 .Lp574_e1:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size readSlice, .-readSlice
 
@@ -52778,15 +49781,12 @@ readSlice:
 .thumb_func
 frameZeros:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r2
   movs r5, r3
   ldr r6, [sp, #72]
@@ -52832,15 +49832,12 @@ frameZeros:
   movs r1, r0
   mov r0, r11
   bl and
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #52
   pop {r4, r5, r6, r7, pc}
 .size frameZeros, .-frameZeros
 
@@ -52851,107 +49848,12 @@ frameZeros:
 .thumb_func
 factsMatch:
   push {r4, r5, r6, r7, lr}
-  sub sp, #100
-  mov r7, r8
-  str r7, [sp, #44]
-  mov r7, r9
-  str r7, [sp, #48]
-  mov r7, r10
-  str r7, [sp, #52]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #56]
-  movs r4, r0
-  movs r5, r1
-  movs r6, r2
-  str r3, [sp, #24]
-  ldr r7, [sp, #120]
-  mov r9, r7
-  ldr r7, [sp, #124]
-  mov r10, r7
-  ldr r7, [sp, #128]
-  mov r11, r7
-  ldr r7, [sp, #132]
-  mov r8, r7
-  ldr r7, [sp, #136]
-  str r7, [sp, #28]
-  ldr r7, [sp, #140]
-  str r7, [sp, #32]
-  movs r0, r4
-  movs r1, r5
-  ldr r2, [sp, #28]
-  ldr r3, [sp, #32]
-  bl endKnown
-  str r0, [sp, #36]
-  ldr r0, [sp, #28]
-  ldr r1, [sp, #32]
-  bl headerEnd
-  movs r2, r0
-  movs r0, r4
-  movs r3, r1
-  movs r1, r5
-  bl u64eq
-  str r0, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #0]
-  mov r7, r10
-  str r7, [sp, #4]
-  mov r7, r11
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  ldr r7, [sp, #28]
-  str r7, [sp, #16]
-  ldr r7, [sp, #32]
-  str r7, [sp, #20]
-  movs r0, r4
-  movs r1, r5
-  movs r2, r6
-  ldr r3, [sp, #24]
-  bl framedEndAt
-  movs r4, r0
-  movs r5, r1
-  ldr r0, [sp, #28]
-  ldr r1, [sp, #32]
-  bl framedEnd
-  movs r2, r0
-  movs r0, r4
-  movs r3, r1
-  movs r1, r5
-  bl u64eq
-  movs r1, r0
-  ldr r0, [sp, #40]
-  bl and
-  movs r1, r0
-  ldr r0, [sp, #36]
-  bl and
-  ldr r7, [sp, #44]
-  mov r8, r7
-  ldr r7, [sp, #48]
-  mov r9, r7
-  ldr r7, [sp, #52]
-  mov r10, r7
-  ldr r7, [sp, #56]
-  mov r11, r7
-  add sp, #100
-  pop {r4, r5, r6, r7, pc}
-.size factsMatch, .-factsMatch
-
-.text
-.align 1
-.global frameEndAt
-.type frameEndAt, %function
-.thumb_func
-frameEndAt:
-  push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #36]
-  mov r7, r9
-  str r7, [sp, #40]
-  mov r7, r10
-  str r7, [sp, #44]
-  mov r7, r11
-  str r7, [sp, #48]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -52964,10 +49866,88 @@ frameEndAt:
   mov r11, r7
   ldr r7, [sp, #124]
   mov r8, r7
+  movs r0, r4
+  movs r1, r5
+  ldr r2, [sp, #128]
+  ldr r3, [sp, #132]
+  bl endKnown
+  str r0, [sp, #28]
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
+  bl headerEnd
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64eq
+  str r0, [sp, #32]
+  mov r7, r9
+  str r7, [sp, #0]
+  mov r7, r10
+  str r7, [sp, #4]
+  mov r7, r11
+  str r7, [sp, #8]
+  mov r7, r8
+  str r7, [sp, #12]
   ldr r7, [sp, #128]
-  str r7, [sp, #28]
+  str r7, [sp, #16]
   ldr r7, [sp, #132]
-  str r7, [sp, #32]
+  str r7, [sp, #20]
+  movs r0, r4
+  movs r1, r5
+  movs r2, r6
+  ldr r3, [sp, #24]
+  bl framedEndAt
+  movs r4, r0
+  movs r5, r1
+  ldr r0, [sp, #128]
+  ldr r1, [sp, #132]
+  bl framedEnd
+  movs r2, r0
+  movs r0, r4
+  movs r3, r1
+  movs r1, r5
+  bl u64eq
+  movs r1, r0
+  ldr r0, [sp, #32]
+  bl and
+  movs r1, r0
+  ldr r0, [sp, #28]
+  bl and
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
+  mov r11, r7
+  pop {r4, r5, r6, r7, pc}
+.size factsMatch, .-factsMatch
+
+.text
+.align 1
+.global frameEndAt
+.type frameEndAt, %function
+.thumb_func
+frameEndAt:
+  push {r4, r5, r6, r7, lr}
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  mov r7, r11
+  push {r4, r5, r6, r7}
+  sub sp, #68
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  str r3, [sp, #24]
+  ldr r7, [sp, #104]
+  mov r9, r7
+  ldr r7, [sp, #108]
+  mov r10, r7
+  ldr r7, [sp, #112]
+  mov r11, r7
+  ldr r7, [sp, #116]
+  mov r8, r7
   mov r7, r9
   str r7, [sp, #0]
   mov r7, r10
@@ -52985,17 +49965,9 @@ frameEndAt:
   bne .Lp577_M0
   b .Lp577_1
 .Lp577_M0:
-  mov r7, r9
-  str r7, [sp, #0]
-  mov r7, r10
-  str r7, [sp, #4]
-  mov r7, r11
-  str r7, [sp, #8]
-  mov r7, r8
-  str r7, [sp, #12]
-  ldr r7, [sp, #28]
+  ldr r7, [sp, #120]
   str r7, [sp, #16]
-  ldr r7, [sp, #32]
+  ldr r7, [sp, #124]
   str r7, [sp, #20]
   movs r0, r4
   movs r1, r5
@@ -53006,12 +49978,12 @@ frameEndAt:
   bne .Lp577_M1
   b .Lp577_3
 .Lp577_M1:
-  ldr r0, [sp, #32]
+  ldr r0, [sp, #124]
   movs r1, #0
   b .Lp577_2
 .Lp577_3:
-  ldr r0, [sp, #28]
-  ldr r1, [sp, #32]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   bl frameEnd
   movs r2, r0
   movs r3, r1
@@ -53020,23 +49992,20 @@ frameEndAt:
 .Lp577_2:
   b .Lp577_0
 .Lp577_1:
-  ldr r0, [sp, #28]
-  ldr r1, [sp, #32]
+  ldr r0, [sp, #120]
+  ldr r1, [sp, #124]
   bl frameEnd
   movs r2, r0
   movs r3, r1
   movs r0, r2
   movs r1, r3
 .Lp577_0:
-  ldr r7, [sp, #36]
-  mov r8, r7
-  ldr r7, [sp, #40]
-  mov r9, r7
-  ldr r7, [sp, #44]
-  mov r10, r7
-  ldr r7, [sp, #48]
+  add sp, #68
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size frameEndAt, .-frameEndAt
 
@@ -53140,15 +50109,12 @@ trimAt:
 .thumb_func
 trimN:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -53168,10 +50134,6 @@ trimN:
   bl trimAt
   mov r11, r0
   str r1, [sp, #8]
-  mov r7, r9
-  str r7, [sp, #0]
-  mov r7, r10
-  str r7, [sp, #4]
   movs r0, r4
   movs r1, r5
   movs r2, r6
@@ -53211,15 +50173,12 @@ trimN:
   movs r1, #0
 .Lp580_e1:
   bl trailEnd
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size trimN, .-trimN
 
@@ -53230,9 +50189,9 @@ trimN:
 .thumb_func
 valLenOf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -53275,9 +50234,9 @@ valLenOf:
   movs r0, r2
   movs r1, r3
 .Lp581_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size valLenOf, .-valLenOf
 
@@ -53288,42 +50247,23 @@ valLenOf:
 .thumb_func
 takeHdr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #44]
-  mov r7, r10
-  str r7, [sp, #48]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #52]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   str r2, [sp, #0]
   str r3, [sp, #4]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #80]
   mov r9, r7
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #84]
   mov r10, r7
   ldr r7, [sp, #120]
-  str r7, [sp, #8]
-  ldr r7, [sp, #124]
-  str r7, [sp, #12]
-  ldr r7, [sp, #128]
-  str r7, [sp, #16]
-  ldr r7, [sp, #132]
-  str r7, [sp, #20]
-  ldr r7, [sp, #136]
-  str r7, [sp, #24]
-  ldr r7, [sp, #140]
-  str r7, [sp, #28]
-  ldr r7, [sp, #144]
-  str r7, [sp, #32]
-  ldr r7, [sp, #148]
-  str r7, [sp, #36]
-  ldr r7, [sp, #152]
   mov r11, r7
-  ldr r7, [sp, #156]
+  ldr r7, [sp, #124]
   mov r8, r7
   movs r0, #0
   movs r1, #0
@@ -53380,8 +50320,8 @@ takeHdr:
   movs r0, #1
   b .Lp582_4
 .Lp582_5:
-  ldr r0, [sp, #16]
-  ldr r1, [sp, #20]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
   mov r2, r9
   mov r3, r10
   bl u64eq
@@ -53390,12 +50330,12 @@ takeHdr:
 .Lp582_4:
   b .Lp582_2
 .Lp582_3:
-  ldr r0, [sp, #32]
-  ldr r1, [sp, #36]
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
-  ldr r4, [sp, #8]
-  ldr r5, [sp, #12]
+  ldr r0, [sp, #112]
+  ldr r1, [sp, #116]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
+  ldr r4, [sp, #88]
+  ldr r5, [sp, #92]
   orrs r3, r1
   cmp r3, #0
   bne .Lp582_e0
@@ -53432,15 +50372,12 @@ takeHdr:
   movs r1, #1
   movs r0, r1
 .Lp582_0:
-  ldr r7, [sp, #40]
-  mov r8, r7
-  ldr r7, [sp, #44]
-  mov r9, r7
-  ldr r7, [sp, #48]
-  mov r10, r7
-  ldr r7, [sp, #52]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size takeHdr, .-takeHdr
 
@@ -53451,13 +50388,13 @@ takeHdr:
 .thumb_func
 recordAt:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #64]
-  ldr r7, [sp, #68]
+  ldr r6, [sp, #56]
+  ldr r7, [sp, #60]
   mov r8, r7
   movs r2, #2
   movs r3, #0
@@ -53473,9 +50410,9 @@ recordAt:
   movs r0, r4
   movs r1, r5
 .Lp583_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size recordAt, .-recordAt
 
@@ -53486,13 +50423,13 @@ recordAt:
 .thumb_func
 recordN:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #64]
-  ldr r7, [sp, #68]
+  ldr r6, [sp, #56]
+  ldr r7, [sp, #60]
   mov r8, r7
   movs r2, #2
   movs r3, #0
@@ -53508,9 +50445,9 @@ recordN:
   movs r0, r4
   movs r1, r5
 .Lp584_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size recordN, .-recordN
 
@@ -53521,87 +50458,58 @@ recordN:
 .thumb_func
 applyHdr:
   push {r4, r5, r6, r7, lr}
-  sub sp, #164
-  mov r7, r8
-  str r7, [sp, #108]
-  mov r7, r9
-  str r7, [sp, #112]
-  mov r7, r10
-  str r7, [sp, #116]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #120]
-  mov r7, r12
-  str r7, [sp, #124]
+  push {r4, r5, r6, r7}
+  sub sp, #100
   str r0, [sp, #48]
   str r1, [sp, #52]
   str r2, [sp, #56]
-  ldr r7, [sp, #184]
-  str r7, [sp, #60]
-  ldr r7, [sp, #188]
-  str r7, [sp, #64]
-  ldr r0, [sp, #192]
-  ldr r1, [sp, #196]
-  ldr r2, [sp, #200]
-  ldr r3, [sp, #204]
+  ldr r0, [sp, #144]
+  ldr r1, [sp, #148]
+  ldr r2, [sp, #152]
+  ldr r3, [sp, #156]
+  ldr r5, [sp, #200]
+  ldr r6, [sp, #204]
   ldr r7, [sp, #208]
-  str r7, [sp, #68]
-  ldr r7, [sp, #212]
-  str r7, [sp, #72]
-  ldr r7, [sp, #216]
-  str r7, [sp, #76]
-  ldr r7, [sp, #220]
-  str r7, [sp, #80]
-  ldr r7, [sp, #224]
-  str r7, [sp, #84]
-  ldr r7, [sp, #228]
-  str r7, [sp, #88]
-  ldr r7, [sp, #232]
-  str r7, [sp, #92]
-  ldr r7, [sp, #236]
-  str r7, [sp, #96]
-  ldr r7, [sp, #240]
-  str r7, [sp, #100]
-  ldr r7, [sp, #244]
-  str r7, [sp, #104]
-  ldr r5, [sp, #248]
-  ldr r6, [sp, #252]
-  ldr r7, [sp, #256]
   mov r8, r7
-  ldr r7, [sp, #260]
+  ldr r7, [sp, #212]
   mov r11, r7
-  ldr r7, [sp, #264]
+  ldr r7, [sp, #216]
   mov r10, r7
-  ldr r7, [sp, #268]
+  ldr r7, [sp, #220]
   mov r9, r7
-  str r0, [sp, #128]
-  str r1, [sp, #132]
-  str r2, [sp, #136]
-  str r3, [sp, #140]
-  ldr r0, [sp, #92]
-  ldr r1, [sp, #96]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  str r0, [sp, #60]
+  str r1, [sp, #64]
+  str r2, [sp, #68]
+  str r3, [sp, #72]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   subs r0, r0, r2
   sbcs r1, r1, r3
   mov r12, r0
   movs r4, r1
-  ldr r0, [sp, #128]
-  ldr r1, [sp, #132]
-  ldr r2, [sp, #136]
-  ldr r3, [sp, #140]
+  ldr r0, [sp, #60]
+  ldr r1, [sp, #64]
+  ldr r2, [sp, #68]
+  ldr r3, [sp, #72]
   str r2, [sp, #0]
   str r3, [sp, #4]
   ldr r7, [sp, #52]
   str r7, [sp, #8]
   ldr r7, [sp, #56]
   str r7, [sp, #12]
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #168]
   str r7, [sp, #16]
-  ldr r7, [sp, #80]
+  ldr r7, [sp, #172]
   str r7, [sp, #20]
-  ldr r7, [sp, #84]
+  ldr r7, [sp, #176]
   str r7, [sp, #24]
-  ldr r7, [sp, #88]
+  ldr r7, [sp, #180]
   str r7, [sp, #28]
   mov r7, r12
   str r7, [sp, #32]
@@ -53611,9 +50519,9 @@ applyHdr:
   mov r7, r9
   str r7, [sp, #44]
   movs r2, r0
-  ldr r0, [sp, #60]
+  ldr r0, [sp, #136]
   movs r3, r1
-  ldr r1, [sp, #64]
+  ldr r1, [sp, #140]
   bl takeHdr
   cmp r0, #0
   bne .Lp585_M0
@@ -53628,9 +50536,9 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   movs r3, r1
-  ldr r1, [sp, #80]
+  ldr r1, [sp, #172]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #48]
@@ -53640,9 +50548,9 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #160]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #164]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #48]
@@ -53682,9 +50590,9 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #76]
+  ldr r0, [sp, #168]
   movs r3, r1
-  ldr r1, [sp, #80]
+  ldr r1, [sp, #172]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #48]
@@ -53694,9 +50602,9 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #68]
+  ldr r0, [sp, #160]
   movs r3, r1
-  ldr r1, [sp, #72]
+  ldr r1, [sp, #164]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #48]
@@ -53712,17 +50620,17 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #184]
   movs r3, r1
-  ldr r1, [sp, #96]
+  ldr r1, [sp, #188]
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r4, r0
   movs r5, r1
-  ldr r0, [sp, #100]
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #92]
-  ldr r3, [sp, #96]
+  ldr r0, [sp, #192]
+  ldr r1, [sp, #196]
+  ldr r2, [sp, #184]
+  ldr r3, [sp, #188]
   bl valLenOf
   str r0, [sp, #0]
   str r1, [sp, #4]
@@ -53733,19 +50641,19 @@ applyHdr:
   bl trimAt
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r0, [sp, #60]
-  ldr r1, [sp, #64]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   bl recordAt
   ldr r2, [sp, #48]
   str r0, [r2, #32]
   ldr r0, [sp, #48]
   str r1, [r0, #36]
-  ldr r0, [sp, #92]
-  ldr r1, [sp, #96]
-  ldr r2, [sp, #84]
-  ldr r3, [sp, #88]
+  ldr r0, [sp, #184]
+  ldr r1, [sp, #188]
+  ldr r2, [sp, #176]
+  ldr r3, [sp, #180]
   subs r0, r0, r2
   sbcs r1, r1, r3
   movs r4, r0
@@ -53753,17 +50661,17 @@ applyHdr:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #184]
   movs r3, r1
-  ldr r1, [sp, #96]
+  ldr r1, [sp, #188]
   adds r0, r0, r2
   adcs r1, r1, r3
   movs r6, r0
   mov r8, r1
-  ldr r0, [sp, #100]
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #92]
-  ldr r3, [sp, #96]
+  ldr r0, [sp, #192]
+  ldr r1, [sp, #196]
+  ldr r2, [sp, #184]
+  ldr r3, [sp, #188]
   bl valLenOf
   str r0, [sp, #0]
   str r1, [sp, #4]
@@ -53774,8 +50682,8 @@ applyHdr:
   bl trimN
   str r0, [sp, #0]
   str r1, [sp, #4]
-  ldr r0, [sp, #60]
-  ldr r1, [sp, #64]
+  ldr r0, [sp, #136]
+  ldr r1, [sp, #140]
   movs r2, r4
   movs r3, r5
   bl recordN
@@ -53791,17 +50699,12 @@ applyHdr:
   str r1, [r0, #52]
 .Lp585_0:
   ldr r0, [sp, #48]
-  ldr r7, [sp, #108]
-  mov r8, r7
-  ldr r7, [sp, #112]
-  mov r9, r7
-  ldr r7, [sp, #116]
-  mov r10, r7
-  ldr r7, [sp, #120]
+  add sp, #100
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #124]
-  mov r12, r7
-  add sp, #164
   pop {r4, r5, r6, r7, pc}
 .size applyHdr, .-applyHdr
 
@@ -53812,58 +50715,27 @@ applyHdr:
 .thumb_func
 onHdrLf:
   push {r4, r5, r6, r7, lr}
-  sub sp, #204
-  mov r7, r8
-  str r7, [sp, #152]
-  mov r7, r9
-  str r7, [sp, #156]
-  mov r7, r10
-  str r7, [sp, #160]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #164]
+  push {r4, r5, r6, r7}
+  sub sp, #132
   str r0, [sp, #88]
   movs r5, r1
   str r2, [sp, #92]
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #168]
   mov r8, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #172]
   mov r9, r7
-  ldr r7, [sp, #232]
+  ldr r7, [sp, #176]
   mov r10, r7
-  ldr r7, [sp, #236]
+  ldr r7, [sp, #180]
   mov r11, r7
-  ldr r4, [sp, #240]
-  ldr r6, [sp, #244]
-  ldr r7, [sp, #248]
-  str r7, [sp, #96]
-  ldr r7, [sp, #252]
-  str r7, [sp, #100]
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
-  ldr r7, [sp, #264]
-  str r7, [sp, #104]
-  ldr r7, [sp, #268]
-  str r7, [sp, #108]
-  ldr r7, [sp, #272]
-  str r7, [sp, #112]
-  ldr r7, [sp, #276]
-  str r7, [sp, #116]
-  ldr r7, [sp, #280]
-  str r7, [sp, #120]
-  ldr r7, [sp, #284]
-  str r7, [sp, #124]
-  ldr r7, [sp, #288]
-  str r7, [sp, #128]
-  ldr r7, [sp, #292]
-  str r7, [sp, #132]
-  ldr r7, [sp, #296]
-  str r7, [sp, #136]
-  ldr r7, [sp, #300]
-  str r7, [sp, #140]
-  ldr r7, [sp, #304]
-  str r7, [sp, #144]
-  ldr r7, [sp, #308]
-  str r7, [sp, #148]
+  ldr r4, [sp, #184]
+  ldr r6, [sp, #188]
+  ldr r0, [sp, #200]
+  ldr r1, [sp, #204]
   movs r2, #0
   movs r3, #0
   bl u64eq
@@ -53871,17 +50743,17 @@ onHdrLf:
   bne .Lp586_M0
   b .Lp586_1
 .Lp586_M0:
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #216]
   str r7, [sp, #0]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #220]
   str r7, [sp, #4]
   movs r0, r5
   ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
-  ldr r3, [sp, #100]
+  ldr r2, [sp, #192]
+  ldr r3, [sp, #196]
   bl contentEnd
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
+  ldr r2, [sp, #216]
+  ldr r3, [sp, #220]
   bl u64eq
   cmp r0, #0
   bne .Lp586_M1
@@ -53890,22 +50762,18 @@ onHdrLf:
   movs r0, #0
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #224]
   movs r3, r1
-  ldr r1, [sp, #124]
+  ldr r1, [sp, #228]
   bl u64eq
   cmp r0, #0
   bne .Lp586_M2
   b .Lp586_5
 .Lp586_M2:
-  ldr r7, [sp, #112]
-  str r7, [sp, #0]
-  ldr r7, [sp, #116]
-  str r7, [sp, #4]
   movs r0, r5
   ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
-  ldr r3, [sp, #100]
+  ldr r2, [sp, #192]
+  ldr r3, [sp, #196]
   bl contentEnd
   mov r7, r8
   str r7, [sp, #0]
@@ -53917,35 +50785,35 @@ onHdrLf:
   str r7, [sp, #12]
   str r4, [sp, #16]
   str r6, [sp, #20]
-  ldr r7, [sp, #96]
+  ldr r7, [sp, #192]
   str r7, [sp, #24]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #196]
   str r7, [sp, #28]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #208]
   str r7, [sp, #32]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #212]
   str r7, [sp, #36]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #216]
   str r7, [sp, #40]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #220]
   str r7, [sp, #44]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #224]
   str r7, [sp, #48]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #228]
   str r7, [sp, #52]
   str r0, [sp, #56]
   str r1, [sp, #60]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #232]
   str r7, [sp, #64]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #236]
   str r7, [sp, #68]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #240]
   str r7, [sp, #72]
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #244]
   str r7, [sp, #76]
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #248]
   str r7, [sp, #80]
-  ldr r7, [sp, #148]
+  ldr r7, [sp, #252]
   str r7, [sp, #84]
   ldr r0, [sp, #88]
   movs r1, r5
@@ -53959,18 +50827,18 @@ onHdrLf:
   str r0, [r2, #0]
   ldr r0, [sp, #88]
   str r1, [r0, #4]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #88]
   str r0, [r1, #8]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #88]
   str r0, [r1, #12]
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #192]
   movs r3, r1
-  ldr r1, [sp, #100]
+  ldr r1, [sp, #196]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #88]
@@ -53983,22 +50851,22 @@ onHdrLf:
   str r0, [r2, #24]
   ldr r0, [sp, #88]
   str r1, [r0, #28]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #88]
   str r0, [r1, #32]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #88]
   str r0, [r1, #36]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #240]
   ldr r1, [sp, #88]
   str r0, [r1, #40]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #244]
   ldr r1, [sp, #88]
   str r0, [r1, #44]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #248]
   ldr r1, [sp, #88]
   str r0, [r1, #48]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #252]
   ldr r1, [sp, #88]
   str r0, [r1, #52]
   b .Lp586_0
@@ -54009,40 +50877,40 @@ onHdrLf:
   str r0, [r2, #0]
   ldr r0, [sp, #88]
   str r1, [r0, #4]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #88]
   str r0, [r1, #8]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #88]
   str r0, [r1, #12]
-  ldr r0, [sp, #112]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #88]
   str r0, [r1, #16]
-  ldr r0, [sp, #116]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #88]
   str r0, [r1, #20]
-  ldr r0, [sp, #120]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #88]
   str r0, [r1, #24]
-  ldr r0, [sp, #124]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #88]
   str r0, [r1, #28]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #88]
   str r0, [r1, #32]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #88]
   str r0, [r1, #36]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #240]
   ldr r1, [sp, #88]
   str r0, [r1, #40]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #244]
   ldr r1, [sp, #88]
   str r0, [r1, #44]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #248]
   ldr r1, [sp, #88]
   str r0, [r1, #48]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #252]
   ldr r1, [sp, #88]
   str r0, [r1, #52]
   b .Lp586_0
@@ -54053,18 +50921,18 @@ onHdrLf:
   str r0, [r2, #0]
   ldr r0, [sp, #88]
   str r1, [r0, #4]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #88]
   str r0, [r1, #8]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #88]
   str r0, [r1, #12]
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #192]
   movs r3, r1
-  ldr r1, [sp, #100]
+  ldr r1, [sp, #196]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #88]
@@ -54077,35 +50945,32 @@ onHdrLf:
   str r0, [r2, #24]
   ldr r0, [sp, #88]
   str r1, [r0, #28]
-  ldr r0, [sp, #128]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #88]
   str r0, [r1, #32]
-  ldr r0, [sp, #132]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #88]
   str r0, [r1, #36]
-  ldr r0, [sp, #136]
+  ldr r0, [sp, #240]
   ldr r1, [sp, #88]
   str r0, [r1, #40]
-  ldr r0, [sp, #140]
+  ldr r0, [sp, #244]
   ldr r1, [sp, #88]
   str r0, [r1, #44]
-  ldr r0, [sp, #144]
+  ldr r0, [sp, #248]
   ldr r1, [sp, #88]
   str r0, [r1, #48]
-  ldr r0, [sp, #148]
+  ldr r0, [sp, #252]
   ldr r1, [sp, #88]
   str r0, [r1, #52]
 .Lp586_0:
   ldr r0, [sp, #88]
-  ldr r7, [sp, #152]
-  mov r8, r7
-  ldr r7, [sp, #156]
-  mov r9, r7
-  ldr r7, [sp, #160]
-  mov r10, r7
-  ldr r7, [sp, #164]
+  add sp, #132
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #204
   pop {r4, r5, r6, r7, pc}
 .size onHdrLf, .-onHdrLf
 
@@ -54116,38 +50981,27 @@ onHdrLf:
 .thumb_func
 stepHd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #196
-  mov r7, r8
-  str r7, [sp, #140]
-  mov r7, r9
-  str r7, [sp, #144]
-  mov r7, r10
-  str r7, [sp, #148]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #152]
-  mov r7, r12
-  str r7, [sp, #156]
+  push {r4, r5, r6, r7}
+  sub sp, #140
   str r0, [sp, #88]
   str r1, [sp, #92]
   str r2, [sp, #96]
-  ldr r7, [sp, #216]
+  ldr r7, [sp, #176]
   mov r8, r7
-  ldr r7, [sp, #220]
+  ldr r7, [sp, #180]
   mov r9, r7
-  ldr r7, [sp, #224]
+  ldr r7, [sp, #184]
   mov r10, r7
-  ldr r7, [sp, #228]
+  ldr r7, [sp, #188]
   mov r11, r7
-  ldr r4, [sp, #232]
-  ldr r7, [sp, #236]
-  str r7, [sp, #100]
-  ldr r5, [sp, #240]
-  ldr r7, [sp, #248]
-  str r7, [sp, #104]
-  ldr r7, [sp, #252]
-  str r7, [sp, #108]
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
+  ldr r4, [sp, #192]
+  ldr r5, [sp, #200]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
   movs r2, #3
   movs r3, #0
   bl u64eq
@@ -54163,8 +51017,8 @@ stepHd:
   bne .Lp587_M1
   b .Lp587_3
 .Lp587_M1:
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -54174,8 +51028,8 @@ stepHd:
   movs r0, r5
   bl u8eq
   movs r5, r0
-  ldr r0, [sp, #280]
-  ldr r1, [sp, #284]
+  ldr r0, [sp, #240]
+  ldr r1, [sp, #244]
   movs r2, #0
   movs r3, #0
   bl u64eq
@@ -54189,116 +51043,102 @@ stepHd:
   bne .Lp587_M2
   b .Lp587_5
 .Lp587_M2:
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #88]
   str r0, [r1, #0]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #88]
   str r0, [r1, #4]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #88]
   str r0, [r1, #8]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #88]
   str r0, [r1, #12]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #88]
   str r0, [r1, #16]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #88]
   str r0, [r1, #20]
-  ldr r0, [sp, #280]
+  ldr r0, [sp, #240]
   ldr r1, [sp, #88]
   str r0, [r1, #24]
-  ldr r0, [sp, #284]
+  ldr r0, [sp, #244]
   ldr r1, [sp, #88]
   str r0, [r1, #28]
-  ldr r0, [sp, #288]
+  ldr r0, [sp, #248]
   ldr r1, [sp, #88]
   str r0, [r1, #32]
-  ldr r0, [sp, #292]
+  ldr r0, [sp, #252]
   ldr r1, [sp, #88]
   str r0, [r1, #36]
-  ldr r0, [sp, #296]
+  ldr r0, [sp, #256]
   ldr r1, [sp, #88]
   str r0, [r1, #40]
-  ldr r0, [sp, #300]
+  ldr r0, [sp, #260]
   ldr r1, [sp, #88]
   str r0, [r1, #44]
-  ldr r0, [sp, #304]
+  ldr r0, [sp, #264]
   ldr r1, [sp, #88]
   str r0, [r1, #48]
-  ldr r0, [sp, #308]
+  ldr r0, [sp, #268]
   ldr r1, [sp, #88]
   str r0, [r1, #52]
   b .Lp587_0
 .Lp587_5:
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
   ldr r2, [sp, #88]
   str r0, [r2, #0]
   ldr r0, [sp, #88]
   str r1, [r0, #4]
-  ldr r0, [sp, #264]
-  ldr r1, [sp, #268]
+  ldr r0, [sp, #224]
+  ldr r1, [sp, #228]
   ldr r2, [sp, #88]
   str r0, [r2, #8]
   ldr r0, [sp, #88]
   str r1, [r0, #12]
-  ldr r0, [sp, #272]
-  ldr r1, [sp, #276]
+  ldr r0, [sp, #232]
+  ldr r1, [sp, #236]
   ldr r2, [sp, #88]
   str r0, [r2, #16]
   ldr r0, [sp, #88]
   str r1, [r0, #20]
-  ldr r0, [sp, #104]
+  ldr r0, [sp, #208]
   ldr r1, [sp, #88]
   str r0, [r1, #24]
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #212]
   ldr r1, [sp, #88]
   str r0, [r1, #28]
-  ldr r0, [sp, #288]
-  ldr r1, [sp, #292]
+  ldr r0, [sp, #248]
+  ldr r1, [sp, #252]
   ldr r2, [sp, #88]
   str r0, [r2, #32]
   ldr r0, [sp, #88]
   str r1, [r0, #36]
-  ldr r0, [sp, #296]
-  ldr r1, [sp, #300]
+  ldr r0, [sp, #256]
+  ldr r1, [sp, #260]
   ldr r2, [sp, #88]
   str r0, [r2, #40]
   ldr r0, [sp, #88]
   str r1, [r0, #44]
-  ldr r0, [sp, #304]
-  ldr r1, [sp, #308]
+  ldr r0, [sp, #264]
+  ldr r1, [sp, #268]
   ldr r2, [sp, #88]
   str r0, [r2, #48]
   ldr r0, [sp, #88]
   str r1, [r0, #52]
   b .Lp587_0
 .Lp587_3:
-  ldr r0, [sp, #256]
-  ldr r1, [sp, #260]
-  ldr r2, [sp, #264]
-  ldr r3, [sp, #268]
-  ldr r5, [sp, #272]
-  ldr r6, [sp, #276]
-  ldr r7, [sp, #280]
+  ldr r0, [sp, #216]
+  ldr r1, [sp, #220]
+  ldr r2, [sp, #224]
+  ldr r3, [sp, #228]
+  ldr r5, [sp, #232]
+  ldr r6, [sp, #236]
+  ldr r7, [sp, #240]
   mov r12, r7
-  ldr r7, [sp, #284]
-  str r7, [sp, #112]
-  ldr r7, [sp, #288]
-  str r7, [sp, #116]
-  ldr r7, [sp, #292]
-  str r7, [sp, #120]
-  ldr r7, [sp, #296]
-  str r7, [sp, #124]
-  ldr r7, [sp, #300]
-  str r7, [sp, #128]
-  ldr r7, [sp, #304]
-  str r7, [sp, #132]
-  ldr r7, [sp, #308]
-  str r7, [sp, #136]
   mov r7, r8
   str r7, [sp, #0]
   mov r7, r9
@@ -54308,11 +51148,11 @@ stepHd:
   mov r7, r11
   str r7, [sp, #12]
   str r4, [sp, #16]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #196]
   str r7, [sp, #20]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #208]
   str r7, [sp, #24]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #212]
   str r7, [sp, #28]
   str r0, [sp, #32]
   str r1, [sp, #36]
@@ -54322,19 +51162,19 @@ stepHd:
   str r6, [sp, #52]
   mov r7, r12
   str r7, [sp, #56]
-  ldr r7, [sp, #112]
+  ldr r7, [sp, #244]
   str r7, [sp, #60]
-  ldr r7, [sp, #116]
+  ldr r7, [sp, #248]
   str r7, [sp, #64]
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #252]
   str r7, [sp, #68]
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #256]
   str r7, [sp, #72]
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #260]
   str r7, [sp, #76]
-  ldr r7, [sp, #132]
+  ldr r7, [sp, #264]
   str r7, [sp, #80]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #268]
   str r7, [sp, #84]
   ldr r0, [sp, #88]
   ldr r1, [sp, #92]
@@ -54342,61 +51182,56 @@ stepHd:
   bl onHdrLf
   b .Lp587_0
 .Lp587_1:
-  ldr r0, [sp, #256]
+  ldr r0, [sp, #216]
   ldr r1, [sp, #88]
   str r0, [r1, #0]
-  ldr r0, [sp, #260]
+  ldr r0, [sp, #220]
   ldr r1, [sp, #88]
   str r0, [r1, #4]
-  ldr r0, [sp, #264]
+  ldr r0, [sp, #224]
   ldr r1, [sp, #88]
   str r0, [r1, #8]
-  ldr r0, [sp, #268]
+  ldr r0, [sp, #228]
   ldr r1, [sp, #88]
   str r0, [r1, #12]
-  ldr r0, [sp, #272]
+  ldr r0, [sp, #232]
   ldr r1, [sp, #88]
   str r0, [r1, #16]
-  ldr r0, [sp, #276]
+  ldr r0, [sp, #236]
   ldr r1, [sp, #88]
   str r0, [r1, #20]
-  ldr r0, [sp, #280]
+  ldr r0, [sp, #240]
   ldr r1, [sp, #88]
   str r0, [r1, #24]
-  ldr r0, [sp, #284]
+  ldr r0, [sp, #244]
   ldr r1, [sp, #88]
   str r0, [r1, #28]
-  ldr r0, [sp, #288]
+  ldr r0, [sp, #248]
   ldr r1, [sp, #88]
   str r0, [r1, #32]
-  ldr r0, [sp, #292]
+  ldr r0, [sp, #252]
   ldr r1, [sp, #88]
   str r0, [r1, #36]
-  ldr r0, [sp, #296]
+  ldr r0, [sp, #256]
   ldr r1, [sp, #88]
   str r0, [r1, #40]
-  ldr r0, [sp, #300]
+  ldr r0, [sp, #260]
   ldr r1, [sp, #88]
   str r0, [r1, #44]
-  ldr r0, [sp, #304]
+  ldr r0, [sp, #264]
   ldr r1, [sp, #88]
   str r0, [r1, #48]
-  ldr r0, [sp, #308]
+  ldr r0, [sp, #268]
   ldr r1, [sp, #88]
   str r0, [r1, #52]
 .Lp587_0:
   ldr r0, [sp, #88]
-  ldr r7, [sp, #140]
-  mov r8, r7
-  ldr r7, [sp, #144]
-  mov r9, r7
-  ldr r7, [sp, #148]
-  mov r10, r7
-  ldr r7, [sp, #152]
+  add sp, #140
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #156]
-  mov r12, r7
-  add sp, #196
   pop {r4, r5, r6, r7, pc}
 .size stepHd, .-stepHd
 
@@ -54407,15 +51242,12 @@ stepHd:
 .thumb_func
 headerWalk:
   push {r4, r5, r6, r7, lr}
-  sub sp, #164
-  mov r7, r8
-  str r7, [sp, #112]
-  mov r7, r9
-  str r7, [sp, #116]
-  mov r7, r10
-  str r7, [sp, #120]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #124]
+  push {r4, r5, r6, r7}
+  sub sp, #148
   str r0, [sp, #96]
   movs r5, r1
   movs r6, r2
@@ -54428,28 +51260,26 @@ headerWalk:
   ldr r7, [sp, #196]
   mov r11, r7
   ldr r4, [sp, #200]
-  ldr r7, [sp, #204]
-  str r7, [sp, #100]
   ldr r0, [sp, #96]
   bl hdBlank
   movs r0, r5
-  str r0, [sp, #104]
+  str r0, [sp, #100]
   movs r0, r6
-  str r0, [sp, #108]
+  str r0, [sp, #104]
 .Lp588_0:
-  ldr r0, [sp, #108]
+  ldr r0, [sp, #104]
   cmp r0, #0
   bne .Lp588_M0
   b .Lp588_1
 .Lp588_M0:
-  ldr r0, [sp, #104]
-  ldr r1, [sp, #108]
+  ldr r0, [sp, #100]
+  ldr r1, [sp, #104]
   ldrb r2, [r0]
   adds r0, #1
   subs r1, #1
-  str r0, [sp, #104]
+  str r0, [sp, #100]
   movs r0, r2
-  str r1, [sp, #108]
+  str r1, [sp, #104]
   mov r7, r8
   str r7, [sp, #0]
   mov r7, r9
@@ -54459,12 +51289,12 @@ headerWalk:
   mov r7, r11
   str r7, [sp, #12]
   str r4, [sp, #16]
-  ldr r7, [sp, #100]
+  ldr r7, [sp, #204]
   str r7, [sp, #20]
   str r0, [sp, #24]
-  ldr r7, [sp, #104]
+  ldr r7, [sp, #100]
   str r7, [sp, #28]
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #104]
   str r7, [sp, #32]
   ldr r0, [sp, #96]
   ldr r0, [r0, #0]
@@ -54515,15 +51345,12 @@ headerWalk:
   b .Lp588_0
 .Lp588_1:
   ldr r0, [sp, #96]
-  ldr r7, [sp, #112]
-  mov r8, r7
-  ldr r7, [sp, #116]
-  mov r9, r7
-  ldr r7, [sp, #120]
-  mov r10, r7
-  ldr r7, [sp, #124]
+  add sp, #148
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #164
   pop {r4, r5, r6, r7, pc}
 .size headerWalk, .-headerWalk
 
@@ -54533,15 +51360,12 @@ headerWalk:
 .thumb_func
 step20:
   push {r4, r5, r6, r7, lr}
-  sub sp, #164
-  mov r7, r8
-  str r7, [sp, #108]
-  mov r7, r9
-  str r7, [sp, #112]
-  mov r7, r10
-  str r7, [sp, #116]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #120]
+  push {r4, r5, r6, r7}
+  sub sp, #148
   str r0, [sp, #96]
   str r1, [sp, #100]
   str r2, [sp, #104]
@@ -54609,15 +51433,12 @@ step20:
   ldr r2, [sp, #104]
   bl stepHd
   ldr r0, [sp, #96]
-  ldr r7, [sp, #108]
-  mov r8, r7
-  ldr r7, [sp, #112]
-  mov r9, r7
-  ldr r7, [sp, #116]
-  mov r10, r7
-  ldr r7, [sp, #120]
+  add sp, #148
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #164
   pop {r4, r5, r6, r7, pc}
 .size step20, .-step20
 
@@ -54639,13 +51460,11 @@ hdCount:
 .thumb_func
 spanOrMiss:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r12
-  str r7, [sp, #0]
+  sub sp, #36
   movs r4, r0
   movs r5, r1
-  ldr r0, [sp, #104]
-  ldr r1, [sp, #108]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
   movs r2, #1
   movs r3, #0
   bl u64eq
@@ -54690,10 +51509,10 @@ spanOrMiss:
 .Lp591_e1:
   b .Lp591_0
 .Lp591_1:
-  ldr r2, [sp, #88]
-  ldr r3, [sp, #92]
-  ldr r6, [sp, #96]
-  ldr r7, [sp, #100]
+  ldr r2, [sp, #80]
+  ldr r3, [sp, #84]
+  ldr r6, [sp, #88]
+  ldr r7, [sp, #92]
   mov r12, r7
   movs r0, r6
   mov r1, r12
@@ -54723,9 +51542,7 @@ spanOrMiss:
   movs r0, r2
   movs r1, r3
 .Lp591_0:
-  ldr r7, [sp, #0]
-  mov r12, r7
-  add sp, #44
+  add sp, #36
   pop {r4, r5, r6, r7, pc}
 .size spanOrMiss, .-spanOrMiss
 
@@ -54736,9 +51553,7 @@ spanOrMiss:
 .thumb_func
 headerCount:
   push {r4, r5, r6, r7, lr}
-  sub sp, #140
-  mov r7, r12
-  str r7, [sp, #40]
+  sub sp, #132
   movs r2, #0
   movs r3, #0
   ldr r4, .Lp592_e0
@@ -54749,10 +51564,10 @@ headerCount:
 .Lp592_e1:
   movs r5, #0
   movs r6, #0
-  str r0, [sp, #44]
+  str r0, [sp, #40]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #44]
+  ldr r0, [sp, #40]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r4, [sp, #8]
@@ -54760,40 +51575,38 @@ headerCount:
   str r6, [sp, #16]
   mov r7, r12
   str r7, [sp, #20]
-  add r2, sp, #80
+  add r2, sp, #72
   movs r7, r2
   movs r2, r1
   movs r1, r0
   movs r0, r7
   bl headerWalk
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
-  ldr r3, [sp, #92]
-  ldr r4, [sp, #96]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
+  ldr r2, [sp, #80]
+  ldr r3, [sp, #84]
+  ldr r4, [sp, #88]
   str r4, [sp, #0]
-  ldr r4, [sp, #100]
+  ldr r4, [sp, #92]
   str r4, [sp, #4]
-  ldr r4, [sp, #104]
+  ldr r4, [sp, #96]
   str r4, [sp, #8]
-  ldr r4, [sp, #108]
+  ldr r4, [sp, #100]
   str r4, [sp, #12]
-  ldr r4, [sp, #112]
+  ldr r4, [sp, #104]
   str r4, [sp, #16]
-  ldr r4, [sp, #116]
+  ldr r4, [sp, #108]
   str r4, [sp, #20]
-  ldr r4, [sp, #120]
+  ldr r4, [sp, #112]
   str r4, [sp, #24]
-  ldr r4, [sp, #124]
+  ldr r4, [sp, #116]
   str r4, [sp, #28]
-  ldr r4, [sp, #128]
+  ldr r4, [sp, #120]
   str r4, [sp, #32]
-  ldr r4, [sp, #132]
+  ldr r4, [sp, #124]
   str r4, [sp, #36]
   bl hdCount
-  ldr r7, [sp, #40]
-  mov r12, r7
-  add sp, #140
+  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size headerCount, .-headerCount
 
@@ -54804,9 +51617,7 @@ headerCount:
 .thumb_func
 headerName:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r12
-  str r7, [sp, #48]
+  sub sp, #140
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -54819,10 +51630,10 @@ headerName:
 .Lp593_e0:
   .word muro_empty_bytes
 .Lp593_e1:
-  str r0, [sp, #52]
+  str r0, [sp, #48]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #52]
+  ldr r0, [sp, #48]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r6, [sp, #8]
@@ -54830,44 +51641,42 @@ headerName:
   str r7, [sp, #12]
   str r0, [sp, #16]
   str r1, [sp, #20]
-  add r0, sp, #88
+  add r0, sp, #80
   movs r1, r4
   movs r2, r5
   bl headerWalk
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
+  ldr r2, [sp, #88]
   str r2, [sp, #0]
-  ldr r2, [sp, #100]
+  ldr r2, [sp, #92]
   str r2, [sp, #4]
-  ldr r2, [sp, #104]
+  ldr r2, [sp, #96]
   str r2, [sp, #8]
-  ldr r2, [sp, #108]
+  ldr r2, [sp, #100]
   str r2, [sp, #12]
-  ldr r2, [sp, #112]
+  ldr r2, [sp, #104]
   str r2, [sp, #16]
-  ldr r2, [sp, #116]
+  ldr r2, [sp, #108]
   str r2, [sp, #20]
-  ldr r2, [sp, #120]
+  ldr r2, [sp, #112]
   str r2, [sp, #24]
-  ldr r2, [sp, #124]
+  ldr r2, [sp, #116]
   str r2, [sp, #28]
-  ldr r2, [sp, #128]
+  ldr r2, [sp, #120]
   str r2, [sp, #32]
-  ldr r2, [sp, #132]
+  ldr r2, [sp, #124]
   str r2, [sp, #36]
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #40]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #44]
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
   bl spanOrMiss
-  ldr r7, [sp, #48]
-  mov r12, r7
-  add sp, #148
+  add sp, #140
   pop {r4, r5, r6, r7, pc}
 .size headerName, .-headerName
 
@@ -54878,9 +51687,7 @@ headerName:
 .thumb_func
 headerValue:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r12
-  str r7, [sp, #48]
+  sub sp, #140
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -54893,10 +51700,10 @@ headerValue:
 .Lp594_e0:
   .word muro_empty_bytes
 .Lp594_e1:
-  str r0, [sp, #52]
+  str r0, [sp, #48]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #52]
+  ldr r0, [sp, #48]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r6, [sp, #8]
@@ -54904,44 +51711,42 @@ headerValue:
   str r7, [sp, #12]
   str r0, [sp, #16]
   str r1, [sp, #20]
-  add r0, sp, #88
+  add r0, sp, #80
   movs r1, r4
   movs r2, r5
   bl headerWalk
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
+  ldr r2, [sp, #88]
   str r2, [sp, #0]
-  ldr r2, [sp, #100]
+  ldr r2, [sp, #92]
   str r2, [sp, #4]
-  ldr r2, [sp, #104]
+  ldr r2, [sp, #96]
   str r2, [sp, #8]
-  ldr r2, [sp, #108]
+  ldr r2, [sp, #100]
   str r2, [sp, #12]
-  ldr r2, [sp, #112]
+  ldr r2, [sp, #104]
   str r2, [sp, #16]
-  ldr r2, [sp, #116]
+  ldr r2, [sp, #108]
   str r2, [sp, #20]
-  ldr r2, [sp, #120]
+  ldr r2, [sp, #112]
   str r2, [sp, #24]
-  ldr r2, [sp, #124]
+  ldr r2, [sp, #116]
   str r2, [sp, #28]
-  ldr r2, [sp, #128]
+  ldr r2, [sp, #120]
   str r2, [sp, #32]
-  ldr r2, [sp, #132]
+  ldr r2, [sp, #124]
   str r2, [sp, #36]
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #40]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #44]
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
   bl spanOrMiss
-  ldr r7, [sp, #48]
-  mov r12, r7
-  add sp, #148
+  add sp, #140
   pop {r4, r5, r6, r7, pc}
 .size headerValue, .-headerValue
 
@@ -54952,9 +51757,7 @@ headerValue:
 .thumb_func
 findHeader:
   push {r4, r5, r6, r7, lr}
-  sub sp, #148
-  mov r7, r12
-  str r7, [sp, #48]
+  sub sp, #140
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -54962,10 +51765,10 @@ findHeader:
   movs r2, #1
   movs r3, #0
   movs r6, #0
-  str r0, [sp, #52]
+  str r0, [sp, #48]
   movs r0, #0
   mov r12, r0
-  ldr r0, [sp, #52]
+  ldr r0, [sp, #48]
   str r2, [sp, #0]
   str r3, [sp, #4]
   str r0, [sp, #8]
@@ -54973,44 +51776,42 @@ findHeader:
   str r6, [sp, #16]
   mov r7, r12
   str r7, [sp, #20]
-  add r0, sp, #88
+  add r0, sp, #80
   movs r1, r4
   movs r2, r5
   bl headerWalk
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
-  ldr r2, [sp, #96]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
+  ldr r2, [sp, #88]
   str r2, [sp, #0]
-  ldr r2, [sp, #100]
+  ldr r2, [sp, #92]
   str r2, [sp, #4]
-  ldr r2, [sp, #104]
+  ldr r2, [sp, #96]
   str r2, [sp, #8]
-  ldr r2, [sp, #108]
+  ldr r2, [sp, #100]
   str r2, [sp, #12]
-  ldr r2, [sp, #112]
+  ldr r2, [sp, #104]
   str r2, [sp, #16]
-  ldr r2, [sp, #116]
+  ldr r2, [sp, #108]
   str r2, [sp, #20]
-  ldr r2, [sp, #120]
+  ldr r2, [sp, #112]
   str r2, [sp, #24]
-  ldr r2, [sp, #124]
+  ldr r2, [sp, #116]
   str r2, [sp, #28]
-  ldr r2, [sp, #128]
+  ldr r2, [sp, #120]
   str r2, [sp, #32]
-  ldr r2, [sp, #132]
+  ldr r2, [sp, #124]
   str r2, [sp, #36]
-  ldr r2, [sp, #136]
+  ldr r2, [sp, #128]
   str r2, [sp, #40]
-  ldr r2, [sp, #140]
+  ldr r2, [sp, #132]
   str r2, [sp, #44]
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
   bl spanOrMiss
-  ldr r7, [sp, #48]
-  mov r12, r7
-  add sp, #148
+  add sp, #140
   pop {r4, r5, r6, r7, pc}
 .size findHeader, .-findHeader
 

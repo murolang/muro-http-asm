@@ -97,38 +97,38 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 115868 | 113.2 | target 96 KiB, hard 128 KiB |
+| flash | 111812 | 109.2 | target 96 KiB, hard 128 KiB |
 | RAM | 54584 | 53.3 | target 48 KiB, hard 64 KiB |
-| stack high-water | 4176 | 4.1 | target 4 KiB, hard 8 KiB |
+| stack high-water | 3624 | 3.5 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
-| core (`step.s`, WebSocket books) | 71698 | 0 |
+| core (`step.s`, WebSocket books) | 67642 | 0 |
 | glue | 9475 | 42576 |
 | lwIP | 32999 | 10449 |
 | board | 7112 | 1524 |
 
-The linked core is 71698 bytes (70.0 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 113.2 KiB, 17564 bytes over the 96 KiB aim and 15204 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 67642 bytes (66.1 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 109.2 KiB, 13508 bytes over the 96 KiB aim and 19260 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
-The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on the clang-18 image is 4176 bytes, which is 80 bytes past that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
+The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB. After `make test` the painted high-water on the clang-18 image is 3624 bytes, which is 472 bytes under that aim and inside the reservation. The mark includes a SysTick exception frame that lands at whatever depth the main loop has when the tick fires, so it moves by a few words between runs of the same image. The README check accepts a stack row within 64 bytes of the image. Startup fills the reserved range with `0xA5A5A5A5`. The high-water is the distance from the top down to the first word that still holds the pattern.
 
 `clang -fstack-usage` on the C files tops out at 96 bytes (`tcp_write`). `pump` in the glue is 64. The read path reaches these book frames. The size is the pushed registers plus every prologue `sub sp`:
 
 | function | frame bytes |
 | --- | ---: |
-| `stepFact` | 280 |
-| `readFact` | 216 |
-| `writeFact` | 272 |
-| `onBuf` | 376 |
-| `onBufHe` | 384 |
-| `onBufScan` | 336 |
-| `onStatus` | 344 |
-| `hand` | 184 |
+| `stepFact` | 208 |
+| `readFact` | 160 |
+| `writeFact` | 168 |
+| `onBuf` | 344 |
+| `onBufHe` | 328 |
+| `onBufScan` | 280 |
+| `onStatus` | 248 |
+| `hand` | 128 |
 | `framedEndAt` | 232 |
-| `upgradeCheck` | 152 |
+| `upgradeCheck` | 112 |
 | `parseHead` | 112 |
 
 `muro_call_step_fact` adds 144 bytes to marshal `stepFact`. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
@@ -143,7 +143,7 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `8d4a8771d7f7575fc04f4292549d5beee9180d51` (v0.27.6) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `aed69ab10eb0fc14b1277e1bd02b6765ceedced1` (v0.27.8) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
 
 ## License
 

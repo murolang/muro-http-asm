@@ -222,9 +222,9 @@ ws_upgrade_lower:
 .thumb_func
 ws_upgrade_isB64:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
+  mov r4, r8
+  push {r4}
+  sub sp, #32
   movs r4, r0
   movs r0, #65
   movs r1, #90
@@ -255,7 +255,7 @@ ws_upgrade_isB64:
   movs r0, #0
   adcs r0, r0
   movs r1, #47
-  str r0, [sp, #4]
+  str r0, [sp, #0]
   movs r0, r4
   movs r2, r1
   subs r0, r0, r2
@@ -263,7 +263,7 @@ ws_upgrade_isB64:
   movs r0, #0
   adcs r0, r0
   movs r1, r0
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #0]
   bl ws_upgrade_upOr
   movs r1, r0
   mov r0, r8
@@ -274,9 +274,9 @@ ws_upgrade_isB64:
   movs r1, r0
   movs r0, r5
   bl ws_upgrade_upOr
-  ldr r7, [sp, #0]
-  mov r8, r7
-  add sp, #44
+  add sp, #32
+  pop {r4}
+  mov r8, r4
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_isB64, .-ws_upgrade_isB64
 
@@ -343,18 +343,16 @@ ws_upgrade_isB64Last:
 .thumb_func
 ws_upgrade_tkDone:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #32
   movs r4, r0
   movs r5, r1
   movs r6, r2
   mov r8, r3
-  ldr r7, [sp, #76]
+  ldr r7, [sp, #68]
   mov r9, r7
   movs r0, #1
   movs r1, #0
@@ -385,13 +383,11 @@ ws_upgrade_tkDone:
   movs r1, r0
   movs r0, r6
   bl ws_upgrade_upOr
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  add sp, #52
+  add sp, #32
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkDone, .-ws_upgrade_tkDone
 
@@ -402,17 +398,15 @@ ws_upgrade_tkDone:
 .thumb_func
 ws_upgrade_tkFound:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r12
-  str r7, [sp, #8]
+  sub sp, #44
   movs r4, r0
   movs r5, r1
   movs r0, r2
   movs r1, r3
-  ldr r2, [sp, #72]
-  ldr r3, [sp, #76]
-  ldr r6, [sp, #80]
-  ldr r7, [sp, #84]
+  ldr r2, [sp, #64]
+  ldr r3, [sp, #68]
+  ldr r6, [sp, #72]
+  ldr r7, [sp, #76]
   mov r12, r7
   str r6, [sp, #0]
   mov r7, r12
@@ -431,9 +425,7 @@ ws_upgrade_tkFound:
   movs r0, r2
   movs r1, r3
 .Lws_upgrade_p11_0:
-  ldr r7, [sp, #8]
-  mov r12, r7
-  add sp, #52
+  add sp, #44
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkFound, .-ws_upgrade_tkFound
 
@@ -444,15 +436,12 @@ ws_upgrade_tkFound:
 .thumb_func
 ws_upgrade_tkSpace:
   push {r4, r5, r6, r7, lr}
-  sub sp, #60
-  mov r7, r8
-  str r7, [sp, #4]
-  mov r7, r9
-  str r7, [sp, #8]
-  mov r7, r10
-  str r7, [sp, #12]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #16]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r5, r2
   movs r6, r3
@@ -541,15 +530,12 @@ ws_upgrade_tkSpace:
   str r0, [r1, #20]
 .Lws_upgrade_p12_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #4]
-  mov r8, r7
-  ldr r7, [sp, #8]
-  mov r9, r7
-  ldr r7, [sp, #12]
-  mov r10, r7
-  ldr r7, [sp, #16]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #60
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkSpace, .-ws_upgrade_tkSpace
 
@@ -560,35 +546,26 @@ ws_upgrade_tkSpace:
 .thumb_func
 ws_upgrade_tkChar:
   push {r4, r5, r6, r7, lr}
-  sub sp, #68
-  mov r7, r8
-  str r7, [sp, #12]
-  mov r7, r9
-  str r7, [sp, #16]
-  mov r7, r10
-  str r7, [sp, #20]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #24]
-  mov r7, r12
-  str r7, [sp, #28]
+  push {r4, r5, r6, r7}
+  sub sp, #44
   str r0, [sp, #0]
   movs r5, r2
   movs r6, r3
-  ldr r0, [sp, #88]
-  ldr r1, [sp, #92]
+  ldr r0, [sp, #80]
+  ldr r1, [sp, #84]
   ldr r7, [sp, #96]
-  str r7, [sp, #4]
-  ldr r7, [sp, #100]
-  str r7, [sp, #8]
-  ldr r7, [sp, #104]
   mov r10, r7
-  ldr r7, [sp, #108]
+  ldr r7, [sp, #100]
   mov r11, r7
-  ldr r2, [sp, #112]
+  ldr r2, [sp, #104]
   movs r3, #2
   movs r4, #0
   mov r12, r4
-  str r2, [sp, #32]
+  str r2, [sp, #4]
   movs r2, r3
   mov r3, r12
   subs r0, r0, r2
@@ -598,14 +575,14 @@ ws_upgrade_tkChar:
   movs r1, #1
   eors r0, r1
   movs r4, r0
-  ldr r2, [sp, #32]
+  ldr r2, [sp, #4]
   mov r0, r11
   movs r1, #0
-  str r2, [sp, #32]
+  str r2, [sp, #4]
   movs r2, r0
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #88]
   movs r3, r1
-  ldr r1, [sp, #8]
+  ldr r1, [sp, #92]
   subs r0, r0, r2
   sbcs r1, r1, r3
   movs r0, #0
@@ -613,14 +590,14 @@ ws_upgrade_tkChar:
   movs r1, #1
   eors r0, r1
   mov r9, r0
-  ldr r2, [sp, #32]
+  ldr r2, [sp, #4]
   movs r0, r2
   bl ws_upgrade_lower
   mov r8, r0
   mov r0, r10
   mov r1, r11
-  ldr r2, [sp, #4]
-  ldr r3, [sp, #8]
+  ldr r2, [sp, #88]
+  ldr r3, [sp, #92]
   bl ws_upgrade_upAt
   bl ws_upgrade_lower
   movs r2, r0
@@ -649,10 +626,10 @@ ws_upgrade_tkChar:
   str r0, [r2, #8]
   ldr r0, [sp, #0]
   str r1, [r0, #12]
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #88]
   ldr r1, [sp, #0]
   str r0, [r1, #16]
-  ldr r0, [sp, #8]
+  ldr r0, [sp, #92]
   ldr r1, [sp, #0]
   str r0, [r1, #20]
   b .Lws_upgrade_p13_0
@@ -670,9 +647,9 @@ ws_upgrade_tkChar:
   movs r0, #1
   movs r1, #0
   movs r2, r0
-  ldr r0, [sp, #4]
+  ldr r0, [sp, #88]
   movs r3, r1
-  ldr r1, [sp, #8]
+  ldr r1, [sp, #92]
   adds r0, r0, r2
   adcs r1, r1, r3
   ldr r2, [sp, #0]
@@ -681,17 +658,12 @@ ws_upgrade_tkChar:
   str r1, [r0, #20]
 .Lws_upgrade_p13_0:
   ldr r0, [sp, #0]
-  ldr r7, [sp, #12]
-  mov r8, r7
-  ldr r7, [sp, #16]
-  mov r9, r7
-  ldr r7, [sp, #20]
-  mov r10, r7
-  ldr r7, [sp, #24]
+  add sp, #44
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #28]
-  mov r12, r7
-  add sp, #68
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkChar, .-ws_upgrade_tkChar
 
@@ -702,23 +674,19 @@ ws_upgrade_tkChar:
 .thumb_func
 ws_upgrade_tkStep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #84
-  mov r7, r8
-  str r7, [sp, #32]
-  mov r7, r9
-  str r7, [sp, #36]
-  mov r7, r10
-  str r7, [sp, #40]
-  mov r7, r12
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  push {r4, r5, r6}
+  sub sp, #64
   movs r4, r0
   movs r5, r1
   movs r6, r2
   movs r0, r3
-  ldr r7, [sp, #128]
+  ldr r7, [sp, #120]
   mov r8, r7
   movs r1, #44
-  str r0, [sp, #48]
+  str r0, [sp, #32]
   mov r0, r8
   movs r2, r1
   subs r0, r0, r2
@@ -726,7 +694,7 @@ ws_upgrade_tkStep:
   movs r0, #0
   adcs r0, r0
   movs r1, r0
-  ldr r0, [sp, #48]
+  ldr r0, [sp, #32]
   cmp r1, #1
   bne .Lws_upgrade_p14_M0
   b .Lws_upgrade_p14_1
@@ -738,14 +706,14 @@ ws_upgrade_tkStep:
   bne .Lws_upgrade_p14_M1
   b .Lws_upgrade_p14_3
 .Lws_upgrade_p14_M1:
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #108]
-  ldr r3, [sp, #112]
-  ldr r7, [sp, #116]
+  ldr r1, [sp, #96]
+  ldr r2, [sp, #100]
+  ldr r3, [sp, #104]
+  ldr r7, [sp, #108]
   mov r12, r7
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r9, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r10, r7
   str r3, [sp, #0]
   mov r7, r12
@@ -764,14 +732,14 @@ ws_upgrade_tkStep:
   bl ws_upgrade_tkChar
   b .Lws_upgrade_p14_0
 .Lws_upgrade_p14_3:
-  ldr r1, [sp, #104]
-  ldr r2, [sp, #108]
-  ldr r3, [sp, #112]
-  ldr r7, [sp, #116]
+  ldr r1, [sp, #96]
+  ldr r2, [sp, #100]
+  ldr r3, [sp, #104]
+  ldr r7, [sp, #108]
   mov r12, r7
-  ldr r7, [sp, #120]
+  ldr r7, [sp, #112]
   mov r8, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r9, r7
   str r3, [sp, #0]
   mov r7, r12
@@ -792,27 +760,27 @@ ws_upgrade_tkStep:
   bne .Lws_upgrade_p14_M2
   b .Lws_upgrade_p14_5
 .Lws_upgrade_p14_M2:
-  ldr r0, [sp, #104]
-  ldr r1, [sp, #108]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
   str r0, [r4, #0]
   str r1, [r4, #4]
   movs r0, #3
   movs r1, #0
   str r0, [r4, #8]
   str r1, [r4, #12]
-  ldr r0, [sp, #120]
-  ldr r1, [sp, #124]
+  ldr r0, [sp, #112]
+  ldr r1, [sp, #116]
   str r0, [r4, #16]
   str r1, [r4, #20]
   b .Lws_upgrade_p14_0
 .Lws_upgrade_p14_5:
-  ldr r0, [sp, #104]
-  ldr r1, [sp, #108]
-  ldr r2, [sp, #112]
-  ldr r3, [sp, #116]
-  ldr r7, [sp, #120]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
+  ldr r7, [sp, #112]
   mov r12, r7
-  ldr r7, [sp, #124]
+  ldr r7, [sp, #116]
   mov r8, r7
   mov r7, r12
   str r7, [sp, #0]
@@ -833,15 +801,11 @@ ws_upgrade_tkStep:
   str r1, [r4, #20]
 .Lws_upgrade_p14_0:
   movs r0, r4
-  ldr r7, [sp, #32]
-  mov r8, r7
-  ldr r7, [sp, #36]
-  mov r9, r7
-  ldr r7, [sp, #40]
-  mov r10, r7
-  ldr r7, [sp, #44]
-  mov r12, r7
-  add sp, #84
+  add sp, #64
+  pop {r4, r5, r6}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkStep, .-ws_upgrade_tkStep
 
@@ -882,14 +846,17 @@ ws_upgrade_tkEnd:
 .thumb_func
 ws_upgrade_tkScan:
   push {r4, r5, r6, r7, lr}
-  sub sp, #108
-  mov r7, r8
-  str r7, [sp, #40]
-  mov r7, r9
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #100
   movs r4, r2
   movs r5, r3
   ldr r6, [sp, #128]
+  movs r2, #0
+  movs r3, #0
+  str r2, [sp, #72]
+  str r3, [sp, #76]
   movs r2, #0
   movs r3, #0
   str r2, [sp, #80]
@@ -898,10 +865,6 @@ ws_upgrade_tkScan:
   movs r3, #0
   str r2, [sp, #88]
   str r3, [sp, #92]
-  movs r2, #0
-  movs r3, #0
-  str r2, [sp, #96]
-  str r3, [sp, #100]
   movs r2, r0
   mov r8, r2
   movs r0, r1
@@ -925,45 +888,44 @@ ws_upgrade_tkScan:
   str r7, [sp, #4]
   mov r7, r9
   str r7, [sp, #8]
-  ldr r0, [sp, #80]
+  ldr r0, [sp, #72]
   str r0, [sp, #16]
-  ldr r0, [sp, #84]
+  ldr r0, [sp, #76]
   str r0, [sp, #20]
-  ldr r0, [sp, #88]
+  ldr r0, [sp, #80]
   str r0, [sp, #24]
-  ldr r0, [sp, #92]
+  ldr r0, [sp, #84]
   str r0, [sp, #28]
-  ldr r0, [sp, #96]
+  ldr r0, [sp, #88]
   str r0, [sp, #32]
-  ldr r0, [sp, #100]
+  ldr r0, [sp, #92]
   str r0, [sp, #36]
-  add r0, sp, #80
+  add r0, sp, #72
   movs r1, r4
   movs r2, r5
   movs r3, r6
   bl ws_upgrade_step0
   b .Lws_upgrade_p16_0
 .Lws_upgrade_p16_1:
-  ldr r0, [sp, #80]
-  ldr r1, [sp, #84]
-  ldr r2, [sp, #88]
+  ldr r0, [sp, #72]
+  ldr r1, [sp, #76]
+  ldr r2, [sp, #80]
   str r2, [sp, #0]
-  ldr r2, [sp, #92]
+  ldr r2, [sp, #84]
   str r2, [sp, #4]
-  ldr r2, [sp, #96]
+  ldr r2, [sp, #88]
   str r2, [sp, #8]
-  ldr r2, [sp, #100]
+  ldr r2, [sp, #92]
   str r2, [sp, #12]
   movs r2, r0
   movs r0, r4
   movs r3, r1
   movs r1, r5
   bl ws_upgrade_tkEnd
-  ldr r7, [sp, #40]
-  mov r8, r7
-  ldr r7, [sp, #44]
-  mov r9, r7
-  add sp, #108
+  add sp, #100
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_tkScan, .-ws_upgrade_tkScan
 
@@ -1190,11 +1152,10 @@ ws_upgrade_keyCharOk:
 .thumb_func
 ws_upgrade_ksStep:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r2
   movs r6, r3
@@ -1321,11 +1282,10 @@ ws_upgrade_ksStep:
   str r1, [r4, #12]
 .Lws_upgrade_p24_0:
   movs r0, r4
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_ksStep, .-ws_upgrade_ksStep
 
@@ -1336,11 +1296,10 @@ ws_upgrade_ksStep:
 .thumb_func
 ws_upgrade_ksEnd:
   push {r4, r5, r6, r7, lr}
-  sub sp, #44
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
+  mov r4, r8
+  mov r5, r9
+  push {r4, r5}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r6, r2
@@ -1374,11 +1333,10 @@ ws_upgrade_ksEnd:
   movs r1, r0
   movs r0, r6
   bl ws_upgrade_upOr
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  add sp, #44
+  add sp, #36
+  pop {r4, r5}
+  mov r8, r4
+  mov r9, r5
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_ksEnd, .-ws_upgrade_ksEnd
 
@@ -1505,15 +1463,12 @@ ws_upgrade_keyRule:
 .thumb_func
 ws_upgrade_versionRule:
   push {r4, r5, r6, r7, lr}
-  sub sp, #52
-  mov r7, r8
-  str r7, [sp, #0]
-  mov r7, r9
-  str r7, [sp, #4]
-  mov r7, r10
-  str r7, [sp, #8]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #12]
+  push {r4, r5, r6, r7}
+  sub sp, #36
   movs r4, r0
   movs r5, r1
   movs r0, r2
@@ -1559,15 +1514,12 @@ ws_upgrade_versionRule:
   movs r1, r0
   movs r0, r1
 .Lws_upgrade_p29_0:
-  ldr r7, [sp, #0]
-  mov r8, r7
-  ldr r7, [sp, #4]
-  mov r9, r7
-  ldr r7, [sp, #8]
-  mov r10, r7
-  ldr r7, [sp, #12]
+  add sp, #36
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #52
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_versionRule, .-ws_upgrade_versionRule
 
@@ -1578,36 +1530,23 @@ ws_upgrade_versionRule:
 .thumb_func
 ws_upgrade_fieldRules:
   push {r4, r5, r6, r7, lr}
-  sub sp, #92
-  mov r7, r8
-  str r7, [sp, #36]
-  mov r7, r9
-  str r7, [sp, #40]
-  mov r7, r10
-  str r7, [sp, #44]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #48]
+  push {r4, r5, r6, r7}
+  sub sp, #52
   movs r4, r2
   movs r5, r3
-  ldr r6, [sp, #112]
-  ldr r7, [sp, #116]
+  ldr r6, [sp, #88]
+  ldr r7, [sp, #92]
   mov r8, r7
-  ldr r7, [sp, #120]
-  str r7, [sp, #16]
-  ldr r7, [sp, #124]
-  str r7, [sp, #20]
-  ldr r7, [sp, #128]
-  str r7, [sp, #24]
-  ldr r7, [sp, #132]
-  str r7, [sp, #28]
-  ldr r7, [sp, #136]
+  ldr r7, [sp, #112]
   mov r11, r7
-  ldr r7, [sp, #140]
+  ldr r7, [sp, #116]
   mov r10, r7
-  ldr r7, [sp, #144]
+  ldr r7, [sp, #120]
   mov r9, r7
-  ldr r7, [sp, #148]
-  str r7, [sp, #32]
   bl ws_upgrade_isUpgrade
   cmp r0, #1
   bne .Lws_upgrade_p30_M0
@@ -1653,12 +1592,12 @@ ws_upgrade_fieldRules:
   str r7, [sp, #4]
   mov r7, r9
   str r7, [sp, #8]
-  ldr r7, [sp, #32]
+  ldr r7, [sp, #124]
   str r7, [sp, #12]
-  ldr r0, [sp, #16]
-  ldr r1, [sp, #20]
-  ldr r2, [sp, #24]
-  ldr r3, [sp, #28]
+  ldr r0, [sp, #96]
+  ldr r1, [sp, #100]
+  ldr r2, [sp, #104]
+  ldr r3, [sp, #108]
   bl ws_upgrade_versionRule
   movs r3, r0
   movs r2, r3
@@ -1667,15 +1606,12 @@ ws_upgrade_fieldRules:
 .Lws_upgrade_p30_2:
   movs r0, r1
 .Lws_upgrade_p30_0:
-  ldr r7, [sp, #36]
-  mov r8, r7
-  ldr r7, [sp, #40]
-  mov r9, r7
-  ldr r7, [sp, #44]
-  mov r10, r7
-  ldr r7, [sp, #48]
+  add sp, #52
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #92
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_fieldRules, .-ws_upgrade_fieldRules
 
@@ -1686,44 +1622,23 @@ ws_upgrade_fieldRules:
 .thumb_func
 ws_upgrade_upgradeCheck:
   push {r4, r5, r6, r7, lr}
-  sub sp, #132
-  mov r7, r8
-  str r7, [sp, #76]
-  mov r7, r9
-  str r7, [sp, #80]
-  mov r7, r10
-  str r7, [sp, #84]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #88]
+  push {r4, r5, r6, r7}
+  sub sp, #76
   movs r4, r2
   movs r5, r3
-  ldr r7, [sp, #152]
-  str r7, [sp, #40]
-  ldr r7, [sp, #156]
-  str r7, [sp, #44]
-  ldr r7, [sp, #160]
-  str r7, [sp, #48]
-  ldr r7, [sp, #164]
-  str r7, [sp, #52]
-  ldr r7, [sp, #168]
+  ldr r7, [sp, #128]
   mov r11, r7
-  ldr r7, [sp, #172]
+  ldr r7, [sp, #132]
   mov r10, r7
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #136]
   mov r9, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #140]
   mov r8, r7
-  ldr r6, [sp, #184]
-  ldr r7, [sp, #188]
-  str r7, [sp, #56]
-  ldr r7, [sp, #192]
-  str r7, [sp, #60]
-  ldr r7, [sp, #196]
-  str r7, [sp, #64]
-  ldr r7, [sp, #200]
-  str r7, [sp, #68]
-  ldr r7, [sp, #204]
-  str r7, [sp, #72]
+  ldr r6, [sp, #144]
   ldr r2, .Lws_upgrade_p31_e0
   b .Lws_upgrade_p31_e1
   .align 2
@@ -1768,35 +1683,32 @@ ws_upgrade_upgradeCheck:
   mov r7, r8
   str r7, [sp, #12]
   str r6, [sp, #16]
-  ldr r7, [sp, #56]
+  ldr r7, [sp, #148]
   str r7, [sp, #20]
-  ldr r7, [sp, #60]
+  ldr r7, [sp, #152]
   str r7, [sp, #24]
-  ldr r7, [sp, #64]
+  ldr r7, [sp, #156]
   str r7, [sp, #28]
-  ldr r7, [sp, #68]
+  ldr r7, [sp, #160]
   str r7, [sp, #32]
-  ldr r7, [sp, #72]
+  ldr r7, [sp, #164]
   str r7, [sp, #36]
-  ldr r0, [sp, #40]
-  ldr r1, [sp, #44]
-  ldr r2, [sp, #48]
-  ldr r3, [sp, #52]
+  ldr r0, [sp, #112]
+  ldr r1, [sp, #116]
+  ldr r2, [sp, #120]
+  ldr r3, [sp, #124]
   bl ws_upgrade_fieldRules
   movs r2, r0
   movs r1, r2
 .Lws_upgrade_p31_2:
   movs r0, r1
 .Lws_upgrade_p31_0:
-  ldr r7, [sp, #76]
-  mov r8, r7
-  ldr r7, [sp, #80]
-  mov r9, r7
-  ldr r7, [sp, #84]
-  mov r10, r7
-  ldr r7, [sp, #88]
+  add sp, #76
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  add sp, #132
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_upgradeCheck, .-ws_upgrade_upgradeCheck
 
@@ -1903,46 +1815,41 @@ ws_upgrade_upgradeStatus:
 .thumb_func
 ws_upgrade_upgradeOne:
   push {r4, r5, r6, r7, lr}
-  sub sp, #140
-  mov r7, r8
-  str r7, [sp, #80]
-  mov r7, r9
-  str r7, [sp, #84]
-  mov r7, r10
-  str r7, [sp, #88]
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
   mov r7, r11
-  str r7, [sp, #92]
-  mov r7, r12
-  str r7, [sp, #96]
+  push {r4, r5, r6, r7}
+  sub sp, #116
   str r0, [sp, #56]
   str r1, [sp, #60]
   str r2, [sp, #64]
   str r3, [sp, #68]
-  ldr r4, [sp, #160]
-  ldr r5, [sp, #164]
-  ldr r6, [sp, #168]
-  ldr r7, [sp, #172]
+  ldr r4, [sp, #152]
+  ldr r5, [sp, #156]
+  ldr r6, [sp, #160]
+  ldr r7, [sp, #164]
   mov r12, r7
-  ldr r7, [sp, #176]
+  ldr r7, [sp, #168]
   mov r8, r7
-  ldr r7, [sp, #180]
+  ldr r7, [sp, #172]
   mov r9, r7
-  ldr r7, [sp, #184]
+  ldr r7, [sp, #176]
   mov r10, r7
-  ldr r7, [sp, #188]
+  ldr r7, [sp, #180]
   mov r11, r7
-  ldr r3, [sp, #192]
-  ldr r2, [sp, #196]
+  ldr r3, [sp, #184]
+  ldr r2, [sp, #188]
   movs r1, #1
   movs r0, #0
-  str r0, [sp, #100]
+  str r0, [sp, #80]
   movs r0, #1
   str r0, [sp, #72]
-  ldr r0, [sp, #100]
-  str r0, [sp, #100]
+  ldr r0, [sp, #80]
+  str r0, [sp, #80]
   movs r0, #0
   str r0, [sp, #76]
-  ldr r0, [sp, #100]
+  ldr r0, [sp, #80]
   str r4, [sp, #0]
   str r5, [sp, #4]
   str r6, [sp, #8]
@@ -1969,17 +1876,12 @@ ws_upgrade_upgradeOne:
   ldr r2, [sp, #64]
   ldr r3, [sp, #68]
   bl ws_upgrade_upgradeCheck
-  ldr r7, [sp, #80]
-  mov r8, r7
-  ldr r7, [sp, #84]
-  mov r9, r7
-  ldr r7, [sp, #88]
-  mov r10, r7
-  ldr r7, [sp, #92]
+  add sp, #116
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
   mov r11, r7
-  ldr r7, [sp, #96]
-  mov r12, r7
-  add sp, #140
   pop {r4, r5, r6, r7, pc}
 .size ws_upgrade_upgradeOne, .-ws_upgrade_upgradeOne
 
