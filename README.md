@@ -51,7 +51,7 @@ The books decide the protocol:
 - `frame.muro` (`parseHead` in the server role, `opOf`, `isControl`, `fragFault`, `fragNext`, `fragTextual`, `closeKind`, `closeReply`, and the code helpers `codeProtocol`, `codeInvalid`, `codeTooBig`) decides every frame header: client frames must be masked, RSV, reserved opcodes, control FIN, the 125-octet control limit, minimal lengths, the frame cap, continuation with no message, interleaving, and the Close payload including the echoed status.
 - `utf8.muro` (`utf8Step`) decides text messages and close reasons (1007). The state is carried across fragments and across a frame that arrives in pieces. An ASCII byte keeps the accept state.
 
-Close codes: the number sent for a bad header is the one `parseHead` returned. 1002, 1007, and 1009 sent for a fragmentation fault, a UTF-8 reject, a reassembled message over the cap, or a glue sanity check come from the book's `codeProtocol`, `codeInvalid`, and `codeTooBig`, and the echoed status comes from `closeReply`. The glue decides when to send them in the places the books do not return a verdict: the sum of a continuation and the message already buffered, and a header the glue cannot apply. The one code with no book source is 1001, sent on idle. `frame.muro` names 1000, 1002, 1007, and 1009 only, so 1001 is a literal in the glue.
+Close codes: the number sent for a bad header is the one `parseHead` returned. 1002, 1007, and 1009 sent for a fragmentation fault, a UTF-8 reject, a reassembled message over the cap, or a glue sanity check come from the book's `codeProtocol`, `codeInvalid`, and `codeTooBig`, and the echoed status comes from `closeReply`. The glue decides when to send them in the places the books do not return a verdict: the sum of a continuation and the message already buffered, and a header the glue cannot apply. The sum is refused from the continuation header, so the payload does not have to be in the buffer yet. A message of 2048 bytes is echoed, including two fragments of 1024. One byte past that, a later write, a binary message, and three fragments are Close 1009. The one code with no book source is 1001, sent on idle. `frame.muro` names 1000, 1002, 1007, and 1009 only, so 1001 is a literal in the glue.
 
 The glue joins repeated header lines with a comma, computes `Sec-WebSocket-Accept` (SHA-1 of the key plus the RFC GUID, then base64, with no heap and no tables in RAM), unmasks in place, copies a fragmented payload into the per-connection message buffer, and encodes unmasked server frames with FIN set. A failed `parseHead` does not return the payload length, so the glue reads that length off the wire in order to discard the payload. After the 101 has been queued the connection leaves the HTTP step book. Bytes already in the buffer after the request are the first WebSocket input. Text and binary are each echoed as one frame with the same opcode. Ping is answered with pong and the same payload. An unsolicited pong is ignored.
 
@@ -87,29 +87,29 @@ MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev sh scripts/emit.sh
 
 ## What is verified, and what is trusted
 
-`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, a 414 target, a 431 header block, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the WebSocket cases on `/ws` (handshake, echo, fragmentation, a UTF-8 sequence split across fragments and across TCP writes, ping, close, every length form, the bad-frame close codes, the idle Close 1001, and the idle restart after a text frame), the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
+`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, a 414 target, a 431 header block, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the WebSocket cases on `/ws` (handshake, echo, fragmentation, a UTF-8 sequence split across fragments and across TCP writes, ping, close, every length form, the bad-frame close codes, a continuation that carries the open message past 2048, the idle Close 1001, and the idle restart after a text frame), the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
 
 Trusted on this image: the Muro asm emitter, lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
 
 ## Size
 
-From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are linked input sections. Alignment fill and the unwind index make up the gap between the component sum and the total. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
+From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are summed from input sections in the linker map, so they are approximate: the merged string pool is charged to the first object the map names (board), and alignment fill, the unwind index and the `.data` image are not in any row. Depending on the toolchain the rows can land a few hundred bytes above or below the total. The total is the authoritative figure. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 111812 | 109.2 | target 96 KiB, hard 128 KiB |
-| RAM | 54584 | 53.3 | target 48 KiB, hard 64 KiB |
+| flash | 98420 | 96.1 | target 96 KiB, hard 128 KiB |
+| RAM | 54532 | 53.3 | target 48 KiB, hard 64 KiB |
 | stack high-water | 3624 | 3.5 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
 | core (`step.s`, WebSocket books) | 67642 | 0 |
-| glue | 9475 | 42576 |
-| lwIP | 32999 | 10449 |
-| board | 7112 | 1524 |
+| glue | 9471 | 42576 |
+| lwIP | 19519 | 10397 |
+| board | 2032 | 1524 |
 
-The linked core is 67642 bytes (66.1 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 109.2 KiB, 13508 bytes over the 96 KiB aim and 19260 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5432 bytes over the 48 KiB aim and 10952 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 67642 bytes (66.1 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 96.1 KiB, 116 bytes over the 96 KiB aim and 32652 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5380 bytes over the 48 KiB aim and 11004 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
@@ -131,7 +131,7 @@ The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB.
 | `upgradeCheck` | 112 |
 | `parseHead` | 112 |
 
-`muro_call_step_fact` adds 144 bytes to marshal `stepFact`. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
+`muro_call_step_fact` adds 136 bytes to marshal `stepFact`: 16 bytes of saved registers and 120 bytes of outgoing arguments. The result pointer is reloaded from its incoming stack slot, so the frame has no spill slot of its own. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
 
 The reservation stays 8 KiB. The measured mark is the deepest chain that `make test` drives, not a bound on every chain, so shrinking the reservation is a separate change that needs a worst-case bound first.
 
@@ -140,10 +140,10 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `core/`: assembly emitted from the muro-http books
 - `glue/`: fixed connection table, byte movement, constant responses for the statuses the book names, and the WebSocket engine
 - `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
-- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools
+- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `aed69ab10eb0fc14b1277e1bd02b6765ceedced1` (v0.27.8) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `c7d4a0b6f89ba838dc1a8c747c8aeb9ebcd73484` (v0.27.8) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
 
 ## License
 

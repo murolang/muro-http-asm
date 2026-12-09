@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro
-          ref: aed69ab10eb0fc14b1277e1bd02b6765ceedced1
+          ref: c7d4a0b6f89ba838dc1a8c747c8aeb9ebcd73484
           path: muro
       - uses: actions/checkout@v4
         with:

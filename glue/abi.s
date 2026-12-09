@@ -9,12 +9,17 @@
 @ phase travels in r2/r3 and the other 7 U64 words travel at
 @ stack offsets 0..55. Then fact at 56, the slice (ptr, len) at 64,
 @ and max, n, owed, now, dl, idle at 72, 80, 88, 96, 104, 112.
-@ That is the prologue of stepFact: r0, r2, and r3 are saved, and
-@ the first stack word it reloads sits at caller offset 56.
+@ stepFact reloads every word of that area (caller offsets 0..116).
+@ None of those 120 bytes is spare.
 @
 @ muro_call_step_fact(st, nums, buf, n, out)
 @ st is 16 words. nums is fact, max, n, owed, now, dl, idle,
 @ each a lo/hi pair (14 words). out receives the 30 words.
+@ out is the fifth C argument. After push {r4, r5, r6, lr} it sits
+@ at [sp, #16]. The outgoing area is 120 bytes, so that slot is at
+@ [sp, #136] once sp has moved, past a Thumb-1 ldr immediate (124).
+@ add r0, sp, #136 reaches it. r4, r5, and r6 hold st, nums, and buf
+@ across the copies, so out is not kept in a saved register.
 
 .section .text.muro_call_step_fact, "ax", %progbits
 .align 2
@@ -26,9 +31,7 @@ muro_call_step_fact:
   mov r4, r0
   mov r5, r1
   mov r6, r2
-  ldr r0, [sp, #16]
-  sub sp, #128
-  str r0, [sp, #120]
+  sub sp, #120
   str r3, [sp, #68]
   mov r0, sp
   mov r1, r4
@@ -47,11 +50,12 @@ muro_call_step_fact:
   adds r1, r1, #8
   movs r2, #48
   bl memcpy
-  ldr r0, [sp, #120]
+  add r0, sp, #136
+  ldr r0, [r0]
   ldr r2, [r4, #0]
   ldr r3, [r4, #4]
   bl stepFact
-  add sp, #128
+  add sp, #120
   pop {r4, r5, r6, pc}
 .size muro_call_step_fact, .-muro_call_step_fact
 
