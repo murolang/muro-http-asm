@@ -93,7 +93,7 @@ Trusted on this image: the Muro asm emitter, lwIP 2.2.1, the LAN9118 driver agai
 
 ## Size
 
-From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are linked input sections. Alignment fill and the unwind index make up the gap between the component sum and the total. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
+From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are summed from input sections in the linker map, so they are approximate: the merged string pool is charged to the first object the map names (board), and alignment fill, the unwind index and the `.data` image are not in any row. Depending on the toolchain the rows can land a few hundred bytes above or below the total. The total is the authoritative figure. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
