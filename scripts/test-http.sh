@@ -72,6 +72,10 @@ if [ "$code" != "200" ] || [ "$body" != "hello" ]; then
   echo "FAIL GET / code=$code body=$body"
   exit 1
 fi
+if ! grep -qi '^Date: Thu, 01 Jan 1970 00:00:00 GMT' build/hdr200.txt; then
+  echo "FAIL 200 missing Date"
+  exit 1
+fi
 if ! grep -qi '^Content-Length: 5' build/hdr200.txt; then
   echo "FAIL 200 missing Content-Length"
   exit 1
@@ -855,7 +859,8 @@ def fresh_200(label):
 sock = conn()
 sock.sendall(expect_req(b"POST", 5, b"100-continue"))
 data, closed = read_quiet(sock, 2, "expect-split")
-if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+want_100 = b"HTTP/1.1 100 Continue\r\nDate: Thu, 01 Jan 1970 00:00:00 GMT\r\n\r\n"
+if data != want_100:
     fail("expect-split interim got %r" % data[:300])
 print("PASS expect-split 100")
 sock.sendall(b"hello")
@@ -871,7 +876,7 @@ fresh_200("after-expect-split")
 sock = conn()
 sock.sendall(expect_req(b"GET", 3, b"100-continue"))
 data, _ = read_quiet(sock, 2, "expect-split-get")
-if data != b"HTTP/1.1 100 Continue\r\n\r\n":
+if data != want_100:
     fail("expect-split-get interim got %r" % data[:300])
 sock.sendall(b"abc" + GET)
 data, closed = read_quiet(sock, 2, "expect-split-get")
@@ -916,6 +921,189 @@ sock.close()
 if statuses(data) != [200, 200] or b"connection: keep-alive" not in data.lower():
     fail("after-expect keep-alive got %r" % data[:400])
 print("PASS after-expect keep-alive")
+PY
+
+# Book-rendered HTTP/1.1 responses (core/render.s) and absolute-form
+# request targets (muro-http 0.3.3+).
+python3 - "$PORT" << 'PY'
+import re
+import socket
+import sys
+
+port = int(sys.argv[1])
+DATE = b"Thu, 01 Jan 1970 00:00:00 GMT"
+limits = open("core/muro_limits.h", encoding="utf-8").read()
+header = int(re.search(r"#define MURO_HEADER_LIMIT (\d+)", limits).group(1))
+body_limit = int(re.search(r"#define MURO_BODY_LIMIT (\d+)", limits).group(1))
+
+
+def fail(msg):
+    sys.stderr.write("FAIL " + msg + "\n")
+    raise SystemExit(1)
+
+
+def exchange_close(req):
+    sock = socket.create_connection(("127.0.0.1", port), 5)
+    sock.sendall(req)
+    sock.settimeout(5)
+    data = b""
+    closed = False
+    while len(data) < 8192:
+        try:
+            chunk = sock.recv(2048)
+        except socket.timeout:
+            break
+        except ConnectionResetError:
+            closed = True
+            break
+        if not chunk:
+            closed = True
+            break
+        data += chunk
+    sock.close()
+    return data, closed
+
+
+def exchange_one(req):
+    sock = socket.create_connection(("127.0.0.1", port), 5)
+    sock.sendall(req)
+    sock.settimeout(5)
+    data = b""
+    while len(data) < 8192:
+        chunk = sock.recv(2048)
+        if not chunk:
+            break
+        data += chunk
+        mark = data.find(b"\r\n\r\n")
+        if mark < 0:
+            continue
+        head = data[:mark].decode("latin1")
+        cl = 0
+        for line in head.split("\r\n")[1:]:
+            if line.lower().startswith("content-length:"):
+                cl = int(line.split(":", 1)[1].strip())
+        if len(data) >= mark + 4 + cl:
+            break
+    sock.close()
+    return data
+
+
+want_200_keep = (
+    b"HTTP/1.1 200 OK\r\nDate: " + DATE + b"\r\n"
+    b"Connection: keep-alive\r\nContent-Length: 5\r\n\r\nhello"
+)
+want_200_close = (
+    b"HTTP/1.1 200 OK\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 5\r\n\r\nhello"
+)
+want_404 = (
+    b"HTTP/1.1 404 Not Found\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 0\r\n\r\n"
+)
+want_400 = (
+    b"HTTP/1.1 400 Bad Request\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 9\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\nmalformed"
+)
+want_413 = (
+    b"HTTP/1.1 413 Content Too Large\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 9\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\ntoo large"
+)
+want_414 = (
+    b"HTTP/1.1 414 URI Too Long\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 12\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\nuri too long"
+)
+want_417 = (
+    b"HTTP/1.1 417 Expectation Failed\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 11\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\nexpectation"
+)
+want_431 = (
+    b"HTTP/1.1 431 Request Header Fields Too Large\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 13\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\nheader fields"
+)
+want_501 = (
+    b"HTTP/1.1 501 Not Implemented\r\nDate: " + DATE + b"\r\n"
+    b"Connection: close\r\nContent-Length: 13\r\n"
+    b"Content-Type: text/plain; charset=utf-8\r\n\r\nunimplemented"
+)
+
+got = exchange_one(b"GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_200_keep:
+    fail("render 200 keep got %r" % got)
+print("PASS render 200 keep-alive")
+
+got, closed = exchange_close(b"GET / HTTP/1.1\r\nHost: h\r\nConnection: close\r\n\r\n")
+if got != want_200_close or not closed:
+    fail("render 200 close got %r closed=%s" % (got, closed))
+print("PASS render 200 close")
+
+got, closed = exchange_close(b"GET /missing HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_404 or not closed:
+    fail("render 404 got %r closed=%s" % (got, closed))
+print("PASS render 404")
+
+got, closed = exchange_close(b"GET/bad HTTP/1.1\r\n\r\n")
+if got != want_400 or not closed:
+    fail("render 400 got %r closed=%s" % (got, closed))
+print("PASS render 400")
+
+got, closed = exchange_close(
+    ("GET / HTTP/1.1\r\nHost: h\r\nContent-Length: %d\r\n\r\n" % (body_limit + 1)).encode()
+)
+if got != want_413 or not closed:
+    fail("render 413 got %r closed=%s" % (got, closed))
+print("PASS render 413")
+
+got, closed = exchange_close(b"GET / " + b"A" * (header - 5))
+if got != want_414 or not closed:
+    fail("render 414 got %r closed=%s" % (got, closed))
+print("PASS render 414")
+
+got, closed = exchange_close(b"GET / HTTP/1.1\r\nHost: h\r\nExpect: unknown\r\n\r\n")
+if got != want_417 or not closed:
+    fail("render 417 got %r closed=%s" % (got, closed))
+print("PASS render 417")
+
+prefix = b"GET / HTTP/1.1\r\nHost: h\r\nX-Pad: "
+got, closed = exchange_close(prefix + b"B" * (header + 1 - len(prefix)))
+if got != want_431 or not closed:
+    fail("render 431 got %r closed=%s" % (got, closed))
+print("PASS render 431")
+
+got, closed = exchange_close(b"POST / HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_501 or not closed:
+    fail("render 501 got %r closed=%s" % (got, closed))
+print("PASS render 501")
+
+# Absolute-form request targets from muro-http 0.3.3+.
+got = exchange_one(b"GET http://h/ HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_200_keep:
+    fail("abs-form root got %r" % got)
+print("PASS abs-form root 200")
+
+got = exchange_one(b"GET http://h HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_200_keep:
+    fail("abs-form empty path got %r" % got)
+print("PASS abs-form empty path 200")
+
+got = exchange_one(b"GET http://h/ HTTP/1.1\r\nHost: \r\n\r\n")
+if got != want_200_keep:
+    fail("abs-form empty host got %r" % got)
+print("PASS abs-form empty host 200")
+
+got, closed = exchange_close(b"GET http://h/missing HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_404 or not closed:
+    fail("abs-form missing got %r closed=%s" % (got, closed))
+print("PASS abs-form missing 404")
+
+got, closed = exchange_close(b"GET http://u@h/ HTTP/1.1\r\nHost: h\r\n\r\n")
+if got != want_400 or not closed:
+    fail("abs-form userinfo got %r closed=%s" % (got, closed))
+print("PASS abs-form userinfo 400")
 PY
 
 # RFC 6455 on /ws. The client is raw sockets. MURO_WS_MAX_MESSAGE is
@@ -1165,6 +1353,7 @@ expect_status(
     426,
     "ws version 426",
     extra=lambda hs, data, closed: hs.get(b"sec-websocket-version") == b"13"
+    and hs.get(b"date") == b"Thu, 01 Jan 1970 00:00:00 GMT"
     and hs.get(b"connection", b"").lower() == b"close"
     and closed,
 )

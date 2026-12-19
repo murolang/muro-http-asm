@@ -9,11 +9,13 @@
 #            Books are read from priv/muro/http/.
 # MIX_ENV, MIX_BUILD_PATH, and MIX_DEPS_PATH are passed through.
 # CI emits with MIX_ENV=dev, and that is how the committed assembly was produced.
-# The image links step.s and the three WebSocket books. request.s is emitted
-# and left unlinked: it is the request book on its own, and linking it next
-# to step.s would define those symbols twice. conn.s is not emitted. It
-# imports the same request book, and seven of its names mean something else
-# in the step book.
+# The image links step.s, render.s, and the three WebSocket books.
+# request.s is emitted and left unlinked: it is the request book on its
+# own, and linking it next to step.s would define those symbols twice.
+# conn.s is not emitted. It imports the same request book, and seven of
+# its names mean something else in the step book.
+# render.s is emitted with no prefix: its exported http* symbols do not
+# collide with step.s, and its byte-literal pools merge via weak COMDAT.
 # The WebSocket books are copied from priv/muro/ws/. Evidence is dropped.
 # They are emitted with --asm-skip-unsupported: a run outside the asm
 # fragment (the Nat wrappers for closed test equations, frame: headKindAt,
@@ -35,7 +37,7 @@ trap 'rm -rf "$work"' EXIT
 HEADER_LIMIT=4096
 BODY_LIMIT=4096
 
-for book in limits request step; do
+for book in limits request step render; do
   cp "$MURO_HTTP/priv/muro/http/$book.muro" "$work/$book.muro"
 done
 for book in utf8 frame upgrade; do
@@ -96,7 +98,7 @@ def strip_book(name):
     path.write_text(text, encoding="utf-8")
 
 
-for name in ("request.muro", "step.muro"):
+for name in ("request.muro", "step.muro", "render.muro"):
     strip_book(name)
 for name in ("utf8.muro", "frame.muro", "upgrade.muro"):
     strip_book(name)
@@ -104,7 +106,7 @@ PY
 
 (
   cd "$MURO_SRC"
-  for book in request step; do
+  for book in request step render; do
     mix muro.emit "$work/$book.muro" --backend asm --fuel 5000000
   done
   for book in utf8 frame upgrade; do
@@ -137,6 +139,7 @@ needle = str(work)
 pairs = (
     ("request.s", "request.s", "http"),
     ("step.s", "step.s", "http"),
+    ("render.s", "render.s", "http"),
     ("utf8.s", "ws_utf8.s", "ws"),
     ("frame.s", "ws_frame.s", "ws"),
     ("upgrade.s", "ws_upgrade.s", "ws"),

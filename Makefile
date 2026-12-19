@@ -1,6 +1,6 @@
 # Cortex-M3 image. The emitted core is Cortex-M0 Thumb and runs on this core.
-# The image links step.s and the three WebSocket books. request.s is emitted
-# and not linked. Each WebSocket book is emitted with its own symbol
+# The image links step.s, render.s, and the three WebSocket books. request.s
+# is emitted and not linked. Each WebSocket book is emitted with its own symbol
 # prefix (ws_utf8_, ws_frame_, ws_upgrade_), so has, hasToken, and lower
 # do not collide with step.s. Literal pools stay weak COMDAT and merge.
 # No -z muldefs, and the emitted .s is not edited.
@@ -30,7 +30,8 @@ LWIP_V4 := etharp icmp ip4 ip4_addr
 OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 	build/board.uart.o build/board.systick.o build/board.lan9118.o \
 	build/glue.abi.o build/glue.httpd.o build/glue.ws.o build/core.step.o \
-	build/core.ws_utf8.o build/core.ws_frame.o build/core.ws_upgrade.o \
+	build/core.render.o build/core.ws_utf8.o build/core.ws_frame.o \
+	build/core.ws_upgrade.o \
 	$(foreach n,$(LWIP_CORE),build/lwip.$(n).o) \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
 	build/lwip.ethernet.o
@@ -49,6 +50,12 @@ build/core.step.s: core/step.s scripts/split-sections.py | build
 	python3 scripts/split-sections.py core/step.s $@
 
 build/core.step.o: build/core.step.s
+	$(AS) $(ASFLAGS) -o $@ $<
+
+build/core.render.s: core/render.s scripts/split-sections.py | build
+	python3 scripts/split-sections.py core/render.s $@
+
+build/core.render.o: build/core.render.s
 	$(AS) $(ASFLAGS) -o $@ $<
 
 # Each WebSocket book is emitted with its own symbol prefix, so its objects

@@ -19,9 +19,8 @@
 # in the KiB column (see check_readme). It also checks the sentence
 # "The linked core is N bytes" in the README it was given and in
 # core/README.md beside that file. N is the linked core bucket.
-# It also checks that the Muro commit named in README.md ("checks out Muro
-# `SHA`") and in core/README.md ("Muro: ... commit `SHA`") equals the
-# murolang/muro ref in .github/workflows/ci.yml.
+# It also checks that the Muro and muro-http commits named in README.md
+# and core/README.md equal the refs in .github/workflows/ci.yml.
 # --strict fails on its own when the stack log is missing or has no sample.
 # --strict with --check-readme also fails on drift, on a missing README, on a
 # missing core/README.md, and on a missing or empty stack log.
@@ -243,7 +242,7 @@ def emit_markdown():
     print()
     print("| component | flash bytes | RAM bytes |")
     print("| --- | ---: | ---: |")
-    print("| core (`step.s`, WebSocket books) | %d | %d |" % (comp["core"], comp_ram["core"]))
+    print("| core (`step.s`, `render.s`, WebSocket books) | %d | %d |" % (comp["core"], comp_ram["core"]))
     print("| glue | %d | %d |" % (comp["glue"], comp_ram["glue"]))
     print("| lwIP | %d | %d |" % (comp["lwip"], comp_ram["lwip"]))
     print("| board | %d | %d |" % (comp["board"], comp_ram["board"]))
@@ -343,7 +342,7 @@ def check_readme(path):
                 % (key, parts[1], parts[2], nflash, nram)
             )
     check_core_bytes(path, problems)
-    check_muro_pin(path, problems)
+    check_ci_pins(path, problems)
     if problems:
         tag = "FAIL readme " if strict else "WARN readme "
         for item in problems:
@@ -378,20 +377,18 @@ def check_core_bytes(path, problems):
                     "%s linked core is %s, image is %d" % (label, stated, comp["core"])
                 )
 
-# The Muro commit that the emit reproducibility job checks out, and the
-# Muro commits the docs name: "checks out Muro `SHA`" in README.md and the
-# "Muro: ... commit `SHA`" line in core/README.md. Every doc mention must
-# equal the CI pin. The muro-http pin and prose such as "Muro 0.27.5
-# leaves ..." are not matched.
+# The Muro and muro-http commits that the emit reproducibility job checks
+# out, and the commits the docs name in README.md and core/README.md.
+# Every doc mention must equal the CI pin.
 SHA40 = r"([0-9a-f]{40})"
 
-def ci_muro_pin():
+def ci_repo_pin(repo):
     ci = os.path.join(root, ".github", "workflows", "ci.yml")
     if not os.path.isfile(ci):
         return None
     lines = open(ci, encoding="utf-8", errors="replace").read().splitlines()
     for i, line in enumerate(lines):
-        if line.strip() == "repository: murolang/muro":
+        if line.strip() == "repository: " + repo:
             for nxt in lines[i + 1 : i + 5]:
                 m = re.match(r"^\s*ref:\s*" + SHA40 + r"\s*$", nxt)
                 if m:
@@ -400,25 +397,43 @@ def ci_muro_pin():
                     break
     return None
 
-def check_muro_pin(path, problems):
-    pin = ci_muro_pin()
+def check_repo_pin(path, problems, repo, label_name, readme_pat, core_pat):
+    pin = ci_repo_pin(repo)
     if pin is None:
-        problems.append("no murolang/muro ref in .github/workflows/ci.yml")
+        problems.append("no %s ref in .github/workflows/ci.yml" % repo)
         return
-    docs = [(path, re.compile(r"Muro `" + SHA40 + r"`"))]
+    docs = [(path, re.compile(readme_pat))]
     core_doc = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
     if os.path.isfile(core_doc) and os.path.abspath(core_doc) != os.path.abspath(path):
-        docs.append((core_doc, re.compile(r"^Muro:.*\bcommit `" + SHA40 + r"`", re.M)))
+        docs.append((core_doc, re.compile(core_pat, re.M)))
     for doc, pattern in docs:
         label = os.path.relpath(doc, root)
         found = pattern.findall(open(doc, encoding="utf-8", errors="replace").read())
         if not found:
-            problems.append("%s names no Muro commit" % label)
+            problems.append("%s names no %s commit" % (label, label_name))
         for stated in found:
             if stated != pin:
                 problems.append(
-                    "%s Muro commit is %s, ci.yml pins %s" % (label, stated, pin)
+                    "%s %s commit is %s, ci.yml pins %s" % (label, label_name, stated, pin)
                 )
+
+def check_ci_pins(path, problems):
+    check_repo_pin(
+        path,
+        problems,
+        "murolang/muro",
+        "Muro",
+        r"Muro `" + SHA40 + r"`",
+        r"^Muro:.*\bcommit `" + SHA40 + r"`",
+    )
+    check_repo_pin(
+        path,
+        problems,
+        "murolang/muro-http",
+        "muro-http",
+        r"muro-http `" + SHA40 + r"`",
+        r"^muro-http:.*\bcommit `" + SHA40 + r"`",
+    )
 
 if markdown and not readme:
     emit_markdown()

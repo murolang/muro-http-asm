@@ -2,8 +2,8 @@
 """Give each emitted function its own section so the link can drop the rest.
 
 A following block whose first label is local (a helper body such as the
-shared divider) stays in the previous section, so its short branches
-remain in range.
+shared divider), or the remainder entry that shares that body, stays in
+the previous section, so its short branches remain in range.
 """
 
 import sys
@@ -12,7 +12,7 @@ import sys
 def label_of(lines, start):
     local = False
     name = None
-    end = min(len(lines), start + 8)
+    end = min(len(lines), start + 10)
     for i in range(start, end):
         text = lines[i].strip()
         if text.endswith(":") and text.startswith(".L"):
@@ -32,7 +32,7 @@ def main():
     while i < len(lines):
         if lines[i].strip() == ".text":
             name, local = label_of(lines, i + 1)
-            if local or name is None:
+            if local or name is None or name.endswith("muro_urem64"):
                 i += 1
                 continue
             out.append('.section .text.%s, "ax", %%progbits\n' % name)
