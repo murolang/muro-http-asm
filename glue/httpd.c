@@ -11,13 +11,17 @@
 #include <stdint.h>
 #include <string.h>
 
-/* Glue for the emitted HTTP/1.1 step (step.stepFact).
-   One fact is one call. The book chooses 400, 413, 414, 417, 431,
+/* Glue for the emitted HTTP/1.1 step (step.stepFact) and response
+   renderer (render.s).
+   One fact is one call. The step book chooses 400, 413, 414, 417, 431,
    and 501 for a method or transfer coding it does not implement,
    plus keep-alive and any pipelined tail.
-   This file still chooses the bytes of a book-accepted request:
-   200 for GET /, 404 for any other GET, 501 for a known method
-   other than GET. It reports that choice through hand.
+   This file routes a book-accepted request: 200 for GET /, 404 for
+   any other GET, 501 for a known method other than GET, and reports
+   that choice through hand. HTTP/1.1 response bytes are rendered into
+   render_buf by the emitted render book (httpRender, httpMalformed,
+   httpInternal, httpNotImplemented, httpTooLarge, httpExpect,
+   httpContinue) and copied into the slot's dyn buffer for draining.
    Span 1 (statusNow) is a protocol status written here, then the
    connection closes with no wrote fact: the book is already phase 2.
    Span 2 is the handler write or an owed protocol status (phase 1).
@@ -79,30 +83,22 @@ extern void muro_path_view(const uint8_t *p, uint32_t n, uint32_t *out);
 extern void muro_method_view(const uint8_t *p, uint32_t n, uint32_t *out);
 extern uint64_t framedEndAt(uint64_t hend, uint64_t te, uint64_t sawCL, uint64_t cl,
                             const uint8_t *p, uint32_t n);
+extern void httpMalformed(void);
+extern void httpInternal(void);
+extern void httpNotImplemented(void);
+extern void httpTooLarge(void);
+extern void httpExpect(void);
+extern void httpContinue(void);
+extern void muro_call_render_date(uint8_t *buf, uint32_t cap,
+                                  const uint8_t *date, uint32_t date_n,
+                                  void (*fn)(void), uint32_t *out);
+extern void muro_call_http_render(uint8_t *buf, uint32_t cap,
+                                  const uint32_t *args, uint32_t *out);
 
-static const char RESP_200_KEEP[] =
-    "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: keep-alive\r\n\r\nhello";
-static const char RESP_200_CLOSE[] =
-    "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello";
-static const char RESP_404[] =
-    "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_400[] =
-    "HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_413[] =
-    "HTTP/1.1 413 Payload Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_414[] =
-    "HTTP/1.1 414 URI Too Long\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_417[] =
-    "HTTP/1.1 417 Expectation Failed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_431[] =
-    "HTTP/1.1 431 Request Header Fields Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_500[] =
-    "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_501[] =
-    "HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-static const char RESP_100[] = "HTTP/1.1 100 Continue\r\n\r\n";
-static const char RESP_426[] =
-    "HTTP/1.1 426 Upgrade Required\r\nSec-WebSocket-Version: 13\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+/* No RTC on this board. Use the same epoch IMF-fixdate muro-http uses
+   when the host clock is unavailable. */
+static const char HTTP_DATE[] = "Thu, 01 Jan 1970 00:00:00 GMT";
+static const char TEXT_PLAIN[] = "Content-Type: text/plain; charset=utf-8\r\n";
 
 struct slot {
   uint32_t st[16];
@@ -125,17 +121,22 @@ struct slot {
   uint8_t ws_mode;
   struct pbuf *held;
   uint16_t held_off;
-  char dyn[160];
+  char dyn[192];
   struct ws_eng ws;
   uint8_t msg[MURO_WS_MAX_MESSAGE];
 };
 
 static struct slot slots[N_CONN] __attribute__((aligned(8)));
-/* Shared with the trampoline. The book does not call back into lwIP,
-   and in_pump keeps pump from re-entering, so one buffer is enough. */
+/* Shared with the trampolines. The books do not call back into lwIP,
+   and in_pump keeps pump from re-entering, so one copy is enough.
+   render_buf holds the monotonic cursor for core/render.s (at most 210
+   bytes for httpCode, 248 for httpCL, plus the status line, date, and
+   final joined response). The returned slice is copied into slot.dyn. */
 static uint32_t step_out[30] __attribute__((aligned(8)));
 static uint32_t nums[14] __attribute__((aligned(8)));
 static uint32_t hand_in[26] __attribute__((aligned(8)));
+static uint8_t render_buf[768] __attribute__((aligned(8)));
+static uint32_t render_args[14] __attribute__((aligned(8)));
 
 static uint32_t u_lo(uint32_t idx) { return step_out[idx]; }
 
@@ -209,38 +210,6 @@ static int slice_is(const uint32_t *span, const char *lit) {
   return i == n;
 }
 
-static const char *literal_for(uint32_t code) {
-  if (code == 413u) {
-    return RESP_413;
-  }
-  if (code == 414u) {
-    return RESP_414;
-  }
-  if (code == 417u) {
-    return RESP_417;
-  }
-  if (code == 431u) {
-    return RESP_431;
-  }
-  if (code == 500u) {
-    return RESP_500;
-  }
-  if (code == 501u) {
-    return RESP_501;
-  }
-  return RESP_400;
-}
-
-static void start_resp(struct slot *s, const char *resp, int close_after, uint32_t status) {
-  s->resp = resp;
-  s->resp_len = (uint16_t)strlen(resp);
-  s->resp_off = 0;
-  s->close_after = close_after ? 1u : 0u;
-  uart_puts("rsp ");
-  uart_u32(status);
-  uart_puts("\n");
-}
-
 static void close_slot(struct slot *s) {
   struct tcp_pcb *pcb = s->pcb;
   if (s->held != NULL) {
@@ -263,6 +232,71 @@ static void close_slot(struct slot *s) {
   tcp_poll(pcb, NULL, 0);
   if (tcp_close(pcb) != ERR_OK) {
     tcp_abort(pcb);
+  }
+}
+
+static void start_bytes(struct slot *s, const uint8_t *p, uint32_t n,
+                        int close_after, uint32_t status) {
+  if (n == 0u || n > sizeof s->dyn) {
+    close_slot(s);
+    return;
+  }
+  if ((const char *)p != s->dyn) {
+    memcpy(s->dyn, p, n);
+  }
+  s->resp = s->dyn;
+  s->resp_len = (uint16_t)n;
+  s->resp_off = 0;
+  s->close_after = close_after ? 1u : 0u;
+  uart_puts("rsp ");
+  uart_u32(status);
+  uart_puts("\n");
+}
+
+static void start_date_resp(struct slot *s, void (*fn)(void),
+                            int close_after, uint32_t status) {
+  uint32_t span[2];
+  muro_call_render_date(render_buf, (uint32_t)sizeof render_buf,
+                        (const uint8_t *)HTTP_DATE,
+                        (uint32_t)(sizeof HTTP_DATE - 1u), fn, span);
+  start_bytes(s, (const uint8_t *)(uintptr_t)span[0], span[1], close_after, status);
+}
+
+static void start_rendered(struct slot *s, uint32_t status, const char *reason,
+                           const char *extra, const char *body,
+                           uint32_t keep, int close_after) {
+  uint32_t span[2];
+  memset(render_args, 0, sizeof render_args);
+  render_args[0] = status;
+  render_args[2] = (uint32_t)(uintptr_t)reason;
+  render_args[3] = (uint32_t)strlen(reason);
+  render_args[4] = (uint32_t)(uintptr_t)HTTP_DATE;
+  render_args[5] = (uint32_t)(sizeof HTTP_DATE - 1u);
+  render_args[6] = (uint32_t)(uintptr_t)extra;
+  render_args[7] = (uint32_t)strlen(extra);
+  render_args[8] = (uint32_t)(uintptr_t)body;
+  render_args[9] = (uint32_t)strlen(body);
+  render_args[10] = keep;
+  muro_call_http_render(render_buf, (uint32_t)sizeof render_buf, render_args, span);
+  start_bytes(s, (const uint8_t *)(uintptr_t)span[0], span[1], close_after, status);
+}
+
+static void start_status(struct slot *s, uint32_t code, int close_after) {
+  if (code == 413u) {
+    start_date_resp(s, httpTooLarge, close_after, 413u);
+  } else if (code == 414u) {
+    start_rendered(s, 414u, "URI Too Long", TEXT_PLAIN, "uri too long", 1u, close_after);
+  } else if (code == 417u) {
+    start_date_resp(s, httpExpect, close_after, 417u);
+  } else if (code == 431u) {
+    start_rendered(s, 431u, "Request Header Fields Too Large", TEXT_PLAIN,
+                   "header fields", 1u, close_after);
+  } else if (code == 500u) {
+    start_date_resp(s, httpInternal, close_after, 500u);
+  } else if (code == 501u) {
+    start_date_resp(s, httpNotImplemented, close_after, 501u);
+  } else {
+    start_date_resp(s, httpMalformed, close_after, 400u);
   }
 }
 
@@ -302,15 +336,14 @@ static int try_upgrade(struct slot *s, uint32_t n) {
     return 0;
   }
   if (kind == 1) {
-    start_resp(s, s->dyn, 0, 101);
-    s->resp_len = dyn_len;
+    start_bytes(s, (const uint8_t *)s->dyn, dyn_len, 0, 101u);
     s->ws_arm = 1;
     return 1;
   }
   if (status == 426u) {
-    start_resp(s, RESP_426, 1, 426);
+    start_rendered(s, 426u, "Upgrade Required", "Sec-WebSocket-Version: 13\r\n", "", 1u, 1);
   } else {
-    start_resp(s, RESP_400, 1, 400);
+    start_date_resp(s, httpMalformed, 1, 400u);
   }
   return 1;
 }
@@ -350,11 +383,11 @@ static void choose_and_hand(struct slot *s) {
   muro_call_hand(hand_in, step_out);
   remember(s);
   if (status == 200) {
-    start_resp(s, s->st[S_KEEP] == 0u ? RESP_200_KEEP : RESP_200_CLOSE, 0, 200);
+    start_rendered(s, 200u, "OK", "", "hello", s->st[S_KEEP] == 0u ? 0u : 1u, 0);
   } else if (status == 404) {
-    start_resp(s, RESP_404, 0, 404);
+    start_rendered(s, 404u, "Not Found", "", "", 1u, 0);
   } else {
-    start_resp(s, RESP_501, 0, 501);
+    start_date_resp(s, httpNotImplemented, 0, 501u);
   }
 }
 
@@ -382,11 +415,11 @@ static void apply_fresh(struct slot *s, int finishing, uint32_t prev_keep, uint6
     return;
   }
   if (u_is(O_SPAN, 6u)) {
-    start_resp(s, RESP_100, 0, 100);
+    start_date_resp(s, httpContinue, 0, 100u);
     return;
   }
   if (status_now) {
-    start_resp(s, literal_for(code), 1, code);
+    start_status(s, code, 1);
     return;
   }
   if (phase == 0u || phase == 4u || phase == 7u) {
@@ -397,7 +430,7 @@ static void apply_fresh(struct slot *s, int finishing, uint32_t prev_keep, uint6
     return;
   } else if (phase == 5u) {
     if (code == 500u) {
-      start_resp(s, RESP_500, 1, 500);
+      start_date_resp(s, httpInternal, 1, 500u);
     } else {
       close_slot(s);
     }
@@ -405,9 +438,9 @@ static void apply_fresh(struct slot *s, int finishing, uint32_t prev_keep, uint6
   } else if (span == 2u && phase == 3u && code == 0u) {
     choose_and_hand(s);
   } else if (span == 2u && phase == 1u) {
-    start_resp(s, literal_for(code), 0, code);
+    start_status(s, code, 0);
   } else if (span == 2u && phase == 3u && code == 500u) {
-    start_resp(s, RESP_500, 0, 500);
+    start_date_resp(s, httpInternal, 0, 500u);
   } else if (u_is(O_CLOSE, 1u)) {
     close_slot(s);
     return;

@@ -170,4 +170,70 @@ muro_header_value:
   pop {r4, pc}
 .size muro_header_value, .-muro_header_value
 
+@ httpMalformed, httpInternal, httpNotImplemented, httpTooLarge,
+@ httpExpect, and httpContinue each take (out_p, out_cap, date_p,
+@ date_n) in r0..r3 and return the written slice (res_p, res_n) in
+@ r0/r1.
+@
+@ muro_call_render_date(buf, cap, date, date_n, fn, out)
+@ fn is at caller [sp, #0], out at [sp, #4]. push {r4, r5, r6, lr}
+@ keeps sp 8-byte aligned (16 bytes), placing fn at [sp, #16] and
+@ out at [sp, #20].
+
+.section .text.muro_call_render_date, "ax", %progbits
+.align 2
+.global muro_call_render_date
+.type muro_call_render_date, %function
+.thumb_func
+muro_call_render_date:
+  push {r4, r5, r6, lr}
+  ldr r4, [sp, #16]
+  ldr r5, [sp, #20]
+  blx r4
+  str r0, [r5, #0]
+  str r1, [r5, #4]
+  pop {r4, r5, r6, pc}
+.size muro_call_render_date, .-muro_call_render_date
+
+@ httpRender(out_p, out_cap, status, reason, date, extra, body, keep, omit)
+@ -> (res_p, res_n) in r0/r1.
+@ out_p/out_cap travel in r0/r1, status (U64) in r2/r3.
+@ The remaining 12 words travel at caller stack offsets 0..44:
+@ reason (0..4), date (8..12), extra (16..20), body (24..28),
+@ keep (32..36), omit (40..44).
+@
+@ muro_call_http_render(buf, cap, args, out)
+@ args is 14 words: status (0..1), then the 12 stack words (2..13).
+@ push {r4, r5, r6, r7, lr} is 20 bytes; sub sp, #52 keeps sp
+@ 8-byte aligned (72 bytes total) with 48 outgoing argument bytes
+@ at [sp, #0..44].
+
+.section .text.muro_call_http_render, "ax", %progbits
+.align 2
+.global muro_call_http_render
+.type muro_call_http_render, %function
+.thumb_func
+muro_call_http_render:
+  push {r4, r5, r6, r7, lr}
+  mov r4, r0
+  mov r5, r1
+  mov r6, r2
+  mov r7, r3
+  sub sp, #52
+  mov r0, sp
+  mov r1, r6
+  adds r1, r1, #8
+  movs r2, #48
+  bl memcpy
+  mov r0, r4
+  mov r1, r5
+  ldr r2, [r6, #0]
+  ldr r3, [r6, #4]
+  bl httpRender
+  str r0, [r7, #0]
+  str r1, [r7, #4]
+  add sp, #52
+  pop {r4, r5, r6, r7, pc}
+.size muro_call_http_render, .-muro_call_http_render
+
 .section .note.GNU-stack, "", %progbits

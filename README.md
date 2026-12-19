@@ -10,11 +10,11 @@ This image serves HTTP/1.1, and RFC 6455 on `/ws`, on QEMU.
 
 The image runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the image and checks:
 
-- `GET /` returns 200, body `hello`, `Content-Length: 5`, `Connection: keep-alive`
+- `GET /` returns 200, body `hello`, `Date`, `Content-Length: 5`, `Connection: keep-alive`
 - an unknown path returns 404
-- a malformed request returns 400
-- `POST /` returns 501
-- `Content-Length` above the buffered body limit returns 413, and the body is not read
+- a malformed request returns 400 (`malformed`)
+- `POST /` returns 501 (`unimplemented`)
+- `Content-Length` above the buffered body limit returns 413 (`too large`), and the body is not read
 - a `GET` with `Content-Length` equal to the buffered body limit and that body returns 200, and a second request on the same connection returns 200
 - three `GET /` responses share one TCP connection
 - one `GET /` sent a byte at a time returns a single 200
@@ -24,22 +24,24 @@ The image runs on QEMU `mps2-an385` (Cortex-M3, LAN9118). `make test` boots the 
 - `POST /` with `Expect: 100-continue` and the body sent later returns an interim `100 Continue`, then 501 with `Connection: close`; the same request with the body sent together with the headers returns 501 with no interim
 - `GET /` with `Content-Length: 3` and `Expect: 100-continue`, body sent later, returns an interim `100 Continue`, then 200, and a pipelined `GET /` after the body returns 200 on the same connection
 - `GET /` with `Content-Length: 3` and `Expect: 100-continue`, with the body and a pipelined `GET /` sent together with the headers, returns two 200 responses on the same connection
-- `GET /` with an unsupported `Expect` value returns 417 with `Connection: close`
-- a request line longer than the header limit, with a space and no line feed in that window, returns 414 with `Connection: close`, then a new connection returns 200 and keep-alive still works
-- a request line that fits, with a header block one byte past the header limit and no blank line, returns 431 with `Connection: close`, then a new connection returns 200 and keep-alive still works
+- `GET /` with an unsupported `Expect` value returns 417 (`expectation`) with `Connection: close`
+- a request line longer than the header limit, with a space and no line feed in that window, returns 414 (`uri too long`) with `Connection: close`, then a new connection returns 200 and keep-alive still works
+- a request line that fits, with a header block one byte past the header limit and no blank line, returns 431 (`header fields`) with `Connection: close`, then a new connection returns 200 and keep-alive still works
 - more bytes than the receive buffer on one connection returns 431 with `Connection: close`, and the next `GET /` returns 200
+- exact wire bytes from `render.s` match the book for 200 (keep-alive and close), 404, 400, 413, 414, 417, 426, 431, 501, and 100 Continue
+- absolute-form `http://` request targets (root, empty path normalized to `/`, empty `Host`, unknown path 404, and rejected userinfo 400) follow `muro-http` 0.3.5
 - four simultaneous keep-alive connections are all served, and a fifth is aborted
 - the LAN9118 receive plan drops a short, failed, or oversized frame and still counts every FIFO word
 - `GET /ws` with no upgrade header stays ordinary HTTP (404)
 - an HTTP/1.1 WebSocket upgrade on `/ws` returns 101 with the RFC 6455 accept value, echoes text and binary, answers ping, completes a close, and refuses a bad frame with the book's close code
 
-`make` links `step.s` and the three WebSocket books (`ws_utf8.s`, `ws_frame.s`, `ws_upgrade.s`). `step.s` is the one-step for an HTTP/1.1 connection: classify, keep-alive, a pipelined tail, 400, 413, 414, 417, 431, and 501, plus the idle deadline. The glue drives `stepFact` and reports the handler result through `hand`. `request.s` is emitted and left unlinked. It is the request book on its own, and linking it beside `step.s` would define those symbols twice. `conn.s` is not emitted. It imports the same request book, and seven names mean different things there (`moreAt`, `pipeTail`, `replyKeep`, `sawBad`, `sawClose`, `sawHttp10`, `sawPipe`).
+`make` links `step.s`, `render.s`, and the three WebSocket books (`ws_utf8.s`, `ws_frame.s`, `ws_upgrade.s`). `step.s` is the one-step for an HTTP/1.1 connection: classify, keep-alive, a pipelined tail, 400, 413, 414, 417, 431, and 501, plus the idle deadline. The glue drives `stepFact` and reports the handler result through `hand`. `render.s` writes every HTTP/1.1 response into a caller-provided scratch buffer using Muro's `bytesCat` lowering (murolang/muro#399). `request.s` is emitted and left unlinked. It is the request book on its own, and linking it beside `step.s` would define those symbols twice. `conn.s` is not emitted. It imports the same request book, and seven names mean different things there (`moreAt`, `pipeTail`, `replyKeep`, `sawBad`, `sawClose`, `sawHttp10`, `sawPipe`).
 
 The glue sends fact `now` when the wake stored by the book is due. The idle budget is 30000 ms. The clock is the systick millisecond counter, sampled from the TCP poll. The glue extends that 32-bit counter to 64 bits, so the U64 deadline the book returns stays correct across the 49.7-day wrap.
 
 Four connections, each with an 8192 byte receive buffer (`core/muro_limits.h`). The emitted books use a header block limit of 4096 and a buffered body limit of 4096, and the buffer is the sum of those two. A finished header of 4096 bytes is still legal. A request line with no line feed in the first 4096 bytes, when that window contains a space, is 414. A request line that fits, with a header block past 4096 and no blank line, is 431. A declared body of 4096 stays buffered, and one byte past it is 413, decided by the book (`max` is the body limit). Four buffers are 32768 bytes, the same receive storage as the earlier single buffer. A fifth simultaneous connection is aborted. Bytes that do not fit are dropped, and the book's peer-closed fact closes an unfinished request that was not already a status.
 
-GET is the method this image serves. The status line stays in the glue until response bytes can be written into a caller buffer (murolang/muro#399). The book still chooses keep-alive, the protocol statuses, and the 501 for a method or transfer coding it does not implement. The glue chooses 200, 404, and 501 for any other known method, and passes that choice to `hand`.
+GET is the method this image serves. The step book chooses keep-alive, the protocol statuses, and the 501 for a method or transfer coding it does not implement. The glue chooses 200, 404, and 501 for any other known method, and passes that choice to `hand`. Every HTTP/1.1 response on the wire comes from `render.s`: `httpMalformed` (400), `httpInternal` (500), `httpNotImplemented` (501), `httpTooLarge` (413), `httpExpect` (417), `httpContinue` (100), and `httpRender` (200, 404, 414, 426 with `Sec-WebSocket-Version: 13`, and 431). This board has no RTC, so the glue passes the epoch IMF-fixdate (`Thu, 01 Jan 1970 00:00:00 GMT`, the same clockless fallback `muro-http` uses). `render.s` writes into a shared 768-byte static scratch buffer (`render_buf`), which covers the emitted worst-case bounds (`httpCode` at most 210 bytes, `httpCL` at most 248 bytes, plus the status line, date, and joined output), and the glue copies the returned slice into the connection's 192-byte response buffer (`dyn`) before draining it.
 
 ## WebSocket
 
@@ -47,7 +49,7 @@ GET is the method this image serves. The status line stays in the glue until res
 
 The books decide the protocol:
 
-- `upgrade.muro` (`isUpgrade`, `upgradeCheck`, `upgradeStatus`) decides the opening handshake, including method, HTTP version, host, the version token, and the key. It returns the verdict and its status, 101, 400, or 426. The response bytes (including `Sec-WebSocket-Version: 13` on a 426, `Connection: close`, and the 101 headers) and the accept value are built in the glue.
+- `upgrade.muro` (`isUpgrade`, `upgradeCheck`, `upgradeStatus`) decides the opening handshake, including method, HTTP version, host, the version token, and the key. It returns the verdict and its status, 101, 400, or 426. The 400 and 426 responses are rendered by `render.s` (`httpMalformed` and `httpRender` with `Sec-WebSocket-Version: 13`). The 101 Switching Protocols headers and the accept value are built in the glue.
 - `frame.muro` (`parseHead` in the server role, `opOf`, `isControl`, `fragFault`, `fragNext`, `fragTextual`, `closeKind`, `closeReply`, and the code helpers `codeProtocol`, `codeInvalid`, `codeTooBig`) decides every frame header: client frames must be masked, RSV, reserved opcodes, control FIN, the 125-octet control limit, minimal lengths, the frame cap, continuation with no message, interleaving, and the Close payload including the echoed status.
 - `utf8.muro` (`utf8Step`) decides text messages and close reasons (1007). The state is carried across fragments and across a frame that arrives in pieces. An ASCII byte keeps the accept state.
 
@@ -97,19 +99,19 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 98420 | 96.1 | target 96 KiB, hard 128 KiB |
-| RAM | 54532 | 53.3 | target 48 KiB, hard 64 KiB |
+| flash | 106372 | 103.9 | target 96 KiB, hard 128 KiB |
+| RAM | 55484 | 54.2 | target 48 KiB, hard 64 KiB |
 | stack high-water | 3624 | 3.5 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
 
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
-| core (`step.s`, WebSocket books) | 67642 | 0 |
-| glue | 9471 | 42576 |
-| lwIP | 19519 | 10397 |
-| board | 2032 | 1524 |
+| core (`step.s`, `render.s`, WebSocket books) | 75683 | 0 |
+| glue | 8917 | 43528 |
+| lwIP | 19374 | 10397 |
+| board | 2170 | 1524 |
 
-The linked core is 67642 bytes (66.1 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 96.1 KiB, 116 bytes over the 96 KiB aim and 32652 bytes under the 128 KiB hard cap. RAM is 53.3 KiB, 5380 bytes over the 48 KiB aim and 11004 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 75683 bytes (73.9 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 103.9 KiB, 8068 bytes over the 96 KiB aim and 24700 bytes under the 128 KiB hard cap. RAM is 54.2 KiB, 6332 bytes over the 48 KiB aim and 10052 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer plus the shared scratch buffer for `render.s`. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
@@ -128,22 +130,23 @@ The linker reserves 8 KiB (`_stack_limit = _stack_top - 8K`). The aim was 4 KiB.
 | `onStatus` | 248 |
 | `hand` | 128 |
 | `framedEndAt` | 232 |
+| `httpRender` | 136 |
 | `upgradeCheck` | 112 |
 | `parseHead` | 112 |
 
-`muro_call_step_fact` adds 136 bytes to marshal `stepFact`: 16 bytes of saved registers and 120 bytes of outgoing arguments. The result pointer is reloaded from its incoming stack slot, so the frame has no spill slot of its own. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
+`muro_call_step_fact` adds 136 bytes to marshal `stepFact`: 16 bytes of saved registers and 120 bytes of outgoing arguments. The result pointer is reloaded from its incoming stack slot, so the frame has no spill slot of its own. `muro_call_http_render` (72 bytes) and `muro_call_render_date` (16 bytes) run after `stepFact` returns and stay well shallower than the `stepFact` chain. `framedEndAt` runs in the glue before that call on a finished keep-alive write, so those two frames are not live together. The book calls `framedEndAt` again from `finishWrite`. The largest prologue in `step.s` is 568 bytes (`pipeTail` and `pipeAgain`). Those are book witnesses. They are not the server entry.
 
 The reservation stays 8 KiB. The measured mark is the deepest chain that `make test` drives, not a bound on every chain, so shrinking the reservation is a separate change that needs a worst-case bound first.
 
 ## Layout
 
 - `core/`: assembly emitted from the muro-http books
-- `glue/`: fixed connection table, byte movement, constant responses for the statuses the book names, and the WebSocket engine
+- `glue/`: fixed connection table, byte movement, render scratch buffer and ABI trampolines, and the WebSocket engine
 - `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
 - `scripts/`: emit, QEMU, HTTP checks, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `c7d4a0b6f89ba838dc1a8c747c8aeb9ebcd73484` (v0.27.8) and muro-http `6727eec85056d1860becc31d29cd798ec0a04797`, re-emits `core/*.s`, and requires an empty diff.
+GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `2cba9291994e3cbfc58c2b9edb264ce2ea132d40` (v0.28.18) and muro-http `4206e7230f021bedd8e955e171a3772bf58bfec2`, re-emits `core/*.s`, and requires an empty diff.
 
 ## License
 
