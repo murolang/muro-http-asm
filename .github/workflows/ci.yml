@@ -36,7 +36,7 @@ jobs:
       - name: Check README size tables
         run: sh scripts/size-report.sh --strict --check-readme README.md
 
-  # Muro is pinned to the 0.27.8 commit that emitted this image.
+  # Muro is pinned to the 0.28.18 commit that emitted this image.
   # Elixir 1.20.4 / OTP 28.1 is the newer pair in the Muro CI matrix.
   # mix.exs accepts Elixir ~> 1.15. MIX_ENV=dev matches the committed
   # assembly. murolang/muro and murolang/muro-http are public.
@@ -52,12 +52,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro
-          ref: c7d4a0b6f89ba838dc1a8c747c8aeb9ebcd73484
+          ref: 2cba9291994e3cbfc58c2b9edb264ce2ea132d40
           path: muro
       - uses: actions/checkout@v4
         with:
           repository: murolang/muro-http
-          ref: 6727eec85056d1860becc31d29cd798ec0a04797
+          ref: 4206e7230f021bedd8e955e171a3772bf58bfec2
           path: muro-http
       - name: Compile Muro
         working-directory: muro

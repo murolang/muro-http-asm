@@ -4,10 +4,6 @@
 .arch armv6-m
 .cpu cortex-m0
 .thumb
-@ skipped: headKindAt: asm:scope
-@ skipped: headLen: asm:scope
-@ skipped: headSize: asm:scope
-@ skipped: codeOk: asm:scope
 
 .text
 .align 1
@@ -2298,6 +2294,54 @@ ws_frame_headKind:
 
 .text
 .align 1
+.global ws_frame_headKindAt
+.type ws_frame_headKindAt, %function
+.thumb_func
+ws_frame_headKindAt:
+  push {r4, r7, lr}
+  sub sp, #100
+  ldr r3, [sp, #112]
+  ldr r4, [sp, #116]
+  str r3, [sp, #0]
+  str r4, [sp, #4]
+  add r3, sp, #40
+  movs r7, r3
+  movs r3, r2
+  movs r2, r1
+  movs r1, r0
+  movs r0, r7
+  bl ws_frame_parseHead
+  ldr r0, [sp, #40]
+  ldr r1, [sp, #44]
+  ldr r2, [sp, #48]
+  ldr r3, [sp, #52]
+  ldr r4, [sp, #56]
+  str r4, [sp, #0]
+  ldr r4, [sp, #60]
+  str r4, [sp, #4]
+  ldr r4, [sp, #64]
+  str r4, [sp, #8]
+  ldr r4, [sp, #68]
+  str r4, [sp, #12]
+  ldr r4, [sp, #72]
+  str r4, [sp, #16]
+  ldr r4, [sp, #76]
+  str r4, [sp, #20]
+  ldr r4, [sp, #80]
+  str r4, [sp, #24]
+  ldr r4, [sp, #84]
+  str r4, [sp, #28]
+  ldr r4, [sp, #88]
+  str r4, [sp, #32]
+  ldr r4, [sp, #92]
+  str r4, [sp, #36]
+  bl ws_frame_kindOf
+  add sp, #100
+  pop {r4, r7, pc}
+.size ws_frame_headKindAt, .-ws_frame_headKindAt
+
+.text
+.align 1
 .global ws_frame_headOp
 .type ws_frame_headOp, %function
 .thumb_func
@@ -2346,111 +2390,207 @@ ws_frame_headOp:
 
 .text
 .align 1
+.global ws_frame_headLen
+.type ws_frame_headLen, %function
+.thumb_func
+ws_frame_headLen:
+  push {r4, r5, r6, lr}
+  sub sp, #96
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  bl ws_frame_defaultMaxLen
+  str r0, [sp, #0]
+  str r1, [sp, #4]
+  add r0, sp, #40
+  movs r1, r4
+  movs r2, r5
+  movs r3, r6
+  bl ws_frame_parseHead
+  ldr r0, [sp, #40]
+  ldr r1, [sp, #44]
+  ldr r2, [sp, #48]
+  ldr r3, [sp, #52]
+  ldr r4, [sp, #56]
+  str r4, [sp, #0]
+  ldr r4, [sp, #60]
+  str r4, [sp, #4]
+  ldr r4, [sp, #64]
+  str r4, [sp, #8]
+  ldr r4, [sp, #68]
+  str r4, [sp, #12]
+  ldr r4, [sp, #72]
+  str r4, [sp, #16]
+  ldr r4, [sp, #76]
+  str r4, [sp, #20]
+  ldr r4, [sp, #80]
+  str r4, [sp, #24]
+  ldr r4, [sp, #84]
+  str r4, [sp, #28]
+  ldr r4, [sp, #88]
+  str r4, [sp, #32]
+  ldr r4, [sp, #92]
+  str r4, [sp, #36]
+  bl ws_frame_headLenOf
+  add sp, #96
+  pop {r4, r5, r6, pc}
+.size ws_frame_headLen, .-ws_frame_headLen
+
+.text
+.align 1
+.global ws_frame_headSize
+.type ws_frame_headSize, %function
+.thumb_func
+ws_frame_headSize:
+  push {r4, r5, r6, lr}
+  sub sp, #96
+  movs r4, r0
+  movs r5, r1
+  movs r6, r2
+  bl ws_frame_defaultMaxLen
+  str r0, [sp, #0]
+  str r1, [sp, #4]
+  add r0, sp, #40
+  movs r1, r4
+  movs r2, r5
+  movs r3, r6
+  bl ws_frame_parseHead
+  ldr r0, [sp, #40]
+  ldr r1, [sp, #44]
+  ldr r2, [sp, #48]
+  ldr r3, [sp, #52]
+  ldr r4, [sp, #56]
+  str r4, [sp, #0]
+  ldr r4, [sp, #60]
+  str r4, [sp, #4]
+  ldr r4, [sp, #64]
+  str r4, [sp, #8]
+  ldr r4, [sp, #68]
+  str r4, [sp, #12]
+  ldr r4, [sp, #72]
+  str r4, [sp, #16]
+  ldr r4, [sp, #76]
+  str r4, [sp, #20]
+  ldr r4, [sp, #80]
+  str r4, [sp, #24]
+  ldr r4, [sp, #84]
+  str r4, [sp, #28]
+  ldr r4, [sp, #88]
+  str r4, [sp, #32]
+  ldr r4, [sp, #92]
+  str r4, [sp, #36]
+  bl ws_frame_headSizeOf
+  add sp, #96
+  pop {r4, r5, r6, pc}
+.size ws_frame_headSize, .-ws_frame_headSize
+
+.text
+.align 1
 .global ws_frame_fragFault
 .type ws_frame_fragFault, %function
 .thumb_func
 ws_frame_fragFault:
   cmp r1, #0
-  bne .Lws_frame_p51_M0
-  b .Lws_frame_p51_1
-.Lws_frame_p51_M0:
+  bne .Lws_frame_p54_M0
+  b .Lws_frame_p54_1
+.Lws_frame_p54_M0:
   cmp r1, #1
-  bne .Lws_frame_p51_M1
-  b .Lws_frame_p51_2
-.Lws_frame_p51_M1:
+  bne .Lws_frame_p54_M1
+  b .Lws_frame_p54_2
+.Lws_frame_p54_M1:
   cmp r1, #2
-  bne .Lws_frame_p51_M2
-  b .Lws_frame_p51_3
-.Lws_frame_p51_M2:
+  bne .Lws_frame_p54_M2
+  b .Lws_frame_p54_3
+.Lws_frame_p54_M2:
   cmp r1, #3
-  bne .Lws_frame_p51_M3
-  b .Lws_frame_p51_4
-.Lws_frame_p51_M3:
+  bne .Lws_frame_p54_M3
+  b .Lws_frame_p54_4
+.Lws_frame_p54_M3:
   cmp r1, #4
-  bne .Lws_frame_p51_M4
-  b .Lws_frame_p51_5
-.Lws_frame_p51_M4:
+  bne .Lws_frame_p54_M4
+  b .Lws_frame_p54_5
+.Lws_frame_p54_M4:
   cmp r1, #5
-  bne .Lws_frame_p51_M5
-  b .Lws_frame_p51_6
-.Lws_frame_p51_M5:
+  bne .Lws_frame_p54_M5
+  b .Lws_frame_p54_6
+.Lws_frame_p54_M5:
   movs r1, #3
-  b .Lws_frame_p51_0
-.Lws_frame_p51_1:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_1:
   cmp r0, #0
-  bne .Lws_frame_p51_M6
-  b .Lws_frame_p51_8
-.Lws_frame_p51_M6:
+  bne .Lws_frame_p54_M6
+  b .Lws_frame_p54_8
+.Lws_frame_p54_M6:
   cmp r0, #1
-  bne .Lws_frame_p51_M7
-  b .Lws_frame_p51_9
-.Lws_frame_p51_M7:
+  bne .Lws_frame_p54_M7
+  b .Lws_frame_p54_9
+.Lws_frame_p54_M7:
   movs r2, #0
-  b .Lws_frame_p51_7
-.Lws_frame_p51_8:
+  b .Lws_frame_p54_7
+.Lws_frame_p54_8:
   movs r3, #1
   movs r2, r3
-  b .Lws_frame_p51_7
-.Lws_frame_p51_9:
+  b .Lws_frame_p54_7
+.Lws_frame_p54_9:
   movs r3, #0
   movs r2, r3
-.Lws_frame_p51_7:
+.Lws_frame_p54_7:
   movs r1, r2
-  b .Lws_frame_p51_0
-.Lws_frame_p51_2:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_2:
   cmp r0, #0
-  bne .Lws_frame_p51_M8
-  b .Lws_frame_p51_11
-.Lws_frame_p51_M8:
+  bne .Lws_frame_p54_M8
+  b .Lws_frame_p54_11
+.Lws_frame_p54_M8:
   cmp r0, #1
-  bne .Lws_frame_p51_M9
-  b .Lws_frame_p51_12
-.Lws_frame_p51_M9:
+  bne .Lws_frame_p54_M9
+  b .Lws_frame_p54_12
+.Lws_frame_p54_M9:
   movs r2, #2
-  b .Lws_frame_p51_10
-.Lws_frame_p51_11:
+  b .Lws_frame_p54_10
+.Lws_frame_p54_11:
   movs r3, #0
   movs r2, r3
-  b .Lws_frame_p51_10
-.Lws_frame_p51_12:
+  b .Lws_frame_p54_10
+.Lws_frame_p54_12:
   movs r3, #2
   movs r2, r3
-.Lws_frame_p51_10:
+.Lws_frame_p54_10:
   movs r1, r2
-  b .Lws_frame_p51_0
-.Lws_frame_p51_3:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_3:
   cmp r0, #0
-  bne .Lws_frame_p51_M10
-  b .Lws_frame_p51_14
-.Lws_frame_p51_M10:
+  bne .Lws_frame_p54_M10
+  b .Lws_frame_p54_14
+.Lws_frame_p54_M10:
   cmp r0, #1
-  bne .Lws_frame_p51_M11
-  b .Lws_frame_p51_15
-.Lws_frame_p51_M11:
+  bne .Lws_frame_p54_M11
+  b .Lws_frame_p54_15
+.Lws_frame_p54_M11:
   movs r0, #2
-  b .Lws_frame_p51_13
-.Lws_frame_p51_14:
+  b .Lws_frame_p54_13
+.Lws_frame_p54_14:
   movs r2, #0
   movs r0, r2
-  b .Lws_frame_p51_13
-.Lws_frame_p51_15:
+  b .Lws_frame_p54_13
+.Lws_frame_p54_15:
   movs r2, #2
   movs r0, r2
-.Lws_frame_p51_13:
+.Lws_frame_p54_13:
   movs r1, r0
-  b .Lws_frame_p51_0
-.Lws_frame_p51_4:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_4:
   movs r0, #0
   movs r1, r0
-  b .Lws_frame_p51_0
-.Lws_frame_p51_5:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_5:
   movs r0, #0
   movs r1, r0
-  b .Lws_frame_p51_0
-.Lws_frame_p51_6:
+  b .Lws_frame_p54_0
+.Lws_frame_p54_6:
   movs r0, #0
   movs r1, r0
-.Lws_frame_p51_0:
+.Lws_frame_p54_0:
   movs r0, r1
   bx lr
 .size ws_frame_fragFault, .-ws_frame_fragFault
@@ -2464,79 +2604,79 @@ ws_frame_fragMove:
   push {r4}
   sub sp, #4
   cmp r1, #0
-  bne .Lws_frame_p52_M0
-  b .Lws_frame_p52_1
-.Lws_frame_p52_M0:
+  bne .Lws_frame_p55_M0
+  b .Lws_frame_p55_1
+.Lws_frame_p55_M0:
   cmp r1, #1
-  bne .Lws_frame_p52_M1
-  b .Lws_frame_p52_2
-.Lws_frame_p52_M1:
+  bne .Lws_frame_p55_M1
+  b .Lws_frame_p55_2
+.Lws_frame_p55_M1:
   cmp r1, #2
-  bne .Lws_frame_p52_M2
-  b .Lws_frame_p52_3
-.Lws_frame_p52_M2:
+  bne .Lws_frame_p55_M2
+  b .Lws_frame_p55_3
+.Lws_frame_p55_M2:
   cmp r1, #3
-  bne .Lws_frame_p52_M3
-  b .Lws_frame_p52_4
-.Lws_frame_p52_M3:
+  bne .Lws_frame_p55_M3
+  b .Lws_frame_p55_4
+.Lws_frame_p55_M3:
   cmp r1, #4
-  bne .Lws_frame_p52_M4
-  b .Lws_frame_p52_5
-.Lws_frame_p52_M4:
+  bne .Lws_frame_p55_M4
+  b .Lws_frame_p55_5
+.Lws_frame_p55_M4:
   cmp r1, #5
-  bne .Lws_frame_p52_M5
-  b .Lws_frame_p52_6
-.Lws_frame_p52_M5:
+  bne .Lws_frame_p55_M5
+  b .Lws_frame_p55_6
+.Lws_frame_p55_M5:
   movs r1, r0
-  b .Lws_frame_p52_0
-.Lws_frame_p52_1:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_1:
   cmp r2, #1
-  bne .Lws_frame_p52_M6
-  b .Lws_frame_p52_8
-.Lws_frame_p52_M6:
+  bne .Lws_frame_p55_M6
+  b .Lws_frame_p55_8
+.Lws_frame_p55_M6:
   movs r3, r0
-  b .Lws_frame_p52_7
-.Lws_frame_p52_8:
+  b .Lws_frame_p55_7
+.Lws_frame_p55_8:
   movs r4, #0
   movs r3, r4
-.Lws_frame_p52_7:
+.Lws_frame_p55_7:
   movs r1, r3
-  b .Lws_frame_p52_0
-.Lws_frame_p52_2:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_2:
   cmp r2, #1
-  bne .Lws_frame_p52_M7
-  b .Lws_frame_p52_10
-.Lws_frame_p52_M7:
+  bne .Lws_frame_p55_M7
+  b .Lws_frame_p55_10
+.Lws_frame_p55_M7:
   movs r3, #1
-  b .Lws_frame_p52_9
-.Lws_frame_p52_10:
+  b .Lws_frame_p55_9
+.Lws_frame_p55_10:
   movs r4, #0
   movs r3, r4
-.Lws_frame_p52_9:
+.Lws_frame_p55_9:
   movs r1, r3
-  b .Lws_frame_p52_0
-.Lws_frame_p52_3:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_3:
   cmp r2, #1
-  bne .Lws_frame_p52_M8
-  b .Lws_frame_p52_12
-.Lws_frame_p52_M8:
+  bne .Lws_frame_p55_M8
+  b .Lws_frame_p55_12
+.Lws_frame_p55_M8:
   movs r2, #2
-  b .Lws_frame_p52_11
-.Lws_frame_p52_12:
+  b .Lws_frame_p55_11
+.Lws_frame_p55_12:
   movs r3, #0
   movs r2, r3
-.Lws_frame_p52_11:
+.Lws_frame_p55_11:
   movs r1, r2
-  b .Lws_frame_p52_0
-.Lws_frame_p52_4:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_4:
   movs r1, r0
-  b .Lws_frame_p52_0
-.Lws_frame_p52_5:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_5:
   movs r1, r0
-  b .Lws_frame_p52_0
-.Lws_frame_p52_6:
+  b .Lws_frame_p55_0
+.Lws_frame_p55_6:
   movs r1, r0
-.Lws_frame_p52_0:
+.Lws_frame_p55_0:
   movs r0, r1
   add sp, #4
   pop {r4}
@@ -2550,28 +2690,28 @@ ws_frame_fragMove:
 .thumb_func
 ws_frame_fragKeep:
   cmp r0, #0
-  bne .Lws_frame_p53_M0
-  b .Lws_frame_p53_1
-.Lws_frame_p53_M0:
+  bne .Lws_frame_p56_M0
+  b .Lws_frame_p56_1
+.Lws_frame_p56_M0:
   cmp r0, #1
-  bne .Lws_frame_p53_M1
-  b .Lws_frame_p53_2
-.Lws_frame_p53_M1:
+  bne .Lws_frame_p56_M1
+  b .Lws_frame_p56_2
+.Lws_frame_p56_M1:
   cmp r0, #2
-  bne .Lws_frame_p53_M2
-  b .Lws_frame_p53_3
-.Lws_frame_p53_M2:
+  bne .Lws_frame_p56_M2
+  b .Lws_frame_p56_3
+.Lws_frame_p56_M2:
   movs r0, r1
-  b .Lws_frame_p53_0
-.Lws_frame_p53_1:
+  b .Lws_frame_p56_0
+.Lws_frame_p56_1:
   movs r0, r2
-  b .Lws_frame_p53_0
-.Lws_frame_p53_2:
+  b .Lws_frame_p56_0
+.Lws_frame_p56_2:
   movs r0, r1
-  b .Lws_frame_p53_0
-.Lws_frame_p53_3:
+  b .Lws_frame_p56_0
+.Lws_frame_p56_3:
   movs r0, r1
-.Lws_frame_p53_0:
+.Lws_frame_p56_0:
   bx lr
 .size ws_frame_fragKeep, .-ws_frame_fragKeep
 
@@ -2614,72 +2754,72 @@ ws_frame_fragNext:
 .thumb_func
 ws_frame_fragTextual:
   cmp r1, #0
-  bne .Lws_frame_p55_M0
-  b .Lws_frame_p55_1
-.Lws_frame_p55_M0:
+  bne .Lws_frame_p58_M0
+  b .Lws_frame_p58_1
+.Lws_frame_p58_M0:
   cmp r1, #1
-  bne .Lws_frame_p55_M1
-  b .Lws_frame_p55_2
-.Lws_frame_p55_M1:
+  bne .Lws_frame_p58_M1
+  b .Lws_frame_p58_2
+.Lws_frame_p58_M1:
   cmp r1, #2
-  bne .Lws_frame_p55_M2
-  b .Lws_frame_p55_3
-.Lws_frame_p55_M2:
+  bne .Lws_frame_p58_M2
+  b .Lws_frame_p58_3
+.Lws_frame_p58_M2:
   cmp r1, #3
-  bne .Lws_frame_p55_M3
-  b .Lws_frame_p55_4
-.Lws_frame_p55_M3:
+  bne .Lws_frame_p58_M3
+  b .Lws_frame_p58_4
+.Lws_frame_p58_M3:
   cmp r1, #4
-  bne .Lws_frame_p55_M4
-  b .Lws_frame_p55_5
-.Lws_frame_p55_M4:
+  bne .Lws_frame_p58_M4
+  b .Lws_frame_p58_5
+.Lws_frame_p58_M4:
   cmp r1, #5
-  bne .Lws_frame_p55_M5
-  b .Lws_frame_p55_6
-.Lws_frame_p55_M5:
+  bne .Lws_frame_p58_M5
+  b .Lws_frame_p58_6
+.Lws_frame_p58_M5:
   movs r1, #0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_1:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_1:
   cmp r0, #0
-  bne .Lws_frame_p55_M6
-  b .Lws_frame_p55_8
-.Lws_frame_p55_M6:
+  bne .Lws_frame_p58_M6
+  b .Lws_frame_p58_8
+.Lws_frame_p58_M6:
   cmp r0, #1
-  bne .Lws_frame_p55_M7
-  b .Lws_frame_p55_9
-.Lws_frame_p55_M7:
+  bne .Lws_frame_p58_M7
+  b .Lws_frame_p58_9
+.Lws_frame_p58_M7:
   movs r0, #0
-  b .Lws_frame_p55_7
-.Lws_frame_p55_8:
+  b .Lws_frame_p58_7
+.Lws_frame_p58_8:
   movs r2, #0
   movs r0, r2
-  b .Lws_frame_p55_7
-.Lws_frame_p55_9:
+  b .Lws_frame_p58_7
+.Lws_frame_p58_9:
   movs r2, #1
   movs r0, r2
-.Lws_frame_p55_7:
+.Lws_frame_p58_7:
   movs r1, r0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_2:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_2:
   movs r0, #1
   movs r1, r0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_3:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_3:
   movs r0, #0
   movs r1, r0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_4:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_4:
   movs r0, #0
   movs r1, r0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_5:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_5:
   movs r0, #0
   movs r1, r0
-  b .Lws_frame_p55_0
-.Lws_frame_p55_6:
+  b .Lws_frame_p58_0
+.Lws_frame_p58_6:
   movs r0, #0
   movs r1, r0
-.Lws_frame_p55_0:
+.Lws_frame_p58_0:
   movs r0, r1
   bx lr
 .size ws_frame_fragTextual, .-ws_frame_fragTextual
@@ -2691,23 +2831,23 @@ ws_frame_fragTextual:
 .thumb_func
 ws_frame_isIdle:
   cmp r0, #0
-  bne .Lws_frame_p56_M0
-  b .Lws_frame_p56_1
-.Lws_frame_p56_M0:
+  bne .Lws_frame_p59_M0
+  b .Lws_frame_p59_1
+.Lws_frame_p59_M0:
   cmp r0, #1
-  bne .Lws_frame_p56_M1
-  b .Lws_frame_p56_2
-.Lws_frame_p56_M1:
+  bne .Lws_frame_p59_M1
+  b .Lws_frame_p59_2
+.Lws_frame_p59_M1:
   movs r0, #0
-  b .Lws_frame_p56_0
-.Lws_frame_p56_1:
+  b .Lws_frame_p59_0
+.Lws_frame_p59_1:
   movs r1, #1
   movs r0, r1
-  b .Lws_frame_p56_0
-.Lws_frame_p56_2:
+  b .Lws_frame_p59_0
+.Lws_frame_p59_2:
   movs r1, #0
   movs r0, r1
-.Lws_frame_p56_0:
+.Lws_frame_p59_0:
   bx lr
 .size ws_frame_isIdle, .-ws_frame_isIdle
 
@@ -2718,28 +2858,28 @@ ws_frame_isIdle:
 .thumb_func
 ws_frame_fragRank:
   cmp r0, #0
-  bne .Lws_frame_p57_M0
-  b .Lws_frame_p57_1
-.Lws_frame_p57_M0:
+  bne .Lws_frame_p60_M0
+  b .Lws_frame_p60_1
+.Lws_frame_p60_M0:
   cmp r0, #1
-  bne .Lws_frame_p57_M1
-  b .Lws_frame_p57_2
-.Lws_frame_p57_M1:
+  bne .Lws_frame_p60_M1
+  b .Lws_frame_p60_2
+.Lws_frame_p60_M1:
   movs r0, #2
   movs r1, #0
-  b .Lws_frame_p57_0
-.Lws_frame_p57_1:
+  b .Lws_frame_p60_0
+.Lws_frame_p60_1:
   movs r2, #0
   movs r3, #0
   movs r0, r2
   movs r1, r3
-  b .Lws_frame_p57_0
-.Lws_frame_p57_2:
+  b .Lws_frame_p60_0
+.Lws_frame_p60_2:
   movs r2, #1
   movs r3, #0
   movs r0, r2
   movs r1, r3
-.Lws_frame_p57_0:
+.Lws_frame_p60_0:
   bx lr
 .size ws_frame_fragRank, .-ws_frame_fragRank
 
@@ -2750,31 +2890,31 @@ ws_frame_fragRank:
 .thumb_func
 ws_frame_isFragOk:
   cmp r0, #0
-  bne .Lws_frame_p58_M0
-  b .Lws_frame_p58_1
-.Lws_frame_p58_M0:
+  bne .Lws_frame_p61_M0
+  b .Lws_frame_p61_1
+.Lws_frame_p61_M0:
   cmp r0, #1
-  bne .Lws_frame_p58_M1
-  b .Lws_frame_p58_2
-.Lws_frame_p58_M1:
+  bne .Lws_frame_p61_M1
+  b .Lws_frame_p61_2
+.Lws_frame_p61_M1:
   cmp r0, #2
-  bne .Lws_frame_p58_M2
-  b .Lws_frame_p58_3
-.Lws_frame_p58_M2:
+  bne .Lws_frame_p61_M2
+  b .Lws_frame_p61_3
+.Lws_frame_p61_M2:
   movs r0, #0
-  b .Lws_frame_p58_0
-.Lws_frame_p58_1:
+  b .Lws_frame_p61_0
+.Lws_frame_p61_1:
   movs r1, #1
   movs r0, r1
-  b .Lws_frame_p58_0
-.Lws_frame_p58_2:
+  b .Lws_frame_p61_0
+.Lws_frame_p61_2:
   movs r1, #0
   movs r0, r1
-  b .Lws_frame_p58_0
-.Lws_frame_p58_3:
+  b .Lws_frame_p61_0
+.Lws_frame_p61_3:
   movs r1, #0
   movs r0, r1
-.Lws_frame_p58_0:
+.Lws_frame_p61_0:
   bx lr
 .size ws_frame_isFragOk, .-ws_frame_isFragOk
 
@@ -2785,31 +2925,31 @@ ws_frame_isFragOk:
 .thumb_func
 ws_frame_isInterleaved:
   cmp r0, #0
-  bne .Lws_frame_p59_M0
-  b .Lws_frame_p59_1
-.Lws_frame_p59_M0:
+  bne .Lws_frame_p62_M0
+  b .Lws_frame_p62_1
+.Lws_frame_p62_M0:
   cmp r0, #1
-  bne .Lws_frame_p59_M1
-  b .Lws_frame_p59_2
-.Lws_frame_p59_M1:
+  bne .Lws_frame_p62_M1
+  b .Lws_frame_p62_2
+.Lws_frame_p62_M1:
   cmp r0, #2
-  bne .Lws_frame_p59_M2
-  b .Lws_frame_p59_3
-.Lws_frame_p59_M2:
+  bne .Lws_frame_p62_M2
+  b .Lws_frame_p62_3
+.Lws_frame_p62_M2:
   movs r0, #0
-  b .Lws_frame_p59_0
-.Lws_frame_p59_1:
+  b .Lws_frame_p62_0
+.Lws_frame_p62_1:
   movs r1, #0
   movs r0, r1
-  b .Lws_frame_p59_0
-.Lws_frame_p59_2:
+  b .Lws_frame_p62_0
+.Lws_frame_p62_2:
   movs r1, #0
   movs r0, r1
-  b .Lws_frame_p59_0
-.Lws_frame_p59_3:
+  b .Lws_frame_p62_0
+.Lws_frame_p62_3:
   movs r1, #1
   movs r0, r1
-.Lws_frame_p59_0:
+.Lws_frame_p62_0:
   bx lr
 .size ws_frame_isInterleaved, .-ws_frame_isInterleaved
 
@@ -2905,9 +3045,9 @@ ws_frame_closeKind:
   movs r1, r5
   bl ws_frame_isNil
   cmp r0, #1
-  bne .Lws_frame_p61_M0
-  b .Lws_frame_p61_1
-.Lws_frame_p61_M0:
+  bne .Lws_frame_p64_M0
+  b .Lws_frame_p64_1
+.Lws_frame_p64_M0:
   movs r0, #1
   movs r1, #0
   movs r2, r0
@@ -2916,42 +3056,42 @@ ws_frame_closeKind:
   movs r1, r5
   bl ws_frame_same
   cmp r0, #1
-  bne .Lws_frame_p61_M1
-  b .Lws_frame_p61_3
-.Lws_frame_p61_M1:
+  bne .Lws_frame_p64_M1
+  b .Lws_frame_p64_3
+.Lws_frame_p64_M1:
   movs r0, r6
   mov r1, r8
   bl ws_frame_validCode
   cmp r0, #1
-  bne .Lws_frame_p61_M2
-  b .Lws_frame_p61_5
-.Lws_frame_p61_M2:
+  bne .Lws_frame_p64_M2
+  b .Lws_frame_p64_5
+.Lws_frame_p64_M2:
   movs r0, #3
-  b .Lws_frame_p61_4
-.Lws_frame_p61_5:
+  b .Lws_frame_p64_4
+.Lws_frame_p64_5:
   mov r0, r9
   cmp r0, #1
-  bne .Lws_frame_p61_M3
-  b .Lws_frame_p61_7
-.Lws_frame_p61_M3:
+  bne .Lws_frame_p64_M3
+  b .Lws_frame_p64_7
+.Lws_frame_p64_M3:
   movs r1, #4
-  b .Lws_frame_p61_6
-.Lws_frame_p61_7:
+  b .Lws_frame_p64_6
+.Lws_frame_p64_7:
   movs r2, #1
   movs r1, r2
-.Lws_frame_p61_6:
+.Lws_frame_p64_6:
   movs r0, r1
-.Lws_frame_p61_4:
-  b .Lws_frame_p61_2
-.Lws_frame_p61_3:
+.Lws_frame_p64_4:
+  b .Lws_frame_p64_2
+.Lws_frame_p64_3:
   movs r1, #2
   movs r0, r1
-.Lws_frame_p61_2:
-  b .Lws_frame_p61_0
-.Lws_frame_p61_1:
+.Lws_frame_p64_2:
+  b .Lws_frame_p64_0
+.Lws_frame_p64_1:
   movs r1, #0
   movs r0, r1
-.Lws_frame_p61_0:
+.Lws_frame_p64_0:
   add sp, #36
   pop {r4, r5}
   mov r8, r4
@@ -2970,48 +3110,48 @@ ws_frame_closeReply:
   movs r1, r2
   movs r2, r3
   cmp r0, #0
-  bne .Lws_frame_p62_M0
-  b .Lws_frame_p62_1
-.Lws_frame_p62_M0:
+  bne .Lws_frame_p65_M0
+  b .Lws_frame_p65_1
+.Lws_frame_p65_M0:
   cmp r0, #1
-  bne .Lws_frame_p62_M1
-  b .Lws_frame_p62_2
-.Lws_frame_p62_M1:
+  bne .Lws_frame_p65_M1
+  b .Lws_frame_p65_2
+.Lws_frame_p65_M1:
   cmp r0, #2
-  bne .Lws_frame_p62_M2
-  b .Lws_frame_p62_3
-.Lws_frame_p62_M2:
+  bne .Lws_frame_p65_M2
+  b .Lws_frame_p65_3
+.Lws_frame_p65_M2:
   cmp r0, #3
-  bne .Lws_frame_p62_M3
-  b .Lws_frame_p62_4
-.Lws_frame_p62_M3:
+  bne .Lws_frame_p65_M3
+  b .Lws_frame_p65_4
+.Lws_frame_p65_M3:
   bl ws_frame_codeInvalid
   movs r3, r1
-  b .Lws_frame_p62_0
-.Lws_frame_p62_1:
+  b .Lws_frame_p65_0
+.Lws_frame_p65_1:
   movs r4, #0
   movs r5, #0
   movs r0, r4
   movs r3, r5
-  b .Lws_frame_p62_0
-.Lws_frame_p62_2:
+  b .Lws_frame_p65_0
+.Lws_frame_p65_2:
   movs r0, r1
   movs r3, r2
-  b .Lws_frame_p62_0
-.Lws_frame_p62_3:
+  b .Lws_frame_p65_0
+.Lws_frame_p65_3:
   bl ws_frame_codeProtocol
   movs r2, r1
   movs r1, r0
   movs r0, r1
   movs r3, r2
-  b .Lws_frame_p62_0
-.Lws_frame_p62_4:
+  b .Lws_frame_p65_0
+.Lws_frame_p65_4:
   bl ws_frame_codeProtocol
   movs r2, r1
   movs r1, r0
   movs r0, r1
   movs r3, r2
-.Lws_frame_p62_0:
+.Lws_frame_p65_0:
   movs r1, r3
   add sp, #4
   pop {r4, r5, pc}
@@ -3040,6 +3180,19 @@ ws_frame_closeOf:
   add sp, #8
   pop {r4, r5, r6, pc}
 .size ws_frame_closeOf, .-ws_frame_closeOf
+
+.text
+.align 1
+.global ws_frame_codeOk
+.type ws_frame_codeOk, %function
+.thumb_func
+ws_frame_codeOk:
+  push {lr}
+  sub sp, #4
+  bl ws_frame_validCode
+  add sp, #4
+  pop {pc}
+.size ws_frame_codeOk, .-ws_frame_codeOk
 
 .text
 

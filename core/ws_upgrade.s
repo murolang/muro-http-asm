@@ -4,7 +4,6 @@
 .arch armv6-m
 .cpu cortex-m0
 .thumb
-@ skipped: upgradeOf: asm:scope
 
 .text
 .align 1
@@ -1807,6 +1806,75 @@ ws_upgrade_upgradeStatus:
 .Lws_upgrade_p32_0:
   bx lr
 .size ws_upgrade_upgradeStatus, .-ws_upgrade_upgradeStatus
+
+.text
+.align 1
+.global ws_upgrade_upgradeOf
+.type ws_upgrade_upgradeOf, %function
+.thumb_func
+ws_upgrade_upgradeOf:
+  push {r4, r5, r6, r7, lr}
+  mov r4, r8
+  mov r5, r9
+  mov r6, r10
+  mov r7, r11
+  push {r4, r5, r6, r7}
+  sub sp, #108
+  str r0, [sp, #56]
+  str r1, [sp, #60]
+  str r2, [sp, #64]
+  str r3, [sp, #68]
+  ldr r4, [sp, #144]
+  ldr r5, [sp, #148]
+  ldr r6, [sp, #152]
+  ldr r7, [sp, #156]
+  mov r12, r7
+  ldr r7, [sp, #160]
+  mov r8, r7
+  ldr r7, [sp, #164]
+  mov r9, r7
+  ldr r7, [sp, #168]
+  mov r10, r7
+  ldr r7, [sp, #172]
+  mov r11, r7
+  ldr r3, [sp, #176]
+  ldr r2, [sp, #180]
+  ldr r1, [sp, #184]
+  ldr r0, [sp, #188]
+  str r4, [sp, #0]
+  str r5, [sp, #4]
+  str r6, [sp, #8]
+  mov r7, r12
+  str r7, [sp, #12]
+  mov r7, r8
+  str r7, [sp, #16]
+  mov r7, r9
+  str r7, [sp, #20]
+  mov r7, r10
+  str r7, [sp, #24]
+  mov r7, r11
+  str r7, [sp, #28]
+  str r3, [sp, #32]
+  str r2, [sp, #36]
+  str r1, [sp, #40]
+  str r0, [sp, #44]
+  ldr r7, [sp, #192]
+  str r7, [sp, #48]
+  ldr r7, [sp, #196]
+  str r7, [sp, #52]
+  ldr r0, [sp, #56]
+  ldr r1, [sp, #60]
+  ldr r2, [sp, #64]
+  ldr r3, [sp, #68]
+  bl ws_upgrade_upgradeCheck
+  add sp, #108
+  pop {r4, r5, r6, r7}
+  mov r8, r4
+  mov r9, r5
+  mov r10, r6
+  mov r11, r7
+  pop {r4, r5, r6, r7, pc}
+.size ws_upgrade_upgradeOf, .-ws_upgrade_upgradeOf
 
 .text
 .align 1
