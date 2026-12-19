@@ -99,7 +99,7 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 106372 | 103.9 | target 96 KiB, hard 128 KiB |
+| flash | 106380 | 103.9 | target 96 KiB, hard 128 KiB |
 | RAM | 55484 | 54.2 | target 48 KiB, hard 64 KiB |
 | stack high-water | 3624 | 3.5 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
@@ -107,11 +107,11 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
 | core (`step.s`, `render.s`, WebSocket books) | 75683 | 0 |
-| glue | 8917 | 43528 |
-| lwIP | 19374 | 10397 |
-| board | 2170 | 1524 |
+| glue | 9324 | 43528 |
+| lwIP | 19519 | 10397 |
+| board | 2168 | 1524 |
 
-The linked core is 75683 bytes (73.9 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 103.9 KiB, 8068 bytes over the 96 KiB aim and 24700 bytes under the 128 KiB hard cap. RAM is 54.2 KiB, 6332 bytes over the 48 KiB aim and 10052 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer plus the shared scratch buffer for `render.s`. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 75683 bytes (73.9 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 103.9 KiB, 8076 bytes over the 96 KiB aim and 24692 bytes under the 128 KiB hard cap. RAM is 54.2 KiB, 6332 bytes over the 48 KiB aim and 10052 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer plus the shared scratch buffer for `render.s`. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
