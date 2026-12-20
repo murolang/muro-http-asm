@@ -191,9 +191,13 @@ int thumb_img_load(struct thumb_img *img, const char *path) {
           continue;
         }
         name = (const char *)(buf + str_off + st_name);
-        nlen = strnlen(name, (size_t)(str_sz - st_name));
-        if (nlen == 0 || nlen >= (size_t)(str_sz - st_name)) {
-          continue;
+        {
+          size_t max_len = (size_t)(str_sz - st_name);
+          const void *nul = memchr(name, '\0', max_len);
+          nlen = nul ? (size_t)((const char *)nul - name) : max_len;
+          if (nlen == 0 || nlen >= max_len) {
+            continue;
+          }
         }
         img->syms[kept].name = malloc(nlen + 1);
         if (!img->syms[kept].name) {
