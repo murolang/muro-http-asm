@@ -382,26 +382,31 @@ def check_core_bytes(path, problems):
 # Every doc mention must equal the CI pin.
 SHA40 = r"([0-9a-f]{40})"
 
-def ci_repo_pin(repo):
+def ci_repo_pins(repo):
     ci = os.path.join(root, ".github", "workflows", "ci.yml")
     if not os.path.isfile(ci):
-        return None
+        return []
+    pins = []
     lines = open(ci, encoding="utf-8", errors="replace").read().splitlines()
     for i, line in enumerate(lines):
         if line.strip() == "repository: " + repo:
             for nxt in lines[i + 1 : i + 5]:
                 m = re.match(r"^\s*ref:\s*" + SHA40 + r"\s*$", nxt)
                 if m:
-                    return m.group(1)
+                    pins.append(m.group(1))
+                    break
                 if nxt.strip().startswith("- "):
                     break
-    return None
+    return pins
 
 def check_repo_pin(path, problems, repo, label_name, readme_pat, core_pat):
-    pin = ci_repo_pin(repo)
-    if pin is None:
+    pins = ci_repo_pins(repo)
+    if not pins:
         problems.append("no %s ref in .github/workflows/ci.yml" % repo)
         return
+    if len(set(pins)) != 1:
+        problems.append("inconsistent %s refs in .github/workflows/ci.yml: %s" % (repo, ", ".join(sorted(set(pins)))))
+    pin = pins[0]
     docs = [(path, re.compile(readme_pat))]
     core_doc = os.path.join(os.path.dirname(os.path.abspath(path)), "core", "README.md")
     if os.path.isfile(core_doc) and os.path.abspath(core_doc) != os.path.abspath(path):
