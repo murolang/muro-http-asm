@@ -663,7 +663,13 @@ static void remember_skip(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint
   uint32_t past;
   uint32_t eat;
   if (have < hlen) {
-    w->skip_all = 1;
+    uint32_t rem_hdr = hlen - have;
+    if (plen > 0xffffffffu - rem_hdr) {
+      w->skip_all = 1;
+    } else {
+      w->skip = rem_hdr + plen;
+    }
+    w->done = 0;
     drop_front(w, buf, filled, have);
     return;
   }
@@ -770,6 +776,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
     uint32_t wp = 0;
     int wr = wire_header(base, have, &wh, &wp);
     unsigned code = h.code ? h.code : CLOSE_PROTOCOL;
+    int peer_close = (base[0] & 0x0Fu) == WIRE_CLOSE;
     if (wr == 0 && have < 14u) {
       w->want = (uint16_t)(14u - have);
       if (eof) {
@@ -785,7 +792,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
       drop_front(w, buf, filled, have < 14u ? have : 14u);
     }
     if (w->state == WS_ST_OPEN) {
-      queue_close(w, code, 0);
+      queue_close(w, code, peer_close);
     }
     return 1;
   }
@@ -920,7 +927,7 @@ int ws_step(struct ws_eng *w, uint8_t *buf, uint16_t *filled, uint8_t *msg, uint
         queue_close(w, (unsigned)reply, 1);
         return 1;
       }
-      queue_close(w, (unsigned)reply == 0u ? CLOSE_PROTOCOL : (unsigned)reply, 0);
+      queue_close(w, (unsigned)reply == 0u ? CLOSE_PROTOCOL : (unsigned)reply, 1);
       return 1;
     }
     drop_front(w, buf, filled, h.hlen + h.len);

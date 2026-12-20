@@ -1848,6 +1848,61 @@ try:
     sock.close()
 except OSError:
     pass
+
+# Regression tests from Autobahn|Testsuite findings (must finish well before
+# the 2 s TCP poll / close-wait timer).
+sock, status, hs, rest = open_ws()
+msg125 = b"*" * 125
+t0 = time.monotonic()
+sock.sendall(frame(0x1, msg125))
+rd = Reader(sock, rest)
+fin, op, masked, payload = rd.frame(timeout=0.8)
+dt = time.monotonic() - t0
+if masked or fin != 1 or op != 0x1 or payload != msg125 or dt > 0.8:
+    fail("ws prompt 125-byte echo dt=%.2f len=%d" % (dt, len(payload)))
+print("PASS ws prompt 125-byte echo")
+try:
+    sock.close()
+except OSError:
+    pass
+
+# Bad RSV frame sent byte-by-byte (header arrives across chunks smaller than
+# hlen), followed by peer Close 1000: remember_skip must skip the exact
+# remaining frame bytes so peer Close ends TCP promptly.
+sock, status, hs, rest = open_ws()
+bad_rsv = frame(0x1, b"Hello, world!", rsv=4)
+for b in bad_rsv:
+    sock.sendall(bytes([b]))
+    time.sleep(0.005)
+rd = Reader(sock, rest)
+read_close(rd, 1002, "ws octet-chopped rsv 1002", 1.0)
+t0 = time.monotonic()
+sock.sendall(frame(0x8, b"\x03\xe8"))
+if not tcp_closed(sock, 0.8):
+    fail("ws octet-chopped rsv 1002 tcp stayed open after %.2f s" % (time.monotonic() - t0))
+print("PASS ws octet-chopped rsv 1002")
+try:
+    sock.close()
+except OSError:
+    pass
+
+# Invalid peer Close frames close TCP immediately after replying, without
+# waiting for a second peer Close.
+for label, raw_close, want_code in (
+    ("ws bad close code 0 prompt close", frame(0x8, b"\x00\x00"), 1002),
+    ("ws oversize close 126 prompt close", frame(0x8, b"\x03\xe8" + b"x" * 124), 1002),
+):
+    sock, status, hs, rest = open_ws()
+    sock.sendall(raw_close)
+    rd = Reader(sock, rest)
+    read_close(rd, want_code, label, 0.8)
+    if not tcp_closed(sock, 0.8):
+        fail(label + " tcp stayed open")
+    print("PASS " + label)
+    try:
+        sock.close()
+    except OSError:
+        pass
 PY
 
 sleep 0.3
