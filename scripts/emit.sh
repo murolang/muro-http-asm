@@ -31,78 +31,9 @@ MURO_HTTP=${MURO_HTTP:-"$root/../muro-http"}
 work=$(mktemp -d "$TMPDIR/muro-http-emit.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
-# Asm image: header block 4096, buffered body 4096. The sum is the
-# receive buffer. core/muro_limits.h is that same pair, so the glue cannot
-# drift from the books this script emits.
-HEADER_LIMIT=4096
-BODY_LIMIT=4096
-
-for book in limits request step render; do
-  cp "$MURO_HTTP/priv/muro/http/$book.muro" "$work/$book.muro"
-done
-for book in utf8 frame upgrade; do
-  cp "$MURO_HTTP/priv/muro/ws/$book.muro" "$work/$book.muro"
-done
-
-cat > "$work/limits.muro" << EOF
-def headerLimit : run internal U64 :=
-  toU64 ${HEADER_LIMIT}
-
-def bodyLimit : run internal U64 :=
-  toU64 ${BODY_LIMIT}
-EOF
-
-# The committed books prove the default 16384 limits, including
-# stream-take-edge. Those facts are false at the limits above.
-# Evidence is not emitted. The runs are still checked.
-# A top-level declaration is a line at column 0 plus the indented or
-# blank lines after it. An evidence declaration is dropped whole, even
-# when its statement or proof spans several lines. The script stops if
-# the word evidence is still in any code (not comment) line after that.
-python3 - "$work" << 'PY'
-import pathlib, re, sys
-
-work = pathlib.Path(sys.argv[1])
-evidence_head = re.compile(r"^def\s+\S+\s*:\s*evidence\b")
-word = re.compile(r"\bevidence\b")
-
-
-def blocks(lines):
-    block = []
-    for ln in lines:
-        if ln and not ln[0].isspace() and block:
-            yield block
-            block = []
-        block.append(ln)
-    if block:
-        yield block
-
-
-def code(ln):
-    return ln.split("--", 1)[0]
-
-
-def strip_book(name):
-    path = work / name
-    kept = []
-    for block in blocks(path.read_text(encoding="utf-8").split("\n")):
-        flat = " ".join(code(ln).strip() for ln in block)
-        if evidence_head.match(flat):
-            continue
-        kept.extend(block)
-    text = "\n".join(kept)
-    lines = text.split("\n")
-    left = [i + 1 for i, ln in enumerate(lines) if word.search(code(ln))]
-    if left:
-        sys.exit(f"emit.sh: evidence survives in {name} at stripped lines {left[:5]}")
-    path.write_text(text, encoding="utf-8")
-
-
-for name in ("request.muro", "step.muro", "render.muro"):
-    strip_book(name)
-for name in ("utf8.muro", "frame.muro", "upgrade.muro"):
-    strip_book(name)
-PY
+# Limits default to core/muro_limits.h (4096/4096), shared with emit-c-ref.sh
+# via scripts/stage-books.sh so the glue and both emitters stay in lockstep.
+sh "$root/scripts/stage-books.sh" "$MURO_HTTP" "$work"
 
 (
   cd "$MURO_SRC"
@@ -115,16 +46,22 @@ PY
   done
 )
 
-cat > "$root/core/muro_limits.h" << EOF
-/* Written by scripts/emit.sh. The books this script emits use the same pair.
+if [ -n "${HEADER_LIMIT:-}" ] || [ -n "${BODY_LIMIT:-}" ]; then
+  hlim=${HEADER_LIMIT:-$(sed -n 's/^#define MURO_HEADER_LIMIT //p' "$root/core/muro_limits.h")}
+  blim=${BODY_LIMIT:-$(sed -n 's/^#define MURO_BODY_LIMIT //p' "$root/core/muro_limits.h")}
+  cat > "$root/core/muro_limits.h" << EOF
+/* Source of truth for the HTTP limits read by scripts/stage-books.sh (used
+   by both scripts/emit.sh and scripts/emit-c-ref.sh). scripts/emit.sh only
+   rewrites this header when HEADER_LIMIT or BODY_LIMIT overrides are set.
    MURO_WS_MAX_MESSAGE is the glue cap for one frame and one reassembled
-   message. The books take it as parseHead's maxLen. It is not a book
-   constant. 2048 leaves the 8 KiB stack reservation clear of .bss. */
-#define MURO_HEADER_LIMIT ${HEADER_LIMIT}
-#define MURO_BODY_LIMIT ${BODY_LIMIT}
+   message (passed as parseHead's maxLen; not a book constant). 2048 leaves
+   the 8 KiB stack reservation clear of .bss. */
+#define MURO_HEADER_LIMIT ${hlim}
+#define MURO_BODY_LIMIT ${blim}
 #define BUF_N ((MURO_HEADER_LIMIT) + (MURO_BODY_LIMIT))
 #define MURO_WS_MAX_MESSAGE 2048
 EOF
+fi
 echo "core/muro_limits.h"
 
 python3 - "$work" "$root/core" << 'PY'

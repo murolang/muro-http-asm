@@ -72,3 +72,56 @@ jobs:
         run: |
           sh scripts/emit.sh
           git diff --exit-code core/
+
+  autobahn:
+    name: Autobahn WebSocket subset
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the freestanding toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 binutils-arm-none-eabi qemu-system-arm python3
+      - name: Build
+        run: make CLANG=clang-18
+      - name: Run Autobahn subset (240 cases within 2048 B cap)
+        run: make autobahn
+
+  diff-fuzz:
+    name: differential core fuzz
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 binutils-arm-none-eabi python3
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.4"
+          otp-version: "28.1"
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro
+          ref: 2cba9291994e3cbfc58c2b9edb264ce2ea132d40
+          path: muro
+      - uses: actions/checkout@v4
+        with:
+          repository: murolang/muro-http
+          ref: 4206e7230f021bedd8e955e171a3772bf58bfec2
+          path: muro-http
+      - name: Compile Muro
+        working-directory: muro
+        env:
+          MIX_ENV: dev
+        run: mix deps.get && mix compile
+      - name: Emit C reference books at 4096/4096 limits
+        env:
+          MIX_ENV: dev
+          MURO_SRC: ${{ github.workspace }}/muro
+          MURO_HTTP: ${{ github.workspace }}/muro-http
+        run: sh scripts/emit-c-ref.sh
+      - name: Run deterministic differential suite (ASan + UBSan)
+        run: make diff-test CLANG=clang-18 DIFF_SAN="-fsanitize=address,undefined -fno-omit-frame-pointer" DIFF_ITERS=3000
+      - name: Run coverage-guided libFuzzer differential smoke test
+        run: make fuzz-smoke CLANG=clang-18 FUZZ_CC=clang-18 FUZZ_TIME=30

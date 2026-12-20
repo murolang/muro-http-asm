@@ -41,6 +41,9 @@
    aborted in accept_cb. */
 #define N_CONN 4
 #define FUSE 24
+/* Autobahn 6.2.3 coalesces 32 one-octet fragments (~64 steps) into one TCP
+   segment; capped at 128 steps over <= TCP_WND (1072 B), <5 ms at 25 MHz. */
+#define WS_FUSE 128
 /* Sliding idle budget. The split-request test is well under this. */
 #define IDLE_MS 30000u
 
@@ -538,9 +541,11 @@ static void enter_ws(struct slot *s) {
 }
 
 /* Copy only what the engine still wants. A rejected payload is
-   acknowledged and not stored. A pbuf that does not fit stays held. */
-static void absorb_ws(struct slot *s) {
+   acknowledged and not stored. A pbuf that does not fit stays held.
+   Returns 1 if any held byte was consumed, 0 otherwise. */
+static int absorb_ws(struct slot *s) {
   int copied = 0;
+  int moved = 0;
   while (s->held != NULL && s->held_off < s->held->tot_len) {
     uint16_t left = (uint16_t)(s->held->tot_len - s->held_off);
     uint16_t take;
@@ -570,6 +575,7 @@ static void absorb_ws(struct slot *s) {
       s->ws.want = (uint16_t)(s->ws.want - take);
       copied = 1;
     }
+    moved = 1;
     s->held_off = (uint16_t)(s->held_off + take);
     tcp_recved(s->pcb, take);
     if (s->held_off >= s->held->tot_len) {
@@ -582,6 +588,7 @@ static void absorb_ws(struct slot *s) {
     uint64_t now = now_ms();
     ws_touch(&s->ws, (uint32_t)now, (uint32_t)(now >> 32));
   }
+  return moved;
 }
 
 /* 1 when the current frame is fully queued, 0 on backpressure, -1
@@ -643,13 +650,13 @@ static int drain_ws(struct slot *s) {
 
 static void ws_service(struct slot *s) {
   int i;
-  for (i = 0; i < FUSE; i++) {
+  for (i = 0; i < WS_FUSE; i++) {
     uint64_t now;
     int rc;
     if (!s->used || s->pcb == NULL) {
       return;
     }
-    absorb_ws(s);
+    (void)absorb_ws(s);
     if (s->ws.sending) {
       int d = drain_ws(s);
       if (d == 0) {
@@ -685,6 +692,9 @@ static void ws_service(struct slot *s) {
       continue;
     }
     if (rc == 0) {
+      if (s->held != NULL && absorb_ws(s)) {
+        continue;
+      }
       return;
     }
   }

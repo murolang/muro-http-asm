@@ -8,6 +8,10 @@
 # books, and arm-none-eabi-ld links.
 
 CLANG ?= clang
+FUZZ_CC ?= $(CLANG)
+DIFF_ITERS ?= 5000
+FUZZ_TIME ?= 30
+DIFF_SAN ?=
 TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
 # Headers live in board/include. -nostdinc keeps the build off the
 # compiler resource directory, which is not the same layout on every clang.
@@ -36,7 +40,7 @@ OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
 	build/lwip.ethernet.o
 
-.PHONY: all run test size clean
+.PHONY: all run test autobahn c-ref diff-test fuzz-smoke size clean FORCE
 
 all: build/http.elf
 
@@ -130,6 +134,81 @@ run: build/http.elf
 test: build/http.elf build/test-lan-rx
 	build/test-lan-rx
 	sh scripts/test-http.sh
+
+autobahn: build/http.elf
+	sh scripts/test-autobahn.sh
+
+CORE_OBJS := build/core.step.o build/core.render.o build/core.ws_utf8.o \
+	build/core.ws_frame.o build/core.ws_upgrade.o
+
+build/core-harness.elf: $(CORE_OBJS) fuzz/core.ld | build
+	$(LD) -z noexecstack -T fuzz/core.ld -o $@ $(CORE_OBJS)
+
+CREF_SRCS := build/c-ref/step.c build/c-ref/render.c build/c-ref/ws_utf8.c \
+	build/c-ref/ws_frame.c build/c-ref/ws_upgrade.c
+CREF_OBJS := $(CREF_SRCS:.c=.o)
+CREF_FUZZ_OBJS := $(patsubst build/c-ref/%.c,build/c-ref-fuzz/%.o,$(CREF_SRCS))
+DIFF_FLAGS_VAL := $(CLANG)|$(DIFF_SAN)
+FUZZ_FLAGS_VAL := $(FUZZ_CC)
+
+c-ref:
+	sh scripts/emit-c-ref.sh
+
+$(CREF_SRCS):
+	@echo "Missing $@. Generate the C reference books first:" >&2
+	@echo "  MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev make c-ref" >&2
+	@exit 1
+
+FORCE:
+
+build/diff-flags.stamp: FORCE | build
+	@printf '%s\n' "$(DIFF_FLAGS_VAL)" > $@.tmp
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+
+build/c-ref/%.o: build/c-ref/%.c fuzz/c_shim.h build/diff-flags.stamp
+	$(CLANG) -O2 -std=c11 $(DIFF_SAN) -Ibuild/c-ref -include fuzz/c_shim.h \
+		-Wno-unused-function -Wno-unused-parameter -Wno-unused-variable \
+		-c $< -o $@
+
+build/diff-core: fuzz/diff_core.c fuzz/thumb_vm.c fuzz/thumb_vm.h fuzz/c_shim.c fuzz/c_shim.h $(CREF_OBJS) build/diff-flags.stamp | build
+	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -DDIFF_STANDALONE $(DIFF_SAN) \
+		-Ifuzz -Ibuild/c-ref -include fuzz/c_shim.h \
+		fuzz/diff_core.c fuzz/thumb_vm.c fuzz/c_shim.c $(CREF_OBJS) -o $@
+
+diff-test: build/core-harness.elf build/diff-core
+	./build/diff-core --iters=$(DIFF_ITERS) fuzz/corpus/*
+
+build/c-ref-fuzz: | build
+	mkdir -p build/c-ref-fuzz
+
+build/fuzz-flags.stamp: FORCE | build
+	@printf '%s\n' "$(FUZZ_FLAGS_VAL)" > $@.tmp
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+
+build/c-ref-fuzz/%.o: build/c-ref/%.c fuzz/c_shim.h build/fuzz-flags.stamp | build/c-ref-fuzz
+	$(FUZZ_CC) -O2 -std=c11 -fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer \
+		-Ibuild/c-ref -include fuzz/c_shim.h \
+		-Wno-unused-function -Wno-unused-parameter -Wno-unused-variable \
+		-c $< -o $@
+
+build/thumb_vm_fuzz.o: fuzz/thumb_vm.c fuzz/thumb_vm.h build/fuzz-flags.stamp | build
+	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
+		-Ifuzz -c fuzz/thumb_vm.c -o $@
+
+build/c_shim_fuzz.o: fuzz/c_shim.c fuzz/c_shim.h build/fuzz-flags.stamp | build
+	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
+		-Ifuzz -c fuzz/c_shim.c -o $@
+
+build/fuzz-core: fuzz/diff_core.c fuzz/thumb_vm.h fuzz/c_shim.h build/thumb_vm_fuzz.o build/c_shim_fuzz.o $(CREF_FUZZ_OBJS) build/fuzz-flags.stamp | build
+	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer \
+		-Ifuzz -Ibuild/c-ref -include fuzz/c_shim.h \
+		fuzz/diff_core.c build/thumb_vm_fuzz.o build/c_shim_fuzz.o $(CREF_FUZZ_OBJS) -o $@
+
+fuzz-smoke: build/core-harness.elf build/fuzz-core
+	rm -rf build/fuzz-work
+	cp -r fuzz/corpus build/fuzz-work
+	./build/fuzz-core build/fuzz-work -print_funcs=0 -max_total_time=$(FUZZ_TIME) -max_len=1024 -print_final_stats=1
+	rm -rf build/fuzz-work
 
 build/test-lan-rx: scripts/test-lan-rx.c board/lan_frame.h | build
 	$(CLANG) -Wall -Wextra -Werror -Iboard -o $@ scripts/test-lan-rx.c

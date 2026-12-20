@@ -57,7 +57,7 @@ Close codes: the number sent for a bad header is the one `parseHead` returned. 1
 
 The glue joins repeated header lines with a comma, computes `Sec-WebSocket-Accept` (SHA-1 of the key plus the RFC GUID, then base64, with no heap and no tables in RAM), unmasks in place, copies a fragmented payload into the per-connection message buffer, and encodes unmasked server frames with FIN set. A failed `parseHead` does not return the payload length, so the glue reads that length off the wire in order to discard the payload. After the 101 has been queued the connection leaves the HTTP step book. Bytes already in the buffer after the request are the first WebSocket input. Text and binary are each echoed as one frame with the same opcode. Ping is answered with pong and the same payload. An unsolicited pong is ignored.
 
-A protocol error sends Close with the book's code, then stops reading and waits up to 2000 ms for the peer Close before closing TCP. A peer Close is echoed with the status the book chooses, and TCP closes after that frame is written. The server closes first. Idle for 30000 ms after the upgrade sends Close 1001 with no reason body, then uses that same peer-close wait. A peer TCP close while the WebSocket is open closes the socket and sends no Close frame. `make test` checks the idle Close 1001 on the wire by waiting out the 30 s idle budget on an idle connection, and checks that a text frame restarts that budget. `tcp_sndbuf` backpressure never drops or reorders bytes. A short write resumes from the same offset after `tcp_sent`. The four-connection limit and the aborted fifth connection are unchanged.
+A protocol error sends Close with the book's code, then stops reading and waits up to 2000 ms for the peer Close before closing TCP. A peer Close — valid or invalid — is answered with the status the book chooses, and TCP closes immediately after that frame is written. The server closes first. Idle for 30000 ms after the upgrade sends Close 1001 with no reason body, then uses that same peer-close wait. A peer TCP close while the WebSocket is open closes the socket and sends no Close frame. `make test` checks the idle Close 1001 on the wire by waiting out the 30 s idle budget on an idle connection, and checks that a text frame restarts that budget. `tcp_sndbuf` backpressure never drops or reorders bytes. A short write resumes from the same offset after `tcp_sent`. The four-connection limit and the aborted fifth connection are unchanged.
 
 ## Build and run
 
@@ -67,7 +67,16 @@ Install `clang`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `pytho
 make
 make run
 make test
+make autobahn
 make size
+```
+
+For host-side differential testing and coverage-guided fuzzing of the assembled Cortex-M0 ELF (`core/*.s`) against the C image of the same books (see `fuzz/README.md`):
+
+```
+MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev make c-ref
+make diff-test
+make fuzz-smoke FUZZ_CC=clang-18 FUZZ_TIME=30
 ```
 
 `PORT` defaults to 18080. `make run` starts:
@@ -89,9 +98,9 @@ MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev sh scripts/emit.sh
 
 ## What is verified, and what is trusted
 
-`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, a 414 target, a 431 header block, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the WebSocket cases on `/ws` (handshake, echo, fragmentation, a UTF-8 sequence split across fragments and across TCP writes, ping, close, every length form, the bad-frame close codes, a continuation that carries the open message past 2048, the idle Close 1001, and the idle restart after a text frame), the LAN9118 word-count plan, and the size report. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
+`make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, a 414 target, a 431 header block, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the WebSocket cases on `/ws` (handshake, echo, fragmentation, a UTF-8 sequence split across fragments and across TCP writes, ping, close, every length form, the bad-frame close codes, a continuation that carries the open message past 2048, the idle Close 1001, the idle restart after a text frame, and sub-second prompt echo/close regressions), the LAN9118 word-count plan, and the size report. `make autobahn` runs the 240-case Autobahn|Testsuite subset within the 2048-byte static cap (`1.*` through `8.*`, excluding the 64 KiB+ `1.1.6`–`1.1.8` and `1.2.6`–`1.2.8` frames) against the QEMU image. `make diff-test` and `make fuzz-smoke` assemble `core/*.s` into a Cortex-M0 ELF, execute it in an ARMv6-M Thumb-1 interpreter (`fuzz/thumb_vm.c`) with 8 KiB stack and alignment enforcement, and differentially verify all five linked books (`step.s`, `render.s`, `ws_utf8.s`, `ws_frame.s`, `ws_upgrade.s`) bit-for-bit against the C image of the same books at the same 4096/4096 limits. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
 
-Trusted on this image: the Muro asm emitter, lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
+Trusted on this image: the Muro asm emitter (differentially fuzzed against the C image in CI, not yet machine-proved), lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
 
 ## Size
 
@@ -99,7 +108,7 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
-| flash | 106380 | 103.9 | target 96 KiB, hard 128 KiB |
+| flash | 106412 | 103.9 | target 96 KiB, hard 128 KiB |
 | RAM | 55484 | 54.2 | target 48 KiB, hard 64 KiB |
 | stack high-water | 3624 | 3.5 | target 4 KiB, hard 8 KiB |
 | heap | 0 | 0 | hard 0 |
@@ -107,11 +116,11 @@ From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-no
 | component | flash bytes | RAM bytes |
 | --- | ---: | ---: |
 | core (`step.s`, `render.s`, WebSocket books) | 75683 | 0 |
-| glue | 9324 | 43528 |
+| glue | 9356 | 43528 |
 | lwIP | 19519 | 10397 |
 | board | 2168 | 1524 |
 
-The linked core is 75683 bytes (73.9 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 103.9 KiB, 8076 bytes over the 96 KiB aim and 24692 bytes under the 128 KiB hard cap. RAM is 54.2 KiB, 6332 bytes over the 48 KiB aim and 10052 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer plus the shared scratch buffer for `render.s`. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
+The linked core is 75683 bytes (73.9 KiB). The aim for the emitted core was under 32 KiB. On the clang-18 image, flash is 103.9 KiB, 8108 bytes over the 96 KiB aim and 24660 bytes under the 128 KiB hard cap. RAM is 54.2 KiB, 6332 bytes over the 48 KiB aim and 10052 bytes under the 64 KiB hard cap. The extra RAM is the per-connection WebSocket message buffer plus the shared scratch buffer for `render.s`. `scripts/size-report.sh --markdown` prints these tables from the current image. `scripts/size-report.sh --check-readme README.md` reports drift as a warning, including the linked-core sentence above and the same sentence in `core/README.md`. CI, on the pinned clang-18 toolchain, runs the same check with `--strict` and fails when the tables drift.
 
 ## Stack
 
@@ -144,9 +153,14 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `glue/`: fixed connection table, byte movement, render scratch buffer and ABI trampolines, and the WebSocket engine
 - `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
-- `scripts/`: emit, QEMU, HTTP checks, size report
+- `fuzz/`: ARMv6-M Thumb-1 ELF runner (`thumb_vm.{h,c}`), differential harness & libFuzzer target (`diff_core.c`), linker script (`core.ld`), and seed corpus
+- `scripts/`: emit, shared book staging (`stage-books.sh`), C-reference emit, QEMU, HTTP checks, Autobahn runner, size report
 
-GitHub Actions on Ubuntu 24.04 installs `clang-18`, `binutils-arm-none-eabi`, `qemu-system-arm`, `curl`, and `python3`, builds with `CLANG=clang-18`, runs `make test` (host port 8080), writes `make size` and the markdown tables to the job summary, and checks that the README size tables match the image. A second job checks out Muro `2cba9291994e3cbfc58c2b9edb264ce2ea132d40` (v0.28.18) and muro-http `4206e7230f021bedd8e955e171a3772bf58bfec2`, re-emits `core/*.s`, and requires an empty diff.
+GitHub Actions on Ubuntu 24.04 runs four jobs:
+1. `image`: builds with `CLANG=clang-18`, runs `make test` (host port 8080), records `make size`, and checks that the README size tables match the image (`--strict`).
+2. `emit reproducibility`: checks out Muro `2cba9291994e3cbfc58c2b9edb264ce2ea132d40` (v0.28.18) and muro-http `4206e7230f021bedd8e955e171a3772bf58bfec2`, re-emits `core/*.s`, and requires an empty diff.
+3. `Autobahn WebSocket subset`: builds with `CLANG=clang-18` and runs `make autobahn` (240 cases within the 2048-byte static cap).
+4. `differential core fuzz`: emits the matching 4096/4096 C reference books, runs `make diff-test` with ASan + UBSan, and runs a 30 s coverage-guided libFuzzer differential smoke test (`make fuzz-smoke`) comparing the assembled Cortex-M0 ELF against the C image.
 
 ## License
 
