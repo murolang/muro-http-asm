@@ -17,7 +17,8 @@ TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
 # compiler resource directory, which is not the same layout on every clang.
 FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
 	-Iboard/include -Iboard/mps2-an385 -Iboard -Icore -Ithird_party -Ithird_party/lwip/src/include
-OPT := -Os -ffunction-sections -fdata-sections -fstack-usage
+OPT := -Os -ffunction-sections -fdata-sections -fstack-usage \
+	-fno-unwind-tables -fno-asynchronous-unwind-tables
 CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) -Wall -Wextra -Werror
 LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
 	-Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable \
@@ -225,6 +226,10 @@ MAC ?=
 
 PICO_NET_DEFS :=
 ifeq ($(STATIC_IP),1)
+PICO_IPV4_ERR := $(shell python3 -c 'import re, sys; bad = [k + "=" + repr(v) for k, v in zip(["IP", "MASK", "GW"], sys.argv[1:]) if not re.fullmatch(r"(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}", v) or any(int(o) > 255 for o in v.split("."))]; print("invalid IPv4 setting: " + ", ".join(bad) + " (expected a.b.c.d with 0..255)") if bad else None' '$(IP)' '$(MASK)' '$(GW)')
+ifneq ($(PICO_IPV4_ERR),)
+$(error $(PICO_IPV4_ERR))
+endif
 PICO_IP_PARTS := $(subst ., ,$(IP))
 PICO_MASK_PARTS := $(subst ., ,$(MASK))
 PICO_GW_PARTS := $(subst ., ,$(GW))
@@ -237,6 +242,10 @@ PICO_NET_DEFS += -DBOARD_STATIC_IP \
 	-DBOARD_GW_2=$(word 3,$(PICO_GW_PARTS)) -DBOARD_GW_3=$(word 4,$(PICO_GW_PARTS))
 endif
 ifneq ($(MAC),)
+PICO_MAC_ERR := $(shell python3 -c 'import re, sys; m = sys.argv[1]; print("invalid MAC=" + repr(m) + " (expected six colon-separated hex bytes, e.g. 02:4d:55:52:4f:02)") if not re.fullmatch(r"[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}", m) else None' '$(MAC)')
+ifneq ($(PICO_MAC_ERR),)
+$(error $(PICO_MAC_ERR))
+endif
 PICO_MAC_PARTS := $(subst :, ,$(MAC))
 PICO_NET_DEFS += \
 	-DBOARD_MAC_0=0x$(word 1,$(PICO_MAC_PARTS)) -DBOARD_MAC_1=0x$(word 2,$(PICO_MAC_PARTS)) \
@@ -260,7 +269,7 @@ PICO_LWIP_V4 := $(LWIP_V4) dhcp
 
 PICO_C_OBJS := $(PICO_DIR)/board.mem.o \
 	$(PICO_DIR)/board.clock.o $(PICO_DIR)/board.uart.o $(PICO_DIR)/board.systick.o \
-	$(PICO_DIR)/board.spi.o $(PICO_DIR)/board.w5500.o \
+	$(PICO_DIR)/board.spi.o $(PICO_DIR)/board.w5500_core.o $(PICO_DIR)/board.w5500.o \
 	$(PICO_DIR)/glue.httpd.o $(PICO_DIR)/glue.ws.o \
 	$(foreach n,$(PICO_LWIP_CORE),$(PICO_DIR)/lwip.$(n).o) \
 	$(foreach n,$(PICO_LWIP_V4),$(PICO_DIR)/lwip.$(n).o) \
@@ -310,7 +319,10 @@ $(PICO_DIR)/board.systick.o: board/w5500-evb-pico/systick.c board/w5500-evb-pico
 $(PICO_DIR)/board.spi.o: board/w5500-evb-pico/spi.c board/w5500-evb-pico/rp2040.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
 	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
 
-$(PICO_DIR)/board.w5500.o: board/w5500-evb-pico/w5500.c board/w5500-evb-pico/w5500_frame.h board/w5500-evb-pico/rp2040.h board/w5500-evb-pico/lwipopts.h board/board.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+$(PICO_DIR)/board.w5500_core.o: board/w5500-evb-pico/w5500_core.c board/w5500-evb-pico/w5500_core.h board/w5500-evb-pico/w5500_frame.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.w5500.o: board/w5500-evb-pico/w5500.c board/w5500-evb-pico/w5500_core.h board/w5500-evb-pico/w5500_frame.h board/w5500-evb-pico/rp2040.h board/w5500-evb-pico/lwipopts.h board/board.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
 	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
 
 $(PICO_DIR)/glue.httpd.o: glue/httpd.c glue/ws.h core/muro_limits.h board/board.h board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
@@ -351,8 +363,8 @@ pico: $(PICO_DIR)/http.uf2
 size-pico: $(PICO_DIR)/http.elf
 	sh scripts/size-report.sh $(PICO_DIR)/http.elf $(PICO_DIR)/http.map /dev/null
 
-$(PICO_DIR)/test-w5500: scripts/test-w5500.c board/w5500-evb-pico/w5500_frame.h | $(PICO_DIR)
-	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -Iboard/w5500-evb-pico -o $@ scripts/test-w5500.c
+$(PICO_DIR)/test-w5500: scripts/test-w5500.c board/w5500-evb-pico/w5500_core.c board/w5500-evb-pico/w5500_core.h board/w5500-evb-pico/w5500_frame.h | $(PICO_DIR)
+	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -Iboard/w5500-evb-pico -o $@ scripts/test-w5500.c board/w5500-evb-pico/w5500_core.c
 
 $(PICO_DIR)/aeabi-div.elf: $(PICO_DIR)/board.aeabi_div.o fuzz/core.ld | $(PICO_DIR)
 	$(LD) -z noexecstack -T fuzz/core.ld -o $@ $(PICO_DIR)/board.aeabi_div.o

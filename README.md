@@ -4,7 +4,7 @@ A verified HTTP/1.1 and WebSocket server for Cortex-M, with no heap.
 
 The protocol logic is emitted as Cortex-M Thumb assembly by Muro's `--backend asm` from the same checked books that drive [muro-http](https://github.com/murolang/muro-http). A small C layer moves bytes between that core and lwIP. Every buffer is sized at build time.
 
-This image serves HTTP/1.1, and RFC 6455 on `/ws`, on QEMU (`mps2-an385`) and builds a zero-SDK drag-and-drop `.uf2` for the **W5500-EVB-Pico** (RP2040 Cortex-M0+ + W5500 SPI0 MACRAW).
+This image serves HTTP/1.1, and RFC 6455 on `/ws`, on QEMU (`mps2-an385`) and builds a zero-SDK drag-and-drop `.uf2` for the **W5500-EVB-Pico** (RP2040 Cortex-M0+ + W5500 SPI0 MACRAW; built and host-verified in CI, not yet tested on physical hardware).
 
 ## Status
 
@@ -71,7 +71,7 @@ make autobahn
 make size
 ```
 
-For real hardware (**W5500-EVB-Pico**, RP2040 + W5500 SPI0 MACRAW, DHCP by default with build-time static IP override; see `board/w5500-evb-pico/README.md`):
+For the **W5500-EVB-Pico** target (RP2040 + W5500 SPI0 MACRAW, built and host-verified but not yet tested on physical hardware; DHCP by default with build-time static IP override; pass a unique `MAC=` if more than one board shares a LAN; see `board/w5500-evb-pico/README.md`):
 
 ```
 make pico
@@ -108,11 +108,13 @@ MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev sh scripts/emit.sh
 
 `make test` on QEMU checks boot, the UART line `ready`, the HTTP responses above, a split request, pipelined requests, a header at the limit, a 414 target, a 431 header block, a request that fills the receive buffer, keep-alive, four simultaneous connections and a fifth that is aborted (reset), the WebSocket cases on `/ws` (handshake, echo, fragmentation, a UTF-8 sequence split across fragments and across TCP writes, ping, close, every length form, the bad-frame close codes, a continuation that carries the open message past 2048, the idle Close 1001, the idle restart after a text frame, and sub-second prompt echo/close regressions), the LAN9118 word-count plan, and the size report. `make autobahn` runs the 240-case Autobahn|Testsuite subset within the 2048-byte static cap (`1.*` through `8.*`, excluding the 64 KiB+ `1.1.6`–`1.1.8` and `1.2.6`–`1.2.8` frames) against the QEMU image. `make diff-test` and `make fuzz-smoke` assemble `core/*.s` into a Cortex-M0 ELF, execute it in an ARMv6-M Thumb-1 interpreter (`fuzz/thumb_vm.c`) with 8 KiB stack and alignment enforcement, and differentially verify all five linked books (`step.s`, `render.s`, `ws_utf8.s`, `ws_frame.s`, `ws_upgrade.s`) bit-for-bit against the C image of the same books at the same 4096/4096 limits. The size report fails the build when flash exceeds 128 KiB, static RAM exceeds 64 KiB, the painted stack high-water exceeds the 8 KiB reservation, or `malloc`, `free`, `calloc`, `realloc`, or `sbrk` appear in the image. The unused reserved stack is the margin. Compiled C flash and the painted stack can vary with the compiler, so `make test` does not fail when the README size table disagrees with a local image. It prints a warning instead. The assembled `core/*.s` is compared exactly by the emit job.
 
-Trusted on this image: the Muro asm emitter (differentially fuzzed against the C image in CI, not yet machine-proved), lwIP 2.2.1, the LAN9118 driver against QEMU's model, and the CMSDK UART. The books are checked in the Muro toolchain. This tree runs the emitted assembly.
+`make test-pico` verifies the W5500-EVB-Pico ELF/UF2 image (`boot2` MPEG-2 CRC-32, ARMv6-M attributes, UF2 block layout), exercises `board/w5500-evb-pico/w5500_core.c` against a byte-level W5500 SPI slave emulator, checks `aeabi_div.s` in `fuzz/thumb_vm.c`, and enforces the 128 KiB flash, 64 KiB static RAM, and 0 heap caps via `make size-pico` (the 8 KiB stack reservation is enforced at link time and painted at runtime on hardware, not measured in CI).
+
+Trusted on this image: the Muro asm emitter (differentially fuzzed against the C image in CI, not yet machine-proved), lwIP 2.2.1, the LAN9118 driver against QEMU's model, the CMSDK UART, and the W5500-EVB-Pico RP2040/W5500 board layer (host-tested, not yet run on physical hardware). The books are checked in the Muro toolchain. This tree runs the emitted assembly.
 
 ## Size
 
-From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are summed from input sections in the linker map, so they are approximate: the merged string pool is charged to the first object the map names (board), and alignment fill, the unwind index and the `.data` image are not in any row. Depending on the toolchain the rows can land a few hundred bytes above or below the total. The total is the authoritative figure. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
+From the clang-18 image that CI builds on Ubuntu 24.04. Totals come from `arm-none-eabi-size`. Component rows are summed from input sections in the linker map, so they are approximate: the merged string pool is charged to the first object the map names (board), and alignment fill and the `.data` image are not in any row. Depending on the toolchain the rows can land a few hundred bytes above or below the total. The total is the authoritative figure. CI checks this table with `--strict`. A local compiler can differ: compiled C flash and the painted stack move with the compiler. The assembled core should match.
 
 | | bytes | KiB | budget |
 | --- | ---: | ---: | --- |
@@ -169,7 +171,7 @@ GitHub Actions on Ubuntu 24.04 runs five jobs:
 2. `emit reproducibility`: checks out Muro `2cba9291994e3cbfc58c2b9edb264ce2ea132d40` (v0.28.18) and muro-http `4206e7230f021bedd8e955e171a3772bf58bfec2`, re-emits `core/*.s`, and requires an empty diff.
 3. `Autobahn WebSocket subset`: builds with `CLANG=clang-18` and runs `make autobahn` (240 cases within the 2048-byte static cap).
 4. `differential core fuzz`: emits the matching 4096/4096 C reference books, runs `make diff-test` with ASan + UBSan, and runs a 30 s coverage-guided libFuzzer differential smoke test (`make fuzz-smoke`) comparing the assembled Cortex-M0 ELF against the C image.
-5. `W5500-EVB-Pico UF2 & host tests`: builds both DHCP and `STATIC_IP=1` RP2040 `.uf2` images with `CLANG=clang-18`, enforces the 128 KiB flash / 64 KiB RAM / 0 heap budget, and runs `test-w5500`, `test-aeabi-div`, and `test-rp2040-image.py`.
+5. `W5500-EVB-Pico UF2 & host tests`: builds both DHCP and `STATIC_IP=1` RP2040 `.uf2` images with `CLANG=clang-18`, enforces the 128 KiB flash / 64 KiB RAM / 0 heap budget (`stack` is link-time reserved and not measured in CI), and runs `test-w5500`, `test-aeabi-div`, and `test-rp2040-image.py`.
 
 ## License
 

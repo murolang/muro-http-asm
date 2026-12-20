@@ -36,14 +36,18 @@
 #define W5500_Sn_RX_RSR     0x0026u /* 2-byte BE RX Received Size */
 #define W5500_Sn_RX_RD      0x0028u /* 2-byte BE RX Read Pointer */
 
-/* Socket Mode / Command / Status values for MACRAW */
-#define W5500_Sn_MR_MACRAW  0x04u
-#define W5500_Sn_MR_MFEN    0x80u /* MAC filter: accept own MAC + broadcast */
-#define W5500_Sn_CR_OPEN    0x01u
-#define W5500_Sn_CR_CLOSE   0x10u
-#define W5500_Sn_CR_SEND    0x20u
-#define W5500_Sn_CR_RECV    0x40u
-#define W5500_Sn_SR_MACRAW  0x42u
+/* Socket Mode / Command / Interrupt / Status values for MACRAW */
+#define W5500_Sn_MR_MACRAW   0x04u
+#define W5500_Sn_MR_MFEN     0x80u /* MAC filter: accept own MAC + broadcast */
+#define W5500_Sn_CR_OPEN     0x01u
+#define W5500_Sn_CR_CLOSE    0x10u
+#define W5500_Sn_CR_SEND     0x20u
+#define W5500_Sn_CR_RECV     0x40u
+#define W5500_Sn_IR_RECV     0x04u
+#define W5500_Sn_IR_TIMEOUT  0x08u
+#define W5500_Sn_IR_SEND_OK  0x10u
+#define W5500_Sn_IR_ALL      0x1Fu
+#define W5500_Sn_SR_MACRAW   0x42u
 
 #define W5500_RX_EMPTY 0
 #define W5500_RX_KEEP  1

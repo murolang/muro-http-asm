@@ -11,18 +11,18 @@
 
 #include "board.h"
 #include "rp2040.h"
-#include "w5500_frame.h"
+#include "w5500_core.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
-/* WIZnet W5500 Ethernet controller driver in MACRAW mode (Socket 0) over
-   RP2040 SPI0 for W5500-EVB-Pico. Zero heap; all buffers are static.
+/* WIZnet W5500 lwIP netif adapter for W5500-EVB-Pico over w5500_core.c.
+   Zero heap; RX copies directly into allocated pbuf chains without a static
+   1520-byte staging buffer.
 
-   MAC address defaults to locally administered 02:4d:55:52:4f:01 ("MURO"+01)
-   and can be overridden at build time with MAC=xx:xx:xx:xx:xx:xx.
-   IPv4 defaults to DHCP (printing `ip A.B.C.D ...` on UART0 once bound) and
-   can be overridden at build time with STATIC_IP=1 IP=... MASK=... GW=... */
+   Default MAC is locally administered 02:4d:55:52:4f:01 ("MURO"+01). Two
+   boards on the same LAN must be built with distinct MAC=xx:xx:xx:xx:xx:xx
+   overrides to avoid address conflicts. */
 
 #ifndef BOARD_MAC_0
 #define BOARD_MAC_0 0x02u
@@ -54,16 +54,19 @@
 #define BOARD_GW_3 1u
 #endif
 
-#define W5500_CMD_WAIT_N 20000u
-#define W5500_TX_WAIT_N  20000u
+#define W5500_CMD_WAIT_N   20000u
+#define W5500_TX_WAIT_N    40000u
 #define W5500_LINK_POLL_MS 250u
+#define W5500_RX_BUDGET    8u
+#define W5500_MAX_FRAME    1520u
+#define W5500_MAX_CHUNKS   16u
+#define W5500_INIT_RETRIES 3u
 
 static const uint8_t board_mac[6] = {
   (uint8_t)BOARD_MAC_0, (uint8_t)BOARD_MAC_1, (uint8_t)BOARD_MAC_2,
   (uint8_t)BOARD_MAC_3, (uint8_t)BOARD_MAC_4, (uint8_t)BOARD_MAC_5
 };
 
-static uint8_t rx_frame[1520];
 #if LWIP_DHCP
 static struct dhcp w5500_dhcp;
 static uint32_t last_ip_logged;
@@ -71,88 +74,29 @@ static uint32_t last_ip_logged;
 static uint32_t last_link_ms;
 static int last_link_up = -1;
 
-static void w5500_write_buf(uint16_t addr, uint8_t bsb, const uint8_t *buf, size_t len) {
-  uint8_t hdr[3];
-  w5500_spi_hdr(addr, bsb, 1, hdr);
+static void hw_cs_low(void *ctx) {
+  (void)ctx;
   spi0_cs_low();
-  spi0_xfer(hdr, NULL, sizeof hdr);
-  if (len > 0u) {
-    spi0_xfer(buf, NULL, len);
-  }
+}
+
+static void hw_cs_high(void *ctx) {
+  (void)ctx;
   spi0_cs_high();
 }
 
-static void w5500_read_buf(uint16_t addr, uint8_t bsb, uint8_t *buf, size_t len) {
-  uint8_t hdr[3];
-  w5500_spi_hdr(addr, bsb, 0, hdr);
-  spi0_cs_low();
-  spi0_xfer(hdr, NULL, sizeof hdr);
-  if (len > 0u) {
-    spi0_xfer(NULL, buf, len);
-  }
-  spi0_cs_high();
+static void hw_xfer(void *ctx, const uint8_t *tx, uint8_t *rx, size_t len) {
+  (void)ctx;
+  spi0_xfer(tx, rx, len);
 }
 
-static uint8_t w5500_rd8(uint16_t addr, uint8_t bsb) {
-  uint8_t v = 0u;
-  w5500_read_buf(addr, bsb, &v, 1u);
-  return v;
-}
-
-static void w5500_wr8(uint16_t addr, uint8_t bsb, uint8_t v) {
-  w5500_write_buf(addr, bsb, &v, 1u);
-}
-
-static uint16_t w5500_rd16(uint16_t addr, uint8_t bsb) {
-  uint8_t b[2];
-  w5500_read_buf(addr, bsb, b, 2u);
-  return w5500_be16(b);
-}
-
-/* W5500 datasheet requires reading 16-bit dynamic size counters (Sn_TX_FSR,
-   Sn_RX_RSR) until two consecutive reads match to avoid mid-update tearing. */
-static uint16_t w5500_rd16_stable(uint16_t addr, uint8_t bsb) {
-  uint16_t a = w5500_rd16(addr, bsb);
-  uint32_t i;
-  for (i = 0u; i < 8u; i++) {
-    uint16_t b = w5500_rd16(addr, bsb);
-    if (a == b) {
-      return b;
-    }
-    a = b;
-  }
-  return a;
-}
-
-static void w5500_wr16(uint16_t addr, uint8_t bsb, uint16_t v) {
-  uint8_t b[2];
-  b[0] = (uint8_t)(v >> 8);
-  b[1] = (uint8_t)(v & 0xFFu);
-  w5500_write_buf(addr, bsb, b, 2u);
-}
-
-static int w5500_cmd(uint8_t cmd) {
-  uint32_t i;
-  w5500_wr8(W5500_Sn_CR, W5500_BSB_S0_REG, cmd);
-  for (i = 0u; i < W5500_CMD_WAIT_N; i++) {
-    if (w5500_rd8(W5500_Sn_CR, W5500_BSB_S0_REG) == 0u) {
-      return 0;
-    }
-  }
-  return -1;
-}
-
-static int w5500_open_macraw(void) {
-  /* MAC filter enabled (MFEN) + MACRAW; BCASTB stays 0 for ARP & DHCP. */
-  w5500_wr8(W5500_Sn_MR, W5500_BSB_S0_REG, W5500_Sn_MR_MFEN | W5500_Sn_MR_MACRAW);
-  if (w5500_cmd(W5500_Sn_CR_OPEN) != 0) {
-    return -1;
-  }
-  if (w5500_rd8(W5500_Sn_SR, W5500_BSB_S0_REG) != W5500_Sn_SR_MACRAW) {
-    return -1;
-  }
-  return 0;
-}
+static const struct w5500_spi w5500_bus = {
+  hw_cs_low,
+  hw_cs_high,
+  hw_xfer,
+  NULL,
+  W5500_CMD_WAIT_N,
+  W5500_TX_WAIT_N
+};
 
 static void uart_hex8(uint8_t v) {
   static const char hex[] = "0123456789abcdef";
@@ -191,71 +135,37 @@ static void log_ip_config(const struct netif *netif) {
 }
 
 static err_t low_level_output(struct netif *netif, struct pbuf *p) {
+  struct w5500_chunk chunks[W5500_MAX_CHUNKS];
   struct pbuf *q;
-  uint32_t len = p->tot_len;
-  uint32_t i;
-  uint16_t wr;
+  size_t n = 0u;
+  int rc;
   (void)netif;
 
-  if (!w5500_tx_len_ok(len)) {
-    LINK_STATS_INC(link.err);
+  for (q = p; q != NULL; q = q->next) {
+    if (q->len == 0u) {
+      continue;
+    }
+    if (n >= W5500_MAX_CHUNKS) {
+      LINK_STATS_INC(link.err);
+      return ERR_MEM;
+    }
+    chunks[n].data = (const uint8_t *)q->payload;
+    chunks[n].len = q->len;
+    n++;
+  }
+
+  rc = w5500_core_send(&w5500_bus, chunks, n, p->tot_len);
+  if (rc == W5500_OK) {
+    return ERR_OK;
+  }
+  LINK_STATS_INC(link.err);
+  if (rc == W5500_ERR_ARG) {
     return ERR_ARG;
   }
-
-  for (i = 0u; i < W5500_TX_WAIT_N; i++) {
-    uint16_t fsr = w5500_rd16_stable(W5500_Sn_TX_FSR, W5500_BSB_S0_REG);
-    if ((uint32_t)fsr >= len) {
-      break;
-    }
-  }
-  if (i >= W5500_TX_WAIT_N) {
-    LINK_STATS_INC(link.err);
+  if (rc == W5500_ERR_SPACE) {
     return ERR_MEM;
   }
-
-  wr = w5500_rd16(W5500_Sn_TX_WR, W5500_BSB_S0_REG);
-  for (q = p; q != NULL; q = q->next) {
-    if (q->len > 0u) {
-      w5500_write_buf(wr, W5500_BSB_S0_TX, (const uint8_t *)q->payload, q->len);
-      wr = w5500_ptr_add(wr, q->len);
-    }
-  }
-  w5500_wr16(W5500_Sn_TX_WR, W5500_BSB_S0_REG, wr);
-  if (w5500_cmd(W5500_Sn_CR_SEND) != 0) {
-    LINK_STATS_INC(link.err);
-    return ERR_IF;
-  }
-  return ERR_OK;
-}
-
-/* 1 and *out_n set: frame copied. 0: RX ring empty. -1: dropped/flushed. */
-static int w5500_rx_take(uint8_t *frame, uint16_t cap, uint16_t *out_n) {
-  uint16_t rsr = w5500_rd16_stable(W5500_Sn_RX_RSR, W5500_BSB_S0_REG);
-  uint16_t rd;
-  uint8_t hdr[2];
-  uint16_t raw_len;
-  struct w5500_rx_plan plan;
-
-  if (rsr < 2u) {
-    return 0;
-  }
-  rd = w5500_rd16(W5500_Sn_RX_RD, W5500_BSB_S0_REG);
-  w5500_read_buf(rd, W5500_BSB_S0_RX, hdr, 2u);
-  raw_len = w5500_be16(hdr);
-  plan = w5500_rx_plan(rsr, raw_len, cap);
-
-  if (plan.action == W5500_RX_KEEP) {
-    w5500_read_buf(w5500_ptr_add(rd, 2u), W5500_BSB_S0_RX, frame, plan.frame_len);
-  }
-  if (plan.advance > 0u) {
-    w5500_wr16(W5500_Sn_RX_RD, W5500_BSB_S0_REG, w5500_ptr_add(rd, plan.advance));
-    (void)w5500_cmd(W5500_Sn_CR_RECV);
-  }
-  if (plan.action != W5500_RX_KEEP) {
-    return -1;
-  }
-  *out_n = plan.frame_len;
-  return 1;
+  return ERR_IF;
 }
 
 static void w5500_poll_link(struct netif *netif) {
@@ -265,7 +175,7 @@ static void w5500_poll_link(struct netif *netif) {
     return;
   }
   last_link_ms = now;
-  up = (w5500_rd8(W5500_REG_PHYCFGR, W5500_BSB_COMMON) & W5500_PHY_LNK) != 0u;
+  up = w5500_core_link_up(&w5500_bus);
   if (up == last_link_up) {
     return;
   }
@@ -288,23 +198,42 @@ static void w5500_poll_link(struct netif *netif) {
 }
 
 void board_net_poll(struct netif *netif) {
+  uint32_t budget;
+
   w5500_poll_link(netif);
 
-  for (;;) {
-    uint16_t n = 0u;
+  /* Bound frames processed per poll so a packet flood never starves lwIP
+     timers or HTTP servicing. Allocate the pbuf BEFORE reading/committing
+     so a temporarily empty pool leaves the frame intact in W5500 SRAM. */
+  for (budget = 0u; budget < W5500_RX_BUDGET; budget++) {
+    uint16_t rd = 0u;
+    struct w5500_rx_plan plan = w5500_core_rx_peek(&w5500_bus, W5500_MAX_FRAME, &rd);
     struct pbuf *p;
-    int rc = w5500_rx_take(rx_frame, (uint16_t)sizeof rx_frame, &n);
-    if (rc == 0) {
+    struct pbuf *q;
+    uint16_t off;
+
+    if (plan.action == W5500_RX_EMPTY) {
       break;
     }
-    if (rc < 0) {
+    if (plan.action != W5500_RX_KEEP) {
+      (void)w5500_core_rx_commit(&w5500_bus, rd, plan.advance);
       continue;
     }
-    p = pbuf_alloc(PBUF_RAW, n, PBUF_POOL);
+
+    p = pbuf_alloc(PBUF_RAW, plan.frame_len, PBUF_POOL);
     if (p == NULL) {
       break;
     }
-    pbuf_take(p, rx_frame, n);
+
+    off = w5500_ptr_add(rd, 2u);
+    for (q = p; q != NULL; q = q->next) {
+      if (q->len > 0u) {
+        w5500_core_rx_read(&w5500_bus, off, (uint8_t *)q->payload, q->len);
+        off = w5500_ptr_add(off, q->len);
+      }
+    }
+    (void)w5500_core_rx_commit(&w5500_bus, rd, plan.advance);
+
     if (netif->input(p, netif) != ERR_OK) {
       pbuf_free(p);
     }
@@ -328,7 +257,7 @@ void board_net_poll(struct netif *netif) {
 
 static err_t w5500_netif_init(struct netif *netif) {
   uint32_t i;
-  uint8_t s;
+  uint32_t attempt;
 
   netif->name[0] = 'e';
   netif->name[1] = 'n';
@@ -343,44 +272,28 @@ static err_t w5500_netif_init(struct netif *netif) {
 
   spi0_init();
 
-  /* Hardware reset pulse on GP20 (RSTn active low >= 500 us, wait >= 1 ms). */
-  spi0_rst_low();
-  rp2040_delay_ms(2u);
-  spi0_rst_high();
-  rp2040_delay_ms(50u);
+  for (attempt = 1u; attempt <= W5500_INIT_RETRIES; attempt++) {
+    uint8_t ver = 0u;
+    int rc;
+    /* Hardware reset pulse on GP20 (RSTn active low >= 500 us, wait >= 1 ms). */
+    spi0_rst_low();
+    rp2040_delay_ms(2u);
+    spi0_rst_high();
+    rp2040_delay_ms(50u);
 
-  /* Verify SPI wiring and W5500 silicon version (0x04). */
-  if (w5500_rd8(W5500_REG_VERSIONR, W5500_BSB_COMMON) != W5500_VERSION_ID) {
-    return ERR_IF;
-  }
-
-  /* Software reset and wait for MR.RST to self-clear. */
-  w5500_wr8(W5500_REG_MR, W5500_BSB_COMMON, W5500_MR_RST);
-  for (i = 0u; i < W5500_CMD_WAIT_N; i++) {
-    if ((w5500_rd8(W5500_REG_MR, W5500_BSB_COMMON) & W5500_MR_RST) == 0u) {
-      break;
+    rc = w5500_core_init(&w5500_bus, board_mac, &ver);
+    if (rc == W5500_OK) {
+      return ERR_OK;
     }
+    uart_puts("w5500 init fail try ");
+    uart_u32(attempt);
+    uart_puts(" rc -");
+    uart_u32((uint32_t)(-rc));
+    uart_puts(" ver 0x");
+    uart_hex8(ver);
+    uart_puts("\n");
   }
-  if (i >= W5500_CMD_WAIT_N) {
-    return ERR_IF;
-  }
-
-  /* Program MAC address into SHAR for hardware MAC filtering (MFEN). */
-  w5500_write_buf(W5500_REG_SHAR, W5500_BSB_COMMON, board_mac, 6u);
-
-  /* Dedicate all 16 KiB RX + 16 KiB TX W5500 SRAM to Socket 0 (MACRAW). */
-  w5500_wr8(W5500_Sn_RXBUF_SIZE, W5500_BSB_S0_REG, 16u);
-  w5500_wr8(W5500_Sn_TXBUF_SIZE, W5500_BSB_S0_REG, 16u);
-  for (s = 1u; s < 8u; s++) {
-    uint8_t bsb = W5500_BSB_Sn_REG(s);
-    w5500_wr8(W5500_Sn_RXBUF_SIZE, bsb, 0u);
-    w5500_wr8(W5500_Sn_TXBUF_SIZE, bsb, 0u);
-  }
-
-  if (w5500_open_macraw() != 0) {
-    return ERR_IF;
-  }
-  return ERR_OK;
+  return ERR_IF;
 }
 
 int board_net_bringup(struct netif *netif) {
@@ -417,6 +330,7 @@ int board_net_bringup(struct netif *netif) {
 #if LWIP_DHCP
   dhcp_set_struct(netif, &w5500_dhcp);
   if (dhcp_start(netif) != ERR_OK) {
+    uart_puts("w5500 dhcp_start fail\n");
     return -1;
   }
   uart_puts("dhcp started\n");

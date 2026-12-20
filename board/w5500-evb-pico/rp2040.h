@@ -54,11 +54,9 @@
 
 #define PLL_CS_LOCK       (1u << 31)
 #define PLL_PWR_PD        (1u << 0)
+#define PLL_PWR_DSMPD     (1u << 2)
 #define PLL_PWR_POSTDIVPD (1u << 3)
 #define PLL_PWR_VCOPD     (1u << 5)
-
-/* Watchdog tick generator (1 MHz tick from 12 MHz XOSC) */
-#define WATCHDOG_TICK     REG32(0x4005802Cu)
 
 /* Ring Oscillator (for non-crypto DHCP XID seeding) */
 #define ROSC_RANDOMBIT    REG32(0x4006001Cu)

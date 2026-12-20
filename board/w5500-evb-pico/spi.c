@@ -15,7 +15,9 @@
 void spi0_init(void) {
   rp2040_reset_unreset(RESET_SPI0);
 
-  /* Software-controlled CSn (idle high) and RSTn (idle high). */
+  /* Software-controlled CSn (idle high) and RSTn (idle high).
+     GP21 is hardwired to W5500 INTn on the PCB; keep it as a pulled-up input
+     so the line stays defined while the driver polls and clears Sn_IR. */
   PAD_GPIO(PIN_W5500_CS) = PAD_DRIVE_4MA | PAD_SLEWFAST | PAD_IE;
   PAD_GPIO(PIN_W5500_RST) = PAD_DRIVE_4MA | PAD_IE;
   PAD_GPIO(PIN_W5500_INT) = PAD_SCHMITT | PAD_IE | PAD_PUE;

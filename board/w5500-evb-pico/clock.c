@@ -34,12 +34,12 @@ void rp2040_clock_init(void) {
   rp2040_reset_unreset(RESET_PLL_SYS);
   PLL_SYS_CS = 1u; /* REFDIV = 1 */
   PLL_SYS_FBDIV_INT = 125u;
-  /* Power on main PLL + VCO; keep post-dividers powered down until locked. */
-  PLL_SYS_PWR = PLL_PWR_POSTDIVPD;
+  /* Power on main PLL + VCO; keep DSM and post-dividers powered down until locked. */
+  PLL_SYS_PWR = PLL_PWR_DSMPD | PLL_PWR_POSTDIVPD;
   while ((PLL_SYS_CS & PLL_CS_LOCK) == 0u) {
   }
   PLL_SYS_PRIM = (6u << 16) | (2u << 12); /* POSTDIV1 = 6, POSTDIV2 = 2 */
-  PLL_SYS_PWR = 0u;
+  PLL_SYS_PWR = PLL_PWR_DSMPD;
 
   /* Switch clk_sys to clksrc_pll_sys (auxsrc = 0, src = 1). */
   CLK_SYS_DIV = 1u << 8;
@@ -50,9 +50,6 @@ void rp2040_clock_init(void) {
 
   /* Enable clk_peri sourced from clk_sys (125 MHz) for UART0 and SPI0. */
   CLK_PERI_CTRL = (1u << 11);
-
-  /* Enable 1 MHz watchdog tick from 12 MHz XOSC. */
-  WATCHDOG_TICK = (1u << 9) | 12u;
 
   /* Release IO_BANK0 and PADS_BANK0 from reset for GPIO setup. */
   RESETS_RESET_CLR = RESET_IO_BANK0 | RESET_PADS_BANK0;

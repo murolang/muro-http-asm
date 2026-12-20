@@ -56,4 +56,9 @@ SECTIONS
   _stack_limit = _stack_top - 8K;
 
   ASSERT(_ebss <= _stack_limit, "ram overlaps stack")
+
+  /DISCARD/ : {
+    *(.ARM.exidx*)
+    *(.ARM.extab*)
+  }
 }
