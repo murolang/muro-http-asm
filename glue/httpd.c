@@ -41,6 +41,8 @@
    aborted in accept_cb. */
 #define N_CONN 4
 #define FUSE 24
+/* Autobahn 6.2.3 coalesces 32 one-octet fragments (~64 steps) into one TCP
+   segment; capped at 128 steps over <= TCP_WND (1072 B), <5 ms at 25 MHz. */
 #define WS_FUSE 128
 /* Sliding idle budget. The split-request test is well under this. */
 #define IDLE_MS 30000u

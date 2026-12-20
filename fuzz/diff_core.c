@@ -191,8 +191,18 @@ static void init_once(void) {
   g_inited = 1;
 }
 
+#define MAX_ARENA_INPUTS 16u
+
+struct input_rec {
+  uint32_t addr;
+  const uint8_t *orig;
+  size_t len;
+};
+
 struct arena {
   uint32_t pos;
+  struct input_rec inputs[MAX_ARENA_INPUTS];
+  size_t n_inputs;
 };
 
 struct guarded_buf {
@@ -205,6 +215,7 @@ struct guarded_buf {
 static void arena_reset(struct arena *a) {
   memset(g_vm.ram, ARENA_POISON, THUMB_ARENA_SIZE);
   a->pos = ARENA_BASE;
+  a->n_inputs = 0;
 }
 
 static uint32_t arena_alloc(struct arena *a, size_t n, uint32_t align) {
@@ -261,15 +272,56 @@ static void check_guarded(const char *label, struct guarded_buf g) {
 static uint32_t arena_put(struct arena *a, const uint8_t *p, size_t n) {
   /* Place even zero-length slices at a valid RAM address so pointers stay well-formed. */
   uint32_t dst = arena_alloc(a, n ? n : 1u, 8u);
+  if (a->n_inputs >= MAX_ARENA_INPUTS) {
+    die_msg("too many tracked arena inputs");
+  }
   if (n > 0) {
     if (thumb_vm_write(&g_vm, dst, p, n) != 0) {
       die_msg("VM write failed");
     }
   } else {
     uint8_t zero = 0;
-    (void)thumb_vm_write(&g_vm, dst, &zero, 1u);
+    if (thumb_vm_write(&g_vm, dst, &zero, 1u) != 0) {
+      die_msg("VM write failed");
+    }
   }
+  a->inputs[a->n_inputs].addr = dst;
+  a->inputs[a->n_inputs].orig = p;
+  a->inputs[a->n_inputs].len = n;
+  a->n_inputs++;
   return dst;
+}
+
+static void arena_check_inputs(const char *label, const struct arena *a) {
+  size_t i;
+  for (i = 0; i < a->n_inputs; i++) {
+    const struct input_rec *rec = &a->inputs[i];
+    if (rec->len == 0) {
+      const uint8_t *got = thumb_vm_ptr(&g_vm, rec->addr, 1u);
+      if (!got || got[0] != 0u) {
+        fprintf(stderr, "DIFF INPUT MUTATED in %s (empty input #%zu): got 0x%02x\n",
+                label, i, got ? got[0] : 0xffu);
+        abort();
+      }
+    } else {
+      const uint8_t *got = thumb_vm_ptr(&g_vm, rec->addr, rec->len);
+      if (!got) {
+        die_msg("input pointer OOB");
+      }
+      if (memcmp(got, rec->orig, rec->len) != 0) {
+        size_t k;
+        for (k = 0; k < rec->len; k++) {
+          if (got[k] != rec->orig[k]) {
+            fprintf(stderr,
+                    "DIFF INPUT MUTATED in %s (input #%zu at %zu/%zu): got 0x%02x want 0x%02x\n",
+                    label, i, k, rec->len, got[k], rec->orig[k]);
+            break;
+          }
+        }
+        abort();
+      }
+    }
+  }
 }
 
 static int run_vm(const char *label, uint32_t entry,
@@ -414,6 +466,7 @@ static void diff_step_fact(const uint64_t st[8], uint64_t fact,
 
   run_vm("stepFact", g_sym.stepFact, out_buf.ptr, 0u, lo32(st[0]), hi32(st[0]), sargs, 30u, 0);
   check_guarded("stepFact", out_buf);
+  arena_check_inputs("stepFact", &a);
   if (thumb_vm_read(&g_vm, out_buf.ptr, raw_out, sizeof raw_out) != 0) {
     die_msg("stepFact read out");
   }
@@ -474,24 +527,30 @@ static void diff_hand(const uint64_t in[13], uint64_t out_fields[15]) {
 }
 
 static void diff_http_views(const uint8_t *buf, size_t n) {
+  static const uint8_t probe[] = "host";
   struct arena a;
-  uint32_t buf_addr;
+  uint32_t buf_addr, p_addr;
   muro__slice s = muro__slice_of(buf, n);
   uint64_t hc_thumb, hc_c, lim, idx;
 
   arena_reset(&a);
   buf_addr = arena_put(&a, buf, n);
+  p_addr = arena_put(&a, probe, 4u);
 
   run_vm("methodView", g_sym.methodView, buf_addr, (uint32_t)n, 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("methodView", &a);
   check_slice_eq("methodView", g_vm.r[0], g_vm.r[1], c_step_methodView(s));
 
   run_vm("pathView", g_sym.pathView, buf_addr, (uint32_t)n, 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("pathView", &a);
   check_slice_eq("pathView", g_vm.r[0], g_vm.r[1], c_step_pathView(s));
 
   run_vm("versionView", g_sym.versionView, buf_addr, (uint32_t)n, 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("versionView", &a);
   check_slice_eq("versionView", g_vm.r[0], g_vm.r[1], c_step_versionView(s));
 
   run_vm("headerCount", g_sym.headerCount, buf_addr, (uint32_t)n, 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("headerCount", &a);
   hc_thumb = mk64(g_vm.r[0], g_vm.r[1]);
   hc_c = c_step_headerCount(s);
   check_u64_eq("headerCount", hc_thumb, hc_c);
@@ -500,21 +559,22 @@ static void diff_http_views(const uint8_t *buf, size_t n) {
   for (idx = 0; idx < lim; idx++) {
     muro__slice nm_c, vl_c;
     run_vm("headerName", g_sym.headerName, buf_addr, (uint32_t)n, lo32(idx), hi32(idx), NULL, 0u, 0);
+    arena_check_inputs("headerName", &a);
     nm_c = c_step_headerName(s, idx);
     check_slice_eq("headerName", g_vm.r[0], g_vm.r[1], nm_c);
 
     if (nm_c.n > 0) {
-      static const uint8_t probe[] = "host";
-      uint32_t p_addr = arena_put(&a, probe, 4u);
       uint32_t nm_addr = g_vm.r[0];
       uint32_t nm_len = g_vm.r[1];
       c_step_Bool eq_c;
       run_vm("nameEq", g_sym.nameEq, nm_addr, nm_len, p_addr, 4u, NULL, 0u, 0);
+      arena_check_inputs("nameEq", &a);
       eq_c = c_step_nameEq(nm_c, muro__slice_of(probe, 4u));
       check_u64_eq("nameEq", g_vm.r[0], (uint64_t)eq_c);
     }
 
     run_vm("headerValue", g_sym.headerValue, buf_addr, (uint32_t)n, lo32(idx), hi32(idx), NULL, 0u, 0);
+    arena_check_inputs("headerValue", &a);
     vl_c = c_step_headerValue(s, idx);
     check_slice_eq("headerValue", g_vm.r[0], g_vm.r[1], vl_c);
   }
@@ -533,6 +593,7 @@ static uint64_t diff_framed_end(uint64_t hend, uint64_t te, uint64_t sawCL, uint
   sargs[2] = lo32(cl);    sargs[3] = hi32(cl);
   sargs[4] = buf_addr;    sargs[5] = (uint32_t)n;
   run_vm("framedEndAt", g_sym.framedEndAt, lo32(hend), hi32(hend), lo32(te), hi32(te), sargs, 6u, 0);
+  arena_check_inputs("framedEndAt", &a);
   got = mk64(g_vm.r[0], g_vm.r[1]);
   ref = c_step_framedEndAt(hend, te, sawCL, cl, muro__slice_of(buf, n));
   check_u64_eq("framedEndAt", got, ref);
@@ -762,6 +823,7 @@ static void diff_render_date_fn(const char *label, uint32_t sym,
 
   run_vm(label, sym, out_buf.ptr, cap, date_addr, (uint32_t)date_n, NULL, 0u, 0);
   check_guarded(label, out_buf);
+  arena_check_inputs(label, &a);
   ref = c_fn(muro__slice_of(date, date_n));
   check_slice_eq(label, g_vm.r[0], g_vm.r[1], ref);
 
@@ -772,11 +834,13 @@ static void diff_render_date_fn(const char *label, uint32_t sym,
     exact_buf = arena_alloc_guarded(&a, ref.n);
     run_vm(label, sym, exact_buf.ptr, (uint32_t)ref.n, date_addr, (uint32_t)date_n, NULL, 0u, 0);
     check_guarded(label, exact_buf);
+    arena_check_inputs(label, &a);
     check_slice_eq(label, g_vm.r[0], g_vm.r[1], ref);
     /* One byte short must trap via muro_trap (bkpt #0) and never write past cap. */
     short_buf = arena_alloc_guarded(&a, ref.n - 1u);
     rc = run_vm(label, sym, short_buf.ptr, (uint32_t)(ref.n - 1u), date_addr, (uint32_t)date_n, NULL, 0u, 1);
     check_guarded(label, short_buf);
+    arena_check_inputs(label, &a);
     if (rc != THUMB_TRAP) {
       fprintf(stderr, "DIFF TRAP FAIL in %s: cap=%zu expected THUMB_TRAP got %d\n",
               label, ref.n - 1u, rc);
@@ -867,6 +931,7 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     body_addr = arena_put(&a, body, body_n);
     run_vm("httpCL", g_sym.httpCL, out_buf.ptr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
     check_guarded("httpCL", out_buf);
+    arena_check_inputs("httpCL", &a);
     check_slice_eq("httpCL", g_vm.r[0], g_vm.r[1], c_render_httpCL(muro__slice_of(body, body_n)));
 
     arena_reset(&a);
@@ -880,6 +945,7 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     body_addr = arena_put(&a, body, body_n);
     run_vm("httpChunk", g_sym.httpChunk, out_buf.ptr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
     check_guarded("httpChunk", out_buf);
+    arena_check_inputs("httpChunk", &a);
     check_slice_eq("httpChunk", g_vm.r[0], g_vm.r[1], c_render_httpChunk(muro__slice_of(body, body_n)));
   }
 
@@ -910,6 +976,7 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     out_buf = arena_alloc_guarded(&a, cap);
     run_vm("httpRender", g_sym.httpRender, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 12u, 0);
     check_guarded("httpRender", out_buf);
+    arena_check_inputs("httpRender", &a);
     ref = c_render_httpRender(status, r_s, d_s, e_s, b_s, keep, omit);
     check_slice_eq("httpRender", g_vm.r[0], g_vm.r[1], ref);
 
@@ -918,6 +985,7 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     out_buf = arena_alloc_guarded(&a, cap);
     run_vm("httpHead", g_sym.httpHead, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 10u, 0);
     check_guarded("httpHead", out_buf);
+    arena_check_inputs("httpHead", &a);
     check_slice_eq("httpHead", g_vm.r[0], g_vm.r[1],
                    c_render_httpHead(status, r_s, d_s, e_s, decl, keep));
 
@@ -925,12 +993,14 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     out_buf = arena_alloc_guarded(&a, cap);
     run_vm("httpChunked", g_sym.httpChunked, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 8u, 0);
     check_guarded("httpChunked", out_buf);
+    arena_check_inputs("httpChunked", &a);
     check_slice_eq("httpChunked", g_vm.r[0], g_vm.r[1],
                    c_render_httpChunked(status, r_s, d_s, e_s, keep));
 
     out_buf = arena_alloc_guarded(&a, cap);
     run_vm("httpDelim", g_sym.httpDelim, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 6u, 0);
     check_guarded("httpDelim", out_buf);
+    arena_check_inputs("httpDelim", &a);
     check_slice_eq("httpDelim", g_vm.r[0], g_vm.r[1],
                    c_render_httpDelim(status, r_s, d_s, e_s));
   }
@@ -969,10 +1039,12 @@ static void fuzz_ws_utf8(const uint8_t *data, size_t size) {
   arena_reset(&a);
   buf_addr = arena_put(&a, data, size);
   run_vm("utf8Feed", g_sym.ws_utf8_utf8Feed, init_st, buf_addr, (uint32_t)size, 0u, NULL, 0u, 0);
+  arena_check_inputs("utf8Feed", &a);
   check_u64_eq("utf8Feed", g_vm.r[0],
                (uint64_t)c_ws_utf8_utf8Feed((c_ws_utf8_Utf8)init_st, muro__slice_of(data, size)));
 
   run_vm("utf8Check", g_sym.ws_utf8_utf8Check, buf_addr, (uint32_t)size, 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("utf8Check", &a);
   check_u64_eq("utf8Check", g_vm.r[0],
                (uint64_t)c_ws_utf8_utf8Check(muro__slice_of(data, size)));
 }
@@ -999,6 +1071,7 @@ static void diff_parse_head(const uint8_t *buf, size_t n, uint32_t role, uint64_
 
   run_vm("parseHead", g_sym.ws_frame_parseHead, out_buf.ptr, buf_addr, (uint32_t)n, role, sargs, 2u, 0);
   check_guarded("parseHead", out_buf);
+  arena_check_inputs("parseHead", &a);
   if (thumb_vm_read(&g_vm, out_buf.ptr, raw, sizeof raw) != 0) {
     die_msg("parseHead read out");
   }
@@ -1131,6 +1204,7 @@ static void fuzz_ws_upgrade(const uint8_t *data, size_t size) {
   }
 
   run_vm("isUpgrade", g_sym.ws_upgrade_isUpgrade, addrs[2], (uint32_t)lens[2], 0u, 0u, NULL, 0u, 0);
+  arena_check_inputs("isUpgrade", &a);
   check_u64_eq("isUpgrade", g_vm.r[0],
                c_ws_upgrade_isUpgrade(muro__slice_of(parts[2], lens[2])));
 
@@ -1148,6 +1222,7 @@ static void fuzz_ws_upgrade(const uint8_t *data, size_t size) {
 
     run_vm("upgradeCheck", g_sym.ws_upgrade_upgradeCheck,
            addrs[0], (uint32_t)lens[0], addrs[1], (uint32_t)lens[1], sargs, 14u, 0);
+    arena_check_inputs("upgradeCheck", &a);
     tag_t = g_vm.r[0];
     tag_c = c_ws_upgrade_upgradeCheck(
         muro__slice_of(parts[0], lens[0]), muro__slice_of(parts[1], lens[1]),

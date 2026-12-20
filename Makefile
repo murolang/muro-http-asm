@@ -42,8 +42,6 @@ OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 
 .PHONY: all run test autobahn c-ref diff-test fuzz-smoke size clean FORCE
 
-FORCE:
-
 all: build/http.elf
 
 build:
@@ -151,6 +149,7 @@ CREF_SRCS := build/c-ref/step.c build/c-ref/render.c build/c-ref/ws_utf8.c \
 CREF_OBJS := $(CREF_SRCS:.c=.o)
 CREF_FUZZ_OBJS := $(patsubst build/c-ref/%.c,build/c-ref-fuzz/%.o,$(CREF_SRCS))
 DIFF_FLAGS_VAL := $(CLANG)|$(DIFF_SAN)
+FUZZ_FLAGS_VAL := $(FUZZ_CC)
 
 c-ref:
 	sh scripts/emit-c-ref.sh
@@ -159,6 +158,8 @@ $(CREF_SRCS):
 	@echo "Missing $@. Generate the C reference books first:" >&2
 	@echo "  MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev make c-ref" >&2
 	@exit 1
+
+FORCE:
 
 build/diff-flags.stamp: FORCE | build
 	@printf '%s\n' "$(DIFF_FLAGS_VAL)" > $@.tmp
@@ -180,21 +181,25 @@ diff-test: build/core-harness.elf build/diff-core
 build/c-ref-fuzz: | build
 	mkdir -p build/c-ref-fuzz
 
-build/c-ref-fuzz/%.o: build/c-ref/%.c fuzz/c_shim.h | build/c-ref-fuzz
+build/fuzz-flags.stamp: FORCE | build
+	@printf '%s\n' "$(FUZZ_FLAGS_VAL)" > $@.tmp
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+
+build/c-ref-fuzz/%.o: build/c-ref/%.c fuzz/c_shim.h build/fuzz-flags.stamp | build/c-ref-fuzz
 	$(FUZZ_CC) -O2 -std=c11 -fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer \
 		-Ibuild/c-ref -include fuzz/c_shim.h \
 		-Wno-unused-function -Wno-unused-parameter -Wno-unused-variable \
 		-c $< -o $@
 
-build/thumb_vm_fuzz.o: fuzz/thumb_vm.c fuzz/thumb_vm.h | build
+build/thumb_vm_fuzz.o: fuzz/thumb_vm.c fuzz/thumb_vm.h build/fuzz-flags.stamp | build
 	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
 		-Ifuzz -c fuzz/thumb_vm.c -o $@
 
-build/c_shim_fuzz.o: fuzz/c_shim.c fuzz/c_shim.h | build
+build/c_shim_fuzz.o: fuzz/c_shim.c fuzz/c_shim.h build/fuzz-flags.stamp | build
 	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
 		-Ifuzz -c fuzz/c_shim.c -o $@
 
-build/fuzz-core: fuzz/diff_core.c fuzz/thumb_vm.h fuzz/c_shim.h build/thumb_vm_fuzz.o build/c_shim_fuzz.o $(CREF_FUZZ_OBJS) | build
+build/fuzz-core: fuzz/diff_core.c fuzz/thumb_vm.h fuzz/c_shim.h build/thumb_vm_fuzz.o build/c_shim_fuzz.o $(CREF_FUZZ_OBJS) build/fuzz-flags.stamp | build
 	$(FUZZ_CC) -O2 -std=c11 -Wall -Wextra -Werror -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer \
 		-Ifuzz -Ibuild/c-ref -include fuzz/c_shim.h \
 		fuzz/diff_core.c build/thumb_vm_fuzz.o build/c_shim_fuzz.o $(CREF_FUZZ_OBJS) -o $@
