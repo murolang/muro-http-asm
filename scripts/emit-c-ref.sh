@@ -1,7 +1,10 @@
 #!/bin/sh
-# Emit the C reference images of the same muro-http books (with the same
-# 4096/4096 limits.muro) into build/c-ref/ for host-side differential
-# testing and fuzzing against the committed Cortex-M assembly in core/.
+# Emit the C reference images of the same muro-http books (using the limits
+# in core/muro_limits.h via scripts/stage-books.sh) into build/c-ref/ for
+# host-side differential testing and fuzzing against core/*.s.
+#
+# Uses the public `mix muro.emit --backend c --prefix ...` CLI so this script
+# does not depend on Muro internals.
 #
 # MURO_SRC   Muro checkout (default: ../muro).
 # MURO_HTTP  muro-http checkout (default: ../muro-http).
@@ -16,98 +19,15 @@ OUT_DIR=${OUT_DIR:-"$root/build/c-ref"}
 work=$(mktemp -d "$TMPDIR/muro-http-cref.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
-HEADER_LIMIT=4096
-BODY_LIMIT=4096
+sh "$root/scripts/stage-books.sh" "$MURO_HTTP" "$work"
 
-for book in limits request step render; do
-  cp "$MURO_HTTP/priv/muro/http/$book.muro" "$work/$book.muro"
-done
-for book in utf8 frame upgrade; do
-  cp "$MURO_HTTP/priv/muro/ws/$book.muro" "$work/$book.muro"
-done
-
-cat > "$work/limits.muro" << EOF
-def headerLimit : run internal U64 :=
-  toU64 ${HEADER_LIMIT}
-
-def bodyLimit : run internal U64 :=
-  toU64 ${BODY_LIMIT}
-EOF
-
-# Strip evidence declarations identically to scripts/emit.sh.
-python3 - "$work" << 'PY'
-import pathlib, re, sys
-
-work = pathlib.Path(sys.argv[1])
-evidence_head = re.compile(r"^def\s+\S+\s*:\s*evidence\b")
-word = re.compile(r"\bevidence\b")
-
-
-def blocks(lines):
-    block = []
-    for ln in lines:
-        if ln and not ln[0].isspace() and block:
-            yield block
-            block = []
-        block.append(ln)
-    if block:
-        yield block
-
-
-def code(ln):
-    return ln.split("--", 1)[0]
-
-
-def strip_book(name):
-    path = work / name
-    kept = []
-    for block in blocks(path.read_text(encoding="utf-8").split("\n")):
-        flat = " ".join(code(ln).strip() for ln in block)
-        if evidence_head.match(flat):
-            continue
-        kept.extend(block)
-    text = "\n".join(kept)
-    lines = text.split("\n")
-    left = [i + 1 for i, ln in enumerate(lines) if word.search(code(ln))]
-    if left:
-        sys.exit(f"emit-c-ref.sh: evidence survives in {name} at stripped lines {left[:5]}")
-    path.write_text(text, encoding="utf-8")
-
-
-for name in ("request.muro", "step.muro", "render.muro", "utf8.muro", "frame.muro", "upgrade.muro"):
-    strip_book(name)
-PY
-
-# Emit standalone C (.c/.h) directly from the checked books with share: false
-# (skipping the expensive C inlining/CSE pass while keeping the exact semantics
-# of the elaborated IR, and skipping NIF builds).
 (
   cd "$MURO_SRC"
-  MURO_CREF_WORK="$work" mix run --no-compile -e '
-    work = System.fetch_env!("MURO_CREF_WORK")
-    specs = [
-      {"step.muro", "c_step_"},
-      {"render.muro", "c_render_"},
-      {"utf8.muro", "c_ws_utf8_"},
-      {"frame.muro", "c_ws_frame_"},
-      {"upgrade.muro", "c_ws_upgrade_"}
-    ]
-    Enum.each(specs, fn {file, prefix} ->
-      path = Path.join(work, file)
-      stem = Path.basename(path, ".muro")
-      with {:ok, raw} <- Muro.Load.file(path, fuel: 5_000_000),
-           book = raw |> Muro.Prelude.for_emit() |> Muro.Grade.erase_book(),
-           {:ok, header, source, _sigs} <-
-             Muro.Emit.C.prepare(book, stem, path: path, c_prefix: prefix, share: false) do
-        File.write!(Path.join(work, stem <> ".h"), header)
-        File.write!(Path.join(work, stem <> ".c"), source)
-      else
-        {:error, msg} ->
-          IO.puts(:stderr, "emit-c-ref: #{file}: #{msg}")
-          System.halt(1)
-      end
-    end)
-  '
+  mix muro.emit "$work/step.muro"    --backend c --prefix c_step_       --fuel 5000000
+  mix muro.emit "$work/render.muro"  --backend c --prefix c_render_     --fuel 5000000
+  mix muro.emit "$work/utf8.muro"    --backend c --prefix c_ws_utf8_    --fuel 5000000
+  mix muro.emit "$work/frame.muro"   --backend c --prefix c_ws_frame_   --fuel 5000000
+  mix muro.emit "$work/upgrade.muro" --backend c --prefix c_ws_upgrade_ --fuel 5000000
 )
 
 mkdir -p "$OUT_DIR"

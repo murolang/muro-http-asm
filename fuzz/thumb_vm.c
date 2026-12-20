@@ -263,8 +263,8 @@ void thumb_vm_init(struct thumb_vm *vm, const struct thumb_img *img,
 }
 
 int thumb_vm_write(struct thumb_vm *vm, uint32_t addr, const void *src, size_t n) {
-  if (addr < THUMB_RAM_BASE || addr > THUMB_RAM_BASE + THUMB_RAM_SIZE ||
-      n > (size_t)(THUMB_RAM_BASE + THUMB_RAM_SIZE - addr)) {
+  if (addr < THUMB_RAM_BASE || addr > THUMB_STACK_LOW ||
+      n > (size_t)(THUMB_STACK_LOW - addr)) {
     return -1;
   }
   if (n > 0) {
@@ -280,8 +280,8 @@ int thumb_vm_read(const struct thumb_vm *vm, uint32_t addr, void *dst, size_t n)
     }
     return 0;
   }
-  if (addr >= THUMB_RAM_BASE && addr <= THUMB_RAM_BASE + THUMB_RAM_SIZE &&
-      n <= (size_t)(THUMB_RAM_BASE + THUMB_RAM_SIZE - addr)) {
+  if (addr >= THUMB_RAM_BASE && addr <= THUMB_STACK_LOW &&
+      n <= (size_t)(THUMB_STACK_LOW - addr)) {
     if (n > 0) {
       memcpy(dst, vm->ram + (addr - THUMB_RAM_BASE), n);
     }
@@ -294,8 +294,8 @@ const uint8_t *thumb_vm_ptr(const struct thumb_vm *vm, uint32_t addr, size_t n) 
   if (addr < vm->img->flash_size && n <= (size_t)(vm->img->flash_size - addr)) {
     return vm->img->flash + addr;
   }
-  if (addr >= THUMB_RAM_BASE && addr <= THUMB_RAM_BASE + THUMB_RAM_SIZE &&
-      n <= (size_t)(THUMB_RAM_BASE + THUMB_RAM_SIZE - addr)) {
+  if (addr >= THUMB_RAM_BASE && addr <= THUMB_STACK_LOW &&
+      n <= (size_t)(THUMB_STACK_LOW - addr)) {
     return vm->ram + (addr - THUMB_RAM_BASE);
   }
   return NULL;
@@ -467,6 +467,21 @@ static inline int cond_passed(const struct thumb_vm *vm, uint32_t cond) {
 static inline int32_t sext(uint32_t v, unsigned bits) {
   uint32_t m = 1u << (bits - 1u);
   return (int32_t)((v ^ m) - m);
+}
+
+static inline int set_sp(struct thumb_vm *vm, uint32_t new_sp, uint32_t pc, uint16_t insn) {
+  new_sp &= ~3u;
+  vm->r[13] = new_sp;
+  if (new_sp < vm->min_sp) {
+    vm->min_sp = new_sp;
+  }
+  if (new_sp < THUMB_STACK_LOW || new_sp > THUMB_STACK_TOP) {
+    vm->fault_pc = pc;
+    vm->fault_addr = new_sp;
+    vm->fault_insn = insn;
+    return -1;
+  }
+  return 0;
 }
 
 int thumb_vm_run(struct thumb_vm *vm) {
@@ -695,6 +710,10 @@ int thumb_vm_run(struct thumb_vm *vm) {
           if (rd == 15u) {
             next_pc = res & ~1u;
             cov_edge(vm, next_pc);
+          } else if (rd == 13u) {
+            if (set_sp(vm, res, pc, insn) != 0) {
+              return THUMB_FAULT_STACK;
+            }
           } else {
             vm->r[rd] = res;
           }
@@ -704,12 +723,20 @@ int thumb_vm_run(struct thumb_vm *vm) {
           if (rd == 15u) {
             next_pc = vm_rm & ~1u;
             cov_edge(vm, next_pc);
+          } else if (rd == 13u) {
+            if (set_sp(vm, vm_rm, pc, insn) != 0) {
+              return THUMB_FAULT_STACK;
+            }
           } else {
             vm->r[rd] = vm_rm;
           }
         } else { /* BX / BLX */
           if (dn == 1u) { /* BLX Rm */
             vm->r[14] = (pc + 2u) | 1u;
+          }
+          if ((vm_rm & 1u) == 0u) {
+            vm->fault_addr = vm_rm;
+            goto inst_fault;
           }
           next_pc = vm_rm & ~1u;
           cov_edge(vm, next_pc);
@@ -817,18 +844,9 @@ int thumb_vm_run(struct thumb_vm *vm) {
     case 0xB: { /* Miscellaneous 16-bit instructions */
       if ((insn & 0xFF00u) == 0xB000u) { /* ADD/SUB SP, #imm7*4 */
         uint32_t imm = (insn & 0x7Fu) << 2;
-        if ((insn & 0x0080u) == 0u) {
-          vm->r[13] += imm;
-        } else {
-          vm->r[13] -= imm;
-          if (vm->r[13] < vm->min_sp) {
-            vm->min_sp = vm->r[13];
-          }
-          if (vm->r[13] < THUMB_STACK_LOW) {
-            vm->fault_pc = pc;
-            vm->fault_addr = vm->r[13];
-            return THUMB_FAULT_STACK;
-          }
+        uint32_t new_sp = ((insn & 0x0080u) == 0u) ? (vm->r[13] + imm) : (vm->r[13] - imm);
+        if (set_sp(vm, new_sp, pc, insn) != 0) {
+          return THUMB_FAULT_STACK;
         }
       } else if ((insn & 0xFF00u) == 0xB200u) { /* SXTH/SXTB/UXTH/UXTB */
         uint32_t op = (insn >> 6) & 3u;
@@ -848,13 +866,7 @@ int thumb_vm_run(struct thumb_vm *vm) {
           cnt += (mask >> reg) & 1u;
         }
         addr = vm->r[13] - cnt * 4u;
-        vm->r[13] = addr;
-        if (addr < vm->min_sp) {
-          vm->min_sp = addr;
-        }
-        if (addr < THUMB_STACK_LOW) {
-          vm->fault_pc = pc;
-          vm->fault_addr = addr;
+        if (set_sp(vm, addr, pc, insn) != 0) {
           return THUMB_FAULT_STACK;
         }
         for (reg = 0; reg < 8u; reg++) {
@@ -881,10 +893,16 @@ int thumb_vm_run(struct thumb_vm *vm) {
           uint32_t target;
           if (mem_r32(vm, addr, &target) != 0) goto mem_fault;
           addr += 4u;
+          if ((target & 1u) == 0u) {
+            vm->fault_addr = target;
+            goto inst_fault;
+          }
           next_pc = target & ~1u;
           cov_edge(vm, next_pc);
         }
-        vm->r[13] = addr;
+        if (set_sp(vm, addr, pc, insn) != 0) {
+          return THUMB_FAULT_STACK;
+        }
       } else if ((insn & 0xFF00u) == 0xBA00u) { /* REV/REV16/REVSH */
         uint32_t op = (insn >> 6) & 3u;
         uint32_t rm = (insn >> 3) & 7u;

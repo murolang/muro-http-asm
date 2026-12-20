@@ -82,7 +82,8 @@ void thumb_vm_reset_call(struct thumb_vm *vm, uint32_t entry_addr,
    Returns THUMB_OK, THUMB_TRAP, or THUMB_FAULT_*. */
 int thumb_vm_run(struct thumb_vm *vm);
 
-/* Read/write helpers for caller RAM arena [THUMB_RAM_BASE, THUMB_STACK_LOW). */
+/* Write helper for the caller RAM arena [THUMB_RAM_BASE, THUMB_STACK_LOW).
+   Read helpers accept flash [0, flash_size) or the caller RAM arena. */
 int thumb_vm_write(struct thumb_vm *vm, uint32_t addr, const void *src, size_t n);
 int thumb_vm_read(const struct thumb_vm *vm, uint32_t addr, void *dst, size_t n);
 const uint8_t *thumb_vm_ptr(const struct thumb_vm *vm, uint32_t addr, size_t n);

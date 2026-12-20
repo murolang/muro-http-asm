@@ -154,7 +154,7 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 - `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
 - `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
 - `fuzz/`: ARMv6-M Thumb-1 ELF runner (`thumb_vm.{h,c}`), differential harness & libFuzzer target (`diff_core.c`), linker script (`core.ld`), and seed corpus
-- `scripts/`: emit, C-reference emit, QEMU, HTTP checks, Autobahn runner, size report
+- `scripts/`: emit, shared book staging (`stage-books.sh`), C-reference emit, QEMU, HTTP checks, Autobahn runner, size report
 
 GitHub Actions on Ubuntu 24.04 runs four jobs:
 1. `image`: builds with `CLANG=clang-18`, runs `make test` (host port 8080), records `make size`, and checks that the README size tables match the image (`--strict`).

@@ -37,8 +37,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ARENA_BASE  THUMB_RAM_BASE
-#define ARENA_LIMIT THUMB_STACK_LOW
+#define ARENA_BASE   THUMB_RAM_BASE
+#define ARENA_LIMIT  THUMB_STACK_LOW
+#define ARENA_POISON 0xA5u
+#define GUARD_LEN    16u
+#define GUARD_BYTE   0x5Au
 
 #if defined(__linux__) && !defined(DIFF_STANDALONE)
 /* Feed Thumb VM branch-edge hits directly into libFuzzer alongside
@@ -192,7 +195,17 @@ struct arena {
   uint32_t pos;
 };
 
-static void arena_reset(struct arena *a) { a->pos = ARENA_BASE; }
+struct guarded_buf {
+  uint32_t pre;
+  uint32_t ptr;
+  uint32_t post;
+  uint32_t size;
+};
+
+static void arena_reset(struct arena *a) {
+  memset(g_vm.ram, ARENA_POISON, THUMB_ARENA_SIZE);
+  a->pos = ARENA_BASE;
+}
 
 static uint32_t arena_alloc(struct arena *a, size_t n, uint32_t align) {
   uint32_t p = (a->pos + (align - 1u)) & ~(align - 1u);
@@ -201,6 +214,48 @@ static uint32_t arena_alloc(struct arena *a, size_t n, uint32_t align) {
   }
   a->pos = p + (uint32_t)n;
   return p;
+}
+
+static struct guarded_buf arena_alloc_guarded(struct arena *a, size_t n) {
+  struct guarded_buf g;
+  uint8_t guard[GUARD_LEN];
+  uint32_t base;
+  memset(guard, GUARD_BYTE, sizeof guard);
+  /* GUARD_LEN is 16, so base + GUARD_LEN stays 8-byte aligned. */
+  base = arena_alloc(a, GUARD_LEN + n + GUARD_LEN, 8u);
+  g.pre = base;
+  g.ptr = base + GUARD_LEN;
+  g.post = g.ptr + (uint32_t)n;
+  g.size = (uint32_t)n;
+  if (thumb_vm_write(&g_vm, g.pre, guard, GUARD_LEN) != 0 ||
+      thumb_vm_write(&g_vm, g.post, guard, GUARD_LEN) != 0) {
+    die_msg("VM guard write failed");
+  }
+  if (n > 0) {
+    memset(g_vm.ram + (g.ptr - THUMB_RAM_BASE), ARENA_POISON, n);
+  }
+  return g;
+}
+
+static void check_guarded(const char *label, struct guarded_buf g) {
+  const uint8_t *pre = thumb_vm_ptr(&g_vm, g.pre, GUARD_LEN);
+  const uint8_t *post = thumb_vm_ptr(&g_vm, g.post, GUARD_LEN);
+  size_t i;
+  if (!pre || !post) {
+    die_msg("guard pointer OOB");
+  }
+  for (i = 0; i < GUARD_LEN; i++) {
+    if (pre[i] != GUARD_BYTE) {
+      fprintf(stderr, "DIFF PRE-GUARD CORRUPTED in %s at -%zu: got 0x%02x\n",
+              label, GUARD_LEN - i, pre[i]);
+      abort();
+    }
+    if (post[i] != GUARD_BYTE) {
+      fprintf(stderr, "DIFF POST-GUARD CORRUPTED in %s at +%zu (size=%u): got 0x%02x\n",
+              label, i, g.size, post[i]);
+      abort();
+    }
+  }
 }
 
 static uint32_t arena_put(struct arena *a, const uint8_t *p, size_t n) {
@@ -324,7 +379,8 @@ static void diff_step_fact(const uint64_t st[8], uint64_t fact,
                            uint64_t now, uint64_t dl, uint64_t idle,
                            uint64_t out_fields[15]) {
   struct arena a;
-  uint32_t out_addr, buf_addr;
+  struct guarded_buf out_buf;
+  uint32_t buf_addr;
   uint32_t sargs[30];
   uint32_t raw_out[30];
   uint64_t c_fields[15];
@@ -332,7 +388,7 @@ static void diff_step_fact(const uint64_t st[8], uint64_t fact,
   int i;
 
   arena_reset(&a);
-  out_addr = arena_alloc(&a, 120u, 8u);
+  out_buf = arena_alloc_guarded(&a, 120u);
   buf_addr = arena_put(&a, buf, buf_n);
 
   /* Match glue/abi.s layout for stepFact:
@@ -356,8 +412,9 @@ static void diff_step_fact(const uint64_t st[8], uint64_t fact,
   sargs[26] = lo32(dl);    sargs[27] = hi32(dl);
   sargs[28] = lo32(idle);  sargs[29] = hi32(idle);
 
-  run_vm("stepFact", g_sym.stepFact, out_addr, 0u, lo32(st[0]), hi32(st[0]), sargs, 30u, 0);
-  if (thumb_vm_read(&g_vm, out_addr, raw_out, sizeof raw_out) != 0) {
+  run_vm("stepFact", g_sym.stepFact, out_buf.ptr, 0u, lo32(st[0]), hi32(st[0]), sargs, 30u, 0);
+  check_guarded("stepFact", out_buf);
+  if (thumb_vm_read(&g_vm, out_buf.ptr, raw_out, sizeof raw_out) != 0) {
     die_msg("stepFact read out");
   }
 
@@ -381,7 +438,7 @@ static void diff_step_fact(const uint64_t st[8], uint64_t fact,
 
 static void diff_hand(const uint64_t in[13], uint64_t out_fields[15]) {
   struct arena a;
-  uint32_t out_addr;
+  struct guarded_buf out_buf;
   uint32_t sargs[24];
   uint32_t raw_out[30];
   uint64_t c_fields[15];
@@ -389,13 +446,14 @@ static void diff_hand(const uint64_t in[13], uint64_t out_fields[15]) {
   int i;
 
   arena_reset(&a);
-  out_addr = arena_alloc(&a, 120u, 8u);
+  out_buf = arena_alloc_guarded(&a, 120u);
   for (i = 0; i < 12; i++) {
     sargs[i * 2] = lo32(in[i + 1]);
     sargs[i * 2 + 1] = hi32(in[i + 1]);
   }
-  run_vm("hand", g_sym.hand, out_addr, 0u, lo32(in[0]), hi32(in[0]), sargs, 24u, 0);
-  if (thumb_vm_read(&g_vm, out_addr, raw_out, sizeof raw_out) != 0) {
+  run_vm("hand", g_sym.hand, out_buf.ptr, 0u, lo32(in[0]), hi32(in[0]), sargs, 24u, 0);
+  check_guarded("hand", out_buf);
+  if (thumb_vm_read(&g_vm, out_buf.ptr, raw_out, sizeof raw_out) != 0) {
     die_msg("hand read out");
   }
 
@@ -492,24 +550,13 @@ static void remember_st(uint64_t st[8], const uint64_t out[15]) {
   st[7] = out[14]; /* cl */
 }
 
-static void fuzz_step_single(const uint8_t *data, size_t size) {
+static void run_step_single_wire(const uint8_t *data, size_t size,
+                                 uint64_t max_body, uint64_t now,
+                                 uint64_t bytes_out_copy[15]) {
   uint64_t st[8];
   uint64_t out[15];
-  uint64_t max_body = 4096u;
-  uint64_t now = 1000u;
   uint64_t idle = 30000u;
-  size_t off = 0;
 
-  if (size >= 2) {
-    static const uint64_t caps[] = {0u, 4u, 128u, 4096u, 16384u, 65536u};
-    max_body = caps[data[0] % 6u];
-    if (data[1] & 1u) {
-      now = UINT64_MAX - 10u; /* exercise 64-bit clock wrap boundary */
-    }
-    off = 2;
-  }
-  data += off;
-  size -= off;
   if (size > 4200u) {
     size = 4200u;
   }
@@ -521,6 +568,9 @@ static void fuzz_step_single(const uint8_t *data, size_t size) {
   remember_st(st, out);
 
   diff_step_fact(st, 2u /* BYTES */, data, size, max_body, 0u, 0u, now + 5u, 0u, idle, out);
+  if (bytes_out_copy) {
+    memcpy(bytes_out_copy, out, sizeof out);
+  }
   remember_st(st, out);
 
   /* If Expect: 100-continue interim (span 6), ack it with WROTE. */
@@ -559,6 +609,22 @@ static void fuzz_step_single(const uint8_t *data, size_t size) {
     diff_step_fact(st, 3u /* PEER */, data, size, max_body, 0u, 0u, now + 20u, out[9], idle, out);
     diff_step_fact(st, 6u /* NOW */, data, size, max_body, 0u, 0u, now + idle + 1u, out[9], idle, out);
   }
+}
+
+static void fuzz_step_single(const uint8_t *data, size_t size) {
+  uint64_t max_body = 4096u;
+  uint64_t now = 1000u;
+  size_t off = 0;
+
+  if (size >= 2) {
+    static const uint64_t caps[] = {0u, 4u, 128u, 4096u, 16384u, 65536u};
+    max_body = caps[data[0] % 6u];
+    if (data[1] & 1u) {
+      now = UINT64_MAX - 10u; /* exercise 64-bit clock wrap boundary */
+    }
+    off = 2;
+  }
+  run_step_single_wire(data + off, size - off, max_body, now, NULL);
 }
 
 static void fuzz_step_script(const uint8_t *data, size_t size) {
@@ -685,25 +751,32 @@ static void diff_render_date_fn(const char *label, uint32_t sym,
                                 muro__slice (*c_fn)(muro__slice),
                                 const uint8_t *date, size_t date_n, int test_trap) {
   struct arena a;
-  uint32_t out_addr, date_addr;
+  struct guarded_buf out_buf;
+  uint32_t date_addr;
   muro__slice ref;
   uint32_t cap = 4096u;
 
   arena_reset(&a);
-  out_addr = arena_alloc(&a, cap, 8u);
+  out_buf = arena_alloc_guarded(&a, cap);
   date_addr = arena_put(&a, date, date_n);
 
-  run_vm(label, sym, out_addr, cap, date_addr, (uint32_t)date_n, NULL, 0u, 0);
+  run_vm(label, sym, out_buf.ptr, cap, date_addr, (uint32_t)date_n, NULL, 0u, 0);
+  check_guarded(label, out_buf);
   ref = c_fn(muro__slice_of(date, date_n));
   check_slice_eq(label, g_vm.r[0], g_vm.r[1], ref);
 
   if (test_trap && ref.n > 0 && ref.n <= cap) {
+    struct guarded_buf exact_buf, short_buf;
     int rc;
-    /* Exact fit must succeed. */
-    run_vm(label, sym, out_addr, (uint32_t)ref.n, date_addr, (uint32_t)date_n, NULL, 0u, 0);
+    /* Exact fit must succeed without touching the adjacent post-guard. */
+    exact_buf = arena_alloc_guarded(&a, ref.n);
+    run_vm(label, sym, exact_buf.ptr, (uint32_t)ref.n, date_addr, (uint32_t)date_n, NULL, 0u, 0);
+    check_guarded(label, exact_buf);
     check_slice_eq(label, g_vm.r[0], g_vm.r[1], ref);
-    /* One byte short must trap via muro_trap (bkpt #0). */
-    rc = run_vm(label, sym, out_addr, (uint32_t)(ref.n - 1u), date_addr, (uint32_t)date_n, NULL, 0u, 1);
+    /* One byte short must trap via muro_trap (bkpt #0) and never write past cap. */
+    short_buf = arena_alloc_guarded(&a, ref.n - 1u);
+    rc = run_vm(label, sym, short_buf.ptr, (uint32_t)(ref.n - 1u), date_addr, (uint32_t)date_n, NULL, 0u, 1);
+    check_guarded(label, short_buf);
     if (rc != THUMB_TRAP) {
       fprintf(stderr, "DIFF TRAP FAIL in %s: cap=%zu expected THUMB_TRAP got %d\n",
               label, ref.n - 1u, rc);
@@ -777,39 +850,52 @@ static void fuzz_render(const uint8_t *data, size_t size) {
   diff_render_date_fn("httpExpect", g_sym.httpExpect, c_render_httpExpect, date, date_n, 0);
   diff_render_date_fn("httpContinue", g_sym.httpContinue, c_render_httpContinue, date, date_n, 1);
 
-  /* 2. httpCode, httpCL, httpDeclared, httpChunk. */
+  /* 2. httpCode, httpCL, httpDeclared, httpChunk (fresh guarded output each). */
   {
-    uint32_t out_addr, body_addr;
+    struct guarded_buf out_buf;
+    uint32_t body_addr;
     uint32_t cap = 4096u;
-    arena_reset(&a);
-    out_addr = arena_alloc(&a, cap, 8u);
-    body_addr = arena_put(&a, body, body_n);
 
-    run_vm("httpCode", g_sym.httpCode, out_addr, cap, lo32(status), hi32(status), NULL, 0u, 0);
+    arena_reset(&a);
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpCode", g_sym.httpCode, out_buf.ptr, cap, lo32(status), hi32(status), NULL, 0u, 0);
+    check_guarded("httpCode", out_buf);
     check_slice_eq("httpCode", g_vm.r[0], g_vm.r[1], c_render_httpCode(status));
 
-    run_vm("httpCL", g_sym.httpCL, out_addr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
+    arena_reset(&a);
+    out_buf = arena_alloc_guarded(&a, cap);
+    body_addr = arena_put(&a, body, body_n);
+    run_vm("httpCL", g_sym.httpCL, out_buf.ptr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
+    check_guarded("httpCL", out_buf);
     check_slice_eq("httpCL", g_vm.r[0], g_vm.r[1], c_render_httpCL(muro__slice_of(body, body_n)));
 
-    run_vm("httpDeclared", g_sym.httpDeclared, out_addr, cap, lo32(decl), hi32(decl), NULL, 0u, 0);
+    arena_reset(&a);
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpDeclared", g_sym.httpDeclared, out_buf.ptr, cap, lo32(decl), hi32(decl), NULL, 0u, 0);
+    check_guarded("httpDeclared", out_buf);
     check_slice_eq("httpDeclared", g_vm.r[0], g_vm.r[1], c_render_httpDeclared(decl));
 
-    run_vm("httpChunk", g_sym.httpChunk, out_addr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
+    arena_reset(&a);
+    out_buf = arena_alloc_guarded(&a, cap);
+    body_addr = arena_put(&a, body, body_n);
+    run_vm("httpChunk", g_sym.httpChunk, out_buf.ptr, cap, body_addr, (uint32_t)body_n, NULL, 0u, 0);
+    check_guarded("httpChunk", out_buf);
     check_slice_eq("httpChunk", g_vm.r[0], g_vm.r[1], c_render_httpChunk(muro__slice_of(body, body_n)));
   }
 
-  /* 3. httpRender, httpHead, httpChunked, httpDelim. */
+  /* 3. httpRender, httpHead, httpChunked, httpDelim (fresh guarded output each). */
   {
-    uint32_t out_addr, r_addr, d_addr, e_addr, b_addr;
+    struct guarded_buf out_buf;
+    uint32_t r_addr, d_addr, e_addr, b_addr;
     uint32_t cap = 8192u;
     uint32_t sargs[12];
     muro__slice r_s = muro__slice_of(reason, reason_n);
     muro__slice d_s = muro__slice_of(date, date_n);
     muro__slice e_s = muro__slice_of(extra, extra_n);
     muro__slice b_s = muro__slice_of(body, body_n);
+    muro__slice ref;
 
     arena_reset(&a);
-    out_addr = arena_alloc(&a, cap, 8u);
     r_addr = arena_put(&a, reason, reason_n);
     d_addr = arena_put(&a, date, date_n);
     e_addr = arena_put(&a, extra, extra_n);
@@ -821,22 +907,30 @@ static void fuzz_render(const uint8_t *data, size_t size) {
     sargs[6] = b_addr; sargs[7] = (uint32_t)body_n;
     sargs[8] = lo32(keep); sargs[9] = hi32(keep);
     sargs[10] = lo32(omit); sargs[11] = hi32(omit);
-    run_vm("httpRender", g_sym.httpRender, out_addr, cap, lo32(status), hi32(status), sargs, 12u, 0);
-    check_slice_eq("httpRender", g_vm.r[0], g_vm.r[1],
-                   c_render_httpRender(status, r_s, d_s, e_s, b_s, keep, omit));
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpRender", g_sym.httpRender, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 12u, 0);
+    check_guarded("httpRender", out_buf);
+    ref = c_render_httpRender(status, r_s, d_s, e_s, b_s, keep, omit);
+    check_slice_eq("httpRender", g_vm.r[0], g_vm.r[1], ref);
 
     sargs[6] = lo32(decl); sargs[7] = hi32(decl);
     sargs[8] = lo32(keep); sargs[9] = hi32(keep);
-    run_vm("httpHead", g_sym.httpHead, out_addr, cap, lo32(status), hi32(status), sargs, 10u, 0);
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpHead", g_sym.httpHead, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 10u, 0);
+    check_guarded("httpHead", out_buf);
     check_slice_eq("httpHead", g_vm.r[0], g_vm.r[1],
                    c_render_httpHead(status, r_s, d_s, e_s, decl, keep));
 
     sargs[6] = lo32(keep); sargs[7] = hi32(keep);
-    run_vm("httpChunked", g_sym.httpChunked, out_addr, cap, lo32(status), hi32(status), sargs, 8u, 0);
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpChunked", g_sym.httpChunked, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 8u, 0);
+    check_guarded("httpChunked", out_buf);
     check_slice_eq("httpChunked", g_vm.r[0], g_vm.r[1],
                    c_render_httpChunked(status, r_s, d_s, e_s, keep));
 
-    run_vm("httpDelim", g_sym.httpDelim, out_addr, cap, lo32(status), hi32(status), sargs, 6u, 0);
+    out_buf = arena_alloc_guarded(&a, cap);
+    run_vm("httpDelim", g_sym.httpDelim, out_buf.ptr, cap, lo32(status), hi32(status), sargs, 6u, 0);
+    check_guarded("httpDelim", out_buf);
     check_slice_eq("httpDelim", g_vm.r[0], g_vm.r[1],
                    c_render_httpDelim(status, r_s, d_s, e_s));
   }
@@ -889,7 +983,8 @@ static void fuzz_ws_utf8(const uint8_t *data, size_t size) {
 
 static void diff_parse_head(const uint8_t *buf, size_t n, uint32_t role, uint64_t max_len) {
   struct arena a;
-  uint32_t out_addr, buf_addr;
+  struct guarded_buf out_buf;
+  uint32_t buf_addr;
   uint32_t sargs[2];
   uint32_t raw[14];
   c_ws_frame_Head ch;
@@ -897,13 +992,14 @@ static void diff_parse_head(const uint8_t *buf, size_t n, uint32_t role, uint64_
   int i;
 
   arena_reset(&a);
-  out_addr = arena_alloc(&a, 56u, 8u);
+  out_buf = arena_alloc_guarded(&a, 56u);
   buf_addr = arena_put(&a, buf, n);
   sargs[0] = lo32(max_len);
   sargs[1] = hi32(max_len);
 
-  run_vm("parseHead", g_sym.ws_frame_parseHead, out_addr, buf_addr, (uint32_t)n, role, sargs, 2u, 0);
-  if (thumb_vm_read(&g_vm, out_addr, raw, sizeof raw) != 0) {
+  run_vm("parseHead", g_sym.ws_frame_parseHead, out_buf.ptr, buf_addr, (uint32_t)n, role, sargs, 2u, 0);
+  check_guarded("parseHead", out_buf);
+  if (thumb_vm_read(&g_vm, out_buf.ptr, raw, sizeof raw) != 0) {
     die_msg("parseHead read out");
   }
 
@@ -1074,7 +1170,7 @@ static void run_one_input(const uint8_t *data, size_t size) {
   init_once();
   muro_ref_reset();
   if (size == 0) {
-    fuzz_step_single(data, 0);
+    run_step_single_wire(data, 0u, 4096u, 1000u, NULL);
     return;
   }
   switch (data[0] % 7u) {
@@ -1085,8 +1181,8 @@ static void run_one_input(const uint8_t *data, size_t size) {
   case 4: fuzz_ws_frame(data + 1, size - 1); break;
   case 5: fuzz_ws_upgrade(data + 1, size - 1); break;
   default:
-    /* Raw HTTP bytes directly against step.s without a sub-header. */
-    fuzz_step_single(data, size);
+    /* Mode 6: raw HTTP bytes directly against step.s without a sub-header. */
+    run_step_single_wire(data + 1, size - 1, 4096u, 1000u, NULL);
     break;
   }
 }
@@ -1099,6 +1195,13 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 }
 
 #else
+
+static void check_expect_u64(const char *label, uint64_t got, uint64_t want) {
+  if (got != want) {
+    fprintf(stderr, "DIFF EXPECT in %s: got=%" PRIu64 " want=%" PRIu64 "\n", label, got, want);
+    abort();
+  }
+}
 
 /* Exhaustive small-domain equivalence checks across all five books. */
 static void run_exhaustive(void) {
@@ -1187,23 +1290,45 @@ static void run_exhaustive(void) {
   /* 5. Boundary HTTP/1.1 requests around the 4096-byte header/body limits. */
   {
     static uint8_t big[4200];
+    static const char cl_over[] = "GET / HTTP/1.1\r\nHost: h\r\nContent-Length: 4097\r\n\r\n";
     const char *pre = "GET / HTTP/1.1\r\nHost: h\r\nX-Pad: ";
     size_t plen = strlen(pre);
-    /* Exact 4096-byte finished header block -> 200 */
+    uint64_t bout[15];
+
+    /* Exact 4096-byte finished header block -> accepted for handler (phase 3, code 0, hend 4096). */
     memcpy(big, pre, plen);
     memset(big + plen, 'a', 4096u - plen - 4u);
     memcpy(big + 4092u, "\r\n\r\n", 4u);
     muro_ref_reset();
-    fuzz_step_single(big, 4096u);
-    /* 4097-byte unfinished header block -> 431 */
+    run_step_single_wire(big, 4096u, 4096u, 1000u, bout);
+    check_expect_u64("boundary 4096 phase", bout[0], 3u);
+    check_expect_u64("boundary 4096 code", bout[1], 0u);
+    check_expect_u64("boundary 4096 span", bout[6], 2u);
+    check_expect_u64("boundary 4096 hend", bout[11], 4096u);
+
+    /* 4097-byte unfinished header block -> owed 431 (phase 1, span 2). */
     memset(big + plen, 'b', 4097u - plen);
     muro_ref_reset();
-    fuzz_step_single(big, 4097u);
-    /* 4097-byte request line with space and no LF -> 414 */
+    run_step_single_wire(big, 4097u, 4096u, 1000u, bout);
+    check_expect_u64("boundary 4097 header phase", bout[0], 1u);
+    check_expect_u64("boundary 4097 header code", bout[1], 431u);
+    check_expect_u64("boundary 4097 header span", bout[6], 2u);
+
+    /* 4097-byte request line with space and no LF -> owed 414 (phase 1, span 2). */
     memcpy(big, "GET / ", 6u);
     memset(big + 6u, 'c', 4097u - 6u);
     muro_ref_reset();
-    fuzz_step_single(big, 4097u);
+    run_step_single_wire(big, 4097u, 4096u, 1000u, bout);
+    check_expect_u64("boundary 4097 uri phase", bout[0], 1u);
+    check_expect_u64("boundary 4097 uri code", bout[1], 414u);
+    check_expect_u64("boundary 4097 uri span", bout[6], 2u);
+
+    /* Declared Content-Length one byte past 4096 -> owed 413 (phase 1, span 2). */
+    muro_ref_reset();
+    run_step_single_wire((const uint8_t *)cl_over, sizeof cl_over - 1u, 4096u, 1000u, bout);
+    check_expect_u64("boundary 4097 body phase", bout[0], 1u);
+    check_expect_u64("boundary 4097 body code", bout[1], 413u);
+    check_expect_u64("boundary 4097 body span", bout[6], 2u);
   }
 }
 
@@ -1280,11 +1405,17 @@ int main(int argc, char **argv) {
       };
       const char *t = templates[(i >> 2) & 3u];
       size_t tn = strlen(t);
-      scratch[0] = (uint8_t)((i >> 4) % 2u); /* mode 0 or 6 */
-      if (tn + 3u < len) {
-        memcpy(scratch + 3u, t, tn);
+      uint8_t mode = ((i >> 4) & 1u) ? 6u : 0u; /* mode 0 or raw mode 6 */
+      size_t hdr = (mode == 0u) ? 3u : 1u;
+      scratch[0] = mode;
+      if (hdr + tn <= len) {
+        size_t m, nmut = 1u + (size_t)(xorshift64(&rng) % 3u);
+        memcpy(scratch + hdr, t, tn);
         /* Mutate 1..3 bytes in the template. */
-        scratch[3u + (xorshift64(&rng) % tn)] ^= (uint8_t)(1u << (xorshift64(&rng) & 7u));
+        for (m = 0; m < nmut; m++) {
+          scratch[hdr + (size_t)(xorshift64(&rng) % tn)] ^=
+              (uint8_t)(1u << (xorshift64(&rng) & 7u));
+        }
       }
     }
     run_one_input(scratch, len);

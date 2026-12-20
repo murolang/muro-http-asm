@@ -40,7 +40,9 @@ OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
 	build/lwip.ethernet.o
 
-.PHONY: all run test autobahn c-ref diff-test fuzz-smoke size clean
+.PHONY: all run test autobahn c-ref diff-test fuzz-smoke size clean FORCE
+
+FORCE:
 
 all: build/http.elf
 
@@ -148,16 +150,26 @@ CREF_SRCS := build/c-ref/step.c build/c-ref/render.c build/c-ref/ws_utf8.c \
 	build/c-ref/ws_frame.c build/c-ref/ws_upgrade.c
 CREF_OBJS := $(CREF_SRCS:.c=.o)
 CREF_FUZZ_OBJS := $(patsubst build/c-ref/%.c,build/c-ref-fuzz/%.o,$(CREF_SRCS))
+DIFF_FLAGS_VAL := $(CLANG)|$(DIFF_SAN)
 
 c-ref:
 	sh scripts/emit-c-ref.sh
 
-build/c-ref/%.o: build/c-ref/%.c fuzz/c_shim.h
+$(CREF_SRCS):
+	@echo "Missing $@. Generate the C reference books first:" >&2
+	@echo "  MURO_SRC=../muro MURO_HTTP=../muro-http MIX_ENV=dev make c-ref" >&2
+	@exit 1
+
+build/diff-flags.stamp: FORCE | build
+	@printf '%s\n' "$(DIFF_FLAGS_VAL)" > $@.tmp
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+
+build/c-ref/%.o: build/c-ref/%.c fuzz/c_shim.h build/diff-flags.stamp
 	$(CLANG) -O2 -std=c11 $(DIFF_SAN) -Ibuild/c-ref -include fuzz/c_shim.h \
 		-Wno-unused-function -Wno-unused-parameter -Wno-unused-variable \
 		-c $< -o $@
 
-build/diff-core: fuzz/diff_core.c fuzz/thumb_vm.c fuzz/thumb_vm.h fuzz/c_shim.c fuzz/c_shim.h $(CREF_OBJS) | build
+build/diff-core: fuzz/diff_core.c fuzz/thumb_vm.c fuzz/thumb_vm.h fuzz/c_shim.c fuzz/c_shim.h $(CREF_OBJS) build/diff-flags.stamp | build
 	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -DDIFF_STANDALONE $(DIFF_SAN) \
 		-Ifuzz -Ibuild/c-ref -include fuzz/c_shim.h \
 		fuzz/diff_core.c fuzz/thumb_vm.c fuzz/c_shim.c $(CREF_OBJS) -o $@

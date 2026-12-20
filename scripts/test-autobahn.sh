@@ -23,6 +23,11 @@ OUT=${AUTOBAHN_OUT:-"$root/build/autobahn-out"}
 IMAGE=${AUTOBAHN_IMAGE:-"crossbario/autobahn-testsuite:25.10.1"}
 CASES=${AUTOBAHN_CASES:-'["1.*", "2.*", "3.*", "4.*", "5.*", "6.*", "7.*", "8.*"]'}
 EXCLUDE=${AUTOBAHN_EXCLUDE:-'["1.1.6", "1.1.7", "1.1.8", "1.2.6", "1.2.7", "1.2.8"]'}
+if [ -z "${AUTOBAHN_CASES:-}" ] && [ -z "${AUTOBAHN_EXCLUDE:-}" ]; then
+  EXPECTED_CASES=${AUTOBAHN_EXPECTED_CASES:-240}
+else
+  EXPECTED_CASES=${AUTOBAHN_EXPECTED_CASES:-0}
+fi
 WSTEST=${WSTEST:-""}
 PORT=${PORT:-18090}
 
@@ -59,6 +64,10 @@ BIND="127.0.0.1"
 URL_HOST="127.0.0.1"
 DOCKER_HOST_NET=1
 if [ -z "$WSTEST" ] && [ "$(uname -s)" = "Darwin" ]; then
+  # Docker Desktop on macOS runs containers inside a Linux VM, so --network host
+  # cannot reach macOS 127.0.0.1. Binding QEMU to 0.0.0.0 lets the container
+  # connect via host.docker.internal, which briefly exposes this test port on
+  # the local network while the suite runs. Set WSTEST to keep it on 127.0.0.1.
   BIND="0.0.0.0"
   URL_HOST="host.docker.internal"
   DOCKER_HOST_NET=0
@@ -132,13 +141,13 @@ if tr -d '\r' < "$OUT/uart.log" | grep -Eq '^(fault|fuse)$'; then
   exit 1
 fi
 
-python3 - "$OUT/reports/index.json" "$OUT/wstest.log" << 'PY'
+python3 - "$OUT/reports/index.json" "$OUT/wstest.log" "$EXPECTED_CASES" << 'PY'
 import collections
 import json
 import re
 import sys
 
-idx_path, log_path = sys.argv[1], sys.argv[2]
+idx_path, log_path, expected = sys.argv[1], sys.argv[2], int(sys.argv[3])
 idx = json.load(open(idx_path, encoding="utf-8"))
 bad = 0
 if not idx or not any(idx.values()):
@@ -178,12 +187,23 @@ for agent, cases in idx.items():
         if c["behavior"] in allowed and c["behaviorClose"] in allowed
     )
     print(f"  passed {passed}/{total}, failed {total - passed}")
-    if planned is not None and total < len(planned):
-        missing = [c for c in planned if c not in cases]
-        print(f"  incomplete: {total} of {len(planned)} planned cases", file=sys.stderr)
-        extra = "..." if len(missing) > 20 else ""
-        print("  missing: " + ", ".join(missing[:20]) + extra, file=sys.stderr)
+    if expected > 0 and total != expected:
+        print(f"  incomplete: got {total} cases, expected {expected}", file=sys.stderr)
         bad += 1
+    if planned is None:
+        if expected == 0:
+            print("  FAIL autobahn: could not parse planned Cases = [...] from wstest.log", file=sys.stderr)
+            bad += 1
+    else:
+        if expected > 0 and len(planned) != expected:
+            print(f"  unexpected plan: {len(planned)} planned cases, expected {expected}", file=sys.stderr)
+            bad += 1
+        missing = [c for c in planned if c not in cases]
+        if missing:
+            print(f"  incomplete: {total} of {len(planned)} planned cases", file=sys.stderr)
+            extra = "..." if len(missing) > 20 else ""
+            print("  missing: " + ", ".join(missing[:20]) + extra, file=sys.stderr)
+            bad += 1
 
 if fails:
     for line in fails:
