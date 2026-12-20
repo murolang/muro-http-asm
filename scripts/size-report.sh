@@ -157,13 +157,14 @@ cont = re.compile(r"^\s+0x[0-9a-fA-F]+\s+0x([0-9a-fA-F]+)\s+(\S+\.o)\s*$")
 pending = None
 
 def bucket_of(path):
-    if "core." in path or "/core" in path:
+    base = os.path.basename(path)
+    if base.startswith("core.") or "/core/" in path:
         return "core"
-    if "glue." in path or "/glue" in path:
+    if base.startswith("glue.") or "/glue/" in path:
         return "glue"
-    if "lwip" in path:
+    if "lwip" in base or "/lwip" in path:
         return "lwip"
-    if "board." in path or "/board" in path:
+    if base.startswith("board.") or "/board/" in path:
         return "board"
     return "other"
 

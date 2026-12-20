@@ -6,7 +6,7 @@ Bare-metal RP2040 (Cortex-M0+) + WIZnet W5500 Ethernet (SPI0 in MACRAW mode) tar
 
 **Built and host-verified only — not yet tested on physical hardware.**
 
-CI builds both DHCP and static-IP `.uf2` images with `clang-18`, checks the flash/RAM/heap caps, verifies `boot2` MPEG-2 CRC-32 and UF2/ELF layout (`scripts/test-rp2040-image.py`), runs `aeabi_div.s` inside the ARMv6-M interpreter (`scripts/test-aeabi-div.c`), and exercises the real `w5500_core.c` driver against a byte-level W5500 SPI slave emulator (`scripts/test-w5500.c`). Flashing on a physical W5500-EVB-Pico, UART0 bringup, LAN ping/HTTP/WebSocket tests, and hardware stack-watermark measurement have not been run yet.
+CI builds both DHCP and static-IP `.uf2` images with `clang-18`, checks the flash/RAM/heap caps, verifies `boot2` MPEG-2 CRC-32 and UF2/ELF layout (`scripts/test-rp2040-image.py`), runs `aeabi_div.s` inside the ARMv6-M interpreter (`scripts/test-aeabi-div.c`), and exercises the real `w5500_core.c` driver (including the bounded RX/OOM-drop loop `w5500_core_rx_poll()`) against a byte-level W5500 SPI slave emulator (`scripts/test-w5500.c`). The SPI emulator is written from the same reading of the W5500 datasheet as the driver, so it checks driver logic rather than independent silicon; flashing on a physical W5500-EVB-Pico, UART0 bringup, LAN ping/HTTP/WebSocket tests, and hardware stack-watermark measurement have not been run yet.
 
 ## Hardware pinout (W5500-EVB-Pico)
 
@@ -74,4 +74,4 @@ WebSocket echo is served on `ws://<board-ip>/ws`.
 ## Budget
 
 - **Flash (128 KiB hard cap), static RAM (64 KiB hard cap), and heap (0):** enforced in CI by `make size-pico` (`scripts/size-report.sh`). The linker script caps RAM at 64 KiB out of RP2040's 264 KiB SRAM.
-- **Stack (8 KiB reservation):** enforced at link time (`link.ld` reserves 8 KiB at the top of the 64 KiB RAM region and asserts `_ebss <= _stack_limit`) and painted at runtime (`0xA5A5A5A5`, logged as `stack <bytes>` on UART0). CI does **not** run the RP2040 binary on hardware, so `make size-pico` prints `stack not measured`.
+- **Stack (8 KiB reservation):** reserved at link time (`link.ld` places `_stack_limit` 8 KiB below the top of the 64 KiB RAM region and checks `_ebss <= _stack_limit`, though without an MPU guard a runtime overflow would silently corrupt `.bss`) and painted at runtime (`0xA5A5A5A5`, logged as `stack <bytes>` on UART0). CI does **not** run the RP2040 binary on hardware, so `make size-pico` prints `stack not measured`.

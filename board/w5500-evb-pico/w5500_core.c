@@ -215,3 +215,100 @@ int w5500_core_rx_commit(const struct w5500_spi *spi, uint16_t rd, uint16_t adva
   w5500_wr8(spi, W5500_Sn_IR, W5500_BSB_S0_REG, W5500_Sn_IR_RECV);
   return rc;
 }
+
+int w5500_core_rx_poll(const struct w5500_spi *spi, const struct w5500_rx_ops *ops,
+                       struct w5500_rx_state *state, uint16_t cap, uint32_t budget,
+                       uint8_t oom_drop_after) {
+  uint32_t n;
+
+  for (n = 0u; n < budget; n++) {
+    uint16_t rd = 0u;
+    struct w5500_rx_plan plan = w5500_core_rx_peek(spi, cap, &rd);
+    void *buf;
+    void *iter;
+    uint16_t off;
+    uint16_t rem;
+
+    if (plan.action == W5500_RX_EMPTY) {
+      state->oom_streak = 0u;
+      return W5500_OK;
+    }
+
+    if (plan.action != W5500_RX_KEEP) {
+      state->oom_streak = 0u;
+      if (ops->drop != NULL) {
+        ops->drop(ops->ctx, W5500_DROP_BAD);
+      }
+      if (w5500_core_rx_commit(spi, rd, plan.advance) != W5500_OK) {
+        if (ops->drop != NULL) {
+          ops->drop(ops->ctx, W5500_DROP_COMMIT);
+        }
+        return W5500_ERR_CMD;
+      }
+      continue;
+    }
+
+    buf = ops->alloc(ops->ctx, plan.frame_len);
+    if (buf == NULL) {
+      /* Defer the head frame briefly so lwIP can reclaim pool buffers, but
+         drop it after oom_drop_after consecutive failed polls so TCP ACKs
+         queued behind an unallocatable full-size frame cannot deadlock. */
+      if (oom_drop_after > 0u) {
+        state->oom_streak++;
+        if (state->oom_streak >= oom_drop_after) {
+          state->oom_streak = 0u;
+          if (ops->drop != NULL) {
+            ops->drop(ops->ctx, W5500_DROP_OOM);
+          }
+          if (w5500_core_rx_commit(spi, rd, plan.advance) != W5500_OK) {
+            if (ops->drop != NULL) {
+              ops->drop(ops->ctx, W5500_DROP_COMMIT);
+            }
+            return W5500_ERR_CMD;
+          }
+          continue;
+        }
+      }
+      return W5500_OK;
+    }
+
+    state->oom_streak = 0u;
+    off = w5500_ptr_add(rd, 2u);
+    rem = plan.frame_len;
+    iter = NULL;
+    while (rem > 0u) {
+      uint8_t *seg_data = NULL;
+      uint16_t seg_len = 0u;
+      iter = ops->next_seg(ops->ctx, buf, iter, &seg_data, &seg_len);
+      if (iter == NULL) {
+        break;
+      }
+      if (seg_len > rem) {
+        seg_len = rem;
+      }
+      if (seg_len > 0u) {
+        w5500_core_rx_read(spi, off, seg_data, seg_len);
+        off = w5500_ptr_add(off, seg_len);
+        rem = (uint16_t)(rem - seg_len);
+      }
+    }
+
+    if (rem != 0u) {
+      if (ops->drop != NULL) {
+        ops->drop(ops->ctx, W5500_DROP_BAD);
+      }
+      ops->free_buf(ops->ctx, buf);
+      return W5500_ERR_ARG;
+    }
+
+    if (w5500_core_rx_commit(spi, rd, plan.advance) != W5500_OK) {
+      if (ops->drop != NULL) {
+        ops->drop(ops->ctx, W5500_DROP_COMMIT);
+      }
+      ops->free_buf(ops->ctx, buf);
+      return W5500_ERR_CMD;
+    }
+    ops->deliver(ops->ctx, buf);
+  }
+  return W5500_OK;
+}

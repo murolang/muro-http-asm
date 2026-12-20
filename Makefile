@@ -226,7 +226,7 @@ MAC ?=
 
 PICO_NET_DEFS :=
 ifeq ($(STATIC_IP),1)
-PICO_IPV4_ERR := $(shell python3 -c 'import re, sys; bad = [k + "=" + repr(v) for k, v in zip(["IP", "MASK", "GW"], sys.argv[1:]) if not re.fullmatch(r"(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}", v) or any(int(o) > 255 for o in v.split("."))]; print("invalid IPv4 setting: " + ", ".join(bad) + " (expected a.b.c.d with 0..255)") if bad else None' '$(IP)' '$(MASK)' '$(GW)')
+PICO_IPV4_ERR := $(shell python3 -c 'import re, sys; vals = list(zip(["IP", "MASK", "GW"], sys.argv[1:])); bad = [k + "=" + repr(v) for k, v in vals if not re.fullmatch(r"(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}", v) or any(int(o) > 255 for o in v.split("."))]; m = 0 if bad else sum(int(o) << (24 - 8 * i) for i, o in enumerate(sys.argv[2].split("."))); inv = (~m) & 0xFFFFFFFF; print("invalid IPv4 setting: " + ", ".join(bad) + " (expected a.b.c.d with 0..255)") if bad else (print("invalid MASK=" + repr(sys.argv[2]) + " (expected contiguous non-zero netmask, e.g. 255.255.255.0)") if m == 0 or (inv & (inv + 1)) != 0 else None)' '$(IP)' '$(MASK)' '$(GW)')
 ifneq ($(PICO_IPV4_ERR),)
 $(error $(PICO_IPV4_ERR))
 endif

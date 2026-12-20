@@ -33,6 +33,28 @@ struct w5500_chunk {
 #define W5500_ERR_SEND    -6
 #define W5500_ERR_CMD     -7
 
+#define W5500_DROP_BAD    1 /* Short, oversized, or corrupt MACRAW frame */
+#define W5500_DROP_OOM    2 /* Head frame dropped after consecutive alloc failures */
+#define W5500_DROP_COMMIT 3 /* Sn_CR = RECV failed to clear */
+
+/* Receive buffer callbacks for w5500_core_rx_poll(). Keeping the allocate,
+   segmented read, commit, and OOM-drop loop in w5500_core.c lets host tests
+   exercise the exact hardware receive path without lwIP dependencies. */
+struct w5500_rx_ops {
+  void *(*alloc)(void *ctx, uint16_t len);
+  /* Walk segments of buf: pass iter == NULL for the first segment, then pass
+     the previously returned cursor. Returns NULL when no segments remain. */
+  void *(*next_seg)(void *ctx, void *buf, void *iter, uint8_t **data_out, uint16_t *len_out);
+  void (*deliver)(void *ctx, void *buf);
+  void (*free_buf)(void *ctx, void *buf);
+  void (*drop)(void *ctx, int reason);
+  void *ctx;
+};
+
+struct w5500_rx_state {
+  uint8_t oom_streak;
+};
+
 /* Verify VERSIONR == 0x04, soft-reset, program MAC into SHAR, zero Sockets 1-7
    buffers BEFORE allocating 16 KiB RX/TX to Socket 0, open Socket 0 in
    MACRAW + MFEN mode, and clear Sn_IR. Writes the observed VERSIONR byte to
@@ -50,9 +72,7 @@ int w5500_core_send(const struct w5500_spi *spi, const struct w5500_chunk *chunk
                     size_t nchunks, uint32_t tot_len);
 
 /* Inspect the head of Socket 0's RX ring WITHOUT advancing Sn_RX_RD or issuing
-   RECV. On W5500_RX_KEEP, the caller should allocate its receive buffer before
-   calling w5500_core_rx_read() and w5500_core_rx_commit(); if allocation fails,
-   leaving Sn_RX_RD untouched preserves the frame in W5500 SRAM. */
+   RECV. */
 struct w5500_rx_plan w5500_core_rx_peek(const struct w5500_spi *spi, uint16_t cap,
                                         uint16_t *rd_out);
 
@@ -61,5 +81,16 @@ void w5500_core_rx_read(const struct w5500_spi *spi, uint16_t addr, uint8_t *dst
 
 /* Advance Sn_RX_RD by advance bytes, issue RECV, and clear Sn_IR.RECV. */
 int w5500_core_rx_commit(const struct w5500_spi *spi, uint16_t rd, uint16_t advance);
+
+/* Poll up to budget frames from Socket 0's RX ring:
+   - Allocates a receive buffer via ops->alloc BEFORE reading payload or
+     committing Sn_RX_RD + RECV.
+   - If allocation fails, defers the head frame in W5500 SRAM until
+     oom_drop_after consecutive failed polls, then drops it so smaller packets
+     (such as TCP ACKs that free pool buffers) behind it cannot deadlock.
+   - Checks every w5500_core_rx_commit() return code and stops on error. */
+int w5500_core_rx_poll(const struct w5500_spi *spi, const struct w5500_rx_ops *ops,
+                       struct w5500_rx_state *state, uint16_t cap, uint32_t budget,
+                       uint8_t oom_drop_after);
 
 #endif

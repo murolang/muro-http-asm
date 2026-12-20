@@ -54,13 +54,17 @@
 #define BOARD_GW_3 1u
 #endif
 
-#define W5500_CMD_WAIT_N   20000u
-#define W5500_TX_WAIT_N    40000u
-#define W5500_LINK_POLL_MS 250u
-#define W5500_RX_BUDGET    8u
-#define W5500_MAX_FRAME    1520u
-#define W5500_MAX_CHUNKS   16u
-#define W5500_INIT_RETRIES 3u
+/* At 15.625 MHz SPI0, each 1-byte register poll takes ~4-6 us. 4000 polls
+   bounds a worst-case stalled TX or command wait to ~16-24 ms while still
+   allowing >10x the wire time of a 1518-byte frame even on 10 Mbps Ethernet. */
+#define W5500_CMD_WAIT_N     4000u
+#define W5500_TX_WAIT_N      4000u
+#define W5500_LINK_POLL_MS   250u
+#define W5500_RX_BUDGET      8u
+#define W5500_RX_OOM_DROP    4u
+#define W5500_MAX_FRAME      1520u
+#define W5500_MAX_CHUNKS     16u
+#define W5500_INIT_RETRIES   3u
 
 static const uint8_t board_mac[6] = {
   (uint8_t)BOARD_MAC_0, (uint8_t)BOARD_MAC_1, (uint8_t)BOARD_MAC_2,
@@ -73,6 +77,7 @@ static uint32_t last_ip_logged;
 #endif
 static uint32_t last_link_ms;
 static int last_link_up = -1;
+static struct w5500_rx_state rx_state;
 
 static void hw_cs_low(void *ctx) {
   (void)ctx;
@@ -197,47 +202,61 @@ static void w5500_poll_link(struct netif *netif) {
   }
 }
 
+static void *rx_pbuf_alloc(void *ctx, uint16_t len) {
+  (void)ctx;
+  return pbuf_alloc(PBUF_RAW, len, PBUF_POOL);
+}
+
+static void *rx_pbuf_next_seg(void *ctx, void *buf, void *iter,
+                              uint8_t **data_out, uint16_t *len_out) {
+  struct pbuf *q = (iter == NULL) ? (struct pbuf *)buf : ((struct pbuf *)iter)->next;
+  (void)ctx;
+  if (q == NULL) {
+    return NULL;
+  }
+  *data_out = (uint8_t *)q->payload;
+  *len_out = q->len;
+  return q;
+}
+
+static void rx_pbuf_deliver(void *ctx, void *buf) {
+  struct netif *netif = (struct netif *)ctx;
+  struct pbuf *p = (struct pbuf *)buf;
+  if (netif->input(p, netif) != ERR_OK) {
+    pbuf_free(p);
+  }
+}
+
+static void rx_pbuf_free(void *ctx, void *buf) {
+  (void)ctx;
+  pbuf_free((struct pbuf *)buf);
+}
+
+static void rx_pbuf_drop(void *ctx, int reason) {
+  (void)ctx;
+  if (reason == W5500_DROP_OOM) {
+    LINK_STATS_INC(link.memerr);
+    LINK_STATS_INC(link.drop);
+  } else if (reason == W5500_DROP_COMMIT) {
+    LINK_STATS_INC(link.err);
+  } else {
+    LINK_STATS_INC(link.drop);
+  }
+}
+
 void board_net_poll(struct netif *netif) {
-  uint32_t budget;
+  struct w5500_rx_ops rx_ops;
 
   w5500_poll_link(netif);
 
-  /* Bound frames processed per poll so a packet flood never starves lwIP
-     timers or HTTP servicing. Allocate the pbuf BEFORE reading/committing
-     so a temporarily empty pool leaves the frame intact in W5500 SRAM. */
-  for (budget = 0u; budget < W5500_RX_BUDGET; budget++) {
-    uint16_t rd = 0u;
-    struct w5500_rx_plan plan = w5500_core_rx_peek(&w5500_bus, W5500_MAX_FRAME, &rd);
-    struct pbuf *p;
-    struct pbuf *q;
-    uint16_t off;
-
-    if (plan.action == W5500_RX_EMPTY) {
-      break;
-    }
-    if (plan.action != W5500_RX_KEEP) {
-      (void)w5500_core_rx_commit(&w5500_bus, rd, plan.advance);
-      continue;
-    }
-
-    p = pbuf_alloc(PBUF_RAW, plan.frame_len, PBUF_POOL);
-    if (p == NULL) {
-      break;
-    }
-
-    off = w5500_ptr_add(rd, 2u);
-    for (q = p; q != NULL; q = q->next) {
-      if (q->len > 0u) {
-        w5500_core_rx_read(&w5500_bus, off, (uint8_t *)q->payload, q->len);
-        off = w5500_ptr_add(off, q->len);
-      }
-    }
-    (void)w5500_core_rx_commit(&w5500_bus, rd, plan.advance);
-
-    if (netif->input(p, netif) != ERR_OK) {
-      pbuf_free(p);
-    }
-  }
+  rx_ops.alloc = rx_pbuf_alloc;
+  rx_ops.next_seg = rx_pbuf_next_seg;
+  rx_ops.deliver = rx_pbuf_deliver;
+  rx_ops.free_buf = rx_pbuf_free;
+  rx_ops.drop = rx_pbuf_drop;
+  rx_ops.ctx = netif;
+  (void)w5500_core_rx_poll(&w5500_bus, &rx_ops, &rx_state,
+                           W5500_MAX_FRAME, W5500_RX_BUDGET, W5500_RX_OOM_DROP);
 
 #if LWIP_DHCP
   {
@@ -322,6 +341,7 @@ int board_net_bringup(struct netif *netif) {
   netif_set_up(netif);
 
   last_link_up = -1;
+  rx_state.oom_streak = 0u;
 #if LWIP_DHCP
   last_ip_logged = 0u;
 #endif

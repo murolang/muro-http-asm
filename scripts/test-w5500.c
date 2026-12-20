@@ -718,11 +718,246 @@ static void test_rx_path(void) {
   CHECK(w5500_core_rx_commit(&spi, m.s0_rx_rd, 0u) == W5500_ERR_CMD);
 }
 
+#define MOCK_SEG_SIZE 512u
+#define MOCK_MAX_SEGS 4u
+#define MOCK_MAX_DELIVERED 8u
+
+struct mock_rx_buf {
+  uint8_t segs[MOCK_MAX_SEGS][MOCK_SEG_SIZE];
+  uint16_t seg_len[MOCK_MAX_SEGS];
+  size_t nsegs;
+  uint16_t tot_len;
+  int in_use;
+};
+
+struct mock_rx_pool {
+  struct mock_rx_buf slots[MOCK_MAX_DELIVERED];
+  size_t free_segs;
+  uint8_t delivered[MOCK_MAX_DELIVERED][1520];
+  uint16_t delivered_len[MOCK_MAX_DELIVERED];
+  size_t delivered_n;
+  unsigned alloc_fails;
+  unsigned freed_n;
+  unsigned drop_bad;
+  unsigned drop_oom;
+  unsigned drop_commit;
+};
+
+static void *pool_alloc(void *ctx, uint16_t len) {
+  struct mock_rx_pool *p = (struct mock_rx_pool *)ctx;
+  size_t need = ((size_t)len + MOCK_SEG_SIZE - 1u) / MOCK_SEG_SIZE;
+  size_t i;
+  uint16_t rem;
+
+  if (need == 0u || need > MOCK_MAX_SEGS || need > p->free_segs) {
+    p->alloc_fails++;
+    return NULL;
+  }
+  for (i = 0u; i < MOCK_MAX_DELIVERED; i++) {
+    if (!p->slots[i].in_use) {
+      size_t s;
+      p->slots[i].in_use = 1;
+      p->slots[i].nsegs = need;
+      p->slots[i].tot_len = len;
+      rem = len;
+      for (s = 0u; s < need; s++) {
+        uint16_t take = (rem > MOCK_SEG_SIZE) ? MOCK_SEG_SIZE : rem;
+        p->slots[i].seg_len[s] = take;
+        rem = (uint16_t)(rem - take);
+      }
+      p->free_segs -= need;
+      return &p->slots[i];
+    }
+  }
+  p->alloc_fails++;
+  return NULL;
+}
+
+static void *pool_next_seg(void *ctx, void *buf, void *iter,
+                           uint8_t **data_out, uint16_t *len_out) {
+  struct mock_rx_buf *b = (struct mock_rx_buf *)buf;
+  size_t idx = (iter == NULL) ? 0u : ((size_t)((uint16_t *)iter - b->seg_len) + 1u);
+  (void)ctx;
+  if (idx >= b->nsegs) {
+    return NULL;
+  }
+  *data_out = b->segs[idx];
+  *len_out = b->seg_len[idx];
+  return &b->seg_len[idx];
+}
+
+static void pool_free(void *ctx, void *buf) {
+  struct mock_rx_pool *p = (struct mock_rx_pool *)ctx;
+  struct mock_rx_buf *b = (struct mock_rx_buf *)buf;
+  CHECK(b->in_use);
+  b->in_use = 0;
+  p->free_segs += b->nsegs;
+  p->freed_n++;
+}
+
+static void pool_deliver(void *ctx, void *buf) {
+  struct mock_rx_pool *p = (struct mock_rx_pool *)ctx;
+  struct mock_rx_buf *b = (struct mock_rx_buf *)buf;
+  size_t s;
+  size_t off = 0u;
+  CHECK(p->delivered_n < MOCK_MAX_DELIVERED);
+  for (s = 0u; s < b->nsegs; s++) {
+    memcpy(p->delivered[p->delivered_n] + off, b->segs[s], b->seg_len[s]);
+    off += b->seg_len[s];
+  }
+  CHECK(off == b->tot_len);
+  p->delivered_len[p->delivered_n] = b->tot_len;
+  p->delivered_n++;
+  pool_free(ctx, buf);
+}
+
+static void pool_drop(void *ctx, int reason) {
+  struct mock_rx_pool *p = (struct mock_rx_pool *)ctx;
+  if (reason == W5500_DROP_BAD) {
+    p->drop_bad++;
+  } else if (reason == W5500_DROP_OOM) {
+    p->drop_oom++;
+  } else if (reason == W5500_DROP_COMMIT) {
+    p->drop_commit++;
+  } else {
+    die("unexpected drop reason", __LINE__);
+  }
+}
+
+static struct w5500_rx_ops make_rx_ops(struct mock_rx_pool *p) {
+  struct w5500_rx_ops ops;
+  ops.alloc = pool_alloc;
+  ops.next_seg = pool_next_seg;
+  ops.deliver = pool_deliver;
+  ops.free_buf = pool_free;
+  ops.drop = pool_drop;
+  ops.ctx = p;
+  return ops;
+}
+
+static void test_rx_poll(void) {
+  static const uint8_t mac[6] = {0x02u, 0x4Du, 0x55u, 0x52u, 0x4Fu, 0x01u};
+  struct mock_w5500 m;
+  struct w5500_spi spi = make_spi(&m);
+  struct mock_rx_pool pool;
+  struct w5500_rx_ops ops = make_rx_ops(&pool);
+  struct w5500_rx_state st;
+  uint8_t f1[60], f_short[8], f_big[1522], f_mtu[1500], f3[64], f4[64];
+  size_t i;
+
+  mock_init_state(&m);
+  CHECK(w5500_core_init(&spi, mac, NULL) == W5500_OK);
+  memset(&pool, 0, sizeof pool);
+  pool.free_segs = 8u;
+  st.oom_streak = 0u;
+
+  for (i = 0u; i < sizeof f1; i++) f1[i] = (uint8_t)(0x11u + i);
+  for (i = 0u; i < sizeof f_short; i++) f_short[i] = 0xAAu;
+  for (i = 0u; i < sizeof f_big; i++) f_big[i] = (uint8_t)(i & 0xFFu);
+  for (i = 0u; i < sizeof f_mtu; i++) f_mtu[i] = (uint8_t)((i * 7u) ^ 0x5Au);
+  for (i = 0u; i < sizeof f3; i++) f3[i] = (uint8_t)(0x40u + i);
+  for (i = 0u; i < sizeof f4; i++) f4[i] = (uint8_t)(0x90u + i);
+
+  /* 1. Multi-segment chained read across 0xFFFF -> 0x0000 wraparound + budget cap. */
+  m.s0_rx_wr = 0xFFDCu;
+  m.s0_rx_rd = 0xFFDCu;
+  m.s0_rx_rd_committed = 0xFFDCu;
+
+  mock_rx_push_macraw(&m, f1, (uint16_t)sizeof f1);
+  mock_rx_push_macraw(&m, f_short, (uint16_t)sizeof f_short);
+  mock_rx_push_macraw(&m, f_big, (uint16_t)sizeof f_big);
+  mock_rx_push_macraw(&m, f_mtu, (uint16_t)sizeof f_mtu); /* 3 x 512 B segments */
+  mock_rx_push_macraw(&m, f3, (uint16_t)sizeof f3);
+  mock_rx_push_macraw(&m, f4, (uint16_t)sizeof f4);
+
+  /* Budget = 4 stops after f1, f_short, f_big, f_mtu; f3 and f4 stay queued. */
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 4u, 4u) == W5500_OK);
+  CHECK(pool.delivered_n == 2u);
+  CHECK(pool.drop_bad == 2u && pool.drop_oom == 0u && pool.drop_commit == 0u);
+  CHECK(pool.delivered_len[0] == sizeof f1 &&
+        memcmp(pool.delivered[0], f1, sizeof f1) == 0);
+  CHECK(pool.delivered_len[1] == sizeof f_mtu &&
+        memcmp(pool.delivered[1], f_mtu, sizeof f_mtu) == 0);
+  CHECK(m.s0_rx_rsr == (sizeof f3 + 2u) + (sizeof f4 + 2u));
+
+  /* Second poll drains f3 and f4 and leaves the ring empty. */
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 4u, 4u) == W5500_OK);
+  CHECK(pool.delivered_n == 4u);
+  CHECK(pool.delivered_len[2] == sizeof f3 &&
+        memcmp(pool.delivered[2], f3, sizeof f3) == 0);
+  CHECK(pool.delivered_len[3] == sizeof f4 &&
+        memcmp(pool.delivered[3], f4, sizeof f4) == 0);
+  CHECK(m.s0_rx_rsr == 0u && m.s0_ir == 0u);
+  CHECK(pool.free_segs == 8u);
+
+  /* 2. Head-of-line OOM deadlock breaker:
+     Pool has 1 free 512 B segment. A 1500 B frame (needs 3 segments) sits ahead
+     of a 60 B TCP ACK (needs 1 segment). Polls 1..3 defer without consuming the
+     head frame; poll 4 drops it (W5500_DROP_OOM) and delivers the ACK behind it. */
+  memset(&pool, 0, sizeof pool);
+  pool.free_segs = 1u;
+  st.oom_streak = 0u;
+  mock_rx_push_macraw(&m, f_mtu, (uint16_t)sizeof f_mtu);
+  mock_rx_push_macraw(&m, f1, (uint16_t)sizeof f1);
+  {
+    uint16_t rd_before = m.s0_rx_rd;
+    uint16_t rsr_before = m.s0_rx_rsr;
+    unsigned k;
+    for (k = 1u; k <= 3u; k++) {
+      CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+      CHECK(st.oom_streak == k);
+      CHECK(pool.delivered_n == 0u && pool.drop_oom == 0u);
+      CHECK(m.s0_rx_rd == rd_before && m.s0_rx_rsr == rsr_before);
+    }
+    CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+    CHECK(st.oom_streak == 0u);
+    CHECK(pool.drop_oom == 1u);
+    CHECK(pool.delivered_n == 1u);
+    CHECK(pool.delivered_len[0] == sizeof f1 &&
+          memcmp(pool.delivered[0], f1, sizeof f1) == 0);
+    CHECK(m.s0_rx_rsr == 0u && m.s0_ir == 0u);
+  }
+
+  /* 3. Transient OOM recovery: streak resets once pool buffers return. */
+  memset(&pool, 0, sizeof pool);
+  pool.free_segs = 1u;
+  st.oom_streak = 0u;
+  mock_rx_push_macraw(&m, f_mtu, (uint16_t)sizeof f_mtu);
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+  CHECK(st.oom_streak == 2u && pool.drop_oom == 0u);
+  pool.free_segs = 4u;
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+  CHECK(st.oom_streak == 0u && pool.drop_oom == 0u && pool.delivered_n == 1u);
+  CHECK(pool.delivered_len[0] == sizeof f_mtu &&
+        memcmp(pool.delivered[0], f_mtu, sizeof f_mtu) == 0);
+
+  /* 4. Corrupt header flush through w5500_core_rx_poll(). */
+  {
+    uint8_t bad[6] = {0x12u, 0x34u, 0xDEu, 0xADu, 0xBEu, 0xEFu};
+    memset(&pool, 0, sizeof pool);
+    pool.free_segs = 8u;
+    mock_rx_push_bytes(&m, bad, sizeof bad);
+    CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_OK);
+    CHECK(pool.drop_bad == 1u && m.s0_rx_rsr == 0u && m.s0_ir == 0u);
+  }
+
+  /* 5. Commit error returns W5500_ERR_CMD, reports W5500_DROP_COMMIT, and frees buf. */
+  memset(&pool, 0, sizeof pool);
+  pool.free_segs = 8u;
+  mock_rx_push_macraw(&m, f3, (uint16_t)sizeof f3);
+  m.stick_cr = 1;
+  CHECK(w5500_core_rx_poll(&spi, &ops, &st, 1520u, 8u, 4u) == W5500_ERR_CMD);
+  CHECK(pool.drop_commit == 1u && pool.delivered_n == 0u && pool.freed_n == 1u);
+  CHECK(pool.free_segs == 8u);
+}
+
 int main(void) {
   test_frame_helpers();
   test_init_and_link();
   test_tx_path();
   test_rx_path();
+  test_rx_poll();
   printf("PASS w5500\n");
   return 0;
 }
