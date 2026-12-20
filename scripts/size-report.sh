@@ -149,10 +149,10 @@ for i, line in enumerate(map_lines):
         start = i + 1
         break
 one = re.compile(
-    r"^ (\.(?:text|rodata|data|bss|isr_vector)\S*)\s+"
+    r"^ (\.(?:text|rodata|data|bss|isr_vector|boot2)\S*)\s+"
     r"0x[0-9a-fA-F]+\s+0x([0-9a-fA-F]+)\s+(\S+\.o)\s*$"
 )
-name_only = re.compile(r"^ (\.(?:text|rodata|data|bss|isr_vector)\S*)\s*$")
+name_only = re.compile(r"^ (\.(?:text|rodata|data|bss|isr_vector|boot2)\S*)\s*$")
 cont = re.compile(r"^\s+0x[0-9a-fA-F]+\s+0x([0-9a-fA-F]+)\s+(\S+\.o)\s*$")
 pending = None
 

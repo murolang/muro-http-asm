@@ -4,7 +4,7 @@ A verified HTTP/1.1 and WebSocket server for Cortex-M, with no heap.
 
 The protocol logic is emitted as Cortex-M Thumb assembly by Muro's `--backend asm` from the same checked books that drive [muro-http](https://github.com/murolang/muro-http). A small C layer moves bytes between that core and lwIP. Every buffer is sized at build time.
 
-This image serves HTTP/1.1, and RFC 6455 on `/ws`, on QEMU.
+This image serves HTTP/1.1, and RFC 6455 on `/ws`, on QEMU (`mps2-an385`) and builds a zero-SDK drag-and-drop `.uf2` for the **W5500-EVB-Pico** (RP2040 Cortex-M0+ + W5500 SPI0 MACRAW).
 
 ## Status
 
@@ -69,6 +69,14 @@ make run
 make test
 make autobahn
 make size
+```
+
+For real hardware (**W5500-EVB-Pico**, RP2040 + W5500 SPI0 MACRAW, DHCP by default with build-time static IP override; see `board/w5500-evb-pico/README.md`):
+
+```
+make pico
+make test-pico
+make pico STATIC_IP=1 IP=192.168.1.50 MASK=255.255.255.0 GW=192.168.1.1
 ```
 
 For host-side differential testing and coverage-guided fuzzing of the assembled Cortex-M0 ELF (`core/*.s`) against the C image of the same books (see `fuzz/README.md`):
@@ -151,16 +159,17 @@ The reservation stays 8 KiB. The measured mark is the deepest chain that `make t
 
 - `core/`: assembly emitted from the muro-http books
 - `glue/`: fixed connection table, byte movement, render scratch buffer and ABI trampolines, and the WebSocket engine
-- `board/`: vector table, linker script (128 KiB flash, 64 KiB RAM), UART, SysTick, LAN9118, aeabi helpers
-- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools. ICMP is off, so the image does not answer an echo or send destination unreachable. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
+- `board/`: shared freestanding C headers/memcpy/aeabi helpers (`board/include/`, `mem.c`, `aeabi.s`), QEMU `mps2-an385` board (`board/mps2-an385/`: vector table, 128 KiB/64 KiB linker script, UART, SysTick, LAN9118, lwipopts), and real-hardware `w5500-evb-pico` board (`board/w5500-evb-pico/`: RP2040 `boot2`, 125 MHz PLL, PL011 UART0, PL022 SPI0, W5500 MACRAW + DHCP/static IP, Cortex-M0+ division helpers)
+- `third_party/lwip`: lwIP `STABLE-2_2_1_RELEASE` (`src/` and `COPYING`), `NO_SYS=1`, raw API, static pools (`lwippools.h`). On QEMU `mps2-an385`, ICMP and DHCP are off (`board/mps2-an385/lwipopts.h`). On `w5500-evb-pico`, ICMP and DHCP are on by default (`board/w5500-evb-pico/lwipopts.h`), and `STATIC_IP=1` compiles DHCP/UDP out. `TCP_OVERSIZE` is 0, so a write does not reserve a tail past its own bytes. lwIP assertions are compiled out. Out-of-order TCP segments stay queued.
 - `fuzz/`: ARMv6-M Thumb-1 ELF runner (`thumb_vm.{h,c}`), differential harness & libFuzzer target (`diff_core.c`), linker script (`core.ld`), and seed corpus
-- `scripts/`: emit, shared book staging (`stage-books.sh`), C-reference emit, QEMU, HTTP checks, Autobahn runner, size report
+- `scripts/`: emit, shared book staging (`stage-books.sh`), C-reference emit, QEMU, HTTP checks, Autobahn runner, RP2040 boot2/UF2 builders and host tests (`pad-boot2.py`, `elf2uf2.py`, `test-w5500.c`, `test-aeabi-div.c`, `test-rp2040-image.py`), size report
 
-GitHub Actions on Ubuntu 24.04 runs four jobs:
+GitHub Actions on Ubuntu 24.04 runs five jobs:
 1. `image`: builds with `CLANG=clang-18`, runs `make test` (host port 8080), records `make size`, and checks that the README size tables match the image (`--strict`).
 2. `emit reproducibility`: checks out Muro `2cba9291994e3cbfc58c2b9edb264ce2ea132d40` (v0.28.18) and muro-http `4206e7230f021bedd8e955e171a3772bf58bfec2`, re-emits `core/*.s`, and requires an empty diff.
 3. `Autobahn WebSocket subset`: builds with `CLANG=clang-18` and runs `make autobahn` (240 cases within the 2048-byte static cap).
 4. `differential core fuzz`: emits the matching 4096/4096 C reference books, runs `make diff-test` with ASan + UBSan, and runs a 30 s coverage-guided libFuzzer differential smoke test (`make fuzz-smoke`) comparing the assembled Cortex-M0 ELF against the C image.
+5. `W5500-EVB-Pico UF2 & host tests`: builds both DHCP and `STATIC_IP=1` RP2040 `.uf2` images with `CLANG=clang-18`, enforces the 128 KiB flash / 64 KiB RAM / 0 heap budget, and runs `test-w5500`, `test-aeabi-div`, and `test-rp2040-image.py`.
 
 ## License
 

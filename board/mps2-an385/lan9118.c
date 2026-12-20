@@ -5,6 +5,7 @@
 #include "lwip/stats.h"
 #include "netif/ethernet.h"
 
+#include "board.h"
 #include "lan_frame.h"
 
 #include <stdint.h>
@@ -203,7 +204,7 @@ static int lan_rx_take(uint8_t *frame, uint32_t cap, uint32_t *out_n) {
   return 1;
 }
 
-void lan9118_poll(struct netif *netif) {
+void board_net_poll(struct netif *netif) {
   for (;;) {
     uint32_t n = 0u;
     struct pbuf *p;
@@ -277,7 +278,7 @@ static err_t lan_netif_init(struct netif *netif) {
   return ERR_OK;
 }
 
-int lan9118_bringup(struct netif *netif) {
+int board_net_bringup(struct netif *netif) {
   ip4_addr_t ip;
   ip4_addr_t mask;
   ip4_addr_t gw;

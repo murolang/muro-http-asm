@@ -922,11 +922,10 @@ static int httpd_listen(void) {
 int main(void) {
   struct netif netif;
   uint32_t last = 0;
-  uart_init();
-  systick_init();
+  board_init();
   lwip_init();
   memset(&netif, 0, sizeof netif);
-  if (lan9118_bringup(&netif) != 0) {
+  if (board_net_bringup(&netif) != 0) {
     uart_puts("lan\n");
     for (;;) {
     }
@@ -939,7 +938,7 @@ int main(void) {
   uart_puts("ready\n");
   for (;;) {
     uint32_t used;
-    lan9118_poll(&netif);
+    board_net_poll(&netif);
     sys_check_timeouts();
     (void)now_ms();
     used = stack_used();

@@ -10,7 +10,7 @@
    Memory map:
      [0x00000000, flash_len)           read-only code + rodata from ELF
      [0x20000000, 0x2000E000) (56 KiB) caller scratch / input / output RAM
-     [0x2000E000, 0x20010000) ( 8 KiB) stack (matches board/link.ld) */
+     [0x2000E000, 0x20010000) ( 8 KiB) stack (matches board/mps2-an385/link.ld) */
 
 #define THUMB_RAM_BASE   0x20000000u
 #define THUMB_RAM_SIZE   (64u * 1024u)

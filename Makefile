@@ -16,7 +16,7 @@ TARGET := --target=thumbv7m-none-eabi -mcpu=cortex-m3 -mthumb
 # Headers live in board/include. -nostdinc keeps the build off the
 # compiler resource directory, which is not the same layout on every clang.
 FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
-	-Iboard/include -Iboard -Icore -Ithird_party -Ithird_party/lwip/src/include
+	-Iboard/include -Iboard/mps2-an385 -Iboard -Icore -Ithird_party -Ithird_party/lwip/src/include
 OPT := -Os -ffunction-sections -fdata-sections -fstack-usage
 CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) -Wall -Wextra -Werror
 LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
@@ -26,7 +26,7 @@ LWIP_CFLAGS := $(TARGET) $(FREESTANDING) $(OPT) \
 AS := arm-none-eabi-as
 ASFLAGS := -mcpu=cortex-m0 -mthumb
 LD := arm-none-eabi-ld
-LDFLAGS := --gc-sections -z noexecstack -T board/link.ld -Map=build/http.map
+LDFLAGS := --gc-sections -z noexecstack -T board/mps2-an385/link.ld -Map=build/http.map
 
 LWIP_CORE := init def inet_chksum ip mem memp netif pbuf stats sys tcp tcp_in tcp_out timeouts
 LWIP_V4 := etharp icmp ip4 ip4_addr
@@ -40,14 +40,14 @@ OBJS := build/board.startup.o build/board.mem.o build/board.aeabi.o \
 	$(foreach n,$(LWIP_V4),build/lwip.$(n).o) \
 	build/lwip.ethernet.o
 
-.PHONY: all run test autobahn c-ref diff-test fuzz-smoke size clean FORCE
+.PHONY: all pico size-pico test-pico run test autobahn c-ref diff-test fuzz-smoke size clean FORCE
 
 all: build/http.elf
 
 build:
 	mkdir -p build
 
-build/http.elf: $(OBJS) board/link.ld | build
+build/http.elf: $(OBJS) board/mps2-an385/link.ld | build
 	$(LD) $(LDFLAGS) -o $@ $(OBJS)
 
 build/core.step.s: core/step.s scripts/split-sections.py | build
@@ -83,7 +83,7 @@ build/core.ws_frame.o: build/core.ws_frame.s
 build/core.ws_upgrade.o: build/core.ws_upgrade.s
 	$(AS) $(ASFLAGS) -o $@ $<
 
-build/board.startup.o: board/startup.s | build
+build/board.startup.o: board/mps2-an385/startup.s | build
 	$(AS) $(ASFLAGS) -o $@ $<
 
 build/board.aeabi.o: board/aeabi.s | build
@@ -95,13 +95,13 @@ build/glue.abi.o: glue/abi.s | build
 build/board.mem.o: board/mem.c | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
-build/board.uart.o: board/uart.c | build
+build/board.uart.o: board/mps2-an385/uart.c | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
-build/board.systick.o: board/systick.c | build
+build/board.systick.o: board/mps2-an385/systick.c board/board.h | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
-build/board.lan9118.o: board/lan9118.c | build
+build/board.lan9118.o: board/mps2-an385/lan9118.c board/mps2-an385/lan_frame.h board/board.h | build
 	$(CLANG) $(CFLAGS) -c $< -o $@
 
 build/glue.httpd.o: glue/httpd.c glue/ws.h core/muro_limits.h | build
@@ -163,7 +163,7 @@ FORCE:
 
 build/diff-flags.stamp: FORCE | build
 	@printf '%s\n' "$(DIFF_FLAGS_VAL)" > $@.tmp
-	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; rm -f $(CREF_OBJS) build/diff-core; fi
 
 build/c-ref/%.o: build/c-ref/%.c fuzz/c_shim.h build/diff-flags.stamp
 	$(CLANG) -O2 -std=c11 $(DIFF_SAN) -Ibuild/c-ref -include fuzz/c_shim.h \
@@ -183,7 +183,7 @@ build/c-ref-fuzz: | build
 
 build/fuzz-flags.stamp: FORCE | build
 	@printf '%s\n' "$(FUZZ_FLAGS_VAL)" > $@.tmp
-	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; fi
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; rm -f $(CREF_FUZZ_OBJS) build/thumb_vm_fuzz.o build/c_shim_fuzz.o build/fuzz-core; fi
 
 build/c-ref-fuzz/%.o: build/c-ref/%.c fuzz/c_shim.h build/fuzz-flags.stamp | build/c-ref-fuzz
 	$(FUZZ_CC) -O2 -std=c11 -fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer \
@@ -210,8 +210,160 @@ fuzz-smoke: build/core-harness.elf build/fuzz-core
 	./build/fuzz-core build/fuzz-work -print_funcs=0 -max_total_time=$(FUZZ_TIME) -max_len=1024 -print_final_stats=1
 	rm -rf build/fuzz-work
 
-build/test-lan-rx: scripts/test-lan-rx.c board/lan_frame.h | build
-	$(CLANG) -Wall -Wextra -Werror -Iboard -o $@ scripts/test-lan-rx.c
+build/test-lan-rx: scripts/test-lan-rx.c board/mps2-an385/lan_frame.h | build
+	$(CLANG) -Wall -Wextra -Werror -Iboard/mps2-an385 -o $@ scripts/test-lan-rx.c
+
+# ================================================================
+# W5500-EVB-Pico (RP2040 Cortex-M0+ + W5500 SPI0 MACRAW, UF2)
+# ================================================================
+PICO_DIR := build/w5500-evb-pico
+STATIC_IP ?=
+IP ?= 192.168.1.50
+MASK ?= 255.255.255.0
+GW ?= 192.168.1.1
+MAC ?=
+
+PICO_NET_DEFS :=
+ifeq ($(STATIC_IP),1)
+PICO_IP_PARTS := $(subst ., ,$(IP))
+PICO_MASK_PARTS := $(subst ., ,$(MASK))
+PICO_GW_PARTS := $(subst ., ,$(GW))
+PICO_NET_DEFS += -DBOARD_STATIC_IP \
+	-DBOARD_IP_0=$(word 1,$(PICO_IP_PARTS)) -DBOARD_IP_1=$(word 2,$(PICO_IP_PARTS)) \
+	-DBOARD_IP_2=$(word 3,$(PICO_IP_PARTS)) -DBOARD_IP_3=$(word 4,$(PICO_IP_PARTS)) \
+	-DBOARD_MASK_0=$(word 1,$(PICO_MASK_PARTS)) -DBOARD_MASK_1=$(word 2,$(PICO_MASK_PARTS)) \
+	-DBOARD_MASK_2=$(word 3,$(PICO_MASK_PARTS)) -DBOARD_MASK_3=$(word 4,$(PICO_MASK_PARTS)) \
+	-DBOARD_GW_0=$(word 1,$(PICO_GW_PARTS)) -DBOARD_GW_1=$(word 2,$(PICO_GW_PARTS)) \
+	-DBOARD_GW_2=$(word 3,$(PICO_GW_PARTS)) -DBOARD_GW_3=$(word 4,$(PICO_GW_PARTS))
+endif
+ifneq ($(MAC),)
+PICO_MAC_PARTS := $(subst :, ,$(MAC))
+PICO_NET_DEFS += \
+	-DBOARD_MAC_0=0x$(word 1,$(PICO_MAC_PARTS)) -DBOARD_MAC_1=0x$(word 2,$(PICO_MAC_PARTS)) \
+	-DBOARD_MAC_2=0x$(word 3,$(PICO_MAC_PARTS)) -DBOARD_MAC_3=0x$(word 4,$(PICO_MAC_PARTS)) \
+	-DBOARD_MAC_4=0x$(word 5,$(PICO_MAC_PARTS)) -DBOARD_MAC_5=0x$(word 6,$(PICO_MAC_PARTS))
+endif
+
+PICO_TARGET := --target=thumbv6m-none-eabi -mcpu=cortex-m0plus -mthumb
+PICO_FREESTANDING := -ffreestanding -fno-builtin -nostdlib -nostdinc \
+	-Iboard/include -Iboard/w5500-evb-pico -Iboard -Icore -Ithird_party -Ithird_party/lwip/src/include
+PICO_CFLAGS := $(PICO_TARGET) $(PICO_FREESTANDING) $(OPT) $(PICO_NET_DEFS) -Wall -Wextra -Werror
+PICO_LWIP_CFLAGS := $(PICO_TARGET) $(PICO_FREESTANDING) $(OPT) $(PICO_NET_DEFS) \
+	-Wno-unused-parameter -Wno-unused-variable -Wno-unused-but-set-variable \
+	-Wno-address -Wno-empty-body
+PICO_ASFLAGS := -mcpu=cortex-m0plus -mthumb
+PICO_LDFLAGS := --gc-sections -z noexecstack -T board/w5500-evb-pico/link.ld -Map=$(PICO_DIR)/http.map
+PICO_FLAGS_VAL := $(CLANG)|$(PICO_NET_DEFS)
+
+PICO_LWIP_CORE := $(LWIP_CORE) udp
+PICO_LWIP_V4 := $(LWIP_V4) dhcp
+
+PICO_C_OBJS := $(PICO_DIR)/board.mem.o \
+	$(PICO_DIR)/board.clock.o $(PICO_DIR)/board.uart.o $(PICO_DIR)/board.systick.o \
+	$(PICO_DIR)/board.spi.o $(PICO_DIR)/board.w5500.o \
+	$(PICO_DIR)/glue.httpd.o $(PICO_DIR)/glue.ws.o \
+	$(foreach n,$(PICO_LWIP_CORE),$(PICO_DIR)/lwip.$(n).o) \
+	$(foreach n,$(PICO_LWIP_V4),$(PICO_DIR)/lwip.$(n).o) \
+	$(PICO_DIR)/lwip.ethernet.o
+
+PICO_OBJS := $(PICO_DIR)/board.boot2.o $(PICO_DIR)/board.startup.o \
+	build/board.aeabi.o $(PICO_DIR)/board.aeabi_div.o build/glue.abi.o \
+	$(CORE_OBJS) $(PICO_C_OBJS)
+
+$(PICO_DIR): | build
+	mkdir -p $(PICO_DIR)
+
+$(PICO_DIR)/flags.stamp: FORCE | $(PICO_DIR)
+	@printf '%s\n' "$(PICO_FLAGS_VAL)" > $@.tmp
+	@if cmp -s $@.tmp $@ 2>/dev/null; then rm -f $@.tmp; else mv $@.tmp $@; rm -f $(PICO_C_OBJS) $(PICO_DIR)/http.elf $(PICO_DIR)/http.uf2; fi
+
+$(PICO_DIR)/board.boot2_raw.o: board/w5500-evb-pico/boot2.s | $(PICO_DIR)
+	$(AS) $(PICO_ASFLAGS) -o $@ $<
+
+$(PICO_DIR)/board.boot2_raw.bin: $(PICO_DIR)/board.boot2_raw.o
+	arm-none-eabi-objcopy -O binary $< $@
+
+$(PICO_DIR)/board.boot2_padded.s: $(PICO_DIR)/board.boot2_raw.bin scripts/pad-boot2.py
+	python3 scripts/pad-boot2.py $< $@
+
+$(PICO_DIR)/board.boot2.o: $(PICO_DIR)/board.boot2_padded.s
+	$(AS) $(PICO_ASFLAGS) -o $@ $<
+
+$(PICO_DIR)/board.startup.o: board/w5500-evb-pico/startup.s | $(PICO_DIR)
+	$(AS) $(PICO_ASFLAGS) -o $@ $<
+
+$(PICO_DIR)/board.aeabi_div.o: board/w5500-evb-pico/aeabi_div.s | $(PICO_DIR)
+	$(AS) $(ASFLAGS) -o $@ $<
+
+$(PICO_DIR)/board.mem.o: board/mem.c $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.clock.o: board/w5500-evb-pico/clock.c board/w5500-evb-pico/rp2040.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.uart.o: board/w5500-evb-pico/uart.c board/w5500-evb-pico/rp2040.h board/board.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.systick.o: board/w5500-evb-pico/systick.c board/w5500-evb-pico/rp2040.h board/board.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.spi.o: board/w5500-evb-pico/spi.c board/w5500-evb-pico/rp2040.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/board.w5500.o: board/w5500-evb-pico/w5500.c board/w5500-evb-pico/w5500_frame.h board/w5500-evb-pico/rp2040.h board/w5500-evb-pico/lwipopts.h board/board.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/glue.httpd.o: glue/httpd.c glue/ws.h core/muro_limits.h board/board.h board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/glue.ws.o: glue/ws.c glue/ws.h core/muro_limits.h board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.%.o: third_party/lwip/src/core/%.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.etharp.o: third_party/lwip/src/core/ipv4/etharp.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.icmp.o: third_party/lwip/src/core/ipv4/icmp.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.ip4.o: third_party/lwip/src/core/ipv4/ip4.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.ip4_addr.o: third_party/lwip/src/core/ipv4/ip4_addr.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.dhcp.o: third_party/lwip/src/core/ipv4/dhcp.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/lwip.ethernet.o: third_party/lwip/src/netif/ethernet.c board/w5500-evb-pico/lwipopts.h $(PICO_DIR)/flags.stamp | $(PICO_DIR)
+	$(CLANG) $(PICO_LWIP_CFLAGS) -c $< -o $@
+
+$(PICO_DIR)/http.elf: $(PICO_OBJS) board/w5500-evb-pico/link.ld | $(PICO_DIR)
+	$(LD) $(PICO_LDFLAGS) -o $@ $(PICO_OBJS)
+
+$(PICO_DIR)/http.uf2: $(PICO_DIR)/http.elf scripts/elf2uf2.py
+	python3 scripts/elf2uf2.py $(PICO_DIR)/http.elf $@
+
+pico: $(PICO_DIR)/http.uf2
+
+size-pico: $(PICO_DIR)/http.elf
+	sh scripts/size-report.sh $(PICO_DIR)/http.elf $(PICO_DIR)/http.map /dev/null
+
+$(PICO_DIR)/test-w5500: scripts/test-w5500.c board/w5500-evb-pico/w5500_frame.h | $(PICO_DIR)
+	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -Iboard/w5500-evb-pico -o $@ scripts/test-w5500.c
+
+$(PICO_DIR)/aeabi-div.elf: $(PICO_DIR)/board.aeabi_div.o fuzz/core.ld | $(PICO_DIR)
+	$(LD) -z noexecstack -T fuzz/core.ld -o $@ $(PICO_DIR)/board.aeabi_div.o
+
+$(PICO_DIR)/test-aeabi-div: scripts/test-aeabi-div.c fuzz/thumb_vm.c fuzz/thumb_vm.h | $(PICO_DIR)
+	$(CLANG) -O2 -std=c11 -Wall -Wextra -Werror -Ifuzz -o $@ scripts/test-aeabi-div.c fuzz/thumb_vm.c
+
+test-pico: pico size-pico $(PICO_DIR)/test-w5500 $(PICO_DIR)/aeabi-div.elf $(PICO_DIR)/test-aeabi-div
+	$(PICO_DIR)/test-w5500
+	$(PICO_DIR)/test-aeabi-div $(PICO_DIR)/aeabi-div.elf
+	python3 scripts/test-rp2040-image.py $(PICO_DIR)/http.elf $(PICO_DIR)/http.uf2
 
 size: build/http.elf
 	sh scripts/size-report.sh
