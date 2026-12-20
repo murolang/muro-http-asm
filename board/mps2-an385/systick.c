@@ -18,6 +18,11 @@ void systick_init(void) {
   SYST_CSR = 7u;
 }
 
+void board_init(void) {
+  uart_init();
+  systick_init();
+}
+
 uint32_t sys_now(void) { return ticks; }
 
 extern uint32_t _stack_limit;
